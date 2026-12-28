@@ -476,3 +476,10 @@ body.tv-fullscreen .room-radio, body.tv-fullscreen .radio-panel { display: none 
     max-height: calc(100% - 16px);
   }
 }
+.continue-watching { margin: 8px 0 12px; }
+.continue-watching h3 { margin: 0 0 8px; font-size: 15px; }
+.continue-row { display: flex; gap: 8px; margin-bottom: 6px; }
+.continue-resume, .continue-restart {
+  min-height: 40px; border-radius: 8px; border: 1px solid #8d7350; background: #2a2118; color: #ffe7c2; padding: 6px 10px; font-weight: 700;
+}
+.continue-resume { flex: 1; text-align: left; }

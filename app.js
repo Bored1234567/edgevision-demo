@@ -171,8 +171,8 @@
       });
     });
   }
-  window.addEventListener("pagehide", function () { if (state) saveNow(); });
-  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden" && state) saveNow(); });
+  window.addEventListener("pagehide", function () { saveMovieProgress(); if (state) saveNow(); });
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") { saveMovieProgress(); if (state) saveNow(); } });
 
   // ---------- channels ----------
   function customChannels() { return state.custom; }
@@ -446,37 +446,126 @@
 
   var MOVIES = window.EDGEVISION_MOVIES || [];
   var movieGenre = "all";
+
+  var MOVIE_PROGRESS_KEY = "edgevision.movieProgress";
+  function readMovieProgress() {
+    try { return JSON.parse(localStorage.getItem(MOVIE_PROGRESS_KEY) || "{}") || {}; } catch (e) { return {}; }
+  }
+  function writeMovieProgress(map) {
+    try { localStorage.setItem(MOVIE_PROGRESS_KEY, JSON.stringify(map)); } catch (e) {}
+  }
+  function formatMovieTime(sec) {
+    sec = Math.max(0, Math.floor(sec || 0));
+    var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+    var mm = (h ? String(m).padStart(2, "0") : String(m));
+    return (h ? h + ":" : "") + mm + ":" + String(s).padStart(2, "0");
+  }
+  function moviePosition() {
+    try {
+      if (typeof dmShowing === "function" && dmShowing()) return dmState.time || 0;
+      if (archiveShowing()) { var v = archiveEl(); return v ? (v.currentTime || 0) : 0; }
+      if (player && playerReady && player.getCurrentTime) return player.getCurrentTime() || 0;
+    } catch (e) {}
+    return 0;
+  }
+  function movieDurationNow() {
+    try {
+      if (typeof dmShowing === "function" && dmShowing()) return dmState.duration || 0;
+      if (archiveShowing()) { var v = archiveEl(); return v && isFinite(v.duration) ? v.duration : 0; }
+      if (player && playerReady && player.getDuration) return player.getDuration() || 0;
+    } catch (e) {}
+    return 0;
+  }
+  function savedMovieTime(id) {
+    var row = readMovieProgress()[id];
+    if (!row || !(row.t > 15)) return 0;
+    if (row.d && row.t > row.d - 30) return 0;
+    return row.t;
+  }
+  function saveMovieProgress() {
+    if (!movieMode || !movieMode.movie) return;
+    var id = movieMode.movie.id;
+    var t = moviePosition();
+    var d = movieDurationNow() || movieMode.movie.dur || 0;
+    var map = readMovieProgress();
+    if (movieMode.resumeTarget && t < 8 && movieMode.resumeTarget > 15) return;
+    if (d && t > d - 30) { delete map[id]; writeMovieProgress(map); return; }
+    if (t < 15) return;
+    map[id] = { t: Math.floor(t), d: Math.floor(d || 0), at: Date.now(), title: movieMode.movie.title || "Movie" };
+    writeMovieProgress(map);
+  }
+  function clearMovieProgress(id) {
+    var map = readMovieProgress();
+    delete map[id];
+    writeMovieProgress(map);
+  }
+  function renderContinueWatching() {
+    var box = $("continueWatching");
+    if (!box) return;
+    var map = readMovieProgress();
+    var rows = MOVIES.map(function (m) {
+      var t = savedMovieTime(m.id);
+      return t ? { m: m, t: t, at: (map[m.id] && map[m.id].at) || 0 } : null;
+    }).filter(Boolean).sort(function (a, b) { return b.at - a.at; });
+    if (!rows.length) { box.hidden = true; box.innerHTML = ""; return; }
+    box.hidden = false;
+    box.innerHTML = "<h3>Continue watching</h3>";
+    rows.slice(0, 8).forEach(function (row) {
+      var wrap = document.createElement("div");
+      wrap.className = "continue-row";
+      var resume = document.createElement("button");
+      resume.type = "button";
+      resume.className = "continue-resume";
+      resume.dataset.resumeMovie = row.m.id;
+      resume.textContent = "Resume " + (row.m.title || "movie") + " from " + formatMovieTime(row.t);
+      var restart = document.createElement("button");
+      restart.type = "button";
+      restart.className = "continue-restart";
+      restart.dataset.restartMovie = row.m.id;
+      restart.textContent = "Start over";
+      wrap.appendChild(resume);
+      wrap.appendChild(restart);
+      box.appendChild(wrap);
+    });
+  }
+
   function playMovie(movie, resume) {
     if (!movie) return;
+    if (movieMode && movieMode.movie && movieMode.movie.id !== movie.id) saveMovieProgress();
     manualHold = false;
-    movieMode = { movie: movie, startedAt: Date.now() };
+    var startAt = 0;
+    if (resume === "restart") clearMovieProgress(movie.id);
+    else if (resume) startAt = savedMovieTime(movie.id);
+    movieMode = { movie: movie, startedAt: Date.now(), resumeTarget: startAt };
     state.power = true;
     document.body.classList.remove("powered-off");
     tuned = true;
     $("tuneOverlay").hidden = true;
     if (movie.dm) {
-      playDm(movie, 0);
+      playDm(movie, startAt);
     } else if (movie.ia || isFileSrc(movie)) {
-      playArchive(movie, 0);
+      playArchive(movie, startAt);
     } else {
       if (!playerReady) {
         var queued = movie;
-        pendingTune = { chId: state.channel, opts: { cb: function () { playMovie(queued); } } };
+        pendingTune = { chId: state.channel, opts: { cb: function () { playMovie(queued, resume); } } };
         if (!apiReady) loadApi();
-        else ensurePlayer(function () { playMovie(queued); });
+        else ensurePlayer(function () { playMovie(queued, resume); });
         renderNow();
         movieButton();
         return;
       }
       showArchive(false);
-      try { player.loadVideoById({ videoId: movie.yt, startSeconds: 0 }); applySound(); } catch (e) {}
+      try { player.loadVideoById({ videoId: movie.yt, startSeconds: Math.floor(startAt) }); applySound(); } catch (e) {}
     }
-    setNowStatus((movie.ia || isFileSrc(movie)) ? ((movie.by || "Open video") + " · from the beginning") : "Movie · from the beginning");
+    var fromText = startAt > 15 ? (" · resumed at " + formatMovieTime(startAt)) : " · from the beginning";
+    setNowStatus((movie.ia || isFileSrc(movie)) ? ((movie.by || "Open video") + fromText) : ("Movie" + fromText));
     movieButton();
     renderNow();
   }
   var pendingMovie = null;
   function backToLive() {
+    saveMovieProgress();
     movieMode = null;
     showArchive(false);
     tune(state.channel, { auto: true, leaveMovie: true });
@@ -507,6 +596,7 @@
   }
   function openMovies() {
     renderMovies();
+    renderContinueWatching();
     openSheet("movieSheet");
   }
 
@@ -555,7 +645,7 @@
       applySound();
     }
     if (e.data === S.ENDED) {
-      if (movieMode) { setNowStatus("Movie finished. Back to live TV when you are ready."); return; }
+      if (movieMode) { if (movieMode.movie) clearMovieProgress(movieMode.movie.id); setNowStatus("Movie finished. Back to live TV when you are ready."); return; }
       var ch = findChannel(current.chId);
       var endedItems = ch ? playItems(ch) : [];
       var endedIt = endedItems[current.index];
@@ -1287,6 +1377,7 @@
     state.power = on;
     document.body.classList.toggle("powered-off", !on);
     if (!on) {
+      saveMovieProgress();
       try { if (player && playerReady) player.stopVideo(); } catch (e) {}
       try { if (archiveEl()) archiveEl().pause(); } catch (e) {}
     } else if (movieMode) { playMovie(movieMode.movie, true); }
@@ -1918,7 +2009,17 @@
       var m = MOVIES.filter(function (x) { return x.id === b.dataset.movie; })[0];
       if (!m) return;
       closeSheet("movieSheet");
-      playMovie(m);
+      playMovie(m, savedMovieTime(m.id) ? true : false);
+    });
+    if ($("continueWatching")) $("continueWatching").addEventListener("click", function (e) {
+      var resumeBtn = e.target.closest ? e.target.closest("[data-resume-movie]") : null;
+      var restartBtn = e.target.closest ? e.target.closest("[data-restart-movie]") : null;
+      var id = resumeBtn ? resumeBtn.dataset.resumeMovie : (restartBtn ? restartBtn.dataset.restartMovie : "");
+      if (!id) return;
+      var m = MOVIES.filter(function (x) { return x.id === id; })[0];
+      if (!m) return;
+      closeSheet("movieSheet");
+      playMovie(m, restartBtn ? "restart" : true);
     });
     if ($("btnBackLive")) $("btnBackLive").addEventListener("click", backToLive);
     ["rbPause", "fsPause"].forEach(function (id) { if ($(id)) $(id).addEventListener("click", togglePause); });
@@ -1927,7 +2028,7 @@
     ["rbLive", "fsLive"].forEach(function (id) { if ($(id)) $(id).addEventListener("click", returnToLive); });
     if (archiveEl()) {
       archiveEl().addEventListener("ended", function () {
-        if (movieMode) { setNowStatus("Movie finished. Back to live TV when you are ready."); return; }
+        if (movieMode) { if (movieMode.movie) clearMovieProgress(movieMode.movie.id); setNowStatus("Movie finished. Back to live TV when you are ready."); return; }
         var ch = findChannel(current.chId);
         if (ch) tune(ch.id, { auto: true });
       });
@@ -2310,6 +2411,7 @@
       if (!$("guideSheet").hidden) renderGuide();
     }, 1000);
     setInterval(checkDrift, 5000);
+    setInterval(saveMovieProgress, 5000);
     // expose for tests
 
     window.EV = {

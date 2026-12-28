@@ -331,7 +331,8 @@
 <div class="sheet" id="movieSheet" hidden role="dialog" aria-modal="true" aria-labelledby="movieTitle">
   <div class="sheet-card wide">
     <div class="sheet-head"><h2 id="movieTitle">Video Store Movies</h2><button class="x" type="button" data-close="movieSheet" aria-label="Close">&times;</button></div>
-    <p class="hint">Pick a full movie and it starts from the beginning on the TV. Use Back to live TV to return to the channel schedule.</p>
+    <p class="hint">Pick a full movie. If you stopped one earlier, Resume continues from that spot. Use Back to live TV to return to the channel schedule.</p>
+    <div id="continueWatching" class="continue-watching" hidden></div>
     <div class="guide-tools">
       <input type="search" id="movieSearch" placeholder="Search movies" aria-label="Search movies">
     </div>
