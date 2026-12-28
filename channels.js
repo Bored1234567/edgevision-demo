@@ -7598,6 +7598,574 @@ window.EDGEVISION_CHANNELS = [
       }
     ],
     "streamSafe": true
+  },
+  {
+    "id": "b58",
+    "num": 58,
+    "call": "ARCH",
+    "name": "Internet Archive Features",
+    "desc": "Public-domain feature films from the Internet Archive",
+    "decade": "90s",
+    "items": [
+      {
+        "ia": "TheGeneral1926",
+        "file": "The_General_1926_720p.mp4",
+        "dur": 4732,
+        "title": "The General (1926)",
+        "by": "Internet Archive",
+        "adFree": true
+      },
+      {
+        "ia": "NightOfTheLivingDead-MPEG",
+        "file": "NightOfTheLivingDead.mp4",
+        "dur": 5745,
+        "title": "Night of the Living Dead (1968)",
+        "by": "Internet Archive",
+        "adFree": true
+      },
+      {
+        "ia": "Nosferatu1922",
+        "file": "Nosferatu.mp4",
+        "dur": 5514,
+        "title": "Nosferatu (1922)",
+        "by": "Internet Archive",
+        "adFree": true
+      },
+      {
+        "ia": "metropolis-1927_202511",
+        "file": "Metropolis 1927.mp4",
+        "dur": 9011,
+        "title": "Metropolis (1927)",
+        "by": "Internet Archive",
+        "adFree": true
+      }
+    ],
+    "streamSafe": true
+  },
+  {
+    "id": "s20",
+    "num": 20,
+    "call": "ARCH",
+    "name": "Internet Archive Features",
+    "desc": "Public-domain feature films from the Internet Archive",
+    "decade": "60s",
+    "items": [
+      {
+        "ia": "TheGeneral1926",
+        "file": "The_General_1926_720p.mp4",
+        "dur": 4732,
+        "title": "The General (1926)",
+        "by": "Internet Archive",
+        "adFree": true
+      },
+      {
+        "ia": "NightOfTheLivingDead-MPEG",
+        "file": "NightOfTheLivingDead.mp4",
+        "dur": 5745,
+        "title": "Night of the Living Dead (1968)",
+        "by": "Internet Archive",
+        "adFree": true
+      },
+      {
+        "ia": "Nosferatu1922",
+        "file": "Nosferatu.mp4",
+        "dur": 5514,
+        "title": "Nosferatu (1922)",
+        "by": "Internet Archive",
+        "adFree": true
+      },
+      {
+        "ia": "metropolis-1927_202511",
+        "file": "Metropolis 1927.mp4",
+        "dur": 9011,
+        "title": "Metropolis (1927)",
+        "by": "Internet Archive",
+        "adFree": true
+      }
+    ],
+    "streamSafe": true
+  },
+  {
+    "id": "f18",
+    "num": 18,
+    "call": "NASA",
+    "name": "NASA Documentaries",
+    "desc": "Full documentaries from the official NASA channel",
+    "decade": "50s",
+    "items": [
+      {
+        "yt": "uSMGENDH_QI",
+        "dur": 5805,
+        "title": "Cosmic Dawn (NASA+ Original Documentary)",
+        "by": "NASA"
+      },
+      {
+        "yt": "jOb2DQWvDvc",
+        "dur": 4503,
+        "title": "Planetary Defenders (NASA+ Original Documentary)",
+        "by": "NASA"
+      },
+      {
+        "yt": "Lbnb_HZP9io",
+        "dur": 3767,
+        "title": "The Europa Concept (Full Documentary)",
+        "by": "NASA"
+      },
+      {
+        "yt": "GNJpoP642wc",
+        "dur": 3464,
+        "title": "The Journeys of Apollo",
+        "by": "NASA"
+      }
+    ],
+    "streamSafe": true
+  },
+  {
+    "id": "u18",
+    "num": 18,
+    "call": "NASA",
+    "name": "NASA Documentaries",
+    "desc": "Full documentaries from the official NASA channel",
+    "decade": "2070s",
+    "items": [
+      {
+        "yt": "uSMGENDH_QI",
+        "dur": 5805,
+        "title": "Cosmic Dawn (NASA+ Original Documentary)",
+        "by": "NASA"
+      },
+      {
+        "yt": "jOb2DQWvDvc",
+        "dur": 4503,
+        "title": "Planetary Defenders (NASA+ Original Documentary)",
+        "by": "NASA"
+      },
+      {
+        "yt": "Lbnb_HZP9io",
+        "dur": 3767,
+        "title": "The Europa Concept (Full Documentary)",
+        "by": "NASA"
+      },
+      {
+        "yt": "GNJpoP642wc",
+        "dur": 3464,
+        "title": "The Journeys of Apollo",
+        "by": "NASA"
+      }
+    ],
+    "streamSafe": true
+  },
+  {
+    "id": "w18",
+    "num": 18,
+    "call": "NASA",
+    "name": "NASA Documentaries",
+    "desc": "Full documentaries from the official NASA channel",
+    "decade": "20s",
+    "items": [
+      {
+        "yt": "uSMGENDH_QI",
+        "dur": 5805,
+        "title": "Cosmic Dawn (NASA+ Original Documentary)",
+        "by": "NASA"
+      },
+      {
+        "yt": "jOb2DQWvDvc",
+        "dur": 4503,
+        "title": "Planetary Defenders (NASA+ Original Documentary)",
+        "by": "NASA"
+      },
+      {
+        "yt": "Lbnb_HZP9io",
+        "dur": 3767,
+        "title": "The Europa Concept (Full Documentary)",
+        "by": "NASA"
+      },
+      {
+        "yt": "GNJpoP642wc",
+        "dur": 3464,
+        "title": "The Journeys of Apollo",
+        "by": "NASA"
+      }
+    ],
+    "streamSafe": true
+  },
+  {
+    "id": "s21",
+    "num": 21,
+    "call": "LOC",
+    "name": "Library of Congress Films",
+    "desc": "Films from the official Library of Congress channel, including Within Our Gates",
+    "decade": "60s",
+    "items": [
+      {
+        "yt": "gtwrCto9az0",
+        "dur": 4804,
+        "title": "Within Our Gates",
+        "by": "Library of Congress"
+      },
+      {
+        "yt": "pe7HSnZotbU",
+        "dur": 105,
+        "title": "The enchanted drawing",
+        "by": "Library of Congress"
+      },
+      {
+        "yt": "7xKCH86n2aY",
+        "dur": 76,
+        "title": "Skirmish of Rough Riders",
+        "by": "Library of Congress"
+      },
+      {
+        "yt": "S5TrvT97Jpg",
+        "dur": 29,
+        "title": "Dickson Greeting",
+        "by": "Library of Congress"
+      }
+    ],
+    "streamSafe": true
+  },
+  {
+    "id": "v19",
+    "num": 19,
+    "call": "LOC",
+    "name": "Library of Congress Films",
+    "desc": "Films from the official Library of Congress channel, including Within Our Gates",
+    "decade": "70s",
+    "items": [
+      {
+        "yt": "gtwrCto9az0",
+        "dur": 4804,
+        "title": "Within Our Gates",
+        "by": "Library of Congress"
+      },
+      {
+        "yt": "pe7HSnZotbU",
+        "dur": 105,
+        "title": "The enchanted drawing",
+        "by": "Library of Congress"
+      },
+      {
+        "yt": "7xKCH86n2aY",
+        "dur": 76,
+        "title": "Skirmish of Rough Riders",
+        "by": "Library of Congress"
+      },
+      {
+        "yt": "S5TrvT97Jpg",
+        "dur": 29,
+        "title": "Dickson Greeting",
+        "by": "Library of Congress"
+      }
+    ],
+    "streamSafe": true
+  },
+  {
+    "id": "b59",
+    "num": 59,
+    "call": "COMM",
+    "name": "Wikimedia Commons",
+    "desc": "Public-domain and Creative Commons videos from Wikimedia Commons, with attribution",
+    "decade": "90s",
+    "items": [
+      {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/8/83/Restored_Apollo_11_Moonwalk_-_Original_NASA_EVA_Mission_Video_-_Walking_on_the_Moon.webm",
+        "dur": 10950,
+        "title": "Restored Apollo 11 Moonwalk. NASA, public domain, via Wikimedia Commons",
+        "by": "Wikimedia Commons",
+        "adFree": true
+      },
+      {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/e/eb/The_Apollo_11_Mission_%28KSC-19990712-MH-NAS01-0001-The_Apollo_11_Mission-B_3351%29.webm",
+        "dur": 3141,
+        "title": "The Apollo 11 Mission. NASA Kennedy Space Center, public domain, via Wikimedia Commons",
+        "by": "Wikimedia Commons",
+        "adFree": true
+      },
+      {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Big_Buck_Bunny_4K.webm",
+        "dur": 635,
+        "title": "Big Buck Bunny. Blender Foundation, CC BY 3.0, via Wikimedia Commons",
+        "by": "Wikimedia Commons",
+        "adFree": true
+      },
+      {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Sintel_movie_4K.webm",
+        "dur": 888,
+        "title": "Sintel. Durian Open Movie Project, CC BY 3.0, via Wikimedia Commons",
+        "by": "Wikimedia Commons",
+        "adFree": true
+      }
+    ],
+    "streamSafe": true
+  },
+  {
+    "id": "f19",
+    "num": 19,
+    "call": "COMM",
+    "name": "Wikimedia Commons",
+    "desc": "Public-domain and Creative Commons videos from Wikimedia Commons, with attribution",
+    "decade": "50s",
+    "items": [
+      {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/8/83/Restored_Apollo_11_Moonwalk_-_Original_NASA_EVA_Mission_Video_-_Walking_on_the_Moon.webm",
+        "dur": 10950,
+        "title": "Restored Apollo 11 Moonwalk. NASA, public domain, via Wikimedia Commons",
+        "by": "Wikimedia Commons",
+        "adFree": true
+      },
+      {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/e/eb/The_Apollo_11_Mission_%28KSC-19990712-MH-NAS01-0001-The_Apollo_11_Mission-B_3351%29.webm",
+        "dur": 3141,
+        "title": "The Apollo 11 Mission. NASA Kennedy Space Center, public domain, via Wikimedia Commons",
+        "by": "Wikimedia Commons",
+        "adFree": true
+      },
+      {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Big_Buck_Bunny_4K.webm",
+        "dur": 635,
+        "title": "Big Buck Bunny. Blender Foundation, CC BY 3.0, via Wikimedia Commons",
+        "by": "Wikimedia Commons",
+        "adFree": true
+      },
+      {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Sintel_movie_4K.webm",
+        "dur": 888,
+        "title": "Sintel. Durian Open Movie Project, CC BY 3.0, via Wikimedia Commons",
+        "by": "Wikimedia Commons",
+        "adFree": true
+      }
+    ],
+    "streamSafe": true
+  },
+  {
+    "id": "t35",
+    "num": 35,
+    "call": "BLND",
+    "name": "Blender Open Movies",
+    "desc": "Official Blender Foundation open movies, Creative Commons",
+    "decade": "10s",
+    "items": [
+      {
+        "yt": "aqz-KE-bpKQ",
+        "dur": 635,
+        "title": "Big Buck Bunny - Official Blender Foundation Short Film",
+        "by": "Blender"
+      },
+      {
+        "yt": "eRsGyueVLvQ",
+        "dur": 888,
+        "title": "Sintel - Open Movie by Blender Foundation",
+        "by": "Blender"
+      },
+      {
+        "yt": "R6MlUcmOul8",
+        "dur": 734,
+        "title": "Tears of Steel - Blender VFX Open Movie",
+        "by": "Blender"
+      },
+      {
+        "yt": "TLkA0RELQ1g",
+        "dur": 654,
+        "title": "Elephants Dream",
+        "by": "Blender"
+      },
+      {
+        "yt": "WhWc3b3KhnY",
+        "dur": 464,
+        "title": "Spring - Blender Open Movie",
+        "by": "Blender Studio"
+      },
+      {
+        "yt": "_cMxraX_5RE",
+        "dur": 630,
+        "title": "Sprite Fright - Blender Open Movie",
+        "by": "Blender Studio"
+      },
+      {
+        "yt": "Y-rmzh0PI3c",
+        "dur": 731,
+        "title": "Cosmos Laundromat - First Cycle",
+        "by": "Blender"
+      }
+    ],
+    "streamSafe": true
+  },
+  {
+    "id": "w19",
+    "num": 19,
+    "call": "BLND",
+    "name": "Blender Open Movies",
+    "desc": "Official Blender Foundation open movies, Creative Commons",
+    "decade": "20s",
+    "items": [
+      {
+        "yt": "aqz-KE-bpKQ",
+        "dur": 635,
+        "title": "Big Buck Bunny - Official Blender Foundation Short Film",
+        "by": "Blender"
+      },
+      {
+        "yt": "eRsGyueVLvQ",
+        "dur": 888,
+        "title": "Sintel - Open Movie by Blender Foundation",
+        "by": "Blender"
+      },
+      {
+        "yt": "R6MlUcmOul8",
+        "dur": 734,
+        "title": "Tears of Steel - Blender VFX Open Movie",
+        "by": "Blender"
+      },
+      {
+        "yt": "TLkA0RELQ1g",
+        "dur": 654,
+        "title": "Elephants Dream",
+        "by": "Blender"
+      },
+      {
+        "yt": "WhWc3b3KhnY",
+        "dur": 464,
+        "title": "Spring - Blender Open Movie",
+        "by": "Blender Studio"
+      },
+      {
+        "yt": "_cMxraX_5RE",
+        "dur": 630,
+        "title": "Sprite Fright - Blender Open Movie",
+        "by": "Blender Studio"
+      },
+      {
+        "yt": "Y-rmzh0PI3c",
+        "dur": 731,
+        "title": "Cosmos Laundromat - First Cycle",
+        "by": "Blender"
+      }
+    ],
+    "streamSafe": true
+  },
+  {
+    "id": "f20",
+    "num": 20,
+    "call": "BLND",
+    "name": "Blender Open Movies",
+    "desc": "Official Blender Foundation open movies, Creative Commons",
+    "decade": "50s",
+    "items": [
+      {
+        "yt": "aqz-KE-bpKQ",
+        "dur": 635,
+        "title": "Big Buck Bunny - Official Blender Foundation Short Film",
+        "by": "Blender"
+      },
+      {
+        "yt": "eRsGyueVLvQ",
+        "dur": 888,
+        "title": "Sintel - Open Movie by Blender Foundation",
+        "by": "Blender"
+      },
+      {
+        "yt": "R6MlUcmOul8",
+        "dur": 734,
+        "title": "Tears of Steel - Blender VFX Open Movie",
+        "by": "Blender"
+      },
+      {
+        "yt": "TLkA0RELQ1g",
+        "dur": 654,
+        "title": "Elephants Dream",
+        "by": "Blender"
+      },
+      {
+        "yt": "WhWc3b3KhnY",
+        "dur": 464,
+        "title": "Spring - Blender Open Movie",
+        "by": "Blender Studio"
+      },
+      {
+        "yt": "_cMxraX_5RE",
+        "dur": 630,
+        "title": "Sprite Fright - Blender Open Movie",
+        "by": "Blender Studio"
+      },
+      {
+        "yt": "Y-rmzh0PI3c",
+        "dur": 731,
+        "title": "Cosmos Laundromat - First Cycle",
+        "by": "Blender"
+      }
+    ],
+    "streamSafe": true
+  },
+  {
+    "id": "u19",
+    "num": 19,
+    "call": "DM",
+    "name": "NASA on Dailymotion",
+    "desc": "Official NASA broadcasts from the NASA Dailymotion account",
+    "decade": "2070s",
+    "items": [
+      {
+        "dm": "x8wipy8",
+        "dur": 10780,
+        "title": "2024 Total Solar Eclipse: Through the Eyes of NASA (Official Broadcast)",
+        "by": "NASA on Dailymotion"
+      },
+      {
+        "dm": "x80nn9y",
+        "dur": 18011,
+        "title": "Watch NASA's SpaceX Crew-2 Launch to the International Space Station",
+        "by": "NASA on Dailymotion"
+      },
+      {
+        "dm": "x8tssus",
+        "dur": 16921,
+        "title": "NASA's SpaceX Crew-8 Launch (Official NASA Broadcast)",
+        "by": "NASA on Dailymotion"
+      },
+      {
+        "dm": "x8r9gt9",
+        "dur": 6824,
+        "title": "First Commercial Moon Launch: Astrobotic Peregrine Mission 1 (Official NASA Broadcast)",
+        "by": "NASA on Dailymotion"
+      }
+    ],
+    "streamSafe": true
+  },
+  {
+    "id": "w20",
+    "num": 20,
+    "call": "DM",
+    "name": "NASA on Dailymotion",
+    "desc": "Official NASA broadcasts from the NASA Dailymotion account",
+    "decade": "20s",
+    "items": [
+      {
+        "dm": "x8wipy8",
+        "dur": 10780,
+        "title": "2024 Total Solar Eclipse: Through the Eyes of NASA (Official Broadcast)",
+        "by": "NASA on Dailymotion"
+      },
+      {
+        "dm": "x80nn9y",
+        "dur": 18011,
+        "title": "Watch NASA's SpaceX Crew-2 Launch to the International Space Station",
+        "by": "NASA on Dailymotion"
+      },
+      {
+        "dm": "x8tssus",
+        "dur": 16921,
+        "title": "NASA's SpaceX Crew-8 Launch (Official NASA Broadcast)",
+        "by": "NASA on Dailymotion"
+      },
+      {
+        "dm": "x8r9gt9",
+        "dur": 6824,
+        "title": "First Commercial Moon Launch: Astrobotic Peregrine Mission 1 (Official NASA Broadcast)",
+        "by": "NASA on Dailymotion"
+      }
+    ],
+    "streamSafe": true
   }
 ];
 
@@ -7621,7 +8189,7 @@ window.EDGEVISION_ROOMS = [
     "id": "basement",
     "name": "90s Basement",
     "img": "assets/room-basement.webp",
-    "paid": true,
+    "paid": false,
     "decade": "90s",
     "alt": "A 1990s basement rec room with a CRT television on a wooden stand",
     "screen": {
@@ -7700,7 +8268,7 @@ window.EDGEVISION_ROOMS = [
     "id": "living70b",
     "name": "70s Wood-Paneled Console",
     "img": "assets/room-1970s-wood-paneled-console-2.webp",
-    "paid": true,
+    "paid": false,
     "decade": "70s",
     "imgW": 1168,
     "imgH": 784,
@@ -7717,7 +8285,7 @@ window.EDGEVISION_ROOMS = [
     "id": "living80pink",
     "name": "80s Pink Entertainment Center",
     "img": "assets/room-1980s-pink-entertainment-center.webp",
-    "paid": true,
+    "paid": false,
     "decade": "80s",
     "imgW": 1168,
     "imgH": 784,
@@ -7734,7 +8302,7 @@ window.EDGEVISION_ROOMS = [
     "id": "living90a",
     "name": "90s Wood Entertainment Center",
     "img": "assets/room-1990s-wood-entertainment-center-1.webp",
-    "paid": true,
+    "paid": false,
     "decade": "90s",
     "imgW": 1168,
     "imgH": 784,
@@ -7751,7 +8319,7 @@ window.EDGEVISION_ROOMS = [
     "id": "living90b",
     "name": "90s Plaid Living Room",
     "img": "assets/room-1990s-wood-entertainment-center-2.webp",
-    "paid": true,
+    "paid": false,
     "decade": "90s",
     "imgW": 1168,
     "imgH": 784,
@@ -7785,7 +8353,7 @@ window.EDGEVISION_ROOMS = [
     "id": "living10flat",
     "name": "2010s Modern Flat Screen",
     "img": "assets/room-2010s-modern-flat-screen.webp",
-    "paid": true,
+    "paid": false,
     "decade": "10s",
     "imgW": 1168,
     "imgH": 784,
@@ -8345,5 +8913,71 @@ window.EDGEVISION_MOVIES = [
     "genre": "Classic",
     "kids": false,
     "id": "ia-metropolis-1927"
+  },
+  {
+    "ia": "TheGeneral1926",
+    "file": "The_General_1926_720p.mp4",
+    "dur": 4732,
+    "title": "The General (1926)",
+    "by": "Internet Archive",
+    "adFree": true,
+    "genre": "Classic",
+    "kids": false,
+    "id": "ia-TheGeneral1926"
+  },
+  {
+    "yt": "gtwrCto9az0",
+    "dur": 4804,
+    "title": "Within Our Gates (1920)",
+    "by": "Library of Congress",
+    "genre": "Classic",
+    "kids": false,
+    "id": "gtwrCto9az0"
+  },
+  {
+    "yt": "uSMGENDH_QI",
+    "dur": 5805,
+    "title": "Cosmic Dawn (NASA+ Original Documentary)",
+    "by": "NASA",
+    "genre": "Adventure",
+    "kids": false,
+    "id": "uSMGENDH_QI"
+  },
+  {
+    "yt": "aqz-KE-bpKQ",
+    "dur": 635,
+    "title": "Big Buck Bunny",
+    "by": "Blender Foundation",
+    "genre": "Kids",
+    "kids": true,
+    "id": "aqz-KE-bpKQ"
+  },
+  {
+    "yt": "eRsGyueVLvQ",
+    "dur": 888,
+    "title": "Sintel",
+    "by": "Blender Foundation",
+    "genre": "Adventure",
+    "kids": true,
+    "id": "eRsGyueVLvQ"
+  },
+  {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Sintel_movie_4K.webm",
+    "dur": 888,
+    "title": "Sintel (Wikimedia Commons)",
+    "by": "Durian Open Movie project, CC BY 3.0, via Wikimedia Commons",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Sintel_movie_4K.webm/640px--Sintel_movie_4K.webm.jpg",
+    "genre": "Adventure",
+    "kids": true,
+    "id": "commons-sintel"
+  },
+  {
+    "dm": "x8wipy8",
+    "dur": 10780,
+    "title": "2024 Total Solar Eclipse: Through the Eyes of NASA",
+    "by": "NASA on Dailymotion",
+    "genre": "Adventure",
+    "kids": false,
+    "id": "dm-x8wipy8"
   }
 ];

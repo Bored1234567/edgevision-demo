@@ -1,6 +1,6 @@
 # EdgeVision
 
-EdgeVision is an original retro TV website inspired by the channel-flipping fun of cable99.live. It opens in a 90s video rental store with a CRT television. Each decade has one free room. The other rooms, including the 90s basement, and Streamer Mode are planned paid extras, all unlocked in this demo preview. Nothing is for sale here.
+EdgeVision is an original retro TV website inspired by the channel-flipping fun of cable99.live. It opens in a 90s video rental store with a CRT television. Every room, including the 90s basement, and Streamer Mode are free.
 
 ## Run it
 

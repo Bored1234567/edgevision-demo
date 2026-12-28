@@ -293,7 +293,8 @@
     document.head.appendChild(s);
   }
 
-  function itemKey(it) { return it.ia ? "ia:" + it.ia : (it.list ? "list:" + it.list : "v:" + it.yt); }
+  function isFileSrc(it) { return !!(it && typeof it.src === "string" && /^https?:\/\//.test(it.src)); }
+  function itemKey(it) { return isFileSrc(it) ? "src:" + it.src : (it.dm ? "dm:" + it.dm : (it.ia ? "ia:" + it.ia : (it.list ? "list:" + it.list : "v:" + it.yt))); }
 
   function ensurePlayer(cb) {
     if (player && playerReady) return cb();
@@ -334,8 +335,61 @@
   function setNowStatus(t) { $("nowStatus").textContent = t || ""; }
 
 
+
+  var dmState = { paused: false, time: 0, duration: 0 };
+  function dmEl() { return $("dmPlayer"); }
+  function dmShowing() {
+    var f = dmEl();
+    return !!(f && !f.hidden);
+  }
+  function showDm(on) {
+    var f = dmEl();
+    var box = $("screenBox");
+    if (f) f.hidden = !on;
+    if (box) box.classList.toggle("dm-on", !!on);
+    if (!on && f) f.removeAttribute("src");
+  }
+  function dmCommand(command, value) {
+    var f = dmEl();
+    if (!f || !f.contentWindow) return;
+    var msg = { command: command };
+    if (value !== undefined) msg.parameter = value;
+    try { f.contentWindow.postMessage(JSON.stringify(msg), "*"); } catch (e) {}
+  }
+  window.addEventListener("message", function (e) {
+    if (!e || typeof e.data !== "string" || e.data.indexOf("event=") !== 0 && e.data.charAt(0) !== "{") return;
+    var data = null;
+    try {
+      if (e.data.charAt(0) === "{") data = JSON.parse(e.data);
+      else {
+        data = {};
+        e.data.split("&").forEach(function (part) {
+          var kv = part.split("=");
+          data[decodeURIComponent(kv[0])] = decodeURIComponent(kv[1] || "");
+        });
+      }
+    } catch (err) { return; }
+    if (!data) return;
+    if (data.event === "timeupdate" && data.time != null) dmState.time = Number(data.time) || 0;
+    if (data.event === "durationchange" && data.duration != null) dmState.duration = Number(data.duration) || dmState.duration;
+    if (data.event === "pause") dmState.paused = true;
+    if (data.event === "play" || data.event === "playing") dmState.paused = false;
+  });
+
+  function playDm(it, offset) {
+    var f = dmEl();
+    if (!f) return;
+    showArchive(false);
+    try { if (player && playerReady) player.stopVideo(); } catch (e) {}
+    showDm(true);
+    dmState = { paused: false, time: offset || 0, duration: it.dur || 0 };
+    var start = Math.max(0, Math.floor(offset || 0));
+    f.src = "https://geo.dailymotion.com/player/x2dszu5.html?video=" + encodeURIComponent(it.dm) + "&autoplay=true&mute=true&startTime=" + start;
+  }
+
   function archiveEl() { return $("archivePlayer"); }
   function showArchive(on) {
+    if (on && typeof showDm === "function") showDm(false);
     var v = archiveEl();
     var box = $("screenBox");
     if (v) v.hidden = !on;
@@ -343,6 +397,7 @@
     if (!on && v) { try { v.pause(); } catch (e) {} }
   }
   function archiveUrl(it) {
+    if (isFileSrc(it)) return it.src;
     return "https://archive.org/download/" + encodeURIComponent(it.ia) + "/" + encodeURIComponent(it.file);
   }
   function applyArchiveSound() {
@@ -370,6 +425,7 @@
   }
   function playYouTubeItem(it, offset) {
     showArchive(false);
+    if (typeof showDm === "function") showDm(false);
     if (!player || !playerReady) return;
     if (it.list) player.loadPlaylist({ list: it.list, listType: "playlist", index: 0 });
     else player.loadVideoById({ videoId: it.yt, startSeconds: it.live ? 0 : Math.max(0, (offset || 0) - 0.5) });
@@ -397,7 +453,9 @@
     document.body.classList.remove("powered-off");
     tuned = true;
     $("tuneOverlay").hidden = true;
-    if (movie.ia) {
+    if (movie.dm) {
+      playDm(movie, 0);
+    } else if (movie.ia || isFileSrc(movie)) {
       playArchive(movie, 0);
     } else {
       if (!playerReady) {
@@ -412,7 +470,7 @@
       showArchive(false);
       try { player.loadVideoById({ videoId: movie.yt, startSeconds: 0 }); applySound(); } catch (e) {}
     }
-    setNowStatus(movie.ia ? "Internet Archive · no ads · from the beginning" : "Movie · from the beginning");
+    setNowStatus((movie.ia || isFileSrc(movie)) ? ((movie.by || "Open video") + " · from the beginning") : "Movie · from the beginning");
     movieButton();
     renderNow();
   }
@@ -438,7 +496,7 @@
       b.type = "button";
       b.className = "movie-card";
       b.dataset.movie = m.id;
-      var img = m.yt ? "https://i.ytimg.com/vi/" + m.yt + "/hqdefault.jpg" : "https://archive.org/services/img/" + encodeURIComponent(m.ia);
+      var img = m.yt ? "https://i.ytimg.com/vi/" + m.yt + "/hqdefault.jpg" : (m.thumb || (m.ia ? "https://archive.org/services/img/" + encodeURIComponent(m.ia) : ""));
       var mins = m.dur ? Math.round(m.dur / 60) + " min" : "";
       b.innerHTML = '<img alt="" src="' + img + '">' +
         '<span class="movie-meta"><b>' + escapeHtml(m.title || "Movie") + '</b><small>' + escapeHtml((m.by || "") + (mins ? " · " + mins : "") + " · " + (m.genre || "")) + (m.adFree ? " · no ads" : "") + '</small></span>';
@@ -474,11 +532,12 @@
     var token = ++loadToken;
     current = { chId: ch.id, index: pos.index, key: itemKey(it), token: token, startedAt: Date.now(), expectOffset: pos.offset };
     try {
-      if (it.ia) playArchive(it, pos.offset);
+      if (it.dm) playDm(it, pos.offset);
+      else if (it.ia || isFileSrc(it)) playArchive(it, pos.offset);
       else playYouTubeItem(it, pos.offset);
     } catch (e) { setNowStatus("The player had a problem loading this channel."); }
     if (it.live) setNowStatus("Live stream");
-    else if (it.ia) setNowStatus("Internet Archive · no ads");
+    else if (it.ia || isFileSrc(it)) setNowStatus((it.by || "Open video") + (it.adFree ? " · no ads" : ""));
     else setNowStatus(pos.unknown ? "Learning this channel's timing…" : "");
     movieButton();
     renderNow();
@@ -526,7 +585,8 @@
     var nit = items[next];
     current.index = next; current.key = itemKey(nit);
     try {
-      if (nit.ia) playArchive(nit, 0);
+      if (nit.dm) playDm(nit, 0);
+      else if (nit.ia || isFileSrc(nit)) playArchive(nit, 0);
       else if (nit.list) player.loadPlaylist({ list: nit.list, listType: "playlist" });
       else player.loadVideoById({ videoId: nit.yt, startSeconds: 0 });
     } catch (x) {}
@@ -591,6 +651,7 @@
     return !!(it && it.live);
   }
   function playbackPaused() {
+    if (dmShowing()) return !!dmState.paused;
     if (archiveShowing()) {
       var v = archiveEl();
       return !!(v && v.paused);
@@ -621,7 +682,10 @@
   function togglePause() {
     if (!state.power) return;
     manualHold = true;
-    if (archiveShowing()) {
+    if (dmShowing()) {
+      if (dmState.paused) { userPaused = false; dmState.paused = false; dmCommand("play"); }
+      else { userPaused = true; dmState.paused = true; dmCommand("pause"); }
+    } else if (archiveShowing()) {
       var v = archiveEl();
       if (v.paused) { userPaused = false; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
       else { userPaused = true; v.pause(); }
@@ -641,7 +705,13 @@
       return;
     }
     manualHold = true;
-    if (archiveShowing()) {
+    if (dmShowing()) {
+      var next = (dmState.time || 0) + delta;
+      if (next < 0) next = 0;
+      if (dmState.duration && next > dmState.duration - 0.5) next = Math.max(0, dmState.duration - 0.5);
+      dmState.time = next;
+      dmCommand("seek", next);
+    } else if (archiveShowing()) {
       var v = archiveEl();
       var dur = isFinite(v.duration) ? v.duration : null;
       var next = (v.currentTime || 0) + delta;
@@ -666,7 +736,8 @@
     userPaused = false;
     if (movieMode) { backToLive(); syncTransport(); return; }
     tune(state.channel, { auto: true, leaveMovie: true });
-    if (archiveShowing()) { try { archiveEl().play(); } catch (e) {} }
+    if (dmShowing()) { dmState.paused = false; dmCommand("play"); }
+    else if (archiveShowing()) { try { archiveEl().play(); } catch (e) {} }
     else if (player && playerReady) { try { player.playVideo(); } catch (e) {} }
     syncTransport();
   }
@@ -678,7 +749,7 @@
     var items0 = playItems(ch);
     var curIt = items0[current.index];
     if (curIt && curIt.live) return;
-    if (curIt && curIt.ia) {
+    if (curIt && (curIt.ia || isFileSrc(curIt))) {
       var v = archiveEl();
       var posA = scheduleAt(ch, Date.now());
       if (!v || !posA || posA.unknown) return;
@@ -769,7 +840,7 @@
         b.type = "button";
         b.className = "room-card" + (state.room === r.id ? " on" : "");
         b.dataset.room = r.id;
-        var flag = r.paid ? '<span class="paid-tag small">PAID EXTRA</span>' : '<span class="room-flag free">FREE</span>';
+        var flag = '';
         b.innerHTML = '<img alt="" src="' + escapeHtml(r.img) + '" loading="lazy">' +
           '<span class="room-card-meta"><b>' + escapeHtml(r.name) + '</b><small>' + escapeHtml(d.label) + '</small>' + flag + '</span>';
         b.addEventListener("click", function () { chooseRoomFromGallery(r.id); });
@@ -800,7 +871,7 @@
       b.type = "button";
       b.dataset.room = r.id;
       b.className = state.room === r.id ? "on" : "";
-      b.innerHTML = escapeHtml(r.name) + (r.paid ? ' <span class="paid-tag small">PAID EXTRA</span>' : "");
+      b.innerHTML = escapeHtml(r.name);
       b.addEventListener("click", function () { setRoom(r.id); });
       wrap.appendChild(b);
     });

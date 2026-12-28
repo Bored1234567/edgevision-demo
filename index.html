@@ -19,7 +19,7 @@
 <body class="room-store">
 <div id="demoBar" class="demo-bar">
   <span class="demo-pill">DEMO PREVIEW</span>
-  <span class="demo-text">Everything is unlocked so you can try it. Features marked <span class="paid-tag small">PAID EXTRA</span> are planned paid extras. Nothing is for sale here.</span>
+  <span class="demo-text">Every room and Streamer Mode are free.</span>
   <span id="saveStatus" class="save-status" role="status" aria-live="polite"></span>
 </div>
 <div id="storageWarn" class="storage-warn" hidden>This view can't save your changes on this device. Open EdgeVision in Chrome or Safari directly, or use Backup in Settings.</div>
@@ -44,7 +44,7 @@
     <button class="btn" id="btnMine" type="button">My Channels</button>
     <button class="btn" id="btnFavs" type="button">Favorites</button>
     <button class="btn" id="btnShare" type="button">Share</button>
-    <button class="btn paid-outline" id="btnStreamer" type="button">Streamer Mode <span class="paid-tag small">PAID EXTRA</span></button>
+    <button class="btn" id="btnStreamer" type="button">Streamer Mode</button>
     <button class="btn icon" id="btnSettings" type="button" aria-label="Settings" title="Settings">&#9881;</button>
     <button class="btn icon" id="btnMore" type="button" aria-label="More" title="More">&#9776;</button>
   </nav>
@@ -62,6 +62,7 @@
       <div id="screenBox" class="screen-box">
         <div id="player"></div>
         <video id="archivePlayer" class="archive-player" playsinline hidden></video>
+        <iframe id="dmPlayer" class="dm-player" title="Dailymotion player" hidden allow="autoplay; fullscreen" allowfullscreen></iframe>
         <button id="btnExitFull" class="exit-full" type="button" hidden>Exit full screen</button>
       </div>
       <button id="btnFull" class="full-btn" type="button">Full screen TV</button>
@@ -233,7 +234,7 @@
 <!-- Streamer mode settings -->
 <div class="sheet" id="streamerSheet" hidden role="dialog" aria-modal="true" aria-labelledby="streamerTitle">
   <div class="sheet-card">
-    <div class="sheet-head"><h2 id="streamerTitle">Streamer Mode <span class="paid-tag">PAID EXTRA</span></h2><button class="x" type="button" data-close="streamerSheet" aria-label="Close">&times;</button></div>
+    <div class="sheet-head"><h2 id="streamerTitle">Streamer Mode</h2><button class="x" type="button" data-close="streamerSheet" aria-label="Close">&times;</button></div>
     <p class="hint">A clean layout for OBS and other streaming apps. Add the streamer link as a Browser Source.</p>
     <label>Brand text <input type="text" id="stBrand" maxlength="32" placeholder="EdgeVision"></label>
     <label>Tagline (optional) <input type="text" id="stTag" maxlength="48" placeholder="Now streaming"></label>
@@ -276,7 +277,7 @@
     <div class="form-actions">
       <button class="btn danger" type="button" id="btnReset">Reset EdgeVision</button>
     </div>
-    <p class="hint">Rooms: each decade has one free room: <b>60s Mid-Century Living Room</b>, <b>70s Wood-Paneled Shag Room</b>, <b>80s Living Room</b>, <b>90s Video Store</b>, <b>2000s Flat-Screen Media Console</b>, <b>Late 2010s Living Room</b>, <b>2020s Minimalist OLED</b>, <b>2050s Near-Future Wall Display</b>, and <b>2070s Immersive Wall Screen</b>. The other rooms, including the <b>90s Basement</b>, plus <b>Streamer Mode</b>, are planned paid extras, unlocked in this demo preview.</p>
+    <p class="hint">Rooms: every room is free, including the <b>90s Basement</b> and the extra living rooms. <b>Streamer Mode</b> is free too. Tap <b>Rooms</b> to see every room.</p>
     <p class="share-note" id="settingsNote" aria-live="polite"></p>
   </div>
 </div>
@@ -285,7 +286,7 @@
 <div class="sheet" id="roomsSheet" hidden role="dialog" aria-modal="true" aria-labelledby="roomsTitle">
   <div class="sheet-card wide">
     <div class="sheet-head"><h2 id="roomsTitle">Rooms</h2><button class="x" type="button" data-close="roomsSheet" aria-label="Close">&times;</button></div>
-    <p class="hint">Tap a room to go there. Each decade has one free room. Rooms marked <span class="paid-tag small">PAID EXTRA</span> are planned paid extras, unlocked in this demo.</p>
+    <p class="hint">Tap a room to go there. Every room is free.</p>
     <div id="roomsGallery" class="rooms-gallery"></div>
   </div>
 </div>
@@ -301,7 +302,7 @@
       <button class="btn" type="button" data-more="mineSheet">My Channels</button>
       <button class="btn" type="button" data-more="favSheet">Favorites</button>
       <button class="btn" type="button" data-more="shareSheet">Share</button>
-      <button class="btn paid-outline" type="button" data-more="streamerSheet">Streamer Mode <span class="paid-tag small">PAID EXTRA</span></button>
+      <button class="btn" type="button" data-more="streamerSheet">Streamer Mode</button>
       <button class="btn" type="button" data-more="settingsSheet">Settings &amp; Backup</button>
       <button class="btn" type="button" data-more="adsSheet">Ad manager</button>
     </div>
