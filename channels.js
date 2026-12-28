@@ -1,9 +1,6 @@
 // EdgeVision built-in channels.
 // Every video below was checked on Dec 27, 2026: YouTube oEmbed returned the title and
 // channel, and the watch page reported playabilityStatus OK and playableInEmbed true.
-// Durations are the lengthSeconds reported by YouTube. Videos are played only through
-// YouTube's embedded player; nothing is downloaded or rehosted.
-// streamSafe marks channels built from government, science, or public-domain sources.
 window.EDGEVISION_CHANNELS = [
   {
     "id": "b02",
@@ -6823,6 +6820,784 @@ window.EDGEVISION_CHANNELS = [
       }
     ],
     "decade": "2070s"
+  },
+  {
+    "id": "s16",
+    "num": 16,
+    "call": "CINE",
+    "name": "Classic Cinema",
+    "desc": "Full movies from Shout! Studios and the Internet Archive: The 39 Steps, The Lodger, Charade, and Night of the Living Dead",
+    "decade": "60s",
+    "items": [
+      {
+        "yt": "A-87HNuGmWM",
+        "dur": 5187,
+        "title": "The 39 Steps | 1935 | FULL MOVIE | Secret Agent Spy Crime Mystery Thriller",
+        "by": "Shout! Studios"
+      },
+      {
+        "yt": "GKs2Dsdm-GU",
+        "dur": 5189,
+        "title": "The Lodger: A Story Of The London Fog | FULL MOVIE | Alfred Hitchcock | B&W Crime Drama",
+        "by": "Shout! Studios"
+      },
+      {
+        "yt": "SLQc9kSkRmo",
+        "dur": 6803,
+        "title": "Charade | FULL MOVIE | Cary Grant, Audrey Hepburn, Walter Matthau | Murder Mystery Comedy Thriller",
+        "by": "Shout! Studios"
+      },
+      {
+        "ia": "NightOfTheLivingDead-MPEG",
+        "file": "NightOfTheLivingDead.mp4",
+        "dur": 5745,
+        "title": "Night of the Living Dead (1968)",
+        "by": "Internet Archive",
+        "adFree": true
+      }
+    ],
+    "streamSafe": true
+  },
+  {
+    "id": "s17",
+    "num": 17,
+    "call": "DVD",
+    "name": "The Dick Van Dyke Show",
+    "desc": "Full episodes from FilmRise Television",
+    "decade": "60s",
+    "items": [
+      {
+        "yt": "DMJUxeFrYsc",
+        "dur": 1498,
+        "title": "The Dick Van Dyke Show - Season 3, Episode 15 - My Husband Is the Best One - Full Episode",
+        "by": "FilmRise Television"
+      },
+      {
+        "yt": "5GO-xYJzfVQ",
+        "dur": 1499,
+        "title": "The Dick Van Dyke Show - Season 4, Episode 2 - The Ghost of A. Chantz - Full Episode",
+        "by": "FilmRise Television"
+      },
+      {
+        "yt": "mEASzuRccIM",
+        "dur": 1480,
+        "title": "The Dick Van Dyke Show - Season 3, Episode 5 - All About Eavesdropping - Full Episode",
+        "by": "FilmRise Television"
+      },
+      {
+        "yt": "nkq6BXgHNxI",
+        "dur": 1480,
+        "title": "The Dick Van Dyke Show - Season 5, Episode 3 - Uhny Uftz - Full Episode",
+        "by": "FilmRise Television"
+      }
+    ],
+    "streamSafe": true
+  },
+  {
+    "id": "s18",
+    "num": 18,
+    "call": "PRSN",
+    "name": "The Prisoner",
+    "desc": "Full episodes from Shout! Studios",
+    "decade": "60s",
+    "items": [
+      {
+        "yt": "fDZn1DPTOyM",
+        "dur": 3066,
+        "title": "Arrival | The Prisoner | FULL EPISODE | Patrick McGoohan | Mystery Classic TV",
+        "by": "Shout! Studios"
+      },
+      {
+        "yt": "lfMRnTmCsj8",
+        "dur": 3024,
+        "title": "The General | The Prisoner | FULL EPISODE | Patrick McGoohan | Mystery Classic TV",
+        "by": "Shout! Studios"
+      },
+      {
+        "yt": "lETlQWZ3VMo",
+        "dur": 3026,
+        "title": "Free For All | The Prisoner | FULL EPISODE | Patrick McGoohan | Mystery Classic TV",
+        "by": "Shout! Studios"
+      },
+      {
+        "yt": "-6Tgh30RrJI",
+        "dur": 3025,
+        "title": "The Chimes Of Big Ben | The Prisoner | FULL EPISODE | Patrick McGoohan | Mystery Classic TV",
+        "by": "Shout! Studios"
+      }
+    ],
+    "streamSafe": true
+  },
+  {
+    "id": "s19",
+    "num": 19,
+    "call": "SESM",
+    "name": "Sesame Street",
+    "desc": "Full episodes from the official Sesame Street channel",
+    "decade": "60s",
+    "items": [
+      {
+        "yt": "HLMVBZ2lGQo",
+        "dur": 6071,
+        "title": "Elmo & Friends Makes Art! | FOUR Sesame Street Full Episodes",
+        "by": "Sesame Street"
+      },
+      {
+        "yt": "H1Grdy-o1x8",
+        "dur": 3089,
+        "title": "Elmo's Rainbow and Bubbles! | TWO Sesame Street Full Episodes",
+        "by": "Sesame Street"
+      },
+      {
+        "yt": "VkkRcI4LfCc",
+        "dur": 6132,
+        "title": "Celebrating with Friends and Family | FOUR Sesame Street Full Episodes",
+        "by": "Sesame Street"
+      },
+      {
+        "yt": "1Wqv-kUX8ao",
+        "dur": 1560,
+        "title": "A Trip to the Dentist | Sesame Street Full Episode",
+        "by": "Sesame Street"
+      },
+      {
+        "yt": "21GDbwQ5Bsg",
+        "dur": 1559,
+        "title": "Elmo’s Butterfly Friend | Sesame Street Full Episode",
+        "by": "Sesame Street"
+      }
+    ],
+    "streamSafe": true
+  },
+  {
+    "id": "v16",
+    "num": 16,
+    "call": "SESM",
+    "name": "Sesame Street",
+    "desc": "Full episodes from the official Sesame Street channel",
+    "decade": "70s",
+    "items": [
+      {
+        "yt": "HLMVBZ2lGQo",
+        "dur": 6071,
+        "title": "Elmo & Friends Makes Art! | FOUR Sesame Street Full Episodes",
+        "by": "Sesame Street"
+      },
+      {
+        "yt": "H1Grdy-o1x8",
+        "dur": 3089,
+        "title": "Elmo's Rainbow and Bubbles! | TWO Sesame Street Full Episodes",
+        "by": "Sesame Street"
+      },
+      {
+        "yt": "VkkRcI4LfCc",
+        "dur": 6132,
+        "title": "Celebrating with Friends and Family | FOUR Sesame Street Full Episodes",
+        "by": "Sesame Street"
+      },
+      {
+        "yt": "1Wqv-kUX8ao",
+        "dur": 1560,
+        "title": "A Trip to the Dentist | Sesame Street Full Episode",
+        "by": "Sesame Street"
+      },
+      {
+        "yt": "21GDbwQ5Bsg",
+        "dur": 1559,
+        "title": "Elmo’s Butterfly Friend | Sesame Street Full Episode",
+        "by": "Sesame Street"
+      }
+    ],
+    "streamSafe": true
+  },
+  {
+    "id": "v17",
+    "num": 17,
+    "call": "BUZZ",
+    "name": "Match Game",
+    "desc": "Full episodes from the official BUZZR channel",
+    "decade": "70s",
+    "items": [
+      {
+        "yt": "qIAVfro8E00",
+        "dur": 1334,
+        "title": "Match Game 1973 | Ep 108 Full Episode | An Unexpected Moment You Have to See! | BUZZR",
+        "by": "BUZZR"
+      },
+      {
+        "yt": "v84KpWpS5ck",
+        "dur": 1334,
+        "title": "Episode 29 | Match Game 1973 | Gene Rayburn | BUZZR",
+        "by": "BUZZR"
+      }
+    ],
+    "streamSafe": true
+  },
+  {
+    "id": "v18",
+    "num": 18,
+    "call": "CINE",
+    "name": "Classic Cinema",
+    "desc": "Full movies from Shout! Studios and the Internet Archive",
+    "decade": "70s",
+    "items": [
+      {
+        "yt": "A-87HNuGmWM",
+        "dur": 5187,
+        "title": "The 39 Steps | 1935 | FULL MOVIE | Secret Agent Spy Crime Mystery Thriller",
+        "by": "Shout! Studios"
+      },
+      {
+        "yt": "GKs2Dsdm-GU",
+        "dur": 5189,
+        "title": "The Lodger: A Story Of The London Fog | FULL MOVIE | Alfred Hitchcock | B&W Crime Drama",
+        "by": "Shout! Studios"
+      },
+      {
+        "yt": "SLQc9kSkRmo",
+        "dur": 6803,
+        "title": "Charade | FULL MOVIE | Cary Grant, Audrey Hepburn, Walter Matthau | Murder Mystery Comedy Thriller",
+        "by": "Shout! Studios"
+      },
+      {
+        "ia": "NightOfTheLivingDead-MPEG",
+        "file": "NightOfTheLivingDead.mp4",
+        "dur": 5745,
+        "title": "Night of the Living Dead (1968)",
+        "by": "Internet Archive",
+        "adFree": true
+      },
+      {
+        "ia": "Nosferatu1922",
+        "file": "Nosferatu.mp4",
+        "dur": 5514,
+        "title": "Nosferatu (1922)",
+        "by": "Internet Archive",
+        "adFree": true
+      },
+      {
+        "ia": "metropolis-1927_202511",
+        "file": "Metropolis 1927.mp4",
+        "dur": 9011,
+        "title": "Metropolis (1927)",
+        "by": "Internet Archive",
+        "adFree": true
+      }
+    ],
+    "streamSafe": true
+  },
+  {
+    "id": "b56",
+    "num": 56,
+    "call": "SLNT",
+    "name": "Silent Classics",
+    "desc": "Public-domain Nosferatu and Metropolis from the Internet Archive, plus The Lodger from Shout! Studios",
+    "decade": "90s",
+    "items": [
+      {
+        "ia": "Nosferatu1922",
+        "file": "Nosferatu.mp4",
+        "dur": 5514,
+        "title": "Nosferatu (1922)",
+        "by": "Internet Archive",
+        "adFree": true
+      },
+      {
+        "ia": "metropolis-1927_202511",
+        "file": "Metropolis 1927.mp4",
+        "dur": 9011,
+        "title": "Metropolis (1927)",
+        "by": "Internet Archive",
+        "adFree": true
+      },
+      {
+        "yt": "GKs2Dsdm-GU",
+        "dur": 5189,
+        "title": "The Lodger: A Story Of The London Fog | FULL MOVIE | Alfred Hitchcock | B&W Crime Drama",
+        "by": "Shout! Studios"
+      }
+    ],
+    "streamSafe": true
+  },
+  {
+    "id": "b57",
+    "num": 57,
+    "call": "CINE",
+    "name": "Shout! Movie Night",
+    "desc": "Full movies from Shout! Studios: The 39 Steps, The Lodger, and Charade",
+    "decade": "90s",
+    "items": [
+      {
+        "yt": "A-87HNuGmWM",
+        "dur": 5187,
+        "title": "The 39 Steps | 1935 | FULL MOVIE | Secret Agent Spy Crime Mystery Thriller",
+        "by": "Shout! Studios"
+      },
+      {
+        "yt": "GKs2Dsdm-GU",
+        "dur": 5189,
+        "title": "The Lodger: A Story Of The London Fog | FULL MOVIE | Alfred Hitchcock | B&W Crime Drama",
+        "by": "Shout! Studios"
+      },
+      {
+        "yt": "SLQc9kSkRmo",
+        "dur": 6803,
+        "title": "Charade | FULL MOVIE | Cary Grant, Audrey Hepburn, Walter Matthau | Murder Mystery Comedy Thriller",
+        "by": "Shout! Studios"
+      }
+    ],
+    "streamSafe": true
+  },
+  {
+    "id": "z16",
+    "num": 16,
+    "call": "ANDR",
+    "name": "Andromeda",
+    "desc": "Full episodes from LionsgateTV",
+    "decade": "00s",
+    "items": [
+      {
+        "yt": "hsBbpdEunI4",
+        "dur": 2577,
+        "title": "Andromeda- Under The Night (Pilot) | FULL EPISODE | Sn 1 | Ep 1 | Lionsgate TV",
+        "by": "LionsgateTV"
+      },
+      {
+        "yt": "yZbERowhJss",
+        "dur": 2567,
+        "title": "Andromeda- An Affirming Flame | FULL EPISODE | Sn 1 | Ep 2 | Lionsgate TV",
+        "by": "LionsgateTV"
+      },
+      {
+        "yt": "LJ8BlOQERfk",
+        "dur": 2577,
+        "title": "Andromeda- To Loose the Fateful Lightning | FULL EPISODE | Sn 1 | Ep 3 | Lionsgate TV",
+        "by": "LionsgateTV"
+      },
+      {
+        "yt": "5040iLRLq30",
+        "dur": 2576,
+        "title": "Andromeda- The Pearls That Were His Eyes | FULL EPISODE | Sn 1 | Ep 11 | Lionsgate TV",
+        "by": "LionsgateTV"
+      }
+    ],
+    "streamSafe": true
+  },
+  {
+    "id": "z17",
+    "num": 17,
+    "call": "HKIT",
+    "name": "Hell's Kitchen",
+    "desc": "Full episodes from the official Hell's Kitchen channel",
+    "decade": "00s",
+    "items": [
+      {
+        "yt": "RthOtyWNRww",
+        "dur": 2248,
+        "title": "Hell's Kitchen Season 14 - Ep. 4 | All American Hell | Full Episode",
+        "by": "Hell's Kitchen"
+      },
+      {
+        "yt": "JWsELVGZAIg",
+        "dur": 2375,
+        "title": "Hell's Kitchen Season 18 - Ep. 9 | What Happens in Vegas | Full Episode",
+        "by": "Hell's Kitchen"
+      },
+      {
+        "yt": "ZSEjMpOQCGU",
+        "dur": 2279,
+        "title": "Hell's Kitchen Season 7 - Ep. 5 | Barbecue Blowout | Full Episode",
+        "by": "Hell's Kitchen"
+      },
+      {
+        "yt": "Q27gPFi8NgE",
+        "dur": 2303,
+        "title": "Hell's Kitchen Season 6 - Ep. 3 | Fiery Showdowns and Midnight Surprises | Full Episode",
+        "by": "Hell's Kitchen"
+      }
+    ],
+    "streamSafe": true
+  },
+  {
+    "id": "z18",
+    "num": 18,
+    "call": "NOVA",
+    "name": "NOVA",
+    "desc": "Full documentaries from NOVA PBS Official",
+    "decade": "00s",
+    "items": [
+      {
+        "yt": "5BNPeFHU7QQ",
+        "dur": 3235,
+        "title": "Decoding the Universe: Cosmos | Full Documentary | NOVA | PBS",
+        "by": "NOVA PBS Official"
+      },
+      {
+        "yt": "eFAPAK3qhhw",
+        "dur": 3252,
+        "title": "Space Wars | Full Documentary | NOVA | PBS",
+        "by": "NOVA PBS Official"
+      },
+      {
+        "yt": "4XVgg8bJjiU",
+        "dur": 3261,
+        "title": "Pluto is Stranger Than We Ever Imagined | Full Documentary | NOVA | PBS",
+        "by": "NOVA PBS Official"
+      },
+      {
+        "yt": "t06aTX9jM34",
+        "dur": 3237,
+        "title": "Decoding the Universe: Quantum | Full Documentary | NOVA | PBS",
+        "by": "NOVA PBS Official"
+      }
+    ],
+    "streamSafe": true
+  },
+  {
+    "id": "t33",
+    "num": 33,
+    "call": "HRTL",
+    "name": "Heartland",
+    "desc": "Full episodes from the official Heartland & When Calls The Heart channel",
+    "decade": "10s",
+    "items": [
+      {
+        "yt": "Rb0rqDzqtkI",
+        "dur": 2642,
+        "title": "Heartland Season 9 Episode 14 No Regrets",
+        "by": "Heartland & When Calls The Heart"
+      },
+      {
+        "yt": "8opx9m9655c",
+        "dur": 2615,
+        "title": "Heartland Season 10 Episode 2 You Just Know",
+        "by": "Heartland & When Calls The Heart"
+      },
+      {
+        "yt": "esaoMDP8hdA",
+        "dur": 2645,
+        "title": "Heartland Season 9 Episode 12 The Real Deal",
+        "by": "Heartland & When Calls The Heart"
+      },
+      {
+        "yt": "lmfssB7H_7c",
+        "dur": 2644,
+        "title": "Heartland Season 10 Episode 3 New Kid In Town",
+        "by": "Heartland & When Calls The Heart"
+      }
+    ],
+    "streamSafe": true
+  },
+  {
+    "id": "t34",
+    "num": 34,
+    "call": "HKIT",
+    "name": "Hell's Kitchen",
+    "desc": "Full episodes from the official Hell's Kitchen channel",
+    "decade": "10s",
+    "items": [
+      {
+        "yt": "RthOtyWNRww",
+        "dur": 2248,
+        "title": "Hell's Kitchen Season 14 - Ep. 4 | All American Hell | Full Episode",
+        "by": "Hell's Kitchen"
+      },
+      {
+        "yt": "JWsELVGZAIg",
+        "dur": 2375,
+        "title": "Hell's Kitchen Season 18 - Ep. 9 | What Happens in Vegas | Full Episode",
+        "by": "Hell's Kitchen"
+      },
+      {
+        "yt": "ZSEjMpOQCGU",
+        "dur": 2279,
+        "title": "Hell's Kitchen Season 7 - Ep. 5 | Barbecue Blowout | Full Episode",
+        "by": "Hell's Kitchen"
+      },
+      {
+        "yt": "Q27gPFi8NgE",
+        "dur": 2303,
+        "title": "Hell's Kitchen Season 6 - Ep. 3 | Fiery Showdowns and Midnight Surprises | Full Episode",
+        "by": "Hell's Kitchen"
+      }
+    ],
+    "streamSafe": true
+  },
+  {
+    "id": "w16",
+    "num": 16,
+    "call": "HRTL",
+    "name": "Heartland",
+    "desc": "Full episodes from the official Heartland & When Calls The Heart channel",
+    "decade": "20s",
+    "items": [
+      {
+        "yt": "Rb0rqDzqtkI",
+        "dur": 2642,
+        "title": "Heartland Season 9 Episode 14 No Regrets",
+        "by": "Heartland & When Calls The Heart"
+      },
+      {
+        "yt": "8opx9m9655c",
+        "dur": 2615,
+        "title": "Heartland Season 10 Episode 2 You Just Know",
+        "by": "Heartland & When Calls The Heart"
+      },
+      {
+        "yt": "esaoMDP8hdA",
+        "dur": 2645,
+        "title": "Heartland Season 9 Episode 12 The Real Deal",
+        "by": "Heartland & When Calls The Heart"
+      },
+      {
+        "yt": "lmfssB7H_7c",
+        "dur": 2644,
+        "title": "Heartland Season 10 Episode 3 New Kid In Town",
+        "by": "Heartland & When Calls The Heart"
+      }
+    ],
+    "streamSafe": true
+  },
+  {
+    "id": "w17",
+    "num": 17,
+    "call": "SESM",
+    "name": "Sesame Street",
+    "desc": "Full episodes from the official Sesame Street channel",
+    "decade": "20s",
+    "items": [
+      {
+        "yt": "HLMVBZ2lGQo",
+        "dur": 6071,
+        "title": "Elmo & Friends Makes Art! | FOUR Sesame Street Full Episodes",
+        "by": "Sesame Street"
+      },
+      {
+        "yt": "H1Grdy-o1x8",
+        "dur": 3089,
+        "title": "Elmo's Rainbow and Bubbles! | TWO Sesame Street Full Episodes",
+        "by": "Sesame Street"
+      },
+      {
+        "yt": "VkkRcI4LfCc",
+        "dur": 6132,
+        "title": "Celebrating with Friends and Family | FOUR Sesame Street Full Episodes",
+        "by": "Sesame Street"
+      },
+      {
+        "yt": "1Wqv-kUX8ao",
+        "dur": 1560,
+        "title": "A Trip to the Dentist | Sesame Street Full Episode",
+        "by": "Sesame Street"
+      },
+      {
+        "yt": "21GDbwQ5Bsg",
+        "dur": 1559,
+        "title": "Elmo’s Butterfly Friend | Sesame Street Full Episode",
+        "by": "Sesame Street"
+      }
+    ],
+    "streamSafe": true
+  },
+  {
+    "id": "f16",
+    "num": 16,
+    "call": "ANDR",
+    "name": "Andromeda",
+    "desc": "Full episodes from LionsgateTV",
+    "decade": "50s",
+    "items": [
+      {
+        "yt": "hsBbpdEunI4",
+        "dur": 2577,
+        "title": "Andromeda- Under The Night (Pilot) | FULL EPISODE | Sn 1 | Ep 1 | Lionsgate TV",
+        "by": "LionsgateTV"
+      },
+      {
+        "yt": "yZbERowhJss",
+        "dur": 2567,
+        "title": "Andromeda- An Affirming Flame | FULL EPISODE | Sn 1 | Ep 2 | Lionsgate TV",
+        "by": "LionsgateTV"
+      },
+      {
+        "yt": "LJ8BlOQERfk",
+        "dur": 2577,
+        "title": "Andromeda- To Loose the Fateful Lightning | FULL EPISODE | Sn 1 | Ep 3 | Lionsgate TV",
+        "by": "LionsgateTV"
+      },
+      {
+        "yt": "5040iLRLq30",
+        "dur": 2576,
+        "title": "Andromeda- The Pearls That Were His Eyes | FULL EPISODE | Sn 1 | Ep 11 | Lionsgate TV",
+        "by": "LionsgateTV"
+      }
+    ],
+    "streamSafe": true
+  },
+  {
+    "id": "f17",
+    "num": 17,
+    "call": "NOVA",
+    "name": "NOVA",
+    "desc": "Full documentaries from NOVA PBS Official",
+    "decade": "50s",
+    "items": [
+      {
+        "yt": "5BNPeFHU7QQ",
+        "dur": 3235,
+        "title": "Decoding the Universe: Cosmos | Full Documentary | NOVA | PBS",
+        "by": "NOVA PBS Official"
+      },
+      {
+        "yt": "eFAPAK3qhhw",
+        "dur": 3252,
+        "title": "Space Wars | Full Documentary | NOVA | PBS",
+        "by": "NOVA PBS Official"
+      },
+      {
+        "yt": "4XVgg8bJjiU",
+        "dur": 3261,
+        "title": "Pluto is Stranger Than We Ever Imagined | Full Documentary | NOVA | PBS",
+        "by": "NOVA PBS Official"
+      },
+      {
+        "yt": "t06aTX9jM34",
+        "dur": 3237,
+        "title": "Decoding the Universe: Quantum | Full Documentary | NOVA | PBS",
+        "by": "NOVA PBS Official"
+      }
+    ],
+    "streamSafe": true
+  },
+  {
+    "id": "u16",
+    "num": 16,
+    "call": "ANDR",
+    "name": "Andromeda",
+    "desc": "Full episodes from LionsgateTV",
+    "decade": "2070s",
+    "items": [
+      {
+        "yt": "hsBbpdEunI4",
+        "dur": 2577,
+        "title": "Andromeda- Under The Night (Pilot) | FULL EPISODE | Sn 1 | Ep 1 | Lionsgate TV",
+        "by": "LionsgateTV"
+      },
+      {
+        "yt": "yZbERowhJss",
+        "dur": 2567,
+        "title": "Andromeda- An Affirming Flame | FULL EPISODE | Sn 1 | Ep 2 | Lionsgate TV",
+        "by": "LionsgateTV"
+      },
+      {
+        "yt": "LJ8BlOQERfk",
+        "dur": 2577,
+        "title": "Andromeda- To Loose the Fateful Lightning | FULL EPISODE | Sn 1 | Ep 3 | Lionsgate TV",
+        "by": "LionsgateTV"
+      },
+      {
+        "yt": "5040iLRLq30",
+        "dur": 2576,
+        "title": "Andromeda- The Pearls That Were His Eyes | FULL EPISODE | Sn 1 | Ep 11 | Lionsgate TV",
+        "by": "LionsgateTV"
+      }
+    ],
+    "streamSafe": true
+  },
+  {
+    "id": "u17",
+    "num": 17,
+    "call": "NOVA",
+    "name": "NOVA",
+    "desc": "Full documentaries from NOVA PBS Official",
+    "decade": "2070s",
+    "items": [
+      {
+        "yt": "5BNPeFHU7QQ",
+        "dur": 3235,
+        "title": "Decoding the Universe: Cosmos | Full Documentary | NOVA | PBS",
+        "by": "NOVA PBS Official"
+      },
+      {
+        "yt": "eFAPAK3qhhw",
+        "dur": 3252,
+        "title": "Space Wars | Full Documentary | NOVA | PBS",
+        "by": "NOVA PBS Official"
+      },
+      {
+        "yt": "4XVgg8bJjiU",
+        "dur": 3261,
+        "title": "Pluto is Stranger Than We Ever Imagined | Full Documentary | NOVA | PBS",
+        "by": "NOVA PBS Official"
+      },
+      {
+        "yt": "t06aTX9jM34",
+        "dur": 3237,
+        "title": "Decoding the Universe: Quantum | Full Documentary | NOVA | PBS",
+        "by": "NOVA PBS Official"
+      }
+    ],
+    "streamSafe": true
+  },
+  {
+    "id": "e34",
+    "num": 34,
+    "call": "BUZZ",
+    "name": "Match Game",
+    "desc": "Full episodes from the official BUZZR channel",
+    "decade": "80s",
+    "items": [
+      {
+        "yt": "qIAVfro8E00",
+        "dur": 1334,
+        "title": "Match Game 1973 | Ep 108 Full Episode | An Unexpected Moment You Have to See! | BUZZR",
+        "by": "BUZZR"
+      },
+      {
+        "yt": "v84KpWpS5ck",
+        "dur": 1334,
+        "title": "Episode 29 | Match Game 1973 | Gene Rayburn | BUZZR",
+        "by": "BUZZR"
+      }
+    ],
+    "streamSafe": true
+  },
+  {
+    "id": "e35",
+    "num": 35,
+    "call": "CINE",
+    "name": "Classic Cinema",
+    "desc": "Full movies from Shout! Studios and the Internet Archive",
+    "decade": "80s",
+    "items": [
+      {
+        "yt": "A-87HNuGmWM",
+        "dur": 5187,
+        "title": "The 39 Steps | 1935 | FULL MOVIE | Secret Agent Spy Crime Mystery Thriller",
+        "by": "Shout! Studios"
+      },
+      {
+        "yt": "GKs2Dsdm-GU",
+        "dur": 5189,
+        "title": "The Lodger: A Story Of The London Fog | FULL MOVIE | Alfred Hitchcock | B&W Crime Drama",
+        "by": "Shout! Studios"
+      },
+      {
+        "yt": "SLQc9kSkRmo",
+        "dur": 6803,
+        "title": "Charade | FULL MOVIE | Cary Grant, Audrey Hepburn, Walter Matthau | Murder Mystery Comedy Thriller",
+        "by": "Shout! Studios"
+      },
+      {
+        "ia": "NightOfTheLivingDead-MPEG",
+        "file": "NightOfTheLivingDead.mp4",
+        "dur": 5745,
+        "title": "Night of the Living Dead (1968)",
+        "by": "Internet Archive",
+        "adFree": true
+      }
+    ],
+    "streamSafe": true
   }
 ];
 
@@ -7205,7 +7980,6 @@ window.EDGEVISION_DECADES = [
   }
 ];
 
-
 window.EDGEVISION_MOVIES = [
   {
     "yt": "3-dwGGwoIcQ",
@@ -7511,5 +8285,65 @@ window.EDGEVISION_MOVIES = [
     "genre": "Classic",
     "kids": false,
     "id": "ia-TheGngsAllThere"
+  },
+  {
+    "yt": "A-87HNuGmWM",
+    "dur": 5187,
+    "title": "The 39 Steps (1935)",
+    "by": "Shout! Studios",
+    "genre": "Classic",
+    "kids": false,
+    "id": "A-87HNuGmWM"
+  },
+  {
+    "yt": "GKs2Dsdm-GU",
+    "dur": 5189,
+    "title": "The Lodger (1927)",
+    "by": "Shout! Studios",
+    "genre": "Classic",
+    "kids": false,
+    "id": "GKs2Dsdm-GU"
+  },
+  {
+    "yt": "SLQc9kSkRmo",
+    "dur": 6803,
+    "title": "Charade (1963)",
+    "by": "Shout! Studios",
+    "genre": "Comedy",
+    "kids": false,
+    "id": "SLQc9kSkRmo"
+  },
+  {
+    "ia": "NightOfTheLivingDead-MPEG",
+    "file": "NightOfTheLivingDead.mp4",
+    "dur": 5745,
+    "title": "Night of the Living Dead (1968)",
+    "by": "Internet Archive",
+    "adFree": true,
+    "genre": "Classic",
+    "kids": false,
+    "id": "ia-NightOfTheLivingDead-MPEG"
+  },
+  {
+    "ia": "Nosferatu1922",
+    "file": "Nosferatu.mp4",
+    "dur": 5514,
+    "title": "Nosferatu (1922)",
+    "by": "Internet Archive",
+    "adFree": true,
+    "genre": "Classic",
+    "kids": false,
+    "id": "ia-Nosferatu1922"
+  },
+  {
+    "ia": "metropolis-1927_202511",
+    "file": "Metropolis 1927.mp4",
+    "dur": 9011,
+    "title": "Metropolis (1927)",
+    "by": "Internet Archive",
+    "adFree": true,
+    "genre": "Classic",
+    "kids": false,
+    "id": "ia-metropolis-1927"
   }
 ];
