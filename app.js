@@ -236,6 +236,7 @@
   // player has reported the playlist contents, so playlist channels follow the live schedule too.
   var failedLive = {};
   var movieMode = null;
+  var radioOn = false;
   var manualHold = false;
   var userPaused = false; // pause or manual seek; drift correction must not undo it // { movie, startedAt } while a picked movie plays from the beginning
   function playItems(ch) {
@@ -403,7 +404,7 @@
   function applyArchiveSound() {
     var v = archiveEl();
     if (!v) return;
-    v.muted = !!(state.muted || state.volume === 0);
+    v.muted = !!(state.muted || state.volume === 0 || radioOn);
     v.volume = Math.max(0, Math.min(1, (state.volume || 0) / 100));
   }
   function playArchive(it, offset) {
@@ -780,7 +781,7 @@
     if (!player || !playerReady) return;
     try {
       player.setVolume(state.volume);
-      if (state.muted || state.volume === 0) player.mute(); else player.unMute();
+      if (state.muted || state.volume === 0 || radioOn) player.mute(); else player.unMute();
     } catch (e) {}
     $("rbMute").textContent = (state.muted || state.volume === 0) ? "SOUND" : "MUTE";
     $("rbMute").setAttribute("aria-label", (state.muted || state.volume === 0) ? "Turn sound on" : "Mute");
@@ -888,6 +889,7 @@
     renderRooms();
     renderDecades();
     layout();
+    if (typeof syncRadioRoom === "function") syncRadioRoom();
     save();
   }
 
@@ -1871,12 +1873,13 @@
     $("rbLast").addEventListener("click", function () { if (state.lastChannel && findChannel(state.lastChannel)) changeChannel(state.lastChannel); });
     $("rbMute").addEventListener("click", function () {
       if (!tuned) { tuned = true; tune(state.channel, { auto: true }); }
+      if (radioOn && (state.muted || state.volume === 0)) stopRadio(true);
       state.muted = !(state.muted || state.volume === 0);
       if (!state.muted && state.volume === 0) state.volume = 60;
       if (state.muted) state.volume = state.volume || 60;
       applySound(); save();
     });
-    $("rbVolUp").addEventListener("click", function () { if (!tuned) { tuned = true; tune(state.channel, { auto: true }); } state.volume = Math.min(100, state.volume + 10); state.muted = false; applySound(); save(); toast("Volume " + state.volume); });
+    $("rbVolUp").addEventListener("click", function () { if (!tuned) { tuned = true; tune(state.channel, { auto: true }); } if (radioOn) stopRadio(true); state.volume = Math.min(100, state.volume + 10); state.muted = false; applySound(); save(); toast("Volume " + state.volume); });
     $("rbVolDown").addEventListener("click", function () { if (!tuned) { tuned = true; tune(state.channel, { auto: true }); } state.volume = Math.max(0, state.volume - 10); if (state.volume === 0) state.muted = true; applySound(); save(); toast("Volume " + state.volume); });
     Array.prototype.forEach.call(document.querySelectorAll(".key[data-digit]"), function (b) { b.addEventListener("click", function () { digit(b.dataset.digit); }); });
     $("rbGuide").addEventListener("click", function () { openSheet("guideSheet"); });
@@ -2022,9 +2025,280 @@
     window.addEventListener("hashchange", handleHash);
   }
 
+  function iaAudio(id, file) {
+    return "https://archive.org/download/" + encodeURIComponent(id) + "/" + encodeURIComponent(file);
+  }
+  var RADIO_STATIONS = {
+    "60s": [
+      { name: "Old Time Radio", credit: "The Lone Ranger and Suspense, Internet Archive old-time radio", tracks: [
+        iaAudio("TheLoneRanger380429TrainWreckPlot", "The Lone Ranger 38-04-29 Train Wreck Plot.mp3"),
+        iaAudio("Suspense430119TheDevilsSaint", "Suspense 43-01-19 The Devils Saint.mp3")
+      ]},
+      { name: "Jazz and Dance", credit: "1920s and 1930s jazz, public domain mark, Internet Archive", tracks: [
+        iaAudio("10MemoriesOfYou", "10 Memories of You.mp3"),
+        iaAudio("10MemoriesOfYou", "16 A Good Man Is Hard To Find.mp3"),
+        iaAudio("10MemoriesOfYou", "Baby  1928.mp3")
+      ]},
+      { name: "Classical Hour", credit: "Musopen, public domain mark", tracks: [
+        iaAudio("MusopenChopinWaltzOp69no1", "F. Chopin - Waltz in A flat major, Op. 69 no. 1 (Luke Faulkner).mp3"),
+        iaAudio("Musopen-Libre", "SymphonyNo.3InEFlatMajorEroica_Op.55-1.AllegroC.mp3")
+      ]},
+      { name: "Calm Music", credit: "Thomas Park, Satie in Dub, CC BY 4.0", tracks: [
+        iaAudio("SatieInDub", "Satie_In_Dub_1.mp3"),
+        iaAudio("SatieInDub", "Satie_In_Dub_2.mp3")
+      ]}
+    ],
+    "70s": [
+      { name: "Old Time Radio", credit: "Gunsmoke and Dragnet, Internet Archive old-time radio", tracks: [
+        iaAudio("91c6b110-0f15-49f9-9c4c-68d5a9b88c65", "5548b09db19ff201d99f7d3c679363f164883a6d9366b0e734d836d9267d47d7.mp3"),
+        iaAudio("abdbdc05-32f6-4bb9-8c2b-8b2744123d7f", "Dragnet 500406 043 The Big Book - 1b97b625bf84e385.mp3")
+      ]},
+      { name: "Jazz and Dance", credit: "1920s and 1930s jazz, public domain mark, Internet Archive", tracks: [
+        iaAudio("10MemoriesOfYou", "Baby (Oh Where Can You Be).mp3"),
+        iaAudio("10MemoriesOfYou", "10 Memories of You.mp3")
+      ]},
+      { name: "Classical Hour", credit: "Musopen, public domain and CC BY-SA", tracks: [
+        iaAudio("Musopen-Libre", "SymphonyNo.3InEFlatMajorEroica_Op.55-2.MarciaF.mp3"),
+        iaAudio("MusopenChopinWaltzOp69no1", "F. Chopin - Waltz in A flat major, Op. 69 no. 1 (Luke Faulkner).mp3")
+      ]},
+      { name: "Calm Music", credit: "Lauris Subatniexs, Out Of The Box, CC BY 4.0", tracks: [
+        iaAudio("laurissubatniexsoutofthebox", "Lauris Subatniexs - Out of the Box.mp3")
+      ]}
+    ],
+    "80s": [
+      { name: "Synthwave Boombox", credit: "Deadknife, Sakebe! Deadknife FM, CC BY 4.0", tracks: [
+        iaAudio("sakebe-deadknife-fm", "01 - Analog Heart.mp3"),
+        iaAudio("sakebe-deadknife-fm", "02 - Artificial Blood.mp3"),
+        iaAudio("sakebe-deadknife-fm", "03 - Beautiful War.mp3")
+      ]},
+      { name: "Old Time Radio", credit: "The Lone Ranger, Internet Archive old-time radio", tracks: [
+        iaAudio("TheLoneRanger380429TrainWreckPlot", "The Lone Ranger 38-04-29 Train Wreck Plot.mp3")
+      ]},
+      { name: "Jazz and Dance", credit: "1920s and 1930s jazz, public domain mark, Internet Archive", tracks: [
+        iaAudio("10MemoriesOfYou", "16 A Good Man Is Hard To Find.mp3"),
+        iaAudio("10MemoriesOfYou", "Baby  1928.mp3")
+      ]},
+      { name: "Calm Music", credit: "Artificial.Music, CC BY 4.0", tracks: [
+        iaAudio("SRS02607", "Artificial.Music - Chillin' In Tonight's Sky - 01 And So It Begins.mp3"),
+        iaAudio("SRS02607", "Artificial.Music - Chillin' In Tonight's Sky - 03 Nighttime Stroll.mp3")
+      ]}
+    ],
+    "90s": [
+      { name: "Night Synth", credit: "Deadknife, After Midnight, CC BY 4.0", tracks: [
+        iaAudio("deadknife-after-midnight", "01 - 808 Error Code.mp3"),
+        iaAudio("deadknife-after-midnight", "02 - Barons of the Syndicate.mp3"),
+        iaAudio("deadknife-after-midnight", "03 - Black Glass Throne.mp3")
+      ]},
+      { name: "Old Time Radio", credit: "Suspense, Internet Archive old-time radio", tracks: [
+        iaAudio("Suspense430119TheDevilsSaint", "Suspense 43-01-19 The Devils Saint.mp3")
+      ]},
+      { name: "Jazz and Dance", credit: "1920s and 1930s jazz, public domain mark, Internet Archive", tracks: [
+        iaAudio("10MemoriesOfYou", "10 Memories of You.mp3"),
+        iaAudio("10MemoriesOfYou", "Baby (Oh Where Can You Be).mp3")
+      ]},
+      { name: "Calm Music", credit: "Thomas Park, Satie in Dub, CC BY 4.0", tracks: [
+        iaAudio("SatieInDub", "Satie_In_Dub_3.mp3"),
+        iaAudio("SatieInDub", "Satie_In_Dub_4.mp3")
+      ]}
+    ],
+    "00s": [
+      { name: "Digital Hits", credit: "Deadknife, CC BY 4.0", tracks: [
+        iaAudio("the-e.o.t.w.-99.9-deadknife", "01 - Acid Yakuza.mp3"),
+        iaAudio("the-e.o.t.w.-99.9-deadknife", "02 - Across the Divide.mp3"),
+        iaAudio("sakebe-deadknife-fm", "04 - Beyond the Glass.mp3")
+      ]},
+      { name: "Chill Mix", credit: "Artificial.Music, CC BY 4.0", tracks: [
+        iaAudio("SRS02607", "Artificial.Music - Chillin' In Tonight's Sky - 02 Talking With You.mp3"),
+        iaAudio("SRS02607", "Artificial.Music - Chillin' In Tonight's Sky - 04 we will float forever.mp3")
+      ]},
+      { name: "Classical Hour", credit: "Musopen, public domain mark", tracks: [
+        iaAudio("MusopenChopinWaltzOp69no1", "F. Chopin - Waltz in A flat major, Op. 69 no. 1 (Luke Faulkner).mp3")
+      ]},
+      { name: "Old Time Radio", credit: "Dragnet, Internet Archive old-time radio", tracks: [
+        iaAudio("abdbdc05-32f6-4bb9-8c2b-8b2744123d7f", "Dragnet 500406 043 The Big Book - 1b97b625bf84e385.mp3")
+      ]}
+    ],
+    "10s": [
+      { name: "Electronic Mix", credit: "Deadknife, CC BY 4.0", tracks: [
+        iaAudio("deadknife-after-midnight", "04 - Bleed the Light.mp3"),
+        iaAudio("the-e.o.t.w.-99.9-deadknife", "03 - After the Sugar Rush.mp3"),
+        iaAudio("the-e.o.t.w.-99.9-deadknife", "04 - Always Watching.mp3")
+      ]},
+      { name: "Chill Mix", credit: "Artificial.Music, CC BY 4.0", tracks: [
+        iaAudio("SRS02607", "Artificial.Music - Chillin' In Tonight's Sky - 01 And So It Begins.mp3"),
+        iaAudio("SRS02607", "Artificial.Music - Chillin' In Tonight's Sky - 02 Talking With You.mp3")
+      ]},
+      { name: "Jazz Dub", credit: "Thomas Park, Satie in Dub, CC BY 4.0", tracks: [
+        iaAudio("SatieInDub", "Satie_In_Dub_1.mp3"),
+        iaAudio("SatieInDub", "Satie_In_Dub_4.mp3")
+      ]},
+      { name: "Calm Music", credit: "Lauris Subatniexs, CC BY 4.0", tracks: [
+        iaAudio("laurissubatniexsoutofthebox", "Lauris Subatniexs - Out of the Box.mp3")
+      ]}
+    ],
+    "20s": [
+      { name: "Chill Electronic", credit: "Artificial.Music, CC BY 4.0", tracks: [
+        iaAudio("SRS02607", "Artificial.Music - Chillin' In Tonight's Sky - 03 Nighttime Stroll.mp3"),
+        iaAudio("SRS02607", "Artificial.Music - Chillin' In Tonight's Sky - 04 we will float forever.mp3")
+      ]},
+      { name: "Night Synth", credit: "Deadknife, CC BY 4.0", tracks: [
+        iaAudio("deadknife-after-midnight", "02 - Barons of the Syndicate.mp3"),
+        iaAudio("sakebe-deadknife-fm", "01 - Analog Heart.mp3")
+      ]},
+      { name: "Calm Music", credit: "Lauris Subatniexs, CC BY 4.0", tracks: [
+        iaAudio("laurissubatniexsoutofthebox", "Lauris Subatniexs - Out of the Box.mp3")
+      ]},
+      { name: "Classical Hour", credit: "Musopen, CC BY-SA", tracks: [
+        iaAudio("Musopen-Libre", "SymphonyNo.3InEFlatMajorEroica_Op.55-3.Scherzo.mp3")
+      ]}
+    ],
+    "50s": [
+      { name: "Future Electronic", credit: "Deadknife, CC BY 4.0", tracks: [
+        iaAudio("the-e.o.t.w.-99.9-deadknife", "01 - Acid Yakuza.mp3"),
+        iaAudio("deadknife-after-midnight", "01 - 808 Error Code.mp3"),
+        iaAudio("sakebe-deadknife-fm", "02 - Artificial Blood.mp3")
+      ]},
+      { name: "Orbital Ambient", credit: "Artificial.Music, CC BY 4.0", tracks: [
+        iaAudio("SRS02607", "Artificial.Music - Chillin' In Tonight's Sky - 04 we will float forever.mp3"),
+        iaAudio("SRS02607", "Artificial.Music - Chillin' In Tonight's Sky - 01 And So It Begins.mp3")
+      ]},
+      { name: "Future Calm", credit: "Lauris Subatniexs, CC BY 4.0", tracks: [
+        iaAudio("laurissubatniexsoutofthebox", "Lauris Subatniexs - Out of the Box.mp3")
+      ]}
+    ],
+    "2070s": [
+      { name: "Starlight Electronic", credit: "Deadknife, CC BY 4.0", tracks: [
+        iaAudio("deadknife-after-midnight", "03 - Black Glass Throne.mp3"),
+        iaAudio("the-e.o.t.w.-99.9-deadknife", "04 - Always Watching.mp3"),
+        iaAudio("sakebe-deadknife-fm", "03 - Beautiful War.mp3")
+      ]},
+      { name: "Deep Space Ambient", credit: "Artificial.Music, CC BY 4.0", tracks: [
+        iaAudio("SRS02607", "Artificial.Music - Chillin' In Tonight's Sky - 02 Talking With You.mp3"),
+        iaAudio("SatieInDub", "Satie_In_Dub_2.mp3")
+      ]},
+      { name: "Future Calm", credit: "Lauris Subatniexs, CC BY 4.0", tracks: [
+        iaAudio("laurissubatniexsoutofthebox", "Lauris Subatniexs - Out of the Box.mp3")
+      ]}
+    ]
+  };
+  var radioStation = 0;
+  var radioTrack = 0;
+  var radioDecade = "";
+  function radioEra() {
+    var r = roomById(state.room);
+    return (r && r.decade) || state.decade || "90s";
+  }
+  function radioList() {
+    return RADIO_STATIONS[radioEra()] || RADIO_STATIONS["90s"];
+  }
+  function radioStyle() {
+    var btn = $("roomRadio");
+    if (!btn) return;
+    var era = radioEra();
+    btn.className = "room-radio radio-" + era + (radioOn ? " on" : "");
+    var names = { "60s": "1960s radio", "70s": "1970s radio", "80s": "1980s boombox", "90s": "1990s radio", "00s": "2000s digital radio", "10s": "2010s radio", "20s": "2020s speaker", "50s": "2050s radio", "2070s": "2070s radio" };
+    btn.setAttribute("aria-label", (names[era] || "Radio") + (radioOn ? ", on" : ", off"));
+    btn.setAttribute("aria-expanded", $("radioPanel") && !$("radioPanel").hidden ? "true" : "false");
+  }
+  function renderRadioPanel() {
+    var list = radioList();
+    if (radioStation >= list.length) radioStation = 0;
+    var era = radioEra();
+    var labels = { "60s": "1960s radio", "70s": "1970s radio", "80s": "1980s boombox", "90s": "1990s radio", "00s": "2000s digital radio", "10s": "2010s radio", "20s": "2020s speaker", "50s": "2050s future radio", "2070s": "2070s future radio" };
+    if ($("radioEra")) $("radioEra").textContent = labels[era] || "Radio";
+    var st = list[radioStation];
+    if ($("radioNow")) $("radioNow").textContent = radioOn ? ("Playing " + st.name) : ("Off · " + st.name);
+    if ($("radioPower")) $("radioPower").textContent = radioOn ? "Turn off" : "Turn on";
+    if ($("radioCredit")) $("radioCredit").textContent = st.credit || "";
+    var box = $("radioStations");
+    if (box) {
+      box.innerHTML = "";
+      list.forEach(function (station, i) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = station.name;
+        b.className = i === radioStation ? "on" : "";
+        b.addEventListener("click", function () { radioStation = i; radioTrack = 0; startRadio(); });
+        box.appendChild(b);
+      });
+    }
+    radioStyle();
+  }
+  function playRadioTrack() {
+    var audio = $("radioAudio");
+    var list = radioList();
+    var st = list[radioStation];
+    if (!audio || !st || !st.tracks.length) return;
+    if (radioTrack >= st.tracks.length) radioTrack = 0;
+    audio.src = st.tracks[radioTrack];
+    audio.volume = 0.85;
+    var p = audio.play();
+    if (p && p.catch) p.catch(function () { if (radioOn && $("radioNow")) $("radioNow").textContent = "Tap Turn on to start the radio."; });
+  }
+  function muteTvForRadio() {
+    applySound();
+    try { if (typeof dmShowing === "function" && dmShowing()) dmCommand("mute"); } catch (e) {}
+  }
+  function startRadio() {
+    radioOn = true;
+    radioDecade = radioEra();
+    muteTvForRadio();
+    playRadioTrack();
+    renderRadioPanel();
+  }
+  function stopRadio(keepTvMuted) {
+    radioOn = false;
+    var audio = $("radioAudio");
+    if (audio) { try { audio.pause(); } catch (e) {} }
+    if (!keepTvMuted) applySound();
+    else applySound();
+    try { if (typeof dmShowing === "function" && dmShowing()) dmCommand("unmute"); } catch (e) {}
+    renderRadioPanel();
+  }
+  function stepRadio(dir) {
+    var list = radioList();
+    radioStation = (radioStation + dir + list.length) % list.length;
+    radioTrack = 0;
+    if (radioOn) startRadio();
+    else renderRadioPanel();
+  }
+  function syncRadioRoom() {
+    var era = radioEra();
+    if (radioDecade && radioDecade !== era) {
+      radioStation = 0;
+      radioTrack = 0;
+      radioDecade = era;
+      if (radioOn) startRadio();
+    }
+    radioStyle();
+    if ($("radioPanel") && !$("radioPanel").hidden) renderRadioPanel();
+  }
+  function bindRadio() {
+    var btn = $("roomRadio");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var panel = $("radioPanel");
+      panel.hidden = !panel.hidden;
+      renderRadioPanel();
+    });
+    $("radioClose").addEventListener("click", function () { $("radioPanel").hidden = true; radioStyle(); });
+    $("radioPower").addEventListener("click", function () { if (radioOn) stopRadio(); else startRadio(); });
+    $("radioPrev").addEventListener("click", function () { stepRadio(-1); });
+    $("radioNext").addEventListener("click", function () { stepRadio(1); });
+    var audio = $("radioAudio");
+    if (audio) audio.addEventListener("ended", function () {
+      if (!radioOn) return;
+      radioTrack += 1;
+      playRadioTrack();
+    });
+    radioStyle();
+  }
+
+
   // ---------- boot ----------
   loadState().then(function () {
     bind();
+    bindRadio();
     setRoom(state.room);
     document.body.classList.toggle("powered-off", !state.power);
     renderNow();
@@ -2037,6 +2311,7 @@
     }, 1000);
     setInterval(checkDrift, 5000);
     // expose for tests
+
     window.EV = {
       state: function () { return snapshot(); },
       channels: allChannels,
