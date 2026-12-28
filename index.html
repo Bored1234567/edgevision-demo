@@ -32,6 +32,7 @@
   <nav class="top-actions" aria-label="Main">
     <div class="decade-switch" id="decadeSwitch" role="group" aria-label="Decade"></div>
     <div class="room-switch" id="roomSwitch" role="group" aria-label="Room"></div>
+    <button class="btn movies-btn" type="button" id="btnMovies" hidden>Movies</button>
     <button class="btn" id="btnGuide" type="button">Guide</button>
     <button class="btn" id="btnMine" type="button">My Channels</button>
     <button class="btn" id="btnFavs" type="button">Favorites</button>
@@ -47,9 +48,16 @@
     <div class="stage" id="stage">
       <img id="roomImg" class="room-img" alt="A 1990s video rental store with a CRT television on the counter" draggable="false">
       <div id="sponsorLayer" class="sponsor-layer" aria-live="polite"></div>
+      <div id="shelfLayer" class="shelf-layer" hidden>
+        <button class="shelf-hit" type="button" data-x="18" data-y="150" data-w="250" data-h="430" aria-label="Open the movie library from the left shelves"><span>Movies</span></button>
+        <button class="shelf-hit shelf-hit-right" type="button" data-x="980" data-y="140" data-w="280" data-h="460" aria-label="Open the movie library from the right shelves"><span>Movies</span></button>
+      </div>
       <div id="screenBox" class="screen-box">
         <div id="player"></div>
+        <video id="archivePlayer" class="archive-player" playsinline hidden></video>
       </div>
+      <button id="btnMoviesStage" class="movies-stage" type="button" hidden>Movies</button>
+      <button id="btnBackLive" class="back-live" type="button" hidden>Back to live TV</button>
       <div id="screenOff" class="screen-off" hidden></div>
       <div id="tuneOverlay" class="tune" hidden>
         <button id="btnTune" class="tune-btn" type="button"><span class="tune-power">&#9211;</span> Turn on the TV</button>
@@ -130,6 +138,7 @@
       <input type="search" id="guideSearch" placeholder="Search channels" aria-label="Search channels">
       <label class="chk"><input type="checkbox" id="guideFavOnly"> Favorites only</label>
     </div>
+    <div id="guideCats" class="guide-cats" role="group" aria-label="Channel categories"></div>
     <div id="guideSponsor" class="guide-sponsor" hidden></div>
     <div class="guide-list" id="guideList"></div>
     <p class="hint">Every channel keeps running on its own schedule, like live TV. Flip back and you join whatever is on right now.</p>
@@ -253,6 +262,7 @@
   <div class="sheet-card">
     <div class="sheet-head"><h2>EdgeVision</h2><button class="x" type="button" data-close="moreSheet" aria-label="Close">&times;</button></div>
     <div class="more-list">
+      <button class="btn" type="button" id="btnMoviesMore" hidden>Movies</button>
       <button class="btn" type="button" data-more="guideSheet">Channel Guide</button>
       <button class="btn" type="button" data-more="mineSheet">My Channels</button>
       <button class="btn" type="button" data-more="favSheet">Favorites</button>
@@ -274,6 +284,28 @@
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <div id="exitStreamer" class="exit-streamer" hidden><button class="btn" id="btnExitStreamer" type="button">Exit Streamer Mode</button><button class="btn" id="btnStreamerSettings" type="button">Streamer settings</button></div>
 
+
+
+<!-- Movie library -->
+<div class="sheet" id="movieSheet" hidden role="dialog" aria-modal="true" aria-labelledby="movieTitle">
+  <div class="sheet-card wide">
+    <div class="sheet-head"><h2 id="movieTitle">Video Store Movies</h2><button class="x" type="button" data-close="movieSheet" aria-label="Close">&times;</button></div>
+    <p class="hint">Pick a full movie and it starts from the beginning on the TV. Use Back to live TV to return to the channel schedule.</p>
+    <div class="guide-tools">
+      <input type="search" id="movieSearch" placeholder="Search movies" aria-label="Search movies">
+    </div>
+    <div id="movieGenres" class="guide-cats" role="group" aria-label="Movie genres">
+      <button class="guide-cat on" type="button" data-genre="all">All</button>
+      <button class="guide-cat" type="button" data-genre="kids">Kids</button>
+      <button class="guide-cat" type="button" data-genre="Family">Family</button>
+      <button class="guide-cat" type="button" data-genre="Holiday">Holiday</button>
+      <button class="guide-cat" type="button" data-genre="Comedy">Comedy</button>
+      <button class="guide-cat" type="button" data-genre="Adventure">Adventure</button>
+      <button class="guide-cat" type="button" data-genre="Classic">Classic archive</button>
+    </div>
+    <div id="movieList" class="movie-list"></div>
+  </div>
+</div>
 
 <!-- Ad manager -->
 <div class="sheet" id="adsSheet" hidden role="dialog" aria-modal="true" aria-labelledby="adsTitle">

@@ -304,7 +304,66 @@ window.EDGEVISION_CHANNELS = [
   ]},
   { id: "t13", num: 13, call: "TRIK", name: "Trick Shots", desc: "Long Dude Perfect compilations", decade: "10s", items: [
     {"yt": "b2g41tBaa5s", "dur": 4131, "title": "Top Ten (All Episodes)", "by": "Dude Perfect Plus"}
-  ]}
+  ]},
+  {"id": "b35", "num": 35, "call": "SNPY", "name": "Snoopy & Soft Jazz", "desc": "Calm seasonal Snoopy scenes with soft jazz, for quiet evenings and sleep", "cat": "sleep", "items": [{"yt": "QF_HxpwthKY", "dur": 7207, "title": "The Snoopy Show — Cozy Winter Ambiance | Apple TV", "by": "Apple TV"}, {"yt": "KOEU0h6nOG4", "dur": 10826, "title": "Snoopy’s Peaceful Winter Snow Ride ❄️Relaxing Winter Jazz for Stress Relief & Peaceful Moments", "by": "Snoopy On Vinyl"}, {"yt": "Z94bg1EOyS0", "dur": 11958, "title": "(NO MID-ROLL ADS) Cozy Winter with Snoopy ❄️ Relaxing Jazz by the Fireplace as Snow Falls Outside", "by": "Snoopy Snowy Notes"}, {"yt": "YyYCr_25u2k", "dur": 11273, "title": "Snoopy's Playful Christmas Snowball Adventure ❄️ Warm Jazz for Relaxing, Studying & Winter Magic", "by": "Snoopy On Vinyl"}, {"yt": "McD2fCwxWSk", "dur": 11339, "title": "Snoopy's Escape to a Snowy Winter Night 🌙 Smooth Holiday Jazz for Relaxing, Reading & Sleep", "by": "Snoopy’s Doghouse Sessions"}, {"yt": "z5Fb7yRZXQk", "dur": 11323, "title": "Winter Snoopy Ambience by the Fireplace | Winter Snow Cozy Jazz for a Quiet Nights", "by": "Snoopy’s Doghouse Sessions"}, {"yt": "ECvV2x7pjjs", "dur": 10845, "title": "Snoopy’s Cozy Harvest Morning 🎃 Gentle Autumn Jazz for Coffee, Study & Peaceful Relaxation", "by": "Snoopy Notes"}, {"yt": "zPw6C8bHaUM", "dur": 12915, "title": "Snoopy’s Rainy Autumn Night 🍂 Cozy Fireplace Jazz for Sleep, Study & Relaxation", "by": "Snoopy Notes"}, {"yt": "fb5ByRQoTt8", "dur": 14934, "title": "🌼 Relaxing Snoopy Spring Jazz 🚲 Study Music All Day | Soft Jazz for Focus and Calm", "by": "Snoopy Café Jazz"}, {"yt": "nOPcsdsGw7U", "dur": 11665, "title": "Summer Jazz with Snoopy 🌞 Soft Jazz Morning for Calm Happiness", "by": "Jazzip"}, {"yt": "43V7ljxrEmg", "dur": 10218, "title": "Snoopy's Tropical Beach Holiday 🥥🏝️ Relaxing Seaside Jazz & Ocean Breeze Ambience", "by": "Puppy Cozy Jazz"}, {"yt": "PFlqS7JgKzw", "dur": 42899, "title": "Snoopy’s Cozy Christmas Movie Night 🎄 Relaxing Jazz Music & Crackling Fireplace Sounds", "by": "Dreamy Snoopy"}, {"yt": "SbRmO2YPZwg", "dur": 11401, "title": "Snoopy's Magical Winter Circus on Ice ❄️ Warm Winter Jazz for Relaxing & Studying", "by": "Snoopy On Vinyl"}]},
+  {"id": "b36", "num": 36, "call": "SLPJ", "name": "Sleep Jazz", "desc": "Slow jazz for sleep, mostly 3 to 12 hours", "cat": "sleep", "items": [{"yt": "dvvn7RYnTKo", "dur": 11264, "title": "No Plans Tonight - 3 Hours of Slow Noir Jazz for Sleep & Deep Relaxation", "by": "Jazz Ink"}, {"yt": "BjuNUDV7PO4", "dur": 14514, "title": "Sleep Jazz - Soothing Jazz Music - Relaxing Jazz Music - Background Jazz Music", "by": "Cafe Music BGM channel"}, {"yt": "P7psziQcTPI", "dur": 28800, "title": "Sleep Jazz Music Vol. 2", "by": "Holidaze Videos"}, {"yt": "7dRB6R57pkg", "dur": 42899, "title": "Nightly Sleep Jazz Piano Music with Rain Sounds - Soft Jazz Instrumental - Soothing Background Music", "by": "Relaxing Jazz BGM"}, {"yt": "fTkKQS5To74", "dur": 42895, "title": "Delicate Late Night Jazz | Smooth Jazz Instrumental Music & Relaxing Jazz Piano Music for Deep Sleep", "by": "Sleep Night Jazz"}]},
+  {"id": "b37", "num": 37, "call": "RAIN", "name": "Rainy Night", "desc": "Ten-hour rain sounds", "cat": "sleep", "items": [{"yt": "8plwv25NYRo", "dur": 36610, "title": "10 Hours of Rain Sound Relaxation", "by": "Relaxing Sounds Of Nature"}, {"yt": "ep4JqcEX1qc", "dur": 36037, "title": "Front Porch Rain || Ten Hours of Rain Sounds", "by": "Calming Tones"}, {"yt": "jX6kn9_U8qk", "dur": 36083, "title": "Rain Sounds 10 Hours", "by": "MeditationRelaxClub - Sleep Music & Mindfulness"}]},
+  {"id": "b38", "num": 38, "call": "FIRE", "name": "Fireplace", "desc": "Ten-hour fireplace ambience", "cat": "sleep", "items": [{"yt": "cdKop6aixVE", "dur": 36005, "title": "Fireplace 10 Hours (4K)", "by": "Fireplace 10 Hours"}, {"yt": "6VB4bgiB0yA", "dur": 36030, "title": "Relaxing Fireplace (10 HOURS) with Burning Logs and Crackling Fire Sounds", "by": "Fireplace 4K"}, {"yt": "ZOAExL-xIDM", "dur": 36005, "title": "FIREPLACE 10 HOURS (ULTRA HD) 4K", "by": "Fireplace 4K"}]},
+  {"id": "b39", "num": 39, "call": "AQUA", "name": "Aquarium", "desc": "Ten-hour aquarium films", "cat": "sleep", "items": [{"yt": "zQ8caaUxIvY", "dur": 36136, "title": "Coral Reef Aquarium Fish Tank with Water Sound - Tropical Fish, Screensaver 10 Hours", "by": "Above Relaxation"}, {"yt": "EmQcQquj8Hs", "dur": 36000, "title": "Aquarium 4K Video Ultra HD - 10 Hours", "by": "ASMRService"}, {"yt": "sGFWavb7er8", "dur": 36000, "title": "10-Hour 4K Planted Aquarium Film", "by": "Life in True Colors"}, {"yt": "JdEX8w-4EnI", "dur": 36000, "title": "Dream Aquarium 4K Fish Tank Water Sounds - 10 Hours", "by": "ASMRService"}]},
+  {"id": "b40", "num": 40, "call": "FRST", "name": "Forest Sounds", "desc": "Eight-hour forest and birdsong", "cat": "sleep", "items": [{"yt": "Jll0yqdQclw", "dur": 30005, "title": "8 Hours Relaxing Nature Sounds Forest River", "by": "johnnielawson"}, {"yt": "FxAgAyZYXJ8", "dur": 30318, "title": "4K Deep Forest - 8 Hours Birdsong", "by": "TheSilentWatcher"}, {"yt": "239d5JM161Q", "dur": 30013, "title": "8 Hours Nature Sounds Woodland Birds Chirping", "by": "johnnielawson"}, {"yt": "aVS7PHjSxdI", "dur": 28830, "title": "8 HOURS OF RELAXING NATURE SOUNDS AND GENTLE BIRDSONG", "by": "Streaming Birds"}]},
+  {"id": "b41", "num": 41, "call": "WAVE", "name": "Ocean Sleep", "desc": "Ten-hour ocean waves", "cat": "sleep", "items": [{"yt": "WHPEKLQID4U", "dur": 36000, "title": "Ocean Waves Relaxation 10 Hours", "by": "Relaxing White Noise"}, {"yt": "P_SeZhpqbvE", "dur": 36000, "title": "Ocean Sounds for Sleep | White Noise of Waves Crashing on Beach 10 Hours", "by": "Relaxing White Noise"}]},
+  {"id": "b42", "num": 42, "call": "BEDT", "name": "Bedtime Stories", "desc": "Calm bedtime stories for kids, about 4 hours each", "cat": "sleep", "items": [{"yt": "CgUpisE98Zw", "dur": 14400, "title": "RAREST Bedtime Stories Ever | Gentle, Cozy & Safe for Kids", "by": "Koala Moon - Kids Bedtime Stories"}, {"yt": "88VUlMfl2v0", "dur": 14400, "title": "Non-Stimulating Bedtime Stories To Help Kids Sleep", "by": "Koala Moon - Kids Bedtime Stories"}, {"yt": "GN3-ryJ1c4U", "dur": 14400, "title": "Warm & Cozy Bedtime Stories for Cold Winter Nights", "by": "Koala Moon - Kids Bedtime Stories"}, {"yt": "L69kSp7HSkI", "dur": 14400, "title": "Step into Christmas Dreamland | Magical Bedtime Stories for Kids", "by": "Koala Moon - Kids Bedtime Stories"}, {"yt": "B_SRq7V-zeA", "dur": 14450, "title": "Cozy Christmas Bedtime Stories but it's the late 90's", "by": "Koala Moon - Kids Bedtime Stories"}]},
+  {"id": "b43", "num": 43, "call": "SNOW", "name": "Snowy Cabin", "desc": "Long snowy cabin ambience", "cat": "sleep", "items": [{"yt": "kH-ejqOMqeA", "dur": 42899, "title": "Cozy Fireplace Ambience - Snowy Cabin, Fireplace Crackle Sounds & Snow", "by": "Cozy corner ambience"}, {"yt": "l3V-dedNC0Y", "dur": 42896, "title": "Snowstorm Night ASMR | Warm Cabin Sounds for Deep Sleep", "by": "Snowfall Symphony"}, {"yt": "3SHG_U2R1mk", "dur": 36000, "title": "Relaxing Snow Falling and Wind Blowing Sounds in a Winter Landscape", "by": "Relax Sleep ASMR"}]},
+  {"id": "b44", "num": 44, "call": "FMOV", "name": "Family Movie Night", "desc": "Full family movies from official studio channels", "cat": "movies", "items": [{"yt": "tf7sVfOjWYU", "dur": 5130, "title": "Khumba | FULL MOVIE | Liam Neeson | Laurence Fishburne | Animals Friendship Animation Kids", "by": "FilmRise Movies"}, {"yt": "3o-VzzHYql4", "dur": 6330, "title": "In His Father's Shoes | FULL MOVIE | Family Fantasy Drama", "by": "FilmRise Movies"}, {"yt": "jAYtNYu5pp4", "dur": 5664, "title": "Mee-Shee: The Water Giant | FULL MOVIE | Family Fantasy Adventure", "by": "FilmRise Movies"}, {"yt": "tdPYVVpFIHs", "dur": 5290, "title": "The Family Holiday | Free Full Movie | FilmRise", "by": "FilmRise Movies"}, {"yt": "TZR9exgWiJQ", "dur": 6133, "title": "A Plumm Summer | FULL MOVIE | Jeff Daniels, Henry Winkler | Family Adventure Drama", "by": "Shout! Studios"}, {"yt": "ZyZf9o1WecM", "dur": 5256, "title": "Wishin' And Hopin' | FULL MOVIE | Molly Ringwald, Cheri Oteri | Seasonal Family Comedy Drama", "by": "Shout! Studios"}]},
+  {"id": "b45", "num": 45, "call": "KMOV", "name": "Kids Movies", "desc": "Full movies for kids from official and studio channels", "cat": "movies", "items": [{"yt": "3-dwGGwoIcQ", "dur": 6744, "title": "Deep Sea | FULL MOVIE | Family Ocean Animals Animation Adventure", "by": "Shout! Studios"}, {"yt": "sXuXuVoQrJ0", "dur": 4829, "title": "Dreambuilders | FULL MOVIE | Family Fantasy Animation Adventure", "by": "Shout! Studios"}, {"yt": "-N_OsCn4lww", "dur": 5328, "title": "Swift | Full Movie | Kate Winslet, Willem Dafoe | Animation Family Adventure Birds", "by": "Shout! Studios"}, {"yt": "h7Piwq21Yoc", "dur": 5509, "title": "Spark: A Space Tail | FULL MOVIE | Jessica Biel, Patrick Stewart, Hilary Swank | Animation Adventure", "by": "Shout! Studios"}, {"yt": "zwdXNakjztU", "dur": 4933, "title": "Snowtime! | FULL MOVIE | Snow Seasonal Family Animation Adventure", "by": "Shout! Studios"}, {"yt": "QrnXZgFYMbk", "dur": 5445, "title": "Cats | FULL MOVIE | Dermot Mulroney | Family Animals Animation Adventure", "by": "Shout! Studios"}, {"yt": "-nl3aY3781k", "dur": 4402, "title": "Planes with Brains FULL MOVIE - Family, Animation", "by": "Gravitas Ventures"}, {"yt": "3EJyEvJa2MY", "dur": 4985, "title": "FULL MOVIE | Sid the Science Kid: The Movie | PBS KIDS", "by": "PBS KIDS"}, {"yt": "gV3Nfuhkr3Y", "dur": 3408, "title": "Arthur FULL MOVIE | Arthur and the Haunted Tree House | PBS KIDS", "by": "PBS KIDS"}, {"yt": "F99AB4945YY", "dur": 5156, "title": "Dinosaur Train MOVIE | Adventure Island! | PBS KIDS", "by": "PBS KIDS"}, {"yt": "GqoNVON_ono", "dur": 5668, "title": "Jack and the Beanstalk | FULL MOVIE | 2010 | Fantasy, Fairytale", "by": "Popcornflix"}, {"yt": "_BRSwLjdxXc", "dur": 5381, "title": "Wish Upon A Star | Full Family Movie", "by": "Samuel Goldwyn Films"}, {"yt": "g_vyE9VkfEY", "dur": 5638, "title": "Boy Genius FULL MOVIE - Comedy, Family", "by": "Gravitas Ventures"}]},
+  {"id": "b46", "num": 46, "call": "CMOV", "name": "Comedy Movies", "desc": "Full comedy movies from studio channels", "cat": "movies", "items": [{"yt": "q-omFQLccQM", "dur": 6964, "title": "Used People | FULL MOVIE | Shirley MacLaine, Kathy Bates, Jessica Tandy | Comedy Drama", "by": "Shout! Studios"}, {"yt": "leHYPgI-9t8", "dur": 6298, "title": "Hopscotch | FULL MOVIE | Walter Matthau, Ned Beatty, Sam Waterston | CIA Comedy Adventure", "by": "Shout! Studios"}, {"yt": "ahYMiCuYGzk", "dur": 6237, "title": "Rhinoceros | FULL MOVIE | Gene Wilder, Karen Black, Zero Mostel | Comedy", "by": "Shout! Studios"}, {"yt": "vLRK63m0m7Y", "dur": 5396, "title": "Bob The Butler | FULL MOVIE | Tom Green, Brooke Shields | Comedy", "by": "Shout! Studios"}, {"yt": "sbmd6aMyS84", "dur": 5869, "title": "Wild Target | Full Action Comedy Movie", "by": "Samuel Goldwyn Films"}, {"yt": "FhNWjiXREkk", "dur": 8990, "title": "Guys And Dolls | Full Movie Musical", "by": "Samuel Goldwyn Films"}]},
+  {"id": "b47", "num": 47, "call": "AMOV", "name": "Adventure Movies", "desc": "Full adventure movies", "cat": "movies", "items": [{"yt": "83an1DnXY5E", "dur": 5372, "title": "Journey to the Center of the Earth | FULL MOVIE | Action-Adventure", "by": "FilmRise Movies"}, {"yt": "eoY8-wUim8k", "dur": 5537, "title": "Biggles: Adventures In Time (Full Movie) Family Adventure Sci-Fi", "by": "Popcornflix"}, {"yt": "jAYtNYu5pp4", "dur": 5664, "title": "Mee-Shee: The Water Giant | FULL MOVIE | Family Fantasy Adventure", "by": "FilmRise Movies"}, {"yt": "h7Piwq21Yoc", "dur": 5509, "title": "Spark: A Space Tail | FULL MOVIE", "by": "Shout! Studios"}]},
+  {"id": "b48", "num": 48, "call": "ARCH", "name": "Archive Cinema", "desc": "Public-domain movies from the Internet Archive. These files have no ads.", "cat": "movies", "adFree": true, "items": [{"ia": "his_girl_friday", "file": "his_girl_friday.mp4", "dur": 5505, "title": "His Girl Friday (1940)", "by": "Internet Archive", "adFree": true}, {"ia": "flying_wild", "file": "flying_wild.mp4", "dur": 3655, "title": "Flying Wild", "by": "Internet Archive", "adFree": true}, {"ia": "TheNutFarm", "file": "TheNutFarm.mp4", "dur": 4002, "title": "The Nut Farm", "by": "Internet Archive", "adFree": true}, {"ia": "TheGngsAllThere", "file": "TheGngsAllThere.mp4", "dur": 3665, "title": "The Gang's All Here", "by": "Internet Archive", "adFree": true}]},
+  {"id": "b49", "num": 49, "call": "GIJO", "name": "G.I. Joe Renegades", "desc": "Official G.I. Joe 24/7 stream of Renegades, with a long recorded fallback", "cat": "live", "items": [{"yt": "DdqzK9fYoQo", "dur": 0, "title": "G.I. JOE Renegades Full Season | Episodes 1-26 | LIVE 24/7", "by": "G.I. JOE - Official Channel", "live": true}, {"yt": "WkXnr8jl1wg", "dur": 42895, "title": "G.I. JOE Renegades Full Season | Episodes 1-26", "by": "G.I. JOE - Official Channel"}]},
+  {"id": "b50", "num": 50, "call": "SUPR", "name": "Superman Animated", "desc": "DC Kids 24/7 Superman: The Animated Series marathon", "cat": "live", "items": [{"yt": "VzdIBLlnH_M", "dur": 0, "title": "Superman: The Animated Series MARATHON | 24/7 Stream", "by": "DC Kids", "live": true}, {"yt": "KUwZP4dA6MU", "dur": 43199, "title": "Looney Tunes MEGA Compilation, 118 FULL Episodes", "by": "Public Domain Remastered"}]},
+  {"id": "b51", "num": 51, "call": "BNZA", "name": "Bonanza Classics", "desc": "Full-episode Bonanza marathons", "cat": "shows", "items": [{"yt": "MKwPGAAfyJo", "dur": 41780, "title": "Bonanza 14 Episodes Compilation Season 1 Marathon HD", "by": "Classic TV Channel"}, {"yt": "3uUUAdX07y4", "dur": 41437, "title": "Bonanza 14 Episodes Compilation Season 2 Marathon HD", "by": "Classic TV Channel"}]},
+  {"id": "b52", "num": 52, "call": "TRN", "name": "Train Journeys", "desc": "Long scenic train rides", "cat": "sleep", "items": [{"yt": "vXCB1zGGFiY", "dur": 30767, "title": "Long Train Ride in the Fog through Switzerland 4k - 8 hours", "by": "Relaxing Ambience ASMR"}, {"yt": "ADt_RisXY0U", "dur": 32524, "title": "Train Journey Through the Alps Switzerland", "by": "Relaxing Ambience ASMR"}, {"yt": "3rDjPLvOShM", "dur": 35767, "title": "Train Journey to the Norwegian Arctic Circle, WINTER", "by": "SlowTV Relax&Background"}]},
+  {"id": "b53", "num": 53, "call": "NATR", "name": "Nature Hours", "desc": "Multi-hour BBC Earth nature films", "cat": "nature", "items": [{"yt": "8DIv6eU5kM8", "dur": 10974, "title": "3 Hours of Epic Nature Footage in 4K", "by": "BBC Earth"}, {"yt": "No45YnGEwPI", "dur": 20172, "title": "Awe-Inspiring Nature Scenes in 4K UHD", "by": "BBC Earth"}, {"yt": "lbrYvBRs-r4", "dur": 12103, "title": "3 Hours of Life Beneath the Waves", "by": "BBC Earth"}, {"yt": "PEbDkuVGFeM", "dur": 11279, "title": "3 Hours of Extraordinary Animal Moments", "by": "BBC Earth"}]},
+  {"id": "b54", "num": 54, "call": "HONY", "name": "The Honeymooners", "desc": "Nine hours of The Honeymooners full episodes", "cat": "shows", "items": [{"yt": "bzToOCm0KTg", "dur": 32780, "title": "The Honeymooners Full Episodes - 9 Hours", "by": "In2Movies"}]},
+  {"id": "b55", "num": 55, "call": "PDTO", "name": "Public Domain Toons", "desc": "Public-domain cartoons from the Internet Archive. These files have no ads.", "cat": "cartoons", "adFree": true, "items": [{"ia": "Betty_Boop_A_Song_A_Day_1936_457", "file": "Betty_Boop_A_Song_a_Day_1936_512kb.mp4", "dur": 417, "title": "Betty Boop: A Song A Day", "by": "Internet Archive", "adFree": true}, {"ia": "JackFrost_", "file": "JackFrost_512kb.mp4", "dur": 511, "title": "Jack Frost", "by": "Internet Archive", "adFree": true}]},
+  {"id": "e16", "num": 16, "call": "SNPY", "name": "Snoopy & Soft Jazz", "desc": "Calm seasonal Snoopy scenes with soft jazz, for quiet evenings and sleep", "cat": "sleep", "decade": "80s", "items": [{"yt": "QF_HxpwthKY", "dur": 7207, "title": "The Snoopy Show — Cozy Winter Ambiance | Apple TV", "by": "Apple TV"}, {"yt": "KOEU0h6nOG4", "dur": 10826, "title": "Snoopy’s Peaceful Winter Snow Ride ❄️Relaxing Winter Jazz for Stress Relief & Peaceful Moments", "by": "Snoopy On Vinyl"}, {"yt": "Z94bg1EOyS0", "dur": 11958, "title": "(NO MID-ROLL ADS) Cozy Winter with Snoopy ❄️ Relaxing Jazz by the Fireplace as Snow Falls Outside", "by": "Snoopy Snowy Notes"}, {"yt": "YyYCr_25u2k", "dur": 11273, "title": "Snoopy's Playful Christmas Snowball Adventure ❄️ Warm Jazz for Relaxing, Studying & Winter Magic", "by": "Snoopy On Vinyl"}, {"yt": "McD2fCwxWSk", "dur": 11339, "title": "Snoopy's Escape to a Snowy Winter Night 🌙 Smooth Holiday Jazz for Relaxing, Reading & Sleep", "by": "Snoopy’s Doghouse Sessions"}, {"yt": "z5Fb7yRZXQk", "dur": 11323, "title": "Winter Snoopy Ambience by the Fireplace | Winter Snow Cozy Jazz for a Quiet Nights", "by": "Snoopy’s Doghouse Sessions"}, {"yt": "ECvV2x7pjjs", "dur": 10845, "title": "Snoopy’s Cozy Harvest Morning 🎃 Gentle Autumn Jazz for Coffee, Study & Peaceful Relaxation", "by": "Snoopy Notes"}, {"yt": "zPw6C8bHaUM", "dur": 12915, "title": "Snoopy’s Rainy Autumn Night 🍂 Cozy Fireplace Jazz for Sleep, Study & Relaxation", "by": "Snoopy Notes"}, {"yt": "fb5ByRQoTt8", "dur": 14934, "title": "🌼 Relaxing Snoopy Spring Jazz 🚲 Study Music All Day | Soft Jazz for Focus and Calm", "by": "Snoopy Café Jazz"}, {"yt": "nOPcsdsGw7U", "dur": 11665, "title": "Summer Jazz with Snoopy 🌞 Soft Jazz Morning for Calm Happiness", "by": "Jazzip"}, {"yt": "43V7ljxrEmg", "dur": 10218, "title": "Snoopy's Tropical Beach Holiday 🥥🏝️ Relaxing Seaside Jazz & Ocean Breeze Ambience", "by": "Puppy Cozy Jazz"}, {"yt": "PFlqS7JgKzw", "dur": 42899, "title": "Snoopy’s Cozy Christmas Movie Night 🎄 Relaxing Jazz Music & Crackling Fireplace Sounds", "by": "Dreamy Snoopy"}, {"yt": "SbRmO2YPZwg", "dur": 11401, "title": "Snoopy's Magical Winter Circus on Ice ❄️ Warm Winter Jazz for Relaxing & Studying", "by": "Snoopy On Vinyl"}]},
+  {"id": "e17", "num": 17, "call": "SLPJ", "name": "Sleep Jazz", "desc": "Slow jazz for sleep", "cat": "sleep", "decade": "80s", "items": [{"yt": "dvvn7RYnTKo", "dur": 11264, "title": "No Plans Tonight - 3 Hours of Slow Noir Jazz for Sleep & Deep Relaxation", "by": "Jazz Ink"}, {"yt": "BjuNUDV7PO4", "dur": 14514, "title": "Sleep Jazz - Soothing Jazz Music - Relaxing Jazz Music - Background Jazz Music", "by": "Cafe Music BGM channel"}, {"yt": "P7psziQcTPI", "dur": 28800, "title": "Sleep Jazz Music Vol. 2", "by": "Holidaze Videos"}, {"yt": "7dRB6R57pkg", "dur": 42899, "title": "Nightly Sleep Jazz Piano Music with Rain Sounds - Soft Jazz Instrumental - Soothing Background Music", "by": "Relaxing Jazz BGM"}, {"yt": "fTkKQS5To74", "dur": 42895, "title": "Delicate Late Night Jazz | Smooth Jazz Instrumental Music & Relaxing Jazz Piano Music for Deep Sleep", "by": "Sleep Night Jazz"}]},
+  {"id": "e18", "num": 18, "call": "RAIN", "name": "Rainy Night", "desc": "Ten-hour rain sounds", "cat": "sleep", "decade": "80s", "items": [{"yt": "8plwv25NYRo", "dur": 36610, "title": "10 Hours of Rain Sound Relaxation", "by": "Relaxing Sounds Of Nature"}, {"yt": "ep4JqcEX1qc", "dur": 36037, "title": "Front Porch Rain || Ten Hours of Rain Sounds", "by": "Calming Tones"}, {"yt": "jX6kn9_U8qk", "dur": 36083, "title": "Rain Sounds 10 Hours", "by": "MeditationRelaxClub - Sleep Music & Mindfulness"}]},
+  {"id": "e19", "num": 19, "call": "FIRE", "name": "Fireplace", "desc": "Ten-hour fireplace ambience", "cat": "sleep", "decade": "80s", "items": [{"yt": "cdKop6aixVE", "dur": 36005, "title": "Fireplace 10 Hours (4K)", "by": "Fireplace 10 Hours"}, {"yt": "6VB4bgiB0yA", "dur": 36030, "title": "Relaxing Fireplace (10 HOURS) with Burning Logs and Crackling Fire Sounds", "by": "Fireplace 4K"}, {"yt": "ZOAExL-xIDM", "dur": 36005, "title": "FIREPLACE 10 HOURS (ULTRA HD) 4K", "by": "Fireplace 4K"}]},
+  {"id": "e20", "num": 20, "call": "AQUA", "name": "Aquarium", "desc": "Ten-hour aquarium films", "cat": "sleep", "decade": "80s", "items": [{"yt": "zQ8caaUxIvY", "dur": 36136, "title": "Coral Reef Aquarium Fish Tank with Water Sound - Tropical Fish, Screensaver 10 Hours", "by": "Above Relaxation"}, {"yt": "EmQcQquj8Hs", "dur": 36000, "title": "Aquarium 4K Video Ultra HD - 10 Hours", "by": "ASMRService"}, {"yt": "sGFWavb7er8", "dur": 36000, "title": "10-Hour 4K Planted Aquarium Film", "by": "Life in True Colors"}, {"yt": "JdEX8w-4EnI", "dur": 36000, "title": "Dream Aquarium 4K Fish Tank Water Sounds - 10 Hours", "by": "ASMRService"}]},
+  {"id": "e21", "num": 21, "call": "BEDT", "name": "Bedtime Stories", "desc": "Calm bedtime stories for kids", "cat": "sleep", "decade": "80s", "items": [{"yt": "CgUpisE98Zw", "dur": 14400, "title": "RAREST Bedtime Stories Ever | Gentle, Cozy & Safe for Kids", "by": "Koala Moon - Kids Bedtime Stories"}, {"yt": "88VUlMfl2v0", "dur": 14400, "title": "Non-Stimulating Bedtime Stories To Help Kids Sleep", "by": "Koala Moon - Kids Bedtime Stories"}, {"yt": "GN3-ryJ1c4U", "dur": 14400, "title": "Warm & Cozy Bedtime Stories for Cold Winter Nights", "by": "Koala Moon - Kids Bedtime Stories"}, {"yt": "L69kSp7HSkI", "dur": 14400, "title": "Step into Christmas Dreamland | Magical Bedtime Stories for Kids", "by": "Koala Moon - Kids Bedtime Stories"}, {"yt": "B_SRq7V-zeA", "dur": 14450, "title": "Cozy Christmas Bedtime Stories but it's the late 90's", "by": "Koala Moon - Kids Bedtime Stories"}]},
+  {"id": "e22", "num": 22, "call": "GIJO", "name": "G.I. Joe", "desc": "Official Hasbro 24/7 stream of G.I. Joe: A Real American Hero", "cat": "live", "decade": "80s", "items": [{"yt": "TZ3mxF4U__k", "dur": 0, "title": "G.I. JOE: A Real American Hero Full Episodes Live 24/7", "by": "Hasbro", "live": true}, {"yt": "NDPglzwQclU", "dur": 0, "title": "G.I. JOE: A Real American Hero: The Complete First Season", "by": "Hasbro Pulse", "live": true}, {"yt": "K8t5Uwtyau8", "dur": 11401, "title": "He-Man 3 HOUR COMPILATION | Full Episodes", "by": "Masters of the Universe: He-Man & She-Ra"}]},
+  {"id": "e23", "num": 23, "call": "PONY", "name": "My Little Pony", "desc": "Hasbro 24/7 stream of the original My Little Pony series", "cat": "live", "decade": "80s", "items": [{"yt": "AjTWWqONqkY", "dur": 0, "title": "My Little Pony: The Original Series Full Episodes Live 24/7", "by": "Hasbro", "live": true}, {"yt": "ag_JIiTgcNA", "dur": 10853, "title": "The Inspector All Episodes | 3-Hour MEGA Compilation", "by": "Official Pink Panther"}]},
+  {"id": "e24", "num": 24, "call": "RNGR", "name": "Power Rangers", "desc": "Hasbro 24/7 stream of Mighty Morphin Power Rangers", "cat": "live", "decade": "80s", "items": [{"yt": "Fl-WGssGnak", "dur": 0, "title": "Mighty Morphin Power Rangers Full Episodes Live 24/7", "by": "Hasbro", "live": true}, {"yt": "47Sv_aOugZA", "dur": 18013, "title": "Power Rangers Jungle Fury Full Season Episodes 1-38", "by": "Power Rangers Official"}]},
+  {"id": "e25", "num": 25, "call": "HEMN", "name": "He-Man", "desc": "Official 3-hour He-Man full-episode compilation", "cat": "cartoons", "decade": "80s", "items": [{"yt": "K8t5Uwtyau8", "dur": 11401, "title": "He-Man 3 HOUR COMPILATION | Full Episodes", "by": "Masters of the Universe: He-Man & She-Ra"}]},
+  {"id": "e26", "num": 26, "call": "SHRA", "name": "She-Ra", "desc": "Official 3-hour She-Ra full-episode compilation", "cat": "cartoons", "decade": "80s", "items": [{"yt": "AuhWthWNJ6w", "dur": 11349, "title": "SHE RA - 3 HOUR COMPILATION", "by": "Masters of the Universe: He-Man & She-Ra"}]},
+  {"id": "e27", "num": 27, "call": "PNKP", "name": "Pink Panther", "desc": "Official 3-hour Pink Panther compilation", "cat": "cartoons", "decade": "80s", "items": [{"yt": "ag_JIiTgcNA", "dur": 10853, "title": "The Inspector All Episodes | 3-Hour MEGA Compilation | The Pink Panther Show", "by": "Official Pink Panther"}]},
+  {"id": "e28", "num": 28, "call": "WODY", "name": "Woody Woodpecker", "desc": "Official Woody Woodpecker episode compilation", "cat": "cartoons", "decade": "80s", "items": [{"yt": "VbRpz82LFx4", "dur": 9212, "title": "The Wild West Camping Trip | 2.5 Hours of Classic Episodes of Woody Woodpecker", "by": "Woody Woodpecker"}]},
+  {"id": "e29", "num": 29, "call": "FMOV", "name": "Family Movie Night", "desc": "Full family movies", "cat": "movies", "decade": "80s", "items": [{"yt": "tf7sVfOjWYU", "dur": 5130, "title": "Khumba | FULL MOVIE | Liam Neeson | Laurence Fishburne | Animals Friendship Animation Kids", "by": "FilmRise Movies"}, {"yt": "3o-VzzHYql4", "dur": 6330, "title": "In His Father's Shoes | FULL MOVIE | Family Fantasy Drama", "by": "FilmRise Movies"}, {"yt": "jAYtNYu5pp4", "dur": 5664, "title": "Mee-Shee: The Water Giant | FULL MOVIE | Family Fantasy Adventure", "by": "FilmRise Movies"}, {"yt": "tdPYVVpFIHs", "dur": 5290, "title": "The Family Holiday | Free Full Movie | FilmRise", "by": "FilmRise Movies"}, {"yt": "TZR9exgWiJQ", "dur": 6133, "title": "A Plumm Summer | FULL MOVIE | Jeff Daniels, Henry Winkler | Family Adventure Drama", "by": "Shout! Studios"}, {"yt": "ZyZf9o1WecM", "dur": 5256, "title": "Wishin' And Hopin' | FULL MOVIE | Molly Ringwald, Cheri Oteri | Seasonal Family Comedy Drama", "by": "Shout! Studios"}]},
+  {"id": "e30", "num": 30, "call": "HLDY", "name": "Holiday Movies", "desc": "Full holiday movies, including an 80s holiday classic", "cat": "movies", "decade": "80s", "items": [{"yt": "pumoKL8i9mo", "dur": 5634, "title": "The Night They Saved Christmas | FULL MOVIE | Santa, Family | Jaclyn Smith", "by": "Chicken Soup for the Soul TV"}, {"yt": "Q6wbwyQ443o", "dur": 5992, "title": "The Christmas Candle | Full Christmas Movie", "by": "Samuel Goldwyn Films"}, {"yt": "tdPYVVpFIHs", "dur": 5290, "title": "The Family Holiday | Free Full Movie", "by": "FilmRise Movies"}, {"yt": "zwdXNakjztU", "dur": 4933, "title": "Snowtime! | FULL MOVIE", "by": "Shout! Studios"}]},
+  {"id": "e31", "num": 31, "call": "LOFI", "name": "Lofi Sleep", "desc": "Lofi Girl sleep mixes, about 8 hours each", "cat": "sleep", "decade": "80s", "items": [{"yt": "UJs6__K7gSY", "dur": 28827, "title": "Bedtime Lofi | 8 hours of relaxing beats to sleep to", "by": "Lofi Girl"}, {"yt": "eTP5PZ8NoeU", "dur": 28800, "title": "Sweet Dreams Lofi | 8 hours of relaxing beats to sleep to", "by": "Lofi Girl"}, {"yt": "yUXwdnOJ_z0", "dur": 28800, "title": "sleep under the stars | 8 hours of calming ambient music", "by": "Lofi Girl"}, {"yt": "fQ35eh6k0RI", "dur": 28800, "title": "deep sleep music with purring sounds | 8 hours of ambient mix", "by": "Lofi Girl"}]},
+  {"id": "e32", "num": 32, "call": "PDTO", "name": "Public Domain Toons", "desc": "Public-domain cartoons from the Internet Archive. These files have no ads.", "cat": "cartoons", "decade": "80s", "adFree": true, "items": [{"ia": "Betty_Boop_A_Song_A_Day_1936_457", "file": "Betty_Boop_A_Song_a_Day_1936_512kb.mp4", "dur": 417, "title": "Betty Boop: A Song A Day", "by": "Internet Archive", "adFree": true}, {"ia": "JackFrost_", "file": "JackFrost_512kb.mp4", "dur": 511, "title": "Jack Frost", "by": "Internet Archive", "adFree": true}]},
+  {"id": "e33", "num": 33, "call": "WAVE", "name": "Ocean Sleep", "desc": "Ten-hour ocean waves", "cat": "sleep", "decade": "80s", "items": [{"yt": "WHPEKLQID4U", "dur": 36000, "title": "Ocean Waves Relaxation 10 Hours", "by": "Relaxing White Noise"}, {"yt": "P_SeZhpqbvE", "dur": 36000, "title": "Ocean Sounds for Sleep | White Noise of Waves Crashing on Beach 10 Hours", "by": "Relaxing White Noise"}]},
+  {"id": "t14", "num": 14, "call": "SNPY", "name": "Snoopy & Soft Jazz", "desc": "Calm seasonal Snoopy scenes with soft jazz, for quiet evenings and sleep", "cat": "sleep", "decade": "10s", "items": [{"yt": "QF_HxpwthKY", "dur": 7207, "title": "The Snoopy Show — Cozy Winter Ambiance | Apple TV", "by": "Apple TV"}, {"yt": "KOEU0h6nOG4", "dur": 10826, "title": "Snoopy’s Peaceful Winter Snow Ride ❄️Relaxing Winter Jazz for Stress Relief & Peaceful Moments", "by": "Snoopy On Vinyl"}, {"yt": "Z94bg1EOyS0", "dur": 11958, "title": "(NO MID-ROLL ADS) Cozy Winter with Snoopy ❄️ Relaxing Jazz by the Fireplace as Snow Falls Outside", "by": "Snoopy Snowy Notes"}, {"yt": "YyYCr_25u2k", "dur": 11273, "title": "Snoopy's Playful Christmas Snowball Adventure ❄️ Warm Jazz for Relaxing, Studying & Winter Magic", "by": "Snoopy On Vinyl"}, {"yt": "McD2fCwxWSk", "dur": 11339, "title": "Snoopy's Escape to a Snowy Winter Night 🌙 Smooth Holiday Jazz for Relaxing, Reading & Sleep", "by": "Snoopy’s Doghouse Sessions"}, {"yt": "z5Fb7yRZXQk", "dur": 11323, "title": "Winter Snoopy Ambience by the Fireplace | Winter Snow Cozy Jazz for a Quiet Nights", "by": "Snoopy’s Doghouse Sessions"}, {"yt": "ECvV2x7pjjs", "dur": 10845, "title": "Snoopy’s Cozy Harvest Morning 🎃 Gentle Autumn Jazz for Coffee, Study & Peaceful Relaxation", "by": "Snoopy Notes"}, {"yt": "zPw6C8bHaUM", "dur": 12915, "title": "Snoopy’s Rainy Autumn Night 🍂 Cozy Fireplace Jazz for Sleep, Study & Relaxation", "by": "Snoopy Notes"}, {"yt": "fb5ByRQoTt8", "dur": 14934, "title": "🌼 Relaxing Snoopy Spring Jazz 🚲 Study Music All Day | Soft Jazz for Focus and Calm", "by": "Snoopy Café Jazz"}, {"yt": "nOPcsdsGw7U", "dur": 11665, "title": "Summer Jazz with Snoopy 🌞 Soft Jazz Morning for Calm Happiness", "by": "Jazzip"}, {"yt": "43V7ljxrEmg", "dur": 10218, "title": "Snoopy's Tropical Beach Holiday 🥥🏝️ Relaxing Seaside Jazz & Ocean Breeze Ambience", "by": "Puppy Cozy Jazz"}, {"yt": "PFlqS7JgKzw", "dur": 42899, "title": "Snoopy’s Cozy Christmas Movie Night 🎄 Relaxing Jazz Music & Crackling Fireplace Sounds", "by": "Dreamy Snoopy"}, {"yt": "SbRmO2YPZwg", "dur": 11401, "title": "Snoopy's Magical Winter Circus on Ice ❄️ Warm Winter Jazz for Relaxing & Studying", "by": "Snoopy On Vinyl"}]},
+  {"id": "t15", "num": 15, "call": "SLPJ", "name": "Sleep Jazz", "desc": "Slow jazz for sleep", "cat": "sleep", "decade": "10s", "items": [{"yt": "dvvn7RYnTKo", "dur": 11264, "title": "No Plans Tonight - 3 Hours of Slow Noir Jazz for Sleep & Deep Relaxation", "by": "Jazz Ink"}, {"yt": "BjuNUDV7PO4", "dur": 14514, "title": "Sleep Jazz - Soothing Jazz Music - Relaxing Jazz Music - Background Jazz Music", "by": "Cafe Music BGM channel"}, {"yt": "P7psziQcTPI", "dur": 28800, "title": "Sleep Jazz Music Vol. 2", "by": "Holidaze Videos"}, {"yt": "7dRB6R57pkg", "dur": 42899, "title": "Nightly Sleep Jazz Piano Music with Rain Sounds - Soft Jazz Instrumental - Soothing Background Music", "by": "Relaxing Jazz BGM"}, {"yt": "fTkKQS5To74", "dur": 42895, "title": "Delicate Late Night Jazz | Smooth Jazz Instrumental Music & Relaxing Jazz Piano Music for Deep Sleep", "by": "Sleep Night Jazz"}]},
+  {"id": "t16", "num": 16, "call": "RAIN", "name": "Rainy Night", "desc": "Ten-hour rain sounds", "cat": "sleep", "decade": "10s", "items": [{"yt": "8plwv25NYRo", "dur": 36610, "title": "10 Hours of Rain Sound Relaxation", "by": "Relaxing Sounds Of Nature"}, {"yt": "ep4JqcEX1qc", "dur": 36037, "title": "Front Porch Rain || Ten Hours of Rain Sounds", "by": "Calming Tones"}, {"yt": "jX6kn9_U8qk", "dur": 36083, "title": "Rain Sounds 10 Hours", "by": "MeditationRelaxClub - Sleep Music & Mindfulness"}]},
+  {"id": "t17", "num": 17, "call": "BEDT", "name": "Bedtime Stories", "desc": "Calm bedtime stories for kids", "cat": "sleep", "decade": "10s", "items": [{"yt": "CgUpisE98Zw", "dur": 14400, "title": "RAREST Bedtime Stories Ever | Gentle, Cozy & Safe for Kids", "by": "Koala Moon - Kids Bedtime Stories"}, {"yt": "88VUlMfl2v0", "dur": 14400, "title": "Non-Stimulating Bedtime Stories To Help Kids Sleep", "by": "Koala Moon - Kids Bedtime Stories"}, {"yt": "GN3-ryJ1c4U", "dur": 14400, "title": "Warm & Cozy Bedtime Stories for Cold Winter Nights", "by": "Koala Moon - Kids Bedtime Stories"}, {"yt": "L69kSp7HSkI", "dur": 14400, "title": "Step into Christmas Dreamland | Magical Bedtime Stories for Kids", "by": "Koala Moon - Kids Bedtime Stories"}, {"yt": "B_SRq7V-zeA", "dur": 14450, "title": "Cozy Christmas Bedtime Stories but it's the late 90's", "by": "Koala Moon - Kids Bedtime Stories"}]},
+  {"id": "t18", "num": 18, "call": "LOFI", "name": "Lofi Sleep", "desc": "Lofi Girl sleep mixes, about 8 hours each", "cat": "sleep", "decade": "10s", "items": [{"yt": "UJs6__K7gSY", "dur": 28827, "title": "Bedtime Lofi | 8 hours of relaxing beats to sleep to", "by": "Lofi Girl"}, {"yt": "eTP5PZ8NoeU", "dur": 28800, "title": "Sweet Dreams Lofi | 8 hours of relaxing beats to sleep to", "by": "Lofi Girl"}, {"yt": "yUXwdnOJ_z0", "dur": 28800, "title": "sleep under the stars | 8 hours of calming ambient music", "by": "Lofi Girl"}, {"yt": "fQ35eh6k0RI", "dur": 28800, "title": "deep sleep music with purring sounds | 8 hours of ambient mix", "by": "Lofi Girl"}]},
+  {"id": "t19", "num": 19, "call": "AQUA", "name": "Aquarium", "desc": "Ten-hour aquarium films", "cat": "sleep", "decade": "10s", "items": [{"yt": "zQ8caaUxIvY", "dur": 36136, "title": "Coral Reef Aquarium Fish Tank with Water Sound - Tropical Fish, Screensaver 10 Hours", "by": "Above Relaxation"}, {"yt": "EmQcQquj8Hs", "dur": 36000, "title": "Aquarium 4K Video Ultra HD - 10 Hours", "by": "ASMRService"}, {"yt": "sGFWavb7er8", "dur": 36000, "title": "10-Hour 4K Planted Aquarium Film", "by": "Life in True Colors"}, {"yt": "JdEX8w-4EnI", "dur": 36000, "title": "Dream Aquarium 4K Fish Tank Water Sounds - 10 Hours", "by": "ASMRService"}]},
+  {"id": "t20", "num": 20, "call": "BLUE", "name": "Bluey Live", "desc": "Official Bluey 24/7 episode stream, with a full-episode compilation fallback", "cat": "live", "decade": "10s", "items": [{"yt": "RHUauMcYlX0", "dur": 0, "title": "24 HOURS+ Bluey Episodes in HD", "by": "Bluey - Official Channel", "live": true}, {"yt": "Zr4c34VAKbk", "dur": 7651, "title": "ULTIMATE Bluey Full Episode Compilation! | 18 FULL EPISODE COLLECTION", "by": "Bluey - Official Channel"}]},
+  {"id": "t21", "num": 21, "call": "GRAV", "name": "Gravity Falls Live", "desc": "Disney Channel Animation 24/7 Gravity Falls season stream", "cat": "live", "decade": "10s", "items": [{"yt": "eE1L08hNdW8", "dur": 0, "title": "LIVE! 24/7 Gravity Falls Season 1 Full Episodes", "by": "Disney Channel Animation", "live": true}, {"yt": "QKPpxedRbN8", "dur": 31210, "title": "Tangled The Series Season 1 Full Episodes Compilation", "by": "Disney Channel Animation"}]},
+  {"id": "t22", "num": 22, "call": "PHIN", "name": "Phineas and Ferb Live", "desc": "Disney Channel Animation live stream of Phineas and Ferb season 1", "cat": "live", "decade": "10s", "items": [{"yt": "_HviSyC7zSU", "dur": 0, "title": "LIVE! Phineas and Ferb Season 1 Full Episodes", "by": "Disney Channel Animation", "live": true}, {"yt": "S6vTpKRvm2w", "dur": 35153, "title": "Phineas and Ferb Season 1 Full Episodes Compilation! | 10 Hours", "by": "Disney Channel Animation"}]},
+  {"id": "t23", "num": 23, "call": "MICK", "name": "Mickey Mouse Live", "desc": "Disney Jr. 24/7 Mickey Mouse full episodes and shorts", "cat": "live", "decade": "10s", "items": [{"yt": "yHmPWzkhcZ8", "dur": 0, "title": "LIVE! 24/7 Mickey Mouse Full Episodes & Shorts", "by": "Disney Jr.", "live": true}, {"yt": "egNy4o-Mc4g", "dur": 11502, "title": "Elmo & Friends Learn Emotions! | 3 HOURS | Sesame Street Full Episodes", "by": "Sesame Street"}]},
+  {"id": "t24", "num": 24, "call": "PAW", "name": "PAW Patrol Live", "desc": "Official PAW Patrol non-stop full episodes", "cat": "live", "decade": "10s", "items": [{"yt": "SICKt_uLs4g", "dur": 0, "title": "LIVE | PAW Patrol: To The Rescue! | Non-stop FULL Episodes", "by": "PAW Patrol Official & Friends", "live": true}, {"yt": "effKiMKHFBk", "dur": 12703, "title": "3 Hours PAW Patrol To The Rescue", "by": "Nick Jr."}]},
+  {"id": "t25", "num": 25, "call": "SPNG", "name": "SpongeBob Marathon", "desc": "Official SpongeBob episode marathons", "cat": "cartoons", "decade": "10s", "items": [{"yt": "8B8jplhrlso", "dur": 13843, "title": "SpongeBob's CLASSIC EPISODE Marathon | 240 Minute Compilation", "by": "SpongeBob SquarePants Official"}, {"yt": "bMTz1qnI9Zc", "dur": 11249, "title": "3 HOURS of SpongeBob", "by": "SpongeBob SquarePants Official"}, {"yt": "iDchyEK-l5Q", "dur": 11212, "title": "3 HOURS of SpongeBob's BEST Episodes", "by": "SpongeBob SquarePants Official"}]},
+  {"id": "t26", "num": 26, "call": "DISN", "name": "Disney Channel Seasons", "desc": "Full-season Disney Channel compilations", "cat": "shows", "decade": "10s", "items": [{"yt": "6_n4ZEoqUcA", "dur": 23063, "title": "Stuck in the Middle Season 1 Full Episodes Compilation!", "by": "Disney Channel"}, {"yt": "Mw7IpxdVZKY", "dur": 28351, "title": "Wizards of Waverly Place Season 1 FULL Episodes Compilation! | 7 Hours", "by": "Disney Channel"}, {"yt": "QKPpxedRbN8", "dur": 31210, "title": "Tangled The Series Season 1 Full Episodes Compilation | 8 Hours", "by": "Disney Channel Animation"}]},
+  {"id": "t27", "num": 27, "call": "KMOV", "name": "Kids Movies", "desc": "Full movies for kids", "cat": "movies", "decade": "10s", "items": [{"yt": "3-dwGGwoIcQ", "dur": 6744, "title": "Deep Sea | FULL MOVIE | Family Ocean Animals Animation Adventure", "by": "Shout! Studios"}, {"yt": "sXuXuVoQrJ0", "dur": 4829, "title": "Dreambuilders | FULL MOVIE | Family Fantasy Animation Adventure", "by": "Shout! Studios"}, {"yt": "-N_OsCn4lww", "dur": 5328, "title": "Swift | Full Movie | Kate Winslet, Willem Dafoe | Animation Family Adventure Birds", "by": "Shout! Studios"}, {"yt": "h7Piwq21Yoc", "dur": 5509, "title": "Spark: A Space Tail | FULL MOVIE | Jessica Biel, Patrick Stewart, Hilary Swank | Animation Adventure", "by": "Shout! Studios"}, {"yt": "zwdXNakjztU", "dur": 4933, "title": "Snowtime! | FULL MOVIE | Snow Seasonal Family Animation Adventure", "by": "Shout! Studios"}, {"yt": "QrnXZgFYMbk", "dur": 5445, "title": "Cats | FULL MOVIE | Dermot Mulroney | Family Animals Animation Adventure", "by": "Shout! Studios"}, {"yt": "-nl3aY3781k", "dur": 4402, "title": "Planes with Brains FULL MOVIE - Family, Animation", "by": "Gravitas Ventures"}, {"yt": "3EJyEvJa2MY", "dur": 4985, "title": "FULL MOVIE | Sid the Science Kid: The Movie | PBS KIDS", "by": "PBS KIDS"}, {"yt": "gV3Nfuhkr3Y", "dur": 3408, "title": "Arthur FULL MOVIE | Arthur and the Haunted Tree House | PBS KIDS", "by": "PBS KIDS"}, {"yt": "F99AB4945YY", "dur": 5156, "title": "Dinosaur Train MOVIE | Adventure Island! | PBS KIDS", "by": "PBS KIDS"}, {"yt": "GqoNVON_ono", "dur": 5668, "title": "Jack and the Beanstalk | FULL MOVIE | 2010 | Fantasy, Fairytale", "by": "Popcornflix"}, {"yt": "_BRSwLjdxXc", "dur": 5381, "title": "Wish Upon A Star | Full Family Movie", "by": "Samuel Goldwyn Films"}, {"yt": "g_vyE9VkfEY", "dur": 5638, "title": "Boy Genius FULL MOVIE - Comedy, Family", "by": "Gravitas Ventures"}]},
+  {"id": "t28", "num": 28, "call": "BLUY", "name": "Bluey Episodes", "desc": "Official Bluey full-episode compilation", "cat": "kids", "decade": "10s", "items": [{"yt": "Zr4c34VAKbk", "dur": 7651, "title": "ULTIMATE Bluey Full Episode Compilation! | 18 FULL EPISODE COLLECTION", "by": "Bluey - Official Channel"}, {"yt": "YV_QOk5f_2c", "dur": 11553, "title": "Best of Yo Gabba Gabba! | 3 Hour Compilation", "by": "Yo Gabba Gabba! - WildBrain"}]},
+  {"id": "t29", "num": 29, "call": "LILS", "name": "Lilo & Stitch Live", "desc": "Disney Kids 24/7 Lilo & Stitch: The Series", "cat": "live", "decade": "10s", "items": [{"yt": "F4Tnje7wi-o", "dur": 0, "title": "LIVE! Lilo & Stitch: The Series | 24/7 Full Episodes", "by": "Disney Kids", "live": true}, {"yt": "Zr4c34VAKbk", "dur": 7651, "title": "ULTIMATE Bluey Full Episode Compilation!", "by": "Bluey - Official Channel"}]},
+  {"id": "t30", "num": 30, "call": "SKIT", "name": "SuperKitties Live", "desc": "Disney Jr. SuperKitties livestream", "cat": "live", "decade": "10s", "items": [{"yt": "NnqqoM6NaFw", "dur": 0, "title": "LIVE! 24 HOURS SuperKitties Livestream! Full Episodes", "by": "Disney Jr.", "live": true}, {"yt": "effKiMKHFBk", "dur": 12703, "title": "3 Hours PAW Patrol To The Rescue", "by": "Nick Jr."}]},
+  {"id": "t31", "num": 31, "call": "TOTD", "name": "Total Drama Live", "desc": "Official Total Drama Island 24/7 full-season stream", "cat": "live", "decade": "10s", "items": [{"yt": "Q0zx1vpTghg", "dur": 0, "title": "Total Drama Island LIVE | 24/7 All Episodes | Full Season", "by": "Total Drama Official", "live": true}, {"yt": "TAZs98t47zA", "dur": 22243, "title": "Every Monster High Episode EVER! | 6 Hour Compilation", "by": "Mattel Imagine"}]},
+  {"id": "t32", "num": 32, "call": "FMOV", "name": "Family Movie Night", "desc": "Full family movies", "cat": "movies", "decade": "10s", "items": [{"yt": "tf7sVfOjWYU", "dur": 5130, "title": "Khumba | FULL MOVIE | Liam Neeson | Laurence Fishburne | Animals Friendship Animation Kids", "by": "FilmRise Movies"}, {"yt": "3o-VzzHYql4", "dur": 6330, "title": "In His Father's Shoes | FULL MOVIE | Family Fantasy Drama", "by": "FilmRise Movies"}, {"yt": "jAYtNYu5pp4", "dur": 5664, "title": "Mee-Shee: The Water Giant | FULL MOVIE | Family Fantasy Adventure", "by": "FilmRise Movies"}, {"yt": "tdPYVVpFIHs", "dur": 5290, "title": "The Family Holiday | Free Full Movie | FilmRise", "by": "FilmRise Movies"}, {"yt": "TZR9exgWiJQ", "dur": 6133, "title": "A Plumm Summer | FULL MOVIE | Jeff Daniels, Henry Winkler | Family Adventure Drama", "by": "Shout! Studios"}, {"yt": "ZyZf9o1WecM", "dur": 5256, "title": "Wishin' And Hopin' | FULL MOVIE | Molly Ringwald, Cheri Oteri | Seasonal Family Comedy Drama", "by": "Shout! Studios"}]}
+
 ];
 
 window.EDGEVISION_ROOMS = [
@@ -328,3 +387,311 @@ window.EDGEVISION_DECADES = [
   { id: "10s", label: "2014–2019", defaultRoom: "living10s", defaultChannel: "t02" }
 ];
 
+
+window.EDGEVISION_MOVIES = [
+  {
+    "yt": "3-dwGGwoIcQ",
+    "dur": 6744,
+    "title": "Deep Sea | FULL MOVIE | Family Ocean Animals Animation Adventure",
+    "by": "Shout! Studios",
+    "genre": "Kids",
+    "kids": true,
+    "id": "3-dwGGwoIcQ"
+  },
+  {
+    "yt": "sXuXuVoQrJ0",
+    "dur": 4829,
+    "title": "Dreambuilders | FULL MOVIE | Family Fantasy Animation Adventure",
+    "by": "Shout! Studios",
+    "genre": "Kids",
+    "kids": true,
+    "id": "sXuXuVoQrJ0"
+  },
+  {
+    "yt": "-N_OsCn4lww",
+    "dur": 5328,
+    "title": "Swift | Full Movie | Kate Winslet, Willem Dafoe | Animation Family Adventure Birds",
+    "by": "Shout! Studios",
+    "genre": "Kids",
+    "kids": true,
+    "id": "-N_OsCn4lww"
+  },
+  {
+    "yt": "h7Piwq21Yoc",
+    "dur": 5509,
+    "title": "Spark: A Space Tail | FULL MOVIE | Jessica Biel, Patrick Stewart, Hilary Swank | Animation Adventure",
+    "by": "Shout! Studios",
+    "genre": "Kids",
+    "kids": true,
+    "id": "h7Piwq21Yoc"
+  },
+  {
+    "yt": "zwdXNakjztU",
+    "dur": 4933,
+    "title": "Snowtime! | FULL MOVIE | Snow Seasonal Family Animation Adventure",
+    "by": "Shout! Studios",
+    "genre": "Kids",
+    "kids": true,
+    "id": "zwdXNakjztU"
+  },
+  {
+    "yt": "QrnXZgFYMbk",
+    "dur": 5445,
+    "title": "Cats | FULL MOVIE | Dermot Mulroney | Family Animals Animation Adventure",
+    "by": "Shout! Studios",
+    "genre": "Kids",
+    "kids": true,
+    "id": "QrnXZgFYMbk"
+  },
+  {
+    "yt": "-nl3aY3781k",
+    "dur": 4402,
+    "title": "Planes with Brains FULL MOVIE - Family, Animation",
+    "by": "Gravitas Ventures",
+    "genre": "Kids",
+    "kids": true,
+    "id": "-nl3aY3781k"
+  },
+  {
+    "yt": "3EJyEvJa2MY",
+    "dur": 4985,
+    "title": "FULL MOVIE | Sid the Science Kid: The Movie | PBS KIDS",
+    "by": "PBS KIDS",
+    "genre": "Kids",
+    "kids": true,
+    "id": "3EJyEvJa2MY"
+  },
+  {
+    "yt": "gV3Nfuhkr3Y",
+    "dur": 3408,
+    "title": "Arthur FULL MOVIE | Arthur and the Haunted Tree House | PBS KIDS",
+    "by": "PBS KIDS",
+    "genre": "Kids",
+    "kids": true,
+    "id": "gV3Nfuhkr3Y"
+  },
+  {
+    "yt": "F99AB4945YY",
+    "dur": 5156,
+    "title": "Dinosaur Train MOVIE | Adventure Island! | PBS KIDS",
+    "by": "PBS KIDS",
+    "genre": "Kids",
+    "kids": true,
+    "id": "F99AB4945YY"
+  },
+  {
+    "yt": "GqoNVON_ono",
+    "dur": 5668,
+    "title": "Jack and the Beanstalk | FULL MOVIE | 2010 | Fantasy, Fairytale",
+    "by": "Popcornflix",
+    "genre": "Kids",
+    "kids": true,
+    "id": "GqoNVON_ono"
+  },
+  {
+    "yt": "_BRSwLjdxXc",
+    "dur": 5381,
+    "title": "Wish Upon A Star | Full Family Movie",
+    "by": "Samuel Goldwyn Films",
+    "genre": "Kids",
+    "kids": true,
+    "id": "_BRSwLjdxXc"
+  },
+  {
+    "yt": "g_vyE9VkfEY",
+    "dur": 5638,
+    "title": "Boy Genius FULL MOVIE - Comedy, Family",
+    "by": "Gravitas Ventures",
+    "genre": "Kids",
+    "kids": true,
+    "id": "g_vyE9VkfEY"
+  },
+  {
+    "yt": "tf7sVfOjWYU",
+    "dur": 5130,
+    "title": "Khumba | FULL MOVIE | Liam Neeson | Laurence Fishburne | Animals Friendship Animation Kids",
+    "by": "FilmRise Movies",
+    "genre": "Family",
+    "kids": true,
+    "id": "tf7sVfOjWYU"
+  },
+  {
+    "yt": "3o-VzzHYql4",
+    "dur": 6330,
+    "title": "In His Father's Shoes | FULL MOVIE | Family Fantasy Drama",
+    "by": "FilmRise Movies",
+    "genre": "Family",
+    "kids": true,
+    "id": "3o-VzzHYql4"
+  },
+  {
+    "yt": "jAYtNYu5pp4",
+    "dur": 5664,
+    "title": "Mee-Shee: The Water Giant | FULL MOVIE | Family Fantasy Adventure",
+    "by": "FilmRise Movies",
+    "genre": "Family",
+    "kids": true,
+    "id": "jAYtNYu5pp4"
+  },
+  {
+    "yt": "tdPYVVpFIHs",
+    "dur": 5290,
+    "title": "The Family Holiday | Free Full Movie | FilmRise",
+    "by": "FilmRise Movies",
+    "genre": "Family",
+    "kids": true,
+    "id": "tdPYVVpFIHs"
+  },
+  {
+    "yt": "TZR9exgWiJQ",
+    "dur": 6133,
+    "title": "A Plumm Summer | FULL MOVIE | Jeff Daniels, Henry Winkler | Family Adventure Drama",
+    "by": "Shout! Studios",
+    "genre": "Family",
+    "kids": true,
+    "id": "TZR9exgWiJQ"
+  },
+  {
+    "yt": "ZyZf9o1WecM",
+    "dur": 5256,
+    "title": "Wishin' And Hopin' | FULL MOVIE | Molly Ringwald, Cheri Oteri | Seasonal Family Comedy Drama",
+    "by": "Shout! Studios",
+    "genre": "Family",
+    "kids": true,
+    "id": "ZyZf9o1WecM"
+  },
+  {
+    "yt": "pumoKL8i9mo",
+    "dur": 5634,
+    "title": "The Night They Saved Christmas | FULL MOVIE | Santa, Family | Jaclyn Smith",
+    "by": "Chicken Soup for the Soul TV",
+    "genre": "Holiday",
+    "kids": true,
+    "id": "pumoKL8i9mo"
+  },
+  {
+    "yt": "Q6wbwyQ443o",
+    "dur": 5992,
+    "title": "The Christmas Candle | Full Christmas Movie",
+    "by": "Samuel Goldwyn Films",
+    "genre": "Holiday",
+    "kids": true,
+    "id": "Q6wbwyQ443o"
+  },
+  {
+    "yt": "q-omFQLccQM",
+    "dur": 6964,
+    "title": "Used People | FULL MOVIE | Shirley MacLaine, Kathy Bates, Jessica Tandy | Comedy Drama",
+    "by": "Shout! Studios",
+    "genre": "Comedy",
+    "kids": false,
+    "id": "q-omFQLccQM"
+  },
+  {
+    "yt": "leHYPgI-9t8",
+    "dur": 6298,
+    "title": "Hopscotch | FULL MOVIE | Walter Matthau, Ned Beatty, Sam Waterston | CIA Comedy Adventure",
+    "by": "Shout! Studios",
+    "genre": "Comedy",
+    "kids": false,
+    "id": "leHYPgI-9t8"
+  },
+  {
+    "yt": "ahYMiCuYGzk",
+    "dur": 6237,
+    "title": "Rhinoceros | FULL MOVIE | Gene Wilder, Karen Black, Zero Mostel | Comedy",
+    "by": "Shout! Studios",
+    "genre": "Comedy",
+    "kids": false,
+    "id": "ahYMiCuYGzk"
+  },
+  {
+    "yt": "vLRK63m0m7Y",
+    "dur": 5396,
+    "title": "Bob The Butler | FULL MOVIE | Tom Green, Brooke Shields | Comedy",
+    "by": "Shout! Studios",
+    "genre": "Comedy",
+    "kids": false,
+    "id": "vLRK63m0m7Y"
+  },
+  {
+    "yt": "sbmd6aMyS84",
+    "dur": 5869,
+    "title": "Wild Target | Full Action Comedy Movie",
+    "by": "Samuel Goldwyn Films",
+    "genre": "Comedy",
+    "kids": false,
+    "id": "sbmd6aMyS84"
+  },
+  {
+    "yt": "FhNWjiXREkk",
+    "dur": 8990,
+    "title": "Guys And Dolls | Full Movie Musical",
+    "by": "Samuel Goldwyn Films",
+    "genre": "Comedy",
+    "kids": false,
+    "id": "FhNWjiXREkk"
+  },
+  {
+    "yt": "83an1DnXY5E",
+    "dur": 5372,
+    "title": "Journey to the Center of the Earth | FULL MOVIE | Action-Adventure",
+    "by": "FilmRise Movies",
+    "genre": "Adventure",
+    "kids": false,
+    "id": "83an1DnXY5E"
+  },
+  {
+    "yt": "eoY8-wUim8k",
+    "dur": 5537,
+    "title": "Biggles: Adventures In Time (Full Movie) Family Adventure Sci-Fi",
+    "by": "Popcornflix",
+    "genre": "Adventure",
+    "kids": false,
+    "id": "eoY8-wUim8k"
+  },
+  {
+    "ia": "his_girl_friday",
+    "file": "his_girl_friday.mp4",
+    "dur": 5505,
+    "title": "His Girl Friday (1940)",
+    "by": "Internet Archive",
+    "adFree": true,
+    "genre": "Classic",
+    "kids": false,
+    "id": "ia-his_girl_friday"
+  },
+  {
+    "ia": "flying_wild",
+    "file": "flying_wild.mp4",
+    "dur": 3655,
+    "title": "Flying Wild",
+    "by": "Internet Archive",
+    "adFree": true,
+    "genre": "Classic",
+    "kids": false,
+    "id": "ia-flying_wild"
+  },
+  {
+    "ia": "TheNutFarm",
+    "file": "TheNutFarm.mp4",
+    "dur": 4002,
+    "title": "The Nut Farm",
+    "by": "Internet Archive",
+    "adFree": true,
+    "genre": "Classic",
+    "kids": false,
+    "id": "ia-TheNutFarm"
+  },
+  {
+    "ia": "TheGngsAllThere",
+    "file": "TheGngsAllThere.mp4",
+    "dur": 3665,
+    "title": "The Gang's All Here",
+    "by": "Internet Archive",
+    "adFree": true,
+    "genre": "Classic",
+    "kids": false,
+    "id": "ia-TheGngsAllThere"
+  }
+];

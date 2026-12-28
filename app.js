@@ -11,7 +11,7 @@
   var EPOCH = Date.UTC(2026, 0, 1, 0, 0, 0); // fixed schedule start so every viewer sees the same "live" point
   var LS_KEY = "edgevision.v1";
   var DB_NAME = "edgevision", DB_STORE = "kv";
-  var CUSTOM_NUM_START = 50; // built-in channels use 02-34, so custom channels start at 50
+  var CUSTOM_NUM_START = 80; // built-in channels now go up to 55, so custom channels start at 80
   var sessionChannels = []; // shared "just watch" channels, kept in memory for this visit only
 
   var $ = function (id) { return document.getElementById(id); };
@@ -231,9 +231,14 @@
 
   // Items as they play. A YouTube playlist entry is expanded into its videos once the
   // player has reported the playlist contents, so playlist channels follow the live schedule too.
+  var failedLive = {};
+  var movieMode = null; // { movie, startedAt } while a picked movie plays from the beginning
   function playItems(ch) {
     var out = [];
-    (ch.items || []).forEach(function (it, src) {
+    var source = ch.items || [];
+    var usable = source.filter(function (it) { return !(it.live && it.yt && failedLive[it.yt]); });
+    if (!usable.length) usable = source;
+    usable.forEach(function (it, src) {
       var pl = it.list && state.playlists[it.list];
       if (pl && pl.length) {
         pl.forEach(function (v, k) {
@@ -283,7 +288,7 @@
     document.head.appendChild(s);
   }
 
-  function itemKey(it) { return it.list ? "list:" + it.list : "v:" + it.yt; }
+  function itemKey(it) { return it.ia ? "ia:" + it.ia : (it.list ? "list:" + it.list : "v:" + it.yt); }
 
   function ensurePlayer(cb) {
     if (player && playerReady) return cb();
@@ -323,8 +328,129 @@
 
   function setNowStatus(t) { $("nowStatus").textContent = t || ""; }
 
+
+  function archiveEl() { return $("archivePlayer"); }
+  function showArchive(on) {
+    var v = archiveEl();
+    var box = $("screenBox");
+    if (v) v.hidden = !on;
+    if (box) box.classList.toggle("archive-on", !!on);
+    if (!on && v) { try { v.pause(); } catch (e) {} }
+  }
+  function archiveUrl(it) {
+    return "https://archive.org/download/" + encodeURIComponent(it.ia) + "/" + encodeURIComponent(it.file);
+  }
+  function applyArchiveSound() {
+    var v = archiveEl();
+    if (!v) return;
+    v.muted = !!(state.muted || state.volume === 0);
+    v.volume = Math.max(0, Math.min(1, (state.volume || 0) / 100));
+  }
+  function playArchive(it, offset) {
+    var v = archiveEl();
+    if (!v) return;
+    showArchive(true);
+    try { if (player && playerReady) player.stopVideo(); } catch (e) {}
+    var url = archiveUrl(it);
+    if (v.getAttribute("src") !== url) v.src = url;
+    var start = Math.max(0, offset || 0);
+    var go = function () {
+      try { if (start > 0 && isFinite(v.duration)) v.currentTime = Math.min(start, Math.max(0, v.duration - 0.5)); } catch (e) {}
+      applyArchiveSound();
+      var p = v.play();
+      if (p && p.catch) p.catch(function () { setNowStatus("Tap the TV to start this archive video."); });
+    };
+    if (v.readyState >= 1) go();
+    else v.onloadedmetadata = go;
+  }
+  function playYouTubeItem(it, offset) {
+    showArchive(false);
+    if (!player || !playerReady) return;
+    if (it.list) player.loadPlaylist({ list: it.list, listType: "playlist", index: 0 });
+    else player.loadVideoById({ videoId: it.yt, startSeconds: it.live ? 0 : Math.max(0, (offset || 0) - 0.5) });
+    applySound();
+  }
+  function movieButton() {
+    var inStore = state.room === "store";
+    var b = $("btnMovies");
+    if (b) b.hidden = !inStore;
+    if ($("btnMoviesMore")) $("btnMoviesMore").hidden = !inStore;
+    if ($("btnMoviesStage")) $("btnMoviesStage").hidden = !inStore || document.body.classList.contains("streamer");
+    var layer = $("shelfLayer");
+    if (layer) layer.hidden = state.room !== "store" || document.body.classList.contains("streamer");
+    var back = $("btnBackLive");
+    if (back) back.hidden = !movieMode;
+  }
+
+
+  var MOVIES = window.EDGEVISION_MOVIES || [];
+  var movieGenre = "all";
+  function playMovie(movie, resume) {
+    if (!movie) return;
+    movieMode = { movie: movie, startedAt: Date.now() };
+    state.power = true;
+    document.body.classList.remove("powered-off");
+    tuned = true;
+    $("tuneOverlay").hidden = true;
+    if (movie.ia) {
+      playArchive(movie, 0);
+    } else {
+      if (!playerReady) {
+        var queued = movie;
+        pendingTune = { chId: state.channel, opts: { cb: function () { playMovie(queued); } } };
+        if (!apiReady) loadApi();
+        else ensurePlayer(function () { playMovie(queued); });
+        renderNow();
+        movieButton();
+        return;
+      }
+      showArchive(false);
+      try { player.loadVideoById({ videoId: movie.yt, startSeconds: 0 }); applySound(); } catch (e) {}
+    }
+    setNowStatus(movie.ia ? "Internet Archive · no ads · from the beginning" : "Movie · from the beginning");
+    movieButton();
+    renderNow();
+  }
+  var pendingMovie = null;
+  function backToLive() {
+    movieMode = null;
+    showArchive(false);
+    tune(state.channel, { auto: true, leaveMovie: true });
+    movieButton();
+    renderNow();
+  }
+  function renderMovies() {
+    var list = $("movieList");
+    if (!list) return;
+    var q = ($("movieSearch") && $("movieSearch").value || "").trim().toLowerCase();
+    list.innerHTML = "";
+    MOVIES.forEach(function (m) {
+      if (movieGenre === "kids" && !m.kids) return;
+      if (movieGenre !== "all" && movieGenre !== "kids" && m.genre !== movieGenre) return;
+      var hay = ((m.title || "") + " " + (m.by || "") + " " + (m.genre || "")).toLowerCase();
+      if (q && hay.indexOf(q) < 0) return;
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "movie-card";
+      b.dataset.movie = m.id;
+      var img = m.yt ? "https://i.ytimg.com/vi/" + m.yt + "/hqdefault.jpg" : "https://archive.org/services/img/" + encodeURIComponent(m.ia);
+      var mins = m.dur ? Math.round(m.dur / 60) + " min" : "";
+      b.innerHTML = '<img alt="" src="' + img + '">' +
+        '<span class="movie-meta"><b>' + escapeHtml(m.title || "Movie") + '</b><small>' + escapeHtml((m.by || "") + (mins ? " · " + mins : "") + " · " + (m.genre || "")) + (m.adFree ? " · no ads" : "") + '</small></span>';
+      list.appendChild(b);
+    });
+    if (!list.children.length) list.innerHTML = '<p class="hint">No movies match.</p>';
+  }
+  function openMovies() {
+    if (state.room !== "store") return;
+    renderMovies();
+    openSheet("movieSheet");
+  }
+
   function tune(chId, opts) {
     opts = opts || {};
+    if (movieMode && opts.auto && !opts.leaveMovie) { renderNow(); return; }
+    if (!opts.keepMovie) movieMode = null;
     var ch = findChannel(chId) || allChannels()[0];
     state.channel = ch.id;
     if (!state.power) { current.chId = ch.id; renderNow(); return; }
@@ -342,15 +468,13 @@
     var token = ++loadToken;
     current = { chId: ch.id, index: pos.index, key: itemKey(it), token: token, startedAt: Date.now(), expectOffset: pos.offset };
     try {
-      if (it.list) {
-        // Playlist contents not known yet: start the playlist so the player can report its videos.
-        player.loadPlaylist({ list: it.list, listType: "playlist", index: 0 });
-      } else {
-        player.loadVideoById({ videoId: it.yt, startSeconds: Math.max(0, pos.offset - 0.5) });
-      }
-      applySound();
+      if (it.ia) playArchive(it, pos.offset);
+      else playYouTubeItem(it, pos.offset);
     } catch (e) { setNowStatus("The player had a problem loading this channel."); }
-    setNowStatus(pos.unknown ? "Learning this channel's timing…" : "");
+    if (it.live) setNowStatus("Live stream");
+    else if (it.ia) setNowStatus("Internet Archive · no ads");
+    else setNowStatus(pos.unknown ? "Learning this channel's timing…" : "");
+    movieButton();
     renderNow();
   }
 
@@ -365,15 +489,27 @@
       applySound();
     }
     if (e.data === S.ENDED) {
-      // Move on to whatever the schedule says is on now.
+      if (movieMode) { setNowStatus("Movie finished. Back to live TV when you are ready."); return; }
       var ch = findChannel(current.chId);
+      var endedItems = ch ? playItems(ch) : [];
+      var endedIt = endedItems[current.index];
+      if (endedIt && endedIt.live && endedIt.yt) failedLive[endedIt.yt] = true;
       if (ch) tune(ch.id, { auto: true });
     }
   }
   var errorSkips = 0;
   function onPlayerError(e) {
+    if (movieMode) { setNowStatus("This movie can't play here (YouTube code " + e.data + ")."); return; }
     var ch = findChannel(current.chId);
     if (!ch) return;
+    var liveItems = playItems(ch);
+    var liveIt = liveItems[current.index];
+    if (liveIt && liveIt.live && liveIt.yt) {
+      failedLive[liveIt.yt] = true;
+      setNowStatus("The live stream isn't available. Playing the fallback…");
+      tune(ch.id, { auto: true });
+      return;
+    }
     var items = playItems(ch);
     var it = items[current.index];
     errorSkips++;
@@ -383,7 +519,11 @@
     var next = (current.index + 1) % items.length;
     var nit = items[next];
     current.index = next; current.key = itemKey(nit);
-    try { if (nit.list) player.loadPlaylist({ list: nit.list, listType: "playlist" }); else player.loadVideoById({ videoId: nit.yt, startSeconds: 0 }); } catch (x) {}
+    try {
+      if (nit.ia) playArchive(nit, 0);
+      else if (nit.list) player.loadPlaylist({ list: nit.list, listType: "playlist" });
+      else player.loadVideoById({ videoId: nit.yt, startSeconds: 0 });
+    } catch (x) {}
   }
 
   function learnDuration() {
@@ -429,8 +569,23 @@
 
   // Keep playback close to the channel's schedule (e.g. after buffering or a skipped video).
   function checkDrift() {
+    if (movieMode) return;
     var ch = findChannel(current.chId);
-    if (!ch || !player || !state.power) return;
+    if (!ch || !state.power) return;
+    var items0 = playItems(ch);
+    var curIt = items0[current.index];
+    if (curIt && curIt.live) return;
+    if (curIt && curIt.ia) {
+      var v = archiveEl();
+      var posA = scheduleAt(ch, Date.now());
+      if (!v || !posA || posA.unknown) return;
+      try {
+        if (posA.index !== current.index) { tune(ch.id, { auto: true }); return; }
+        if (Math.abs(v.currentTime - posA.offset) > 8 && Date.now() - (current.startedAt || 0) > 4000) v.currentTime = posA.offset;
+      } catch (e) {}
+      return;
+    }
+    if (!player) return;
     var pos = scheduleAt(ch, Date.now());
     if (!pos || pos.unknown) return;
     var items = playItems(ch);
@@ -447,6 +602,7 @@
   }
 
   function applySound() {
+    applyArchiveSound();
     if (!player || !playerReady) return;
     try {
       player.setVolume(state.volume);
@@ -535,6 +691,20 @@
   }
 
   function renderNow() {
+    if (movieMode && movieMode.movie) {
+      var mv = movieMode.movie;
+      $("nowCh").textContent = "MOVIE";
+      $("nowCall").textContent = "VHS";
+      $("nowName").textContent = mv.title || "Movie";
+      $("nowTitle").textContent = (mv.by ? mv.by + " · " : "") + "Playing from the beginning";
+      $("nowProg").style.width = "0%";
+      $("nowTime").textContent = "";
+      $("nowNext").textContent = "Back to live TV returns to the channel schedule.";
+      if (!state.power) $("nowTitle").textContent = "TV is off";
+      movieButton();
+      updateStreamerInfo();
+      return;
+    }
     var ch = findChannel(state.channel) || allChannels()[0];
     $("nowCh").textContent = "CH " + pad(ch.num);
     $("nowCall").textContent = ch.call;
@@ -634,6 +804,19 @@
     fitVideo();
     layoutStreamerBits(stageW, stageH);
     if (window.EdgeAds) window.EdgeAds.refresh();
+    var shelf = $("shelfLayer");
+    if (shelf) {
+      shelf.style.transformOrigin = "0 0";
+      shelf.style.transform = img.style.transform || "";
+      var sw = stage.clientWidth, sh = stage.clientHeight;
+      Array.prototype.forEach.call(shelf.querySelectorAll(".shelf-hit"), function (el) {
+        el.style.left = (Number(el.dataset.x) / IMG_W * sw) + "px";
+        el.style.top = (Number(el.dataset.y) / IMG_H * sh) + "px";
+        el.style.width = (Number(el.dataset.w) / IMG_W * sw) + "px";
+        el.style.height = (Number(el.dataset.h) / IMG_H * sh) + "px";
+      });
+    }
+    movieButton();
   }
 
   // ---------- channel changes ----------
@@ -684,7 +867,10 @@
   function setPower(on) {
     state.power = on;
     document.body.classList.toggle("powered-off", !on);
-    if (!on) { try { if (player && playerReady) player.stopVideo(); } catch (e) {} }
+    if (!on) {
+      try { if (player && playerReady) player.stopVideo(); } catch (e) {}
+      try { if (archiveEl()) archiveEl().pause(); } catch (e) {}
+    } else if (movieMode) { playMovie(movieMode.movie, true); }
     else { tuned = true; tune(state.channel, { auto: true }); }
     layout();
     renderNow();
@@ -713,14 +899,52 @@
   }
 
   // ---------- guide ----------
+
+  var guideCat = "all";
+  var CAT_LABELS = { sleep: "Sleep & Snoopy", kids: "Kids", cartoons: "Cartoons", movies: "Movies", live: "Live streams", shows: "Shows", music: "Music", nature: "Nature & science", sports: "Sports", comedy: "Comedy", games: "Games", other: "More" };
+  var CAT_BY_ID = {
+    b02:"cartoons", b03:"cartoons", b04:"comedy", b05:"nature", b06:"nature", b07:"games", b08:"kids", b09:"comedy",
+    b10:"music", b11:"music", b12:"music", b13:"music", b14:"music", b15:"sports", b16:"sports", b17:"sports", b18:"sports", b19:"sports", b20:"sports",
+    b21:"other", b22:"nature", b23:"nature", b24:"nature", b25:"nature", b26:"nature", b27:"other", b28:"cartoons", b29:"comedy", b30:"comedy", b31:"games",
+    b32:"other", b33:"other", b34:"sleep",
+    e02:"cartoons", e03:"kids", e04:"music", e05:"music", e06:"music", e07:"cartoons", e08:"comedy", e09:"other", e10:"games", e11:"kids", e12:"kids", e13:"sports", e14:"sports", e15:"nature",
+    t02:"music", t03:"music", t04:"music", t05:"music", t06:"games", t07:"shows", t08:"cartoons", t09:"shows", t10:"other", t11:"kids", t12:"nature", t13:"other"
+  };
+  function channelCat(ch) {
+    if (!ch) return "other";
+    if (ch.custom) return "other";
+    return ch.cat || CAT_BY_ID[ch.id] || "other";
+  }
+  function renderGuideCats() {
+    var box = $("guideCats");
+    if (!box) return;
+    var present = {};
+    allChannels().forEach(function (ch) { present[channelCat(ch)] = true; });
+    var order = ["all", "sleep", "kids", "cartoons", "live", "movies", "shows", "music", "nature", "sports", "comedy", "games", "other"];
+    box.innerHTML = "";
+    order.forEach(function (id) {
+      if (id !== "all" && !present[id]) return;
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "guide-cat" + (guideCat === id ? " on" : "");
+      b.dataset.cat = id;
+      b.textContent = id === "all" ? "All" : (CAT_LABELS[id] || id);
+      b.setAttribute("aria-pressed", guideCat === id ? "true" : "false");
+      box.appendChild(b);
+    });
+  }
+
   function renderGuide() {
     var q = $("guideSearch").value.trim().toLowerCase();
     var favOnly = $("guideFavOnly").checked;
     var list = $("guideList");
     list.innerHTML = "";
+    renderGuideCats();
     allChannels().forEach(function (ch) {
       if (favOnly && state.favorites.indexOf(ch.id) < 0) return;
-      if (q && (ch.name + " " + ch.call + " " + ch.num + " " + pad(ch.num)).toLowerCase().indexOf(q) < 0) return;
+      if (guideCat !== "all" && channelCat(ch) !== guideCat) return;
+      var titles = (ch.items || []).map(function (it) { return (it.title || "") + " " + (it.by || ""); }).join(" ");
+      if (q && (ch.name + " " + ch.call + " " + ch.num + " " + pad(ch.num) + " " + (ch.desc || "") + " " + channelCat(ch) + " " + titles).toLowerCase().indexOf(q) < 0) return;
       var pos = scheduleAt(ch, Date.now());
       var gitems = playItems(ch);
       var nowTxt = "—", nextTxt = "";
@@ -1233,6 +1457,44 @@
     $("btnStreamer").addEventListener("click", function () { openSheet("streamerSheet"); });
     $("btnSettings").addEventListener("click", function () { openSheet("settingsSheet"); });
     $("btnMore").addEventListener("click", function () { openSheet("moreSheet"); });
+    if ($("guideCats")) $("guideCats").addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("[data-cat]") : null;
+      if (!b) return;
+      guideCat = b.dataset.cat;
+      renderGuide();
+    });
+    if ($("btnMovies")) $("btnMovies").addEventListener("click", openMovies);
+    if ($("btnMoviesMore")) $("btnMoviesMore").addEventListener("click", function () { closeSheet("moreSheet"); openMovies(); });
+    if ($("btnMoviesStage")) $("btnMoviesStage").addEventListener("click", openMovies);
+    if ($("shelfLayer")) $("shelfLayer").addEventListener("click", openMovies);
+    if ($("movieSearch")) $("movieSearch").addEventListener("input", renderMovies);
+    if ($("movieGenres")) $("movieGenres").addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("[data-genre]") : null;
+      if (!b) return;
+      movieGenre = b.dataset.genre;
+      Array.prototype.forEach.call($("movieGenres").querySelectorAll("[data-genre]"), function (x) { x.classList.toggle("on", x === b); });
+      renderMovies();
+    });
+    if ($("movieList")) $("movieList").addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("[data-movie]") : null;
+      if (!b) return;
+      var m = MOVIES.filter(function (x) { return x.id === b.dataset.movie; })[0];
+      if (!m) return;
+      closeSheet("movieSheet");
+      playMovie(m);
+    });
+    if ($("btnBackLive")) $("btnBackLive").addEventListener("click", backToLive);
+    if (archiveEl()) {
+      archiveEl().addEventListener("ended", function () {
+        if (movieMode) { setNowStatus("Movie finished. Back to live TV when you are ready."); return; }
+        var ch = findChannel(current.chId);
+        if (ch) tune(ch.id, { auto: true });
+      });
+      archiveEl().addEventListener("error", function () {
+        if (movieMode) { setNowStatus("This archive movie could not be loaded."); return; }
+        setNowStatus("This archive video could not be loaded.");
+      });
+    }
     $("btnZoom").addEventListener("click", function () { state.zoomOut = !state.zoomOut; layout(); save(); });
     $("guideSearch").addEventListener("input", renderGuide);
     $("guideFavOnly").addEventListener("change", renderGuide);

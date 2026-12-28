@@ -237,3 +237,25 @@ body.streamer.ui-hidden .exit-streamer { display: none !important; }
 .ad-choices legend { padding: 0 6px; color: var(--muted); font-size: 13px; }
 .ad-preview img { max-width: 100%; max-height: 140px; border-radius: 8px; display: block; margin: 6px 0; }
 .ad-row { flex-wrap: wrap; }
+
+.guide-cats { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.guide-cat { border: 1px solid var(--line); background: #160f1d; color: #f3ecf7; border-radius: 999px; padding: 6px 10px; font-size: 13px; }
+.guide-cat.on { background: #ffb547; color: #1a1205; border-color: #ffb547; font-weight: 700; }
+.movies-btn { background: #3a2412; border-color: #ffb547; color: #ffe2a8; }
+.shelf-layer { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.shelf-hit { position: absolute; pointer-events: auto; border: 2px solid rgba(255, 214, 140, .0); background: rgba(20, 10, 8, .0); color: #fff6df; border-radius: 10px; cursor: pointer; }
+.shelf-hit span { position: absolute; left: 8px; bottom: 8px; background: rgba(20, 10, 8, .72); border: 1px solid rgba(255, 214, 140, .8); border-radius: 999px; padding: 3px 8px; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+.shelf-hit:hover, .shelf-hit:focus-visible { border-color: rgba(255, 214, 140, .85); background: rgba(255, 200, 120, .08); }
+.archive-player { position: absolute; inset: 0; width: 100%; height: 100%; background: #000; object-fit: contain; z-index: 3; }
+.screen-box.archive-on iframe { visibility: hidden; }
+.back-live { position: absolute; z-index: 4; right: 10px; bottom: 10px; border: 1px solid #ffb547; background: rgba(20, 12, 8, .86); color: #ffe2a8; border-radius: 999px; padding: 8px 12px; font-weight: 700; }
+.movie-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
+.movie-card { display: flex; flex-direction: column; text-align: left; border: 1px solid var(--line); background: var(--panel2); color: inherit; border-radius: 10px; overflow: hidden; padding: 0; }
+.movie-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: #000; }
+.movie-meta { display: block; padding: 8px; }
+.movie-meta b { display: block; font-size: 13px; line-height: 1.3; }
+.movie-meta small { display: block; color: var(--muted); margin-top: 4px; font-size: 12px; }
+.movies-stage { display: none; position: absolute; z-index: 6; left: 10px; top: 10px; border: 1px solid #ffb547; background: rgba(20, 12, 8, .86); color: #ffe2a8; border-radius: 999px; padding: 8px 12px; font-weight: 700; }
+@media (max-width: 860px) {
+  .movies-stage:not([hidden]) { display: inline-block; }
+}
