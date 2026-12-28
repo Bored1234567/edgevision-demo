@@ -633,6 +633,7 @@
     zb.textContent = state.zoomOut ? "Zoom to the TV" : "See whole room";
     fitVideo();
     layoutStreamerBits(stageW, stageH);
+    if (window.EdgeAds) window.EdgeAds.refresh();
   }
 
   // ---------- channel changes ----------
@@ -1145,7 +1146,7 @@
     var el = $(id);
     el.hidden = false;
     openSheets.push(id);
-    if (id === "guideSheet") renderGuide();
+    if (id === "guideSheet") { renderGuide(); if (window.EdgeAds) window.EdgeAds.refresh(); }
     if (id === "mineSheet") renderMine();
     if (id === "favSheet") renderFavs();
     if (id === "shareSheet") renderShare();
@@ -1336,6 +1337,7 @@
       saveNow: saveNow,
       screenRect: function () { return $("screenBox").getBoundingClientRect(); },
       zoomed: function () { return zoomed; },
+      openSheet: openSheet,
       tuned: function () { return tuned; }
     };
   });

@@ -46,6 +46,7 @@
   <section class="stage-wrap" id="stageWrap" aria-label="Room">
     <div class="stage" id="stage">
       <img id="roomImg" class="room-img" alt="A 1990s video rental store with a CRT television on the counter" draggable="false">
+      <div id="sponsorLayer" class="sponsor-layer" aria-live="polite"></div>
       <div id="screenBox" class="screen-box">
         <div id="player"></div>
       </div>
@@ -129,6 +130,7 @@
       <input type="search" id="guideSearch" placeholder="Search channels" aria-label="Search channels">
       <label class="chk"><input type="checkbox" id="guideFavOnly"> Favorites only</label>
     </div>
+    <div id="guideSponsor" class="guide-sponsor" hidden></div>
     <div class="guide-list" id="guideList"></div>
     <p class="hint">Every channel keeps running on its own schedule, like live TV. Flip back and you join whatever is on right now.</p>
   </div>
@@ -233,6 +235,7 @@
     <div class="sheet-head"><h2 id="settingsTitle">Settings</h2><button class="x" type="button" data-close="settingsSheet" aria-label="Close">&times;</button></div>
     <p class="hint" id="settingsSaveInfo"></p>
     <div class="form-actions">
+      <button class="btn primary" type="button" id="btnAds">Ad manager</button>
       <button class="btn" type="button" id="btnBackup">Download backup</button>
       <button class="btn" type="button" id="btnRestore">Restore from backup</button>
       <input type="file" id="restoreFile" accept="application/json,.json" hidden>
@@ -256,6 +259,7 @@
       <button class="btn" type="button" data-more="shareSheet">Share</button>
       <button class="btn paid-outline" type="button" data-more="streamerSheet">Streamer Mode <span class="paid-tag small">PAID EXTRA</span></button>
       <button class="btn" type="button" data-more="settingsSheet">Settings &amp; Backup</button>
+      <button class="btn" type="button" data-more="adsSheet">Ad manager</button>
     </div>
   </div>
 </div>
@@ -270,7 +274,53 @@
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <div id="exitStreamer" class="exit-streamer" hidden><button class="btn" id="btnExitStreamer" type="button">Exit Streamer Mode</button><button class="btn" id="btnStreamerSettings" type="button">Streamer settings</button></div>
 
+
+<!-- Ad manager -->
+<div class="sheet" id="adsSheet" hidden role="dialog" aria-modal="true" aria-labelledby="adsTitle">
+  <div class="sheet-card wide">
+    <div class="sheet-head"><h2 id="adsTitle">Ad manager</h2><button class="x" type="button" data-close="adsSheet" aria-label="Close">&times;</button></div>
+    <p class="hint">Upload your own sponsor ads. Ads saved here stay on this device until you export a package and publish it with the site. Empty spots stay hidden. Nothing is shown to other visitors until the package is published.</p>
+    <div id="adsList" class="mine-list"></div>
+    <form id="adForm" class="chan-form" autocomplete="off">
+      <h3 id="adFormTitle">Add an ad</h3>
+      <label>Sponsor name <input type="text" id="adName" maxlength="60" placeholder="Sponsor name"></label>
+      <label>Destination link <input type="url" id="adHref" maxlength="300" placeholder="https://"></label>
+      <label>Poster or banner image <input type="file" id="adImage" accept="image/*"></label>
+      <div id="adImagePreview" class="ad-preview" hidden></div>
+      <label>Optional video <input type="file" id="adVideo" accept="video/*"></label>
+      <p class="hint">A video plays muted and loops in the room poster. The image is used if the video cannot play.</p>
+      <fieldset class="ad-choices"><legend>Placement</legend>
+        <label class="chk"><input type="checkbox" id="adPlacePoster" checked> Room poster</label>
+        <label class="chk"><input type="checkbox" id="adPlaceGuide" checked> Channel guide banner</label>
+      </fieldset>
+      <fieldset class="ad-choices"><legend>Eras</legend>
+        <label class="chk"><input type="checkbox" class="ad-era" value="80s" checked> 1980s</label>
+        <label class="chk"><input type="checkbox" class="ad-era" value="90s" checked> 1990s</label>
+        <label class="chk"><input type="checkbox" class="ad-era" value="10s" checked> 2014–2019</label>
+      </fieldset>
+      <fieldset class="ad-choices"><legend>Rooms</legend>
+        <label class="chk"><input type="checkbox" class="ad-room" value="living80s" checked> 80s Living Room</label>
+        <label class="chk"><input type="checkbox" class="ad-room" value="store" checked> 90s Video Store</label>
+        <label class="chk"><input type="checkbox" class="ad-room" value="basement" checked> 90s Basement</label>
+        <label class="chk"><input type="checkbox" class="ad-room" value="living10s" checked> Late 2010s Living Room</label>
+      </fieldset>
+      <label class="chk"><input type="checkbox" id="adEnabled" checked> Enabled</label>
+      <div class="form-actions">
+        <button class="btn primary" type="submit" id="adSave">Save ad</button>
+        <button class="btn" type="button" id="adCancel" hidden>Cancel edit</button>
+      </div>
+      <p class="share-note" id="adFormNote" aria-live="polite"></p>
+    </form>
+    <div class="form-actions">
+      <button class="btn primary" type="button" id="adExport">Export ad package</button>
+    </div>
+    <p class="hint">Export downloads a zip with <b>ads/ads.json</b> and your image and video files. To show those ads to every visitor, the contents of that zip have to be published into the site's <b>ads</b> folder. Until then, only this device can preview them.</p>
+    <p class="share-note" id="adsNote" aria-live="polite"></p>
+  </div>
+</div>
+
 <script src="channels.js"></script>
+<script src="ads.js"></script>
 <script>
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
     window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
