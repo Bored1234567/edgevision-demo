@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>EdgeVision · Retro TV Demo</title>
+<meta name="description" content="EdgeVision: an original retro TV demo set in a 90s video rental store.">
+<link rel="stylesheet" href="styles.css">
+<meta name="theme-color" content="#0d0a12">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="EdgeVision">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body class="room-store">
+<div id="demoBar" class="demo-bar">
+  <span class="demo-pill">DEMO PREVIEW</span>
+  <span class="demo-text">Everything is unlocked so you can try it. Features marked <span class="paid-tag small">PAID EXTRA</span> are planned paid extras. Nothing is for sale here.</span>
+  <span id="saveStatus" class="save-status" role="status" aria-live="polite"></span>
+</div>
+<div id="storageWarn" class="storage-warn" hidden>This view can't save your changes on this device. Open EdgeVision in Chrome or Safari directly, or use Backup in Settings.</div>
+
+<header id="topbar" class="topbar">
+  <div class="brand" aria-label="EdgeVision">
+    <span class="brand-mark" aria-hidden="true"><span></span></span>
+    <span class="brand-name">EDGE<span>VISION</span></span>
+  </div>
+  <nav class="top-actions" aria-label="Main">
+    <div class="room-switch" id="roomSwitch" role="group" aria-label="Room"></div>
+    <button class="btn" id="btnGuide" type="button">Guide</button>
+    <button class="btn" id="btnMine" type="button">My Channels</button>
+    <button class="btn" id="btnFavs" type="button">Favorites</button>
+    <button class="btn" id="btnShare" type="button">Share</button>
+    <button class="btn paid-outline" id="btnStreamer" type="button">Streamer Mode <span class="paid-tag small">PAID EXTRA</span></button>
+    <button class="btn icon" id="btnSettings" type="button" aria-label="Settings" title="Settings">&#9881;</button>
+    <button class="btn icon" id="btnMore" type="button" aria-label="More" title="More">&#9776;</button>
+  </nav>
+</header>
+
+<main id="main" class="main">
+  <section class="stage-wrap" id="stageWrap" aria-label="Room">
+    <div class="stage" id="stage">
+      <img id="roomImg" class="room-img" alt="A 1990s video rental store with a CRT television on the counter" draggable="false">
+      <div id="screenBox" class="screen-box">
+        <div id="player"></div>
+      </div>
+      <div id="screenOff" class="screen-off" hidden></div>
+      <div id="tuneOverlay" class="tune" hidden>
+        <button id="btnTune" class="tune-btn" type="button"><span class="tune-power">&#9211;</span> Turn on the TV</button>
+        <p class="tune-note">Starts muted, like a TV with the volume down. Tap Sound to hear it.</p>
+      </div>
+      <div id="streamerBrand" class="streamer-brand" hidden></div>
+      <div id="webcamBox" class="webcam-box" hidden>
+        <video id="webcamVideo" autoplay playsinline muted></video>
+        <div class="webcam-label" id="webcamLabel">WEBCAM AREA</div>
+      </div>
+    </div>
+    <button id="btnZoom" class="zoom-btn" type="button" hidden>See whole room</button>
+  </section>
+
+  <aside class="deck" id="deck">
+    <div class="now" id="nowPanel" aria-live="polite">
+      <div class="now-top">
+        <span class="now-ch" id="nowCh">CH 02</span>
+        <span class="now-call" id="nowCall">TOON</span>
+        <span class="now-live"><span class="dot"></span>LIVE</span>
+        <button class="star" id="btnStar" type="button" aria-label="Add to favorites" title="Favorite">&#9734;</button>
+      </div>
+      <div class="now-name" id="nowName">Saturday Morning</div>
+      <div class="now-title" id="nowTitle"></div>
+      <div class="now-prog"><div class="now-prog-bar" id="nowProg"></div></div>
+      <div class="now-meta"><span id="nowTime"></span><span id="nowNext"></span></div>
+      <div class="now-status" id="nowStatus"></div>
+    </div>
+
+    <div class="remote" id="remote" aria-label="Remote control">
+      <div class="remote-brand">EDGEVISION</div>
+      <div class="remote-row">
+        <button class="rb power" id="rbPower" type="button" aria-label="Power">&#9211;</button>
+        <button class="rb" id="rbMute" type="button" aria-label="Sound on or off">SOUND</button>
+        <button class="rb" id="rbLast" type="button" aria-label="Last channel">LAST</button>
+      </div>
+      <div class="remote-rockers">
+        <div class="rocker">
+          <button class="rb" id="rbVolUp" type="button" aria-label="Volume up">+</button>
+          <span class="rocker-label">VOL</span>
+          <button class="rb" id="rbVolDown" type="button" aria-label="Volume down">&minus;</button>
+        </div>
+        <div class="rocker">
+          <button class="rb ch" id="rbChUp" type="button" aria-label="Channel up">&#9650;</button>
+          <span class="rocker-label">CH</span>
+          <button class="rb ch" id="rbChDown" type="button" aria-label="Channel down">&#9660;</button>
+        </div>
+      </div>
+      <div class="keypad" id="keypad">
+        <button class="rb key" type="button" data-digit="1">1</button>
+        <button class="rb key" type="button" data-digit="2">2</button>
+        <button class="rb key" type="button" data-digit="3">3</button>
+        <button class="rb key" type="button" data-digit="4">4</button>
+        <button class="rb key" type="button" data-digit="5">5</button>
+        <button class="rb key" type="button" data-digit="6">6</button>
+        <button class="rb key" type="button" data-digit="7">7</button>
+        <button class="rb key" type="button" data-digit="8">8</button>
+        <button class="rb key" type="button" data-digit="9">9</button>
+        <button class="rb key fav" id="rbFav" type="button" aria-label="Next favorite channel">&#9733;</button>
+        <button class="rb key" type="button" data-digit="0">0</button>
+        <button class="rb key" id="rbGuide" type="button" aria-label="Channel guide">GUIDE</button>
+      </div>
+      <div class="remote-entry" id="remoteEntry" aria-live="polite"></div>
+    </div>
+  </aside>
+</main>
+
+<footer class="foot" id="foot">
+  <span>EdgeVision demo. Channels play official uploads through YouTube's embedded player.</span>
+  <span>Keyboard: &uarr;/&darr; channel, digits to jump, M sound, F favorite, G guide, P power.</span>
+</footer>
+
+<!-- Channel guide -->
+<div class="sheet" id="guideSheet" hidden role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+  <div class="sheet-card wide">
+    <div class="sheet-head"><h2 id="guideTitle">Channel Guide</h2><button class="x" type="button" data-close="guideSheet" aria-label="Close">&times;</button></div>
+    <div class="guide-tools">
+      <input type="search" id="guideSearch" placeholder="Search channels" aria-label="Search channels">
+      <label class="chk"><input type="checkbox" id="guideFavOnly"> Favorites only</label>
+    </div>
+    <div class="guide-list" id="guideList"></div>
+    <p class="hint">Every channel keeps running on its own schedule, like live TV. Flip back and you join whatever is on right now.</p>
+  </div>
+</div>
+
+<!-- My channels -->
+<div class="sheet" id="mineSheet" hidden role="dialog" aria-modal="true" aria-labelledby="mineTitle">
+  <div class="sheet-card wide">
+    <div class="sheet-head"><h2 id="mineTitle">My Channels</h2><button class="x" type="button" data-close="mineSheet" aria-label="Close">&times;</button></div>
+    <div id="mineList" class="mine-list"></div>
+    <form id="chanForm" class="chan-form" autocomplete="off">
+      <h3 id="chanFormTitle">Add a channel</h3>
+      <label>Channel name <input type="text" id="chanName" maxlength="40" placeholder="e.g. Friday Night"></label>
+      <label>YouTube videos or playlists, one link per line
+        <textarea id="chanLinks" rows="4" placeholder="https://www.youtube.com/watch?v=...&#10;https://youtu.be/...&#10;https://www.youtube.com/playlist?list=..."></textarea>
+      </label>
+      <div id="chanPreview" class="chan-preview" aria-live="polite"></div>
+      <div class="form-actions">
+        <button class="btn primary" type="submit" id="chanSave">Save channel</button>
+        <button class="btn" type="button" id="chanCancel" hidden>Cancel edit</button>
+      </div>
+      <p class="hint">Videos must allow embedding on other sites. EdgeVision checks each link with YouTube when you add it.</p>
+    </form>
+  </div>
+</div>
+
+<!-- Favorites -->
+<div class="sheet" id="favSheet" hidden role="dialog" aria-modal="true" aria-labelledby="favTitle">
+  <div class="sheet-card">
+    <div class="sheet-head"><h2 id="favTitle">Favorites</h2><button class="x" type="button" data-close="favSheet" aria-label="Close">&times;</button></div>
+    <div id="favList" class="mine-list"></div>
+    <p class="hint">Tap the star on the channel display, or in the guide, to add a favorite. The &#9733; key on the remote jumps through favorites.</p>
+  </div>
+</div>
+
+<!-- Share -->
+<div class="sheet" id="shareSheet" hidden role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+  <div class="sheet-card">
+    <div class="sheet-head"><h2 id="shareTitle">Share</h2><button class="x" type="button" data-close="shareSheet" aria-label="Close">&times;</button></div>
+    <div class="share-block">
+      <h3>This channel</h3>
+      <p class="hint" id="shareChDesc"></p>
+      <div class="copy-row"><input type="text" id="shareChLink" readonly aria-label="Channel link"><button class="btn primary" type="button" id="shareChCopy">Copy</button></div>
+    </div>
+    <div class="share-block">
+      <h3>All my channels and favorites</h3>
+      <p class="hint">A link that carries your custom channels and favorites, so they open on another device or browser.</p>
+      <div class="copy-row"><input type="text" id="shareAllLink" readonly aria-label="My channels link"><button class="btn primary" type="button" id="shareAllCopy">Copy</button></div>
+    </div>
+    <p class="share-note" id="shareNote" aria-live="polite"></p>
+    <p class="hint" id="shareFileNote" hidden>Links only open for other people once EdgeVision is hosted online. Until then, use Backup in Settings to move your channels as a file.</p>
+  </div>
+</div>
+
+<!-- Shared link received -->
+<div class="sheet" id="incomingSheet" hidden role="dialog" aria-modal="true" aria-labelledby="incomingTitle">
+  <div class="sheet-card">
+    <div class="sheet-head"><h2 id="incomingTitle">Shared with you</h2><button class="x" type="button" data-close="incomingSheet" aria-label="Close">&times;</button></div>
+    <div id="incomingBody"></div>
+    <div class="form-actions">
+      <button class="btn primary" type="button" id="incomingAdd">Add to My Channels</button>
+      <button class="btn" type="button" id="incomingWatch">Just watch</button>
+    </div>
+  </div>
+</div>
+
+<!-- Streamer mode settings -->
+<div class="sheet" id="streamerSheet" hidden role="dialog" aria-modal="true" aria-labelledby="streamerTitle">
+  <div class="sheet-card">
+    <div class="sheet-head"><h2 id="streamerTitle">Streamer Mode <span class="paid-tag">PAID EXTRA</span></h2><button class="x" type="button" data-close="streamerSheet" aria-label="Close">&times;</button></div>
+    <p class="hint">A clean layout for OBS and other streaming apps. Add the streamer link as a Browser Source.</p>
+    <label>Brand text <input type="text" id="stBrand" maxlength="32" placeholder="EdgeVision"></label>
+    <label>Tagline (optional) <input type="text" id="stTag" maxlength="48" placeholder="Now streaming"></label>
+    <label>Accent color <input type="color" id="stColor" value="#ff3fa4"></label>
+    <label>Brand position
+      <select id="stBrandPos"><option value="tl">Top left</option><option value="tr">Top right</option><option value="bl">Bottom left</option><option value="br">Bottom right</option></select>
+    </label>
+    <label>Background
+      <select id="stBg"><option value="room">Current room</option><option value="clean">Clean dark</option><option value="green">Green screen</option><option value="transparent">Transparent (OBS)</option></select>
+    </label>
+    <label class="chk"><input type="checkbox" id="stCam"> Webcam area</label>
+    <label>Webcam area position
+      <select id="stCamPos"><option value="br">Bottom right</option><option value="bl">Bottom left</option><option value="tr">Top right</option><option value="tl">Top left</option></select>
+    </label>
+    <label>Webcam area shape
+      <select id="stCamShape"><option value="rect">Rectangle</option><option value="round">Rounded</option><option value="circle">Circle</option></select>
+    </label>
+    <label class="chk"><input type="checkbox" id="stCamLive"> Use this device's camera in the webcam area</label>
+    <label class="chk"><input type="checkbox" id="stInfo"> Show channel name</label>
+    <div class="form-actions">
+      <button class="btn primary" type="button" id="stEnter">Open Streamer Mode</button>
+      <button class="btn" type="button" id="stCopy">Copy streamer link</button>
+    </div>
+    <p class="hint">In OBS, leave the camera off here and put your own webcam source over the webcam area. Press H to hide or show the controls.</p>
+    <p class="share-note" id="stNote" aria-live="polite"></p>
+  </div>
+</div>
+
+<!-- Settings / backup -->
+<div class="sheet" id="settingsSheet" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="sheet-card">
+    <div class="sheet-head"><h2 id="settingsTitle">Settings</h2><button class="x" type="button" data-close="settingsSheet" aria-label="Close">&times;</button></div>
+    <p class="hint" id="settingsSaveInfo"></p>
+    <div class="form-actions">
+      <button class="btn" type="button" id="btnBackup">Download backup</button>
+      <button class="btn" type="button" id="btnRestore">Restore from backup</button>
+      <input type="file" id="restoreFile" accept="application/json,.json" hidden>
+    </div>
+    <div class="form-actions">
+      <button class="btn danger" type="button" id="btnReset">Reset EdgeVision</button>
+    </div>
+    <p class="hint">Rooms: <b>90s Video Store</b> is the free main room. <b>90s Basement</b> and <b>Streamer Mode</b> are planned paid extras, unlocked in this demo preview.</p>
+    <p class="share-note" id="settingsNote" aria-live="polite"></p>
+  </div>
+</div>
+
+<!-- More menu (phones) -->
+<div class="sheet" id="moreSheet" hidden role="dialog" aria-modal="true" aria-label="More">
+  <div class="sheet-card">
+    <div class="sheet-head"><h2>EdgeVision</h2><button class="x" type="button" data-close="moreSheet" aria-label="Close">&times;</button></div>
+    <div class="more-list">
+      <button class="btn" type="button" data-more="guideSheet">Channel Guide</button>
+      <button class="btn" type="button" data-more="mineSheet">My Channels</button>
+      <button class="btn" type="button" data-more="favSheet">Favorites</button>
+      <button class="btn" type="button" data-more="shareSheet">Share</button>
+      <button class="btn paid-outline" type="button" data-more="streamerSheet">Streamer Mode <span class="paid-tag small">PAID EXTRA</span></button>
+      <button class="btn" type="button" data-more="settingsSheet">Settings &amp; Backup</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="confirmSheet" hidden role="dialog" aria-modal="true" aria-labelledby="confirmText">
+  <div class="sheet-card small">
+    <p id="confirmText"></p>
+    <div class="form-actions"><button class="btn danger" type="button" id="confirmYes">Yes</button><button class="btn" type="button" id="confirmNo">Cancel</button></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<div id="exitStreamer" class="exit-streamer" hidden><button class="btn" id="btnExitStreamer" type="button">Exit Streamer Mode</button><button class="btn" id="btnStreamerSettings" type="button">Streamer settings</button></div>
+
+<script src="channels.js"></script>
+<script>
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+    window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+  }
+</script>
+<script src="app.js"></script>
+</body>
+</html>

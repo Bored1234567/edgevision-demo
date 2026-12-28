@@ -1,0 +1,1243 @@
+/* EdgeVision demo app. Original code. */
+(function () {
+  "use strict";
+
+  var BUILTIN = window.EDGEVISION_CHANNELS || [];
+  var ROOMS = window.EDGEVISION_ROOMS || [];
+  var IMG_W = 1280, IMG_H = 720;
+  var EPOCH = Date.UTC(2026, 0, 1, 0, 0, 0); // fixed schedule start so every viewer sees the same "live" point
+  var LS_KEY = "edgevision.v1";
+  var DB_NAME = "edgevision", DB_STORE = "kv";
+  var CUSTOM_NUM_START = 50; // built-in channels use 02-34, so custom channels start at 50
+  var sessionChannels = []; // shared "just watch" channels, kept in memory for this visit only
+
+  var $ = function (id) { return document.getElementById(id); };
+  var state = null;
+  var saveState = { db: null, dbOk: false, lsOk: false, blocked: false, timer: null, lastSaved: null };
+
+  // ---------- storage (IndexedDB primary, localStorage mirror, read-back verified) ----------
+  function defaults() {
+    return {
+      v: 1, room: "store", channel: "b02", lastChannel: null, favorites: [], custom: [],
+      power: true, volume: 60, muted: true, zoomOut: false,
+      streamer: { brand: "EdgeVision", tag: "", color: "#ff3fa4", brandPos: "tl", bg: "room", cam: true, camPos: "br", camShape: "rect", camLive: false, info: true },
+      durs: {}, playlists: {}
+    };
+  }
+  function sanitize(o) {
+    var d = defaults();
+    if (!o || typeof o !== "object") return d;
+    var s = Object.assign(d, o);
+    s.favorites = Array.isArray(s.favorites) ? s.favorites.filter(function (x) { return typeof x === "string"; }) : [];
+    s.custom = Array.isArray(s.custom) ? s.custom.filter(function (c) { return c && typeof c.id === "string" && Array.isArray(c.items); }).map(function (c) {
+      return { id: c.id, num: Number(c.num) || 0, name: String(c.name || "My Channel").slice(0, 40), items: c.items.filter(function (i) { return i && (i.yt || i.list); }).map(function (i) {
+        return { yt: i.yt || null, list: i.list || null, title: String(i.title || "").slice(0, 160), by: String(i.by || "").slice(0, 80), dur: Number(i.dur) || 0 };
+      }) };
+    }) : [];
+    s.durs = (s.durs && typeof s.durs === "object") ? s.durs : {};
+    s.playlists = (s.playlists && typeof s.playlists === "object") ? s.playlists : {};
+    s.streamer = Object.assign(defaults().streamer, s.streamer || {});
+    if (!ROOMS.some(function (r) { return r.id === s.room; })) s.room = "store";
+    s.volume = Math.max(0, Math.min(100, Number(s.volume) || 0));
+    return s;
+  }
+  function openDb() {
+    return new Promise(function (resolve) {
+      try {
+        if (!window.indexedDB) return resolve(null);
+        var req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = function () { req.result.createObjectStore(DB_STORE); };
+        req.onsuccess = function () { resolve(req.result); };
+        req.onerror = function () { resolve(null); };
+        req.onblocked = function () { resolve(null); };
+        setTimeout(function () { resolve(null); }, 2500);
+      } catch (e) { resolve(null); }
+    });
+  }
+  function dbGet(key) {
+    return new Promise(function (resolve) {
+      if (!saveState.db) return resolve(undefined);
+      try {
+        var tx = saveState.db.transaction(DB_STORE, "readonly");
+        var rq = tx.objectStore(DB_STORE).get(key);
+        rq.onsuccess = function () { resolve(rq.result); };
+        rq.onerror = function () { resolve(undefined); };
+      } catch (e) { resolve(undefined); }
+    });
+  }
+  function dbPut(key, val) {
+    return new Promise(function (resolve) {
+      if (!saveState.db) return resolve(false);
+      try {
+        var tx = saveState.db.transaction(DB_STORE, "readwrite");
+        tx.objectStore(DB_STORE).put(val, key);
+        tx.oncomplete = function () { resolve(true); };
+        tx.onerror = function () { resolve(false); };
+        tx.onabort = function () { resolve(false); };
+      } catch (e) { resolve(false); }
+    });
+  }
+  function lsGet(key) {
+    try { var v = localStorage.getItem(key); saveState.lsOk = true; return v ? JSON.parse(v) : undefined; }
+    catch (e) { return undefined; }
+  }
+  function lsPut(key, obj) {
+    try { localStorage.setItem(key, JSON.stringify(obj)); saveState.lsOk = true; return localStorage.getItem(key) === JSON.stringify(obj); }
+    catch (e) { return false; }
+  }
+  function setStatus(text, bad) {
+    var el = $("saveStatus");
+    el.textContent = text;
+    el.classList.toggle("bad", !!bad);
+  }
+  function isSessionChannel(id) { return sessionChannels.some(function (c) { return c.id === id; }); }
+  function snapshot() {
+    var snap = JSON.parse(JSON.stringify(state));
+    // Never persist a temporary shared channel as the current channel.
+    if (isSessionChannel(snap.channel)) {
+      var back = snap.lastChannel;
+      snap.channel = (back && !isSessionChannel(back) && (BUILTIN.some(function (b) { return b.id === back; }) || snap.custom.some(function (c) { return c.id === back; }))) ? back : BUILTIN[0].id;
+    }
+    if (isSessionChannel(snap.lastChannel)) snap.lastChannel = null;
+    return snap;
+  }
+  function saveNow() {
+    if (!state) return Promise.resolve(false);
+    clearTimeout(saveState.timer);
+    var snap = snapshot();
+    snap.savedAt = Date.now();
+    var json = JSON.stringify(snap);
+    var lsOk = lsPut(LS_KEY, snap);
+    return dbPut(LS_KEY, snap).then(function (dbWrote) {
+      return dbWrote ? dbGet(LS_KEY) : Promise.resolve(undefined);
+    }).then(function (back) {
+      var dbOk = !!back && JSON.stringify(back) === json;
+      saveState.dbOk = dbOk;
+      if (dbOk || lsOk) {
+        saveState.blocked = false;
+        saveState.lastSaved = new Date();
+        setStatus("Saved on this device", false);
+        $("storageWarn").hidden = true;
+        return true;
+      }
+      saveState.blocked = true;
+      setStatus("Not saved on this device", true);
+      $("storageWarn").hidden = false;
+      return false;
+    });
+  }
+  function save() {
+    setStatus("Saving…", false);
+    clearTimeout(saveState.timer);
+    saveState.timer = setTimeout(saveNow, 150);
+  }
+  function loadState() {
+    return openDb().then(function (db) {
+      saveState.db = db;
+      return dbGet(LS_KEY);
+    }).then(function (fromDb) {
+      var fromLs = lsGet(LS_KEY);
+      var pick = null;
+      if (fromDb && fromLs) pick = (fromDb.savedAt || 0) >= (fromLs.savedAt || 0) ? fromDb : fromLs;
+      else pick = fromDb || fromLs || null;
+      state = sanitize(pick);
+      // Probe whether storage works at all, so the status is honest before the first change.
+      var probeLs = false;
+      try { localStorage.setItem(LS_KEY + ".probe", "1"); probeLs = localStorage.getItem(LS_KEY + ".probe") === "1"; localStorage.removeItem(LS_KEY + ".probe"); } catch (e) { probeLs = false; }
+      return dbPut(LS_KEY + ".probe", 1).then(function (ok) {
+        if (!ok && !probeLs) {
+          saveState.blocked = true;
+          setStatus("Not saved on this device", true);
+          $("storageWarn").hidden = false;
+        } else if (pick) {
+          setStatus("Saved on this device", false);
+        }
+      });
+    });
+  }
+  window.addEventListener("pagehide", function () { if (state) saveNow(); });
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden" && state) saveNow(); });
+
+  // ---------- channels ----------
+  function customChannels() { return state.custom; }
+  function allChannels() {
+    var list = BUILTIN.map(function (c) { return Object.assign({ custom: false }, c); });
+    var used = {};
+    BUILTIN.forEach(function (c) { used[c.num] = true; });
+    var next = CUSTOM_NUM_START;
+    customChannels().forEach(function (c) {
+      var num = c.num;
+      if (!num || used[num]) { while (used[next]) next++; num = next; }
+      used[num] = true;
+      list.push({ id: c.id, num: num, call: "MY" + num, name: c.name, desc: "Your channel", items: c.items, custom: true });
+    });
+    sessionChannels.forEach(function (c) {
+      var num = c.num;
+      if (!num || used[num]) { while (used[next]) next++; num = next; }
+      used[num] = true;
+      list.push({ id: c.id, num: num, call: "SHR" + num, name: c.name, desc: "Shared (this visit only)", items: c.items, custom: true, temp: true });
+    });
+    return list.sort(function (a, b) { return a.num - b.num; });
+  }
+  function findChannel(id) { return allChannels().filter(function (c) { return c.id === id; })[0] || null; }
+  function findByNum(n) { return allChannels().filter(function (c) { return c.num === n; })[0] || null; }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function itemDur(it) {
+    if (it.list) return 0;
+    return it.dur || state.durs[it.yt] || 0;
+  }
+
+  // Items as they play. A YouTube playlist entry is expanded into its videos once the
+  // player has reported the playlist contents, so playlist channels follow the live schedule too.
+  function playItems(ch) {
+    var out = [];
+    (ch.items || []).forEach(function (it, src) {
+      var pl = it.list && state.playlists[it.list];
+      if (pl && pl.length) {
+        pl.forEach(function (v, k) {
+          out.push({ yt: v.yt, title: v.title || ((it.title || "YouTube playlist") + " (" + (k + 1) + "/" + pl.length + ")"), by: it.by || "", dur: v.dur || state.durs[v.yt] || 0, src: src, fromList: it.list });
+        });
+      } else {
+        out.push(Object.assign({ src: src }, it));
+      }
+    });
+    return out;
+  }
+
+  // Where a channel is in its schedule at time t (ms).
+  function scheduleAt(ch, t) {
+    var items = playItems(ch);
+    if (!items.length) return null;
+    var durs = items.map(itemDur);
+    if (durs.some(function (d) { return !d; })) return { index: 0, offset: 0, unknown: true, dur: 0 };
+    var total = durs.reduce(function (a, b) { return a + b; }, 0);
+    var sec = ((t - EPOCH) / 1000) % total;
+    if (sec < 0) sec += total;
+    for (var i = 0; i < items.length; i++) {
+      if (sec < durs[i]) return { index: i, offset: sec, dur: durs[i], unknown: false, total: total };
+      sec -= durs[i];
+    }
+    return { index: 0, offset: 0, dur: durs[0], unknown: false, total: total };
+  }
+
+  // ---------- YouTube player ----------
+  var player = null, playerReady = false, apiReady = false, pendingTune = null;
+  var tuned = false; // user has turned the TV on (allows sound later)
+  var current = { chId: null, index: -1, key: null };
+  var loadToken = 0;
+
+  window.onYouTubeIframeAPIReady = function () {
+    apiReady = true;
+    // Build the player shell now, before the viewer taps, so the first loadVideoById can run
+    // inside the tap itself instead of after an asynchronous player setup.
+    if (!player) { try { ensurePlayer(function () {}); } catch (e) {} }
+    if (pendingTune && playerReady) { var p = pendingTune; pendingTune = null; tune(p.chId, p.opts); }
+  };
+  function loadApi() {
+    if (window.YT && window.YT.Player) { apiReady = true; return; }
+    var s = document.createElement("script");
+    s.src = "https://www.youtube.com/iframe_api";
+    s.onerror = function () { setNowStatus("YouTube's player could not load. Check the internet connection."); };
+    document.head.appendChild(s);
+  }
+
+  function itemKey(it) { return it.list ? "list:" + it.list : "v:" + it.yt; }
+
+  function ensurePlayer(cb) {
+    if (player && playerReady) return cb();
+    if (!apiReady) { pendingTune = { chId: state.channel, opts: { cb: cb } }; return; }
+    if (player) { pendingTune = { chId: state.channel, opts: { cb: cb } }; return; }
+    player = new YT.Player("player", {
+      host: "https://www.youtube-nocookie.com",
+      width: "100%", height: "100%",
+      playerVars: { autoplay: 1, mute: 1, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, playsinline: 1, rel: 0, enablejsapi: 1, origin: location.origin && location.origin !== "null" ? location.origin : undefined },
+      events: {
+        onReady: function () {
+          playerReady = true;
+          try { player.setVolume(state.volume); if (state.muted) player.mute(); } catch (e) {}
+          fitVideo();
+          var p = pendingTune; pendingTune = null;
+          if (p && p.opts && p.opts.cb) p.opts.cb();
+          else if (p) tune(p.chId, p.opts || {});
+          else if (cb) cb();
+        },
+        onStateChange: onPlayerState,
+        onError: onPlayerError
+      }
+    });
+  }
+
+  // Fit the whole YouTube player inside the CRT glass without cropping, so YouTube's own
+  // controls and branding are never cut off. Widescreen video is letterboxed by the player,
+  // like a widescreen tape on a 4:3 TV. Nothing is drawn on top of the player.
+  function fitVideo() {
+    var ifr = $("screenBox").querySelector("iframe");
+    if (!ifr) return;
+    ifr.style.width = "100%";
+    ifr.style.height = "100%";
+    ifr.style.left = "0px";
+    ifr.style.top = "0px";
+  }
+
+  function setNowStatus(t) { $("nowStatus").textContent = t || ""; }
+
+  function tune(chId, opts) {
+    opts = opts || {};
+    var ch = findChannel(chId) || allChannels()[0];
+    state.channel = ch.id;
+    if (!state.power) { current.chId = ch.id; renderNow(); return; }
+    if (!tuned && !opts.auto) { renderNow(); return; }
+    if (!playerReady) {
+      if (!apiReady) { pendingTune = { chId: ch.id, opts: {} }; loadApi(); renderNow(); return; }
+      ensurePlayer(function () { tune(ch.id, opts); });
+      renderNow();
+      return;
+    }
+    var items = playItems(ch);
+    var pos = scheduleAt(ch, Date.now());
+    if (!pos) { setNowStatus("This channel has no videos yet."); renderNow(); return; }
+    var it = items[pos.index];
+    var token = ++loadToken;
+    current = { chId: ch.id, index: pos.index, key: itemKey(it), token: token, startedAt: Date.now(), expectOffset: pos.offset };
+    try {
+      if (it.list) {
+        // Playlist contents not known yet: start the playlist so the player can report its videos.
+        player.loadPlaylist({ list: it.list, listType: "playlist", index: 0 });
+      } else {
+        player.loadVideoById({ videoId: it.yt, startSeconds: Math.max(0, pos.offset - 0.5) });
+      }
+      applySound();
+    } catch (e) { setNowStatus("The player had a problem loading this channel."); }
+    setNowStatus(pos.unknown ? "Learning this channel's timing…" : "");
+    renderNow();
+  }
+
+  function onPlayerState(e) {
+    var S = YT.PlayerState;
+    if (e.data === S.PLAYING) {
+      errorSkips = 0;
+      setNowStatus("");
+      learnPlaylist();
+      learnDuration();
+      checkDrift();
+      applySound();
+    }
+    if (e.data === S.ENDED) {
+      // Move on to whatever the schedule says is on now.
+      var ch = findChannel(current.chId);
+      if (ch) tune(ch.id, { auto: true });
+    }
+  }
+  var errorSkips = 0;
+  function onPlayerError(e) {
+    var ch = findChannel(current.chId);
+    if (!ch) return;
+    var items = playItems(ch);
+    var it = items[current.index];
+    errorSkips++;
+    setNowStatus("This video can't play here (YouTube code " + e.data + "). Skipping ahead…");
+    if (errorSkips > items.length) { setNowStatus("None of the videos on this channel can play here right now."); errorSkips = 0; return; }
+    // Skip to the next item by playing it from the start; the schedule resumes on the next change.
+    var next = (current.index + 1) % items.length;
+    var nit = items[next];
+    current.index = next; current.key = itemKey(nit);
+    try { if (nit.list) player.loadPlaylist({ list: nit.list, listType: "playlist" }); else player.loadVideoById({ videoId: nit.yt, startSeconds: 0 }); } catch (x) {}
+  }
+
+  function learnDuration() {
+    var ch = findChannel(current.chId);
+    if (!ch || !player) return;
+    var items = playItems(ch);
+    var it = items[current.index];
+    if (!it || it.list || it.dur) return;
+    var d = 0;
+    try { d = player.getDuration(); } catch (e) {}
+    if (d && d > 0) {
+      state.durs[it.yt] = Math.round(d);
+      var c = state.custom.filter(function (x) { return x.id === ch.id; })[0];
+      if (c) c.items.forEach(function (ci) { if (ci.yt === it.yt && !ci.dur) ci.dur = Math.round(d); });
+      if (it.fromList && state.playlists[it.fromList]) state.playlists[it.fromList].forEach(function (v) { if (v.yt === it.yt) v.dur = Math.round(d); });
+      save();
+      // Now that timing is known, join the live schedule point.
+      var pos = scheduleAt(ch, Date.now());
+      if (pos && !pos.unknown) tune(ch.id, { auto: true });
+    }
+  }
+
+  // When an unexpanded playlist is playing, record its video list (and the current video's
+  // duration), then rejoin the channel at the live schedule point.
+  function learnPlaylist() {
+    var ch = findChannel(current.chId);
+    if (!ch || !player) return;
+    var it = playItems(ch)[current.index];
+    if (!it || !it.list || (state.playlists[it.list] && state.playlists[it.list].length)) return;
+    var ids = null;
+    try { ids = player.getPlaylist(); } catch (e) {}
+    if (!ids || !ids.length) return;
+    var vid = null, d = 0;
+    try { var vd = player.getVideoData(); vid = vd && vd.video_id; d = player.getDuration(); } catch (e) {}
+    state.playlists[it.list] = ids.slice(0, 200).map(function (id) {
+      var dur = state.durs[id] || 0;
+      if (id === vid && d > 0) { dur = Math.round(d); state.durs[id] = dur; }
+      return { yt: id, dur: dur };
+    });
+    save();
+    tune(ch.id, { auto: true });
+  }
+
+  // Keep playback close to the channel's schedule (e.g. after buffering or a skipped video).
+  function checkDrift() {
+    var ch = findChannel(current.chId);
+    if (!ch || !player || !state.power) return;
+    var pos = scheduleAt(ch, Date.now());
+    if (!pos || pos.unknown) return;
+    var items = playItems(ch);
+    var it = items[pos.index];
+    if (it.list) { learnPlaylist(); return; }
+    try {
+      if (pos.index !== current.index || itemKey(it) !== current.key) {
+        if (Date.now() - (current.startedAt || 0) > 4000) tune(ch.id, { auto: true });
+        return;
+      }
+      var ct = player.getCurrentTime();
+      if (Math.abs(ct - pos.offset) > 6 && Date.now() - (current.startedAt || 0) > 4000) player.seekTo(pos.offset, true);
+    } catch (e) {}
+  }
+
+  function applySound() {
+    if (!player || !playerReady) return;
+    try {
+      player.setVolume(state.volume);
+      if (state.muted || state.volume === 0) player.mute(); else player.unMute();
+    } catch (e) {}
+    $("rbMute").textContent = (state.muted || state.volume === 0) ? "SOUND" : "MUTE";
+    $("rbMute").setAttribute("aria-label", (state.muted || state.volume === 0) ? "Turn sound on" : "Mute");
+  }
+
+  // ---------- rendering ----------
+  function roomById(id) { return ROOMS.filter(function (r) { return r.id === id; })[0] || ROOMS[0]; }
+
+  function renderRooms() {
+    var wrap = $("roomSwitch");
+    wrap.innerHTML = "";
+    ROOMS.forEach(function (r) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.dataset.room = r.id;
+      b.className = state.room === r.id ? "on" : "";
+      b.innerHTML = escapeHtml(r.name) + (r.paid ? ' <span class="paid-tag small">PAID EXTRA</span>' : "");
+      b.addEventListener("click", function () { setRoom(r.id); });
+      wrap.appendChild(b);
+    });
+  }
+  function setRoom(id) {
+    state.room = id;
+    var r = roomById(id);
+    Array.prototype.slice.call(document.body.classList).forEach(function (c) { if (c.indexOf("room-") === 0) document.body.classList.remove(c); });
+    document.body.classList.add("room-" + r.id);
+    var img = $("roomImg");
+    img.src = r.imgData || r.img;
+    img.alt = r.id === "store" ? "A 1990s video rental store with a CRT television on the counter" : "A 1990s basement rec room with a CRT television on a wooden stand";
+    renderRooms();
+    layout();
+    save();
+  }
+
+  function escapeHtml(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function fmt(sec) {
+    sec = Math.max(0, Math.floor(sec));
+    var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+    return (h ? h + ":" + (m < 10 ? "0" : "") + m : m) + ":" + (s < 10 ? "0" : "") + s;
+  }
+
+  function renderNow() {
+    var ch = findChannel(state.channel) || allChannels()[0];
+    $("nowCh").textContent = "CH " + pad(ch.num);
+    $("nowCall").textContent = ch.call;
+    $("nowName").textContent = ch.name + (ch.custom ? "" : "");
+    var pos = scheduleAt(ch, Date.now());
+    var pitems = playItems(ch);
+    if (pos) {
+      var it = pitems[pos.index];
+      var liveTitle = "";
+      if (player && playerReady && current.chId === ch.id) { try { var vd = player.getVideoData(); if (vd && vd.title) liveTitle = vd.title; } catch (e) {} }
+      $("nowTitle").textContent = it.list ? (liveTitle || "YouTube playlist") : (it.title || liveTitle || "YouTube video");
+      if (!pos.unknown && pos.dur) {
+        $("nowProg").style.width = Math.min(100, pos.offset / pos.dur * 100) + "%";
+        $("nowTime").textContent = fmt(pos.offset) + " / " + fmt(pos.dur);
+        var nx = pitems[(pos.index + 1) % pitems.length];
+        $("nowNext").textContent = pitems.length > 1 ? "Next: " + (nx.list ? "playlist" : (nx.title || "video")) : "";
+      } else {
+        $("nowProg").style.width = "0%";
+        $("nowTime").textContent = "";
+        $("nowNext").textContent = "";
+      }
+    } else {
+      $("nowTitle").textContent = "No videos on this channel";
+    }
+    var fav = state.favorites.indexOf(ch.id) >= 0;
+    $("btnStar").innerHTML = fav ? "&#9733;" : "&#9734;";
+    $("btnStar").classList.toggle("on", fav);
+    $("btnStar").setAttribute("aria-label", fav ? "Remove from favorites" : "Add to favorites");
+    if (!state.power) { $("nowTitle").textContent = "TV is off"; $("nowProg").style.width = "0%"; }
+    updateStreamerInfo();
+  }
+
+  // ---------- layout: align the player to the CRT glass ----------
+  var zoomed = false;
+  function layout() {
+    var wrap = $("stageWrap"), stage = $("stage");
+    var r = roomById(state.room);
+    var streamer = document.body.classList.contains("streamer");
+    var availW = wrap.clientWidth;
+    var availH;
+    if (streamer) {
+      availW = window.innerWidth; availH = window.innerHeight;
+    } else {
+      availH = Infinity;
+    }
+    var scale = availW / IMG_W; // stage width in px per image px, before zoom
+    var stageW = availW, stageH = availW * IMG_H / IMG_W;
+    if (streamer) {
+      // fit the whole room inside the window
+      scale = Math.min(availW / IMG_W, availH / IMG_H);
+      stageW = IMG_W * scale; stageH = IMG_H * scale;
+      stage.style.width = stageW + "px";
+      stage.style.height = stageH + "px";
+      stage.style.margin = "0 auto";
+    } else {
+      stage.style.width = "";
+      stage.style.height = "";
+    }
+    var scr = r.screen;
+    var screenW = scr.w * (stageW / IMG_W);
+    var screenH = scr.h * (stageH / IMG_H);
+    // On small screens the CRT would be too small for YouTube's minimum player size (200x200),
+    // so zoom into the TV unless the viewer asks to see the whole room.
+    var needsZoom = !streamer && (screenW < 230 || screenH < 150);
+    zoomed = needsZoom && !state.zoomOut;
+    var z = 1, tx = 0, ty = 0;
+    if (zoomed) {
+      var targetW = Math.min(stageW * 0.94, Math.max(300, stageW * 0.8));
+      z = Math.max(1, targetW / screenW);
+      // keep height reasonable on very tall zoom
+      var cx = (scr.x + scr.w / 2) / IMG_W * stageW;
+      var cy = (scr.y + scr.h / 2) / IMG_H * stageH;
+      tx = stageW / 2 - cx * z;
+      ty = stageH / 2 - cy * z;
+      // clamp so no empty edges show
+      tx = Math.min(0, Math.max(stageW - stageW * z, tx));
+      ty = Math.min(0, Math.max(stageH - stageH * z, ty));
+    }
+    var tr = "translate(" + tx + "px," + ty + "px) scale(" + z + ")";
+    var img = $("roomImg");
+    img.style.transformOrigin = "0 0";
+    img.style.transform = tr;
+    [ $("screenBox"), $("screenOff"), $("tuneOverlay") ].forEach(function (el) {
+      var x = scr.x / IMG_W * stageW, y = scr.y / IMG_H * stageH, w = scr.w / IMG_W * stageW, h = scr.h / IMG_H * stageH;
+      el.style.left = (x * z + tx) + "px";
+      el.style.top = (y * z + ty) + "px";
+      el.style.width = (w * z) + "px";
+      el.style.height = (h * z) + "px";
+      el.style.borderRadius = (Math.min(w, h) * z * r.radius) + "px";
+    });
+    $("screenOff").hidden = state.power;
+    $("screenBox").style.visibility = state.power ? "visible" : "hidden";
+    $("tuneOverlay").hidden = !(!tuned && state.power);
+    var zb = $("btnZoom");
+    zb.hidden = !needsZoom || streamer;
+    zb.textContent = state.zoomOut ? "Zoom to the TV" : "See whole room";
+    fitVideo();
+    layoutStreamerBits(stageW, stageH);
+  }
+
+  // ---------- channel changes ----------
+  function changeChannel(id, opts) {
+    var ch = findChannel(id);
+    if (!ch) return;
+    if (state.channel !== ch.id) { state.lastChannel = state.channel; }
+    errorSkips = 0;
+    state.channel = ch.id;
+    if (!tuned) { tuned = true; } // picking a channel counts as turning on
+    tune(ch.id, opts);
+    save();
+    renderNow();
+  }
+  function step(dir, favOnly) {
+    var list = allChannels();
+    if (favOnly) list = list.filter(function (c) { return state.favorites.indexOf(c.id) >= 0; });
+    if (!list.length) { toast(favOnly ? "No favorites yet. Tap the star to add one." : "No channels"); return; }
+    var idx = list.findIndex(function (c) { return c.id === state.channel; });
+    var next;
+    if (idx < 0) {
+      // current channel not in list: pick nearest in direction by number
+      var cur = findChannel(state.channel);
+      var n = cur ? cur.num : 0;
+      var after = list.filter(function (c) { return dir > 0 ? c.num > n : c.num < n; });
+      next = dir > 0 ? (after[0] || list[0]) : (after[after.length - 1] || list[list.length - 1]);
+    } else {
+      next = list[(idx + dir + list.length) % list.length];
+    }
+    changeChannel(next.id);
+  }
+  function toggleFav(id) {
+    id = id || state.channel;
+    var i = state.favorites.indexOf(id);
+    if (i >= 0) state.favorites.splice(i, 1); else state.favorites.push(id);
+    save();
+    renderNow();
+    if (!$("guideSheet").hidden) renderGuide();
+    if (!$("favSheet").hidden) renderFavs();
+  }
+  function setPower(on) {
+    state.power = on;
+    document.body.classList.toggle("powered-off", !on);
+    if (!on) { try { if (player && playerReady) player.stopVideo(); } catch (e) {} }
+    else { tuned = true; tune(state.channel, { auto: true }); }
+    layout();
+    renderNow();
+    save();
+  }
+
+  // number entry
+  var entry = "";
+  var entryTimer = null;
+  function digit(d) {
+    entry += d;
+    if (entry.length > 2) entry = entry.slice(-2);
+    $("remoteEntry").textContent = "CH " + entry + (entry.length < 2 ? "_" : "");
+    clearTimeout(entryTimer);
+    if (entry.length === 2) commitEntry();
+    else entryTimer = setTimeout(commitEntry, 1800);
+  }
+  function commitEntry() {
+    clearTimeout(entryTimer);
+    if (!entry) return;
+    var n = parseInt(entry, 10);
+    entry = "";
+    var ch = findByNum(n);
+    if (ch) { $("remoteEntry").textContent = ""; changeChannel(ch.id); }
+    else { $("remoteEntry").textContent = "CH " + pad(n) + " not found"; setTimeout(function () { if (!entry) $("remoteEntry").textContent = ""; }, 1600); }
+  }
+
+  // ---------- guide ----------
+  function renderGuide() {
+    var q = $("guideSearch").value.trim().toLowerCase();
+    var favOnly = $("guideFavOnly").checked;
+    var list = $("guideList");
+    list.innerHTML = "";
+    allChannels().forEach(function (ch) {
+      if (favOnly && state.favorites.indexOf(ch.id) < 0) return;
+      if (q && (ch.name + " " + ch.call + " " + ch.num + " " + pad(ch.num)).toLowerCase().indexOf(q) < 0) return;
+      var pos = scheduleAt(ch, Date.now());
+      var gitems = playItems(ch);
+      var nowTxt = "—", nextTxt = "";
+      if (pos) {
+        var it = gitems[pos.index];
+        nowTxt = it.list ? "YouTube playlist" : (it.title || "YouTube video");
+        if (!pos.unknown) nowTxt += " · " + fmt(pos.offset) + " in";
+        var nx = gitems[(pos.index + 1) % gitems.length];
+        if (gitems.length > 1) nextTxt = "Next: " + (nx.list ? "playlist" : (nx.title || "video"));
+      }
+      var row = document.createElement("div");
+      row.className = "grow" + (ch.id === state.channel ? " on" : "");
+      row.dataset.ch = ch.id;
+      row.innerHTML = '<div class="gnum">' + pad(ch.num) + '<br><small>' + escapeHtml(ch.call) + '</small></div>' +
+        '<div class="gname">' + escapeHtml(ch.name) + (ch.custom ? ' <span class="paid-tag small" style="background:rgba(46,230,214,.12);color:#9ff7ee;border-color:rgba(46,230,214,.5)">MY CHANNEL</span>' : '') + '<small>' + escapeHtml(ch.desc || "") + '</small></div>' +
+        '<div class="gnow">Now: ' + escapeHtml(nowTxt) + '<small>' + escapeHtml(nextTxt) + '</small></div>' +
+        '<div class="gbtns"><button class="gstar' + (state.favorites.indexOf(ch.id) >= 0 ? " on" : "") + '" type="button" data-fav="' + ch.id + '" aria-label="Favorite ' + escapeHtml(ch.name) + '">' + (state.favorites.indexOf(ch.id) >= 0 ? "&#9733;" : "&#9734;") + '</button><button class="btn" type="button" data-tune="' + ch.id + '">Watch</button></div>';
+      list.appendChild(row);
+    });
+    if (!list.children.length) list.innerHTML = '<p class="hint">No channels match.</p>';
+  }
+
+  // ---------- custom channels ----------
+  var editingId = null;
+  function parseLink(raw) {
+    var s = String(raw || "").trim();
+    if (!s) return null;
+    if (/^[\w-]{11}$/.test(s)) return { yt: s };
+    var url;
+    try { url = new URL(/^https?:\/\//i.test(s) ? s : "https://" + s); } catch (e) { return { error: s }; }
+    var host = url.hostname.replace(/^www\.|^m\.|^music\./, "");
+    var list = url.searchParams.get("list");
+    if (host === "youtu.be") {
+      var id = url.pathname.split("/")[1];
+      if (/^[\w-]{11}$/.test(id)) return { yt: id };
+    }
+    if (host === "youtube.com" || host === "youtube-nocookie.com") {
+      var m = url.pathname.match(/^\/(?:embed|shorts|live|v)\/([\w-]{11})/);
+      if (m) return { yt: m[1] };
+      var v = url.searchParams.get("v");
+      if (v && /^[\w-]{11}$/.test(v)) return { yt: v };
+      if (url.pathname === "/playlist" && list) return { list: list };
+      if (list && !v) return { list: list };
+    }
+    return { error: s };
+  }
+  function oembed(item) {
+    var u = item.list ? "https://www.youtube.com/playlist?list=" + encodeURIComponent(item.list) : "https://www.youtube.com/watch?v=" + encodeURIComponent(item.yt);
+    return fetch("https://www.youtube.com/oembed?format=json&url=" + encodeURIComponent(u))
+      .then(function (r) {
+        if (r.status === 200) return r.json().then(function (j) { return { ok: true, title: j.title, by: j.author_name }; });
+        if (r.status === 401) return { ok: false, reason: "embedding is turned off by the owner" };
+        if (r.status === 404) return { ok: false, reason: "not found or private" };
+        return { ok: false, reason: "YouTube said " + r.status };
+      })
+      .catch(function () { return { ok: null, reason: "could not check (offline?)" }; });
+  }
+  function renderMine() {
+    var list = $("mineList");
+    list.innerHTML = "";
+    var chans = allChannels().filter(function (c) { return c.custom; });
+    if (!chans.length) list.innerHTML = '<p class="hint">No custom channels yet. Add one below with YouTube links.</p>';
+    chans.forEach(function (ch) {
+      var row = document.createElement("div");
+      row.className = "mrow";
+      row.dataset.ch = ch.id;
+      row.innerHTML = '<div class="minfo"><b>CH ' + pad(ch.num) + " · " + escapeHtml(ch.name) + '</b><small>' + ch.items.length + (ch.items.length === 1 ? " video" : " videos") + '</small></div>' +
+        '<button class="btn" type="button" data-tune="' + ch.id + '">Watch</button>' +
+        '<button class="btn" type="button" data-share="' + ch.id + '">Share</button>' +
+        '<button class="btn" type="button" data-edit="' + ch.id + '">Edit</button>' +
+        '<button class="btn danger" type="button" data-del="' + ch.id + '">Delete</button>';
+      list.appendChild(row);
+    });
+  }
+  function startEdit(id) {
+    var c = state.custom.filter(function (x) { return x.id === id; })[0];
+    if (!c) return;
+    editingId = id;
+    $("chanFormTitle").textContent = "Edit channel";
+    $("chanName").value = c.name;
+    $("chanLinks").value = c.items.map(function (i) { return i.list ? "https://www.youtube.com/playlist?list=" + i.list : "https://www.youtube.com/watch?v=" + i.yt; }).join("\n");
+    $("chanSave").textContent = "Save changes";
+    $("chanCancel").hidden = false;
+    $("chanPreview").innerHTML = "";
+    $("chanName").focus();
+  }
+  function cancelEdit() {
+    editingId = null;
+    $("chanFormTitle").textContent = "Add a channel";
+    $("chanName").value = "";
+    $("chanLinks").value = "";
+    $("chanSave").textContent = "Save channel";
+    $("chanCancel").hidden = true;
+    $("chanPreview").innerHTML = "";
+  }
+  function newId() { return "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function nextCustomNum() {
+    var used = {};
+    allChannels().forEach(function (c) { used[c.num] = true; });
+    var n = CUSTOM_NUM_START;
+    while (used[n]) n++;
+    return n;
+  }
+  function submitChannel(ev) {
+    ev.preventDefault();
+    var name = $("chanName").value.trim() || "My Channel";
+    var lines = $("chanLinks").value.split(/[\n,\s]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+    var parsed = lines.map(parseLink);
+    var prev = $("chanPreview");
+    if (!lines.length) { prev.innerHTML = '<div class="bad">Paste at least one YouTube link.</div>'; return; }
+    var bad = parsed.filter(function (p) { return !p || p.error; });
+    if (bad.length) { prev.innerHTML = bad.map(function (p) { return '<div class="bad">Not a YouTube link: ' + escapeHtml(p.error) + "</div>"; }).join(""); return; }
+    // de-duplicate
+    var seen = {};
+    parsed = parsed.filter(function (p) { var k = p.list ? "l" + p.list : "v" + p.yt; if (seen[k]) return false; seen[k] = true; return true; });
+    prev.innerHTML = '<div>Checking links with YouTube…</div>';
+    $("chanSave").disabled = true;
+    Promise.all(parsed.map(oembed)).then(function (results) {
+      $("chanSave").disabled = false;
+      var items = [], msgs = [];
+      parsed.forEach(function (p, i) {
+        var r = results[i];
+        var label = p.list ? "playlist " + p.list : p.yt;
+        if (r.ok === false) { msgs.push('<div class="bad">Skipped ' + escapeHtml(label) + ": " + escapeHtml(r.reason) + "</div>"); return; }
+        var old = null;
+        if (editingId) {
+          var c = state.custom.filter(function (x) { return x.id === editingId; })[0];
+          if (c) old = c.items.filter(function (o) { return (p.yt && o.yt === p.yt) || (p.list && o.list === p.list); })[0];
+        }
+        items.push({ yt: p.yt || null, list: p.list || null, title: r.title || (old && old.title) || "", by: r.by || (old && old.by) || "", dur: (old && old.dur) || (p.yt && state.durs[p.yt]) || 0 });
+        msgs.push('<div class="ok">Added: ' + escapeHtml(r.title || label) + (r.ok === null ? " (not checked)" : "") + "</div>");
+      });
+      prev.innerHTML = msgs.join("");
+      if (!items.length) { prev.innerHTML += '<div class="bad">None of those videos can be played here.</div>'; return; }
+      var id;
+      if (editingId) {
+        var ch = state.custom.filter(function (x) { return x.id === editingId; })[0];
+        ch.name = name; ch.items = items; id = ch.id;
+      } else {
+        id = newId();
+        state.custom.push({ id: id, num: nextCustomNum(), name: name, items: items });
+      }
+      cancelEditKeepPreview(prev.innerHTML);
+      saveNow().then(function (ok) { if (!ok) toast("Couldn't save on this device. Use Backup to keep a copy."); });
+      renderMine();
+      if (state.channel === id || !editingId) { /* stay */ }
+      if (!findChannel(state.channel)) state.channel = id;
+      if (current.chId === id) tune(id, { auto: true });
+      renderNow();
+    });
+  }
+  function cancelEditKeepPreview(html) { cancelEdit(); $("chanPreview").innerHTML = html; }
+  function deleteChannel(id) {
+    var ch = findChannel(id);
+    confirmAsk("Delete channel “" + (ch ? ch.name : "") + "”?", function () {
+      state.custom = state.custom.filter(function (c) { return c.id !== id; });
+      state.favorites = state.favorites.filter(function (f) { return f !== id; });
+      if (state.channel === id) { state.channel = BUILTIN[0].id; tune(state.channel, { auto: true }); }
+      saveNow();
+      renderMine(); renderNow();
+    });
+  }
+
+  // ---------- favorites ----------
+  function renderFavs() {
+    var list = $("favList");
+    list.innerHTML = "";
+    var favs = allChannels().filter(function (c) { return state.favorites.indexOf(c.id) >= 0; });
+    if (!favs.length) { list.innerHTML = '<p class="hint">No favorites yet.</p>'; return; }
+    favs.forEach(function (ch) {
+      var row = document.createElement("div");
+      row.className = "mrow";
+      row.innerHTML = '<div class="minfo"><b>CH ' + pad(ch.num) + " · " + escapeHtml(ch.name) + '</b></div>' +
+        '<button class="btn" type="button" data-tune="' + ch.id + '">Watch</button>' +
+        '<button class="btn" type="button" data-unfav="' + ch.id + '">Remove</button>';
+      list.appendChild(row);
+    });
+  }
+
+  // ---------- sharing ----------
+  function b64urlEncode(str) {
+    var bytes = new TextEncoder().encode(str), bin = "";
+    bytes.forEach(function (b) { bin += String.fromCharCode(b); });
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function b64urlDecode(s) {
+    s = s.replace(/-/g, "+").replace(/_/g, "/");
+    while (s.length % 4) s += "=";
+    var bin = atob(s), bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  function baseUrl() { return location.href.split("#")[0]; }
+  function channelSharePayload(ch) {
+    if (!ch.custom) return { t: "ch", b: ch.id, r: state.room };
+    return { t: "cu", r: state.room, c: { name: ch.name, items: ch.items.map(function (i) { return [i.yt || "", i.list || "", i.title || "", i.by || "", i.dur || 0]; }) } };
+  }
+  function allSharePayload() {
+    return { t: "all", r: state.room, fav: state.favorites.filter(function (f) { return findChannel(f) && !findChannel(f).custom; }),
+      c: state.custom.map(function (c) { return { name: c.name, fav: state.favorites.indexOf(c.id) >= 0, items: c.items.map(function (i) { return [i.yt || "", i.list || "", i.title || "", i.by || "", i.dur || 0]; }) }; }) };
+  }
+  function shareLink(payload) { return baseUrl() + "#ev=" + b64urlEncode(JSON.stringify(payload)); }
+  function itemsFromArr(arr) {
+    return (arr || []).filter(function (a) { return Array.isArray(a) && (a[0] || a[1]); }).map(function (a) {
+      return { yt: a[0] || null, list: a[1] || null, title: String(a[2] || "").slice(0, 160), by: String(a[3] || "").slice(0, 80), dur: Number(a[4]) || 0 };
+    });
+  }
+  function renderShare() {
+    var ch = findChannel(state.channel) || allChannels()[0];
+    $("shareChDesc").textContent = "CH " + pad(ch.num) + " · " + ch.name + (ch.custom ? " (your channel, included in the link)" : "");
+    $("shareChLink").value = shareLink(channelSharePayload(ch));
+    $("shareAllLink").value = shareLink(allSharePayload());
+    $("shareNote").textContent = "";
+    $("shareFileNote").hidden = location.protocol !== "file:";
+  }
+  function copyText(text, noteEl) {
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      return ok;
+    }
+    var done = function (ok) { if (noteEl) noteEl.textContent = ok ? "Link copied." : "Couldn't copy automatically. Select the link and copy it."; };
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallback()); });
+    } else done(fallback());
+  }
+
+  var incoming = null;
+  function handleHash() {
+    var m = location.hash.match(/[#&]ev=([A-Za-z0-9\-_]+)/);
+    var sm = location.hash.match(/[#&]streamer=1/);
+    if (sm) {
+      var applied = applyStreamerState();
+      setRoom(state.room);
+      enterStreamer(true);
+      if (applied) {
+        // Start the carried channel right away (muted), since OBS cannot tap "Turn on the TV".
+        tuned = true;
+        state.power = true;
+        document.body.classList.remove("powered-off");
+        $("tuneOverlay").hidden = true;
+        tune(state.channel, { auto: true });
+        layout();
+        renderNow();
+      }
+    }
+    if (!m) return;
+    var p;
+    try { p = JSON.parse(b64urlDecode(m[1])); } catch (e) { toast("That share link couldn't be read."); return; }
+    if (!p || typeof p !== "object") return;
+    if (p.r && ROOMS.some(function (r) { return r.id === p.r; })) setRoom(p.r);
+    if (p.t === "ch" && findChannel(p.b)) {
+      changeChannel(p.b);
+      toast("Tuned to " + findChannel(p.b).name);
+    } else if (p.t === "cu" && p.c) {
+      incoming = { channels: [{ name: String(p.c.name || "Shared channel").slice(0, 40), items: itemsFromArr(p.c.items), fav: false }], fav: [] };
+      showIncoming();
+    } else if (p.t === "all") {
+      incoming = { channels: (p.c || []).map(function (c) { return { name: String(c.name || "Shared channel").slice(0, 40), items: itemsFromArr(c.items), fav: !!c.fav }; }), fav: (p.fav || []).filter(function (f) { return !!findChannel(f); }) };
+      showIncoming();
+    }
+  }
+  function showIncoming() {
+    var body = $("incomingBody");
+    var html = "";
+    incoming.channels.forEach(function (c) {
+      html += "<p><b>" + escapeHtml(c.name) + "</b> · " + c.items.length + (c.items.length === 1 ? " video" : " videos") + "</p><ul>" +
+        c.items.slice(0, 8).map(function (i) { return "<li>" + escapeHtml(i.title || (i.list ? "YouTube playlist" : i.yt)) + "</li>"; }).join("") + (c.items.length > 8 ? "<li>…</li>" : "") + "</ul>";
+    });
+    if (incoming.fav.length) html += "<p>Favorites: " + incoming.fav.map(function (f) { return escapeHtml(findChannel(f).name); }).join(", ") + "</p>";
+    if (!incoming.channels.length && !incoming.fav.length) html = "<p>This link has no channels.</p>";
+    body.innerHTML = html;
+    $("incomingWatch").hidden = !incoming.channels.length;
+    $("incomingAdd").hidden = !incoming.channels.length && !incoming.fav.length;
+    openSheet("incomingSheet");
+  }
+  function addIncoming() {
+    var firstId = null;
+    incoming.channels.forEach(function (c) {
+      var existing = state.custom.filter(function (x) { return x.name === c.name && JSON.stringify(x.items.map(function (i) { return i.yt || i.list; })) === JSON.stringify(c.items.map(function (i) { return i.yt || i.list; })); })[0];
+      var id = existing ? existing.id : newId();
+      if (!existing) state.custom.push({ id: id, num: nextCustomNum(), name: c.name, items: c.items });
+      if (c.fav && state.favorites.indexOf(id) < 0) state.favorites.push(id);
+      if (!firstId) firstId = id;
+    });
+    incoming.fav.forEach(function (f) { if (state.favorites.indexOf(f) < 0) state.favorites.push(f); });
+    saveNow();
+    closeSheet("incomingSheet");
+    clearHash();
+    if (firstId) changeChannel(firstId);
+    toast("Added to My Channels");
+  }
+  function watchIncoming() {
+    var c = incoming.channels[0];
+    var id = newId();
+    // Temporary channel for this visit only: kept in memory, never written to saved channels.
+    sessionChannels.push({ id: id, num: nextCustomNum(), name: c.name, items: c.items });
+    closeSheet("incomingSheet");
+    clearHash();
+    changeChannel(id);
+    toast("Watching shared channel for this visit. Use My Channels to keep it.");
+  }
+  function clearHash() { try { history.replaceState(null, "", baseUrl()); } catch (e) {} }
+
+  // ---------- streamer mode ----------
+  function applyStreamer() {
+    var s = state.streamer;
+    var b = $("streamerBrand");
+    b.className = "streamer-brand pos-" + s.brandPos;
+    b.style.setProperty("--accent", s.color);
+    b.innerHTML = '<div class="sb-name">' + escapeHtml(s.brand || "EdgeVision") + "</div>" + (s.tag ? '<div class="sb-tag">' + escapeHtml(s.tag) + "</div>" : "") + (s.info ? '<div class="sb-ch" id="sbCh"></div>' : "");
+    var w = $("webcamBox");
+    w.className = "webcam-box pos-" + s.camPos + (s.camShape === "round" ? " round" : s.camShape === "circle" ? " circle" : "");
+    w.style.setProperty("--accent", s.color);
+    ["bg-clean", "bg-green", "bg-transparent"].forEach(function (c) { document.body.classList.remove(c); });
+    if (s.bg !== "room") document.body.classList.add("bg-" + s.bg);
+    var on = document.body.classList.contains("streamer");
+    b.hidden = !on;
+    w.hidden = !(on && s.cam);
+    updateStreamerInfo();
+    if (on && s.cam && s.camLive) startCam(); else stopCam();
+  }
+  function updateStreamerInfo() {
+    var el = $("sbCh");
+    if (!el) return;
+    var ch = findChannel(state.channel);
+    if (ch) el.textContent = "CH " + pad(ch.num) + " · " + ch.name;
+  }
+  var camStream = null;
+  function startCam() {
+    if (camStream || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { if (!navigator.mediaDevices) $("webcamLabel").textContent = "WEBCAM AREA"; return; }
+    navigator.mediaDevices.getUserMedia({ video: true, audio: false }).then(function (st) {
+      camStream = st;
+      $("webcamVideo").srcObject = st;
+      $("webcamBox").classList.add("live");
+    }).catch(function () { $("webcamLabel").textContent = "WEBCAM AREA"; toast("Camera not available. The webcam area stays as a placeholder."); });
+  }
+  function stopCam() {
+    if (camStream) { camStream.getTracks().forEach(function (t) { t.stop(); }); camStream = null; }
+    $("webcamVideo").srcObject = null;
+    $("webcamBox").classList.remove("live");
+  }
+  function layoutStreamerBits(stageW, stageH) {
+    if (!document.body.classList.contains("streamer")) return;
+    var w = $("webcamBox");
+    var ww = stageW * 0.22;
+    w.style.width = ww + "px";
+    w.style.height = (state.streamer.camShape === "circle" ? ww : ww * 9 / 16) + "px";
+  }
+  function enterStreamer(fromLink) {
+    document.body.classList.add("streamer");
+    $("exitStreamer").hidden = !!fromLink && /[?&#]obs=1/.test(location.href);
+    applyStreamer();
+    layout();
+  }
+  function exitStreamer() {
+    document.body.classList.remove("streamer", "ui-hidden");
+    $("exitStreamer").hidden = true;
+    stopCam();
+    applyStreamer();
+    layout();
+    if (/streamer=1/.test(location.hash)) clearHash();
+  }
+  function fillStreamerForm() {
+    var s = state.streamer;
+    $("stBrand").value = s.brand; $("stTag").value = s.tag; $("stColor").value = s.color;
+    $("stBrandPos").value = s.brandPos; $("stBg").value = s.bg; $("stCam").checked = !!s.cam;
+    $("stCamPos").value = s.camPos; $("stCamShape").value = s.camShape; $("stCamLive").checked = !!s.camLive; $("stInfo").checked = !!s.info;
+    $("stNote").textContent = "";
+  }
+  function readStreamerForm() {
+    var s = state.streamer;
+    s.brand = $("stBrand").value.trim().slice(0, 32); s.tag = $("stTag").value.trim().slice(0, 48); s.color = $("stColor").value;
+    s.brandPos = $("stBrandPos").value; s.bg = $("stBg").value; s.cam = $("stCam").checked;
+    s.camPos = $("stCamPos").value; s.camShape = $("stCamShape").value; s.camLive = $("stCamLive").checked; s.info = $("stInfo").checked;
+    save();
+    applyStreamer();
+    layout();
+  }
+  function streamerLink() {
+    // OBS Browser Source has its own storage, so carry the streamer settings, room and channel in the link.
+    var ch = findChannel(state.channel);
+    var payload = { s: state.streamer, r: state.room, ch: state.channel };
+    if (ch && ch.custom) payload.c = { name: ch.name, items: ch.items.map(function (i) { return [i.yt || "", i.list || "", i.title || "", i.by || "", i.dur || 0]; }) };
+    return baseUrl() + "#streamer=1&obs=1&st=" + b64urlEncode(JSON.stringify(payload));
+  }
+  function applyStreamerState() {
+    var stMatch = location.hash.match(/[#&]st=([A-Za-z0-9\-_]+)/);
+    if (!stMatch) return false;
+    try {
+      var st = JSON.parse(b64urlDecode(stMatch[1]));
+      if (!st || typeof st !== "object") return false;
+      if (st.s && typeof st.s === "object") state.streamer = Object.assign(defaults().streamer, st.s);
+      if (st.r && ROOMS.some(function (r) { return r.id === st.r; })) state.room = st.r;
+      if (st.c && Array.isArray(st.c.items)) {
+        var items = itemsFromArr(st.c.items);
+        if (items.length) {
+          var sid = newId();
+          sessionChannels.push({ id: sid, num: nextCustomNum(), name: String(st.c.name || "Shared channel").slice(0, 40), items: items });
+          state.channel = sid;
+        }
+      } else if (typeof st.ch === "string" && findChannel(st.ch)) {
+        state.channel = st.ch;
+      }
+      return true;
+    } catch (e) { return false; }
+  }
+
+  // ---------- sheets ----------
+  var openSheets = [];
+  function openSheet(id) {
+    var el = $(id);
+    el.hidden = false;
+    openSheets.push(id);
+    if (id === "guideSheet") renderGuide();
+    if (id === "mineSheet") renderMine();
+    if (id === "favSheet") renderFavs();
+    if (id === "shareSheet") renderShare();
+    if (id === "streamerSheet") fillStreamerForm();
+    if (id === "settingsSheet") $("settingsSaveInfo").textContent = saveState.blocked ? "Changes are not being saved on this device." : "Your channels, favorites, room and settings are saved automatically on this device.";
+  }
+  function closeSheet(id) {
+    $(id).hidden = true;
+    openSheets = openSheets.filter(function (x) { return x !== id; });
+  }
+  var confirmCb = null;
+  function confirmAsk(text, cb) { $("confirmText").textContent = text; confirmCb = cb; openSheet("confirmSheet"); }
+
+  var toastTimer = null;
+  function toast(t) {
+    var el = $("toast");
+    el.textContent = t; el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.hidden = true; }, 2600);
+  }
+
+  // ---------- backup ----------
+  function downloadBackup() {
+    var data = { format: "edgevision-backup", version: 1, savedAt: new Date().toISOString(), state: snapshot() };
+    var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    var a = document.createElement("a");
+    var d = new Date();
+    a.href = URL.createObjectURL(blob);
+    a.download = "edgevision-backup-" + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + ".json";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    $("settingsNote").textContent = "Backup downloaded.";
+  }
+  function restoreBackup(file) {
+    var fr = new FileReader();
+    fr.onload = function () {
+      try {
+        var o = JSON.parse(fr.result);
+        if (!o || o.format !== "edgevision-backup" || !o.state) throw new Error("bad");
+        var keepPower = state.power;
+        state = sanitize(o.state);
+        state.power = keepPower;
+        setRoom(state.room);
+        tuned = true;
+        tune(state.channel, { auto: true });
+        saveNow();
+        renderNow();
+        $("settingsNote").textContent = "Backup restored.";
+      } catch (e) { $("settingsNote").textContent = "That file isn't an EdgeVision backup."; }
+    };
+    fr.readAsText(file);
+  }
+
+  // ---------- events ----------
+  function bind() {
+    $("btnTune").addEventListener("click", function () {
+      tuned = true;
+      state.muted = true; // start muted so autoplay is allowed; Sound button unmutes
+      $("tuneOverlay").hidden = true;
+      tune(state.channel, { auto: true });
+      toast("TV on. Tap SOUND on the remote to hear it.");
+    });
+    $("rbPower").addEventListener("click", function () { setPower(!state.power); });
+    $("rbChUp").addEventListener("click", function () { step(1); });
+    $("rbChDown").addEventListener("click", function () { step(-1); });
+    $("rbFav").addEventListener("click", function () { step(1, true); });
+    $("rbLast").addEventListener("click", function () { if (state.lastChannel && findChannel(state.lastChannel)) changeChannel(state.lastChannel); });
+    $("rbMute").addEventListener("click", function () {
+      if (!tuned) { tuned = true; tune(state.channel, { auto: true }); }
+      state.muted = !(state.muted || state.volume === 0);
+      if (!state.muted && state.volume === 0) state.volume = 60;
+      if (state.muted) state.volume = state.volume || 60;
+      applySound(); save();
+    });
+    $("rbVolUp").addEventListener("click", function () { if (!tuned) { tuned = true; tune(state.channel, { auto: true }); } state.volume = Math.min(100, state.volume + 10); state.muted = false; applySound(); save(); toast("Volume " + state.volume); });
+    $("rbVolDown").addEventListener("click", function () { if (!tuned) { tuned = true; tune(state.channel, { auto: true }); } state.volume = Math.max(0, state.volume - 10); if (state.volume === 0) state.muted = true; applySound(); save(); toast("Volume " + state.volume); });
+    Array.prototype.forEach.call(document.querySelectorAll(".key[data-digit]"), function (b) { b.addEventListener("click", function () { digit(b.dataset.digit); }); });
+    $("rbGuide").addEventListener("click", function () { openSheet("guideSheet"); });
+    $("btnStar").addEventListener("click", function () { toggleFav(); });
+    $("btnGuide").addEventListener("click", function () { openSheet("guideSheet"); });
+    $("btnMine").addEventListener("click", function () { openSheet("mineSheet"); });
+    $("btnFavs").addEventListener("click", function () { openSheet("favSheet"); });
+    $("btnShare").addEventListener("click", function () { openSheet("shareSheet"); });
+    $("btnStreamer").addEventListener("click", function () { openSheet("streamerSheet"); });
+    $("btnSettings").addEventListener("click", function () { openSheet("settingsSheet"); });
+    $("btnMore").addEventListener("click", function () { openSheet("moreSheet"); });
+    $("btnZoom").addEventListener("click", function () { state.zoomOut = !state.zoomOut; layout(); save(); });
+    $("guideSearch").addEventListener("input", renderGuide);
+    $("guideFavOnly").addEventListener("change", renderGuide);
+
+    document.addEventListener("click", function (e) {
+      var t = e.target.closest ? e.target.closest("[data-close],[data-tune],[data-fav],[data-edit],[data-del],[data-share],[data-unfav],[data-more]") : null;
+      if (!t) {
+        if (e.target.classList && e.target.classList.contains("sheet")) closeSheet(e.target.id);
+        return;
+      }
+      if (t.dataset.close) closeSheet(t.dataset.close);
+      else if (t.dataset.fav) toggleFav(t.dataset.fav);
+      else if (t.dataset.unfav) toggleFav(t.dataset.unfav);
+      else if (t.dataset.tune) { changeChannel(t.dataset.tune); openSheets.slice().forEach(closeSheet); }
+      else if (t.dataset.edit) startEdit(t.dataset.edit);
+      else if (t.dataset.del) deleteChannel(t.dataset.del);
+      else if (t.dataset.share) { var ch = findChannel(t.dataset.share); openSheet("shareSheet"); $("shareChDesc").textContent = "CH " + pad(ch.num) + " · " + ch.name + " (your channel, included in the link)"; $("shareChLink").value = shareLink(channelSharePayload(ch)); }
+      else if (t.dataset.more) { closeSheet("moreSheet"); openSheet(t.dataset.more); }
+    });
+
+    $("chanForm").addEventListener("submit", submitChannel);
+    $("chanCancel").addEventListener("click", cancelEdit);
+    $("shareChCopy").addEventListener("click", function () { copyText($("shareChLink").value, $("shareNote")); });
+    $("shareAllCopy").addEventListener("click", function () { copyText($("shareAllLink").value, $("shareNote")); });
+    $("incomingAdd").addEventListener("click", addIncoming);
+    $("incomingWatch").addEventListener("click", watchIncoming);
+
+    ["stBrand", "stTag", "stColor", "stBrandPos", "stBg", "stCam", "stCamPos", "stCamShape", "stCamLive", "stInfo"].forEach(function (id) {
+      $(id).addEventListener("input", readStreamerForm);
+      $(id).addEventListener("change", readStreamerForm);
+    });
+    $("stEnter").addEventListener("click", function () { readStreamerForm(); closeSheet("streamerSheet"); enterStreamer(false); });
+    $("stCopy").addEventListener("click", function () { readStreamerForm(); copyText(streamerLink(), $("stNote")); });
+    $("btnExitStreamer").addEventListener("click", exitStreamer);
+    $("btnStreamerSettings").addEventListener("click", function () { openSheet("streamerSheet"); });
+
+    $("btnBackup").addEventListener("click", downloadBackup);
+    $("btnRestore").addEventListener("click", function () { $("restoreFile").click(); });
+    $("restoreFile").addEventListener("change", function () { if (this.files[0]) restoreBackup(this.files[0]); this.value = ""; });
+    $("btnReset").addEventListener("click", function () {
+      confirmAsk("Reset EdgeVision? This removes your custom channels and favorites on this device.", function () {
+        var fresh = defaults();
+        state = fresh;
+        try { localStorage.removeItem(LS_KEY); } catch (e) {}
+        dbPut(LS_KEY, Object.assign(snapshot(), { savedAt: Date.now() }));
+        setRoom("store");
+        tune(state.channel, { auto: true });
+        saveNow();
+        closeSheet("settingsSheet");
+        toast("EdgeVision reset");
+      });
+    });
+    $("confirmYes").addEventListener("click", function () { closeSheet("confirmSheet"); var cb = confirmCb; confirmCb = null; if (cb) cb(); });
+    $("confirmNo").addEventListener("click", function () { closeSheet("confirmSheet"); confirmCb = null; });
+
+    document.addEventListener("keydown", function (e) {
+      var tag = (e.target.tagName || "").toLowerCase();
+      if (tag === "input" || tag === "textarea" || tag === "select") return;
+      if (e.key === "Escape") { if (openSheets.length) closeSheet(openSheets[openSheets.length - 1]); else if (document.body.classList.contains("streamer")) exitStreamer(); return; }
+      if (openSheets.length) return;
+      if (e.key === "ArrowUp" || e.key === "PageUp") { e.preventDefault(); step(1); }
+      else if (e.key === "ArrowDown" || e.key === "PageDown") { e.preventDefault(); step(-1); }
+      else if (/^[0-9]$/.test(e.key)) digit(e.key);
+      else if (e.key === "Enter" && entry) commitEntry();
+      else if (e.key === "m" || e.key === "M") $("rbMute").click();
+      else if (e.key === "f" || e.key === "F") toggleFav();
+      else if (e.key === "g" || e.key === "G") openSheet("guideSheet");
+      else if (e.key === "p" || e.key === "P") setPower(!state.power);
+      else if (e.key === "l" || e.key === "L") $("rbLast").click();
+      else if ((e.key === "h" || e.key === "H") && document.body.classList.contains("streamer")) document.body.classList.toggle("ui-hidden");
+    });
+    window.addEventListener("resize", layout);
+    window.addEventListener("orientationchange", function () { setTimeout(layout, 200); });
+    window.addEventListener("hashchange", handleHash);
+  }
+
+  // ---------- boot ----------
+  loadState().then(function () {
+    bind();
+    setRoom(state.room);
+    document.body.classList.toggle("powered-off", !state.power);
+    renderNow();
+    loadApi();
+    handleHash();
+    layout();
+    setInterval(function () {
+      renderNow();
+      if (!$("guideSheet").hidden) renderGuide();
+    }, 1000);
+    setInterval(checkDrift, 5000);
+    // expose for tests
+    window.EV = {
+      state: function () { return snapshot(); },
+      channels: allChannels,
+      scheduleAt: function (id, t) { return scheduleAt(findChannel(id), t); },
+      current: function () { return JSON.parse(JSON.stringify(current)); },
+      playItems: function (id) { return JSON.parse(JSON.stringify(playItems(findChannel(id)))); },
+      session: function () { return JSON.parse(JSON.stringify(sessionChannels)); },
+      streamerLink: streamerLink,
+      player: function () { return player; },
+      saveNow: saveNow,
+      screenRect: function () { return $("screenBox").getBoundingClientRect(); },
+      zoomed: function () { return zoomed; },
+      tuned: function () { return tuned; }
+    };
+  });
+})();
