@@ -1,10 +1,16 @@
 /* EdgeVision service worker: enables "Add to Home screen" / install on Android.
    Network first, falling back to the last cached copy of the app shell when offline.
    YouTube requests are never intercepted. */
-var CACHE = "edgevision-shell-v6";
+var CACHE = "edgevision-shell-v7";
 var SHELL = ["./", "./index.html", "./styles.css", "./app.js", "./channels.js", "./ads.js", "./ads/ads.json", "./manifest.webmanifest",
   "./assets/room-video-store.webp", "./assets/room-basement.webp",
   "./assets/room-1980s-living.webp", "./assets/room-2010s-living.webp",
+  "./assets/room-1960s-mid-century-console.webp", "./assets/room-1970s-wood-paneled-shag.webp",
+  "./assets/room-1970s-wood-paneled-console-2.webp", "./assets/room-1980s-pink-entertainment-center.webp",
+  "./assets/room-1990s-wood-entertainment-center-1.webp", "./assets/room-1990s-wood-entertainment-center-2.webp",
+  "./assets/room-2000s-flat-screen-media-console.webp", "./assets/room-2010s-modern-flat-screen.webp",
+  "./assets/room-2020s-minimalist-oled.webp", "./assets/room-2050s-near-future-wall-display.webp",
+  "./assets/room-2070s-immersive-wall-screen.webp",
   "./assets/icon-192.png", "./assets/icon-512.png", "./assets/icon-maskable-512.png", "./assets/apple-touch-icon.png"];
 
 self.addEventListener("install", function (e) {

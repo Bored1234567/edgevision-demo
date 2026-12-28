@@ -264,11 +264,31 @@ body.streamer.ui-hidden .exit-streamer { display: none !important; }
 .exit-full { position: absolute; right: 12px; top: 12px; z-index: 8; background: rgba(10,7,16,.82); border: 1px solid #ffb547; color: #ffe2a8; border-radius: 999px; padding: 10px 14px; font-weight: 700; }
 #screenBox:fullscreen, #screenBox:-webkit-full-screen {
   width: 100% !important; height: 100% !important; left: 0 !important; top: 0 !important;
-  border-radius: 0 !important; background: #000;
+  border-radius: 0 !important; background: #000; transform: none !important;
 }
 body.tv-fullscreen { overflow: hidden; }
 body.tv-fullscreen #screenBox {
   position: fixed !important; inset: 0 !important; left: 0 !important; top: 0 !important;
   width: 100vw !important; height: 100vh !important; height: 100dvh !important;
-  border-radius: 0 !important; z-index: 80 !important;
+  border-radius: 0 !important; z-index: 80 !important; transform: none !important;
+}
+
+/* Era and room pickers: one scrollable row of large tap targets on phones and iPads. */
+.decade-switch, .room-switch {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  max-width: 100%;
+}
+.decade-switch button, .room-switch button {
+  flex: 0 0 auto;
+  min-height: 44px;
+  min-width: 44px;
+  white-space: nowrap;
+}
+@media (max-width: 900px) {
+  .top-actions { flex-wrap: wrap; }
+  .decade-switch, .room-switch { width: 100%; }
+  .decade-switch button, .room-switch button { padding: 8px 12px; font-size: 14px; }
 }

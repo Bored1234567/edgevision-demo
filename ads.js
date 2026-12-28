@@ -7,7 +7,18 @@
     store: { x: 36, y: 78, w: 168, h: 220 },
     basement: { x: 42, y: 16, w: 156, h: 196 },
     living80s: { x: 28, y: 36, w: 150, h: 190 },
-    living10s: { x: 18, y: 70, w: 140, h: 190 }
+    living10s: { x: 18, y: 70, w: 140, h: 190 },
+    living60s: { x: 28, y: 250, w: 120, h: 150 },
+    living70a: { x: 24, y: 300, w: 120, h: 150 },
+    living70b: { x: 30, y: 40, w: 120, h: 150 },
+    living80pink: { x: 24, y: 40, w: 110, h: 140 },
+    living90a: { x: 24, y: 40, w: 120, h: 150 },
+    living90b: { x: 24, y: 40, w: 120, h: 150 },
+    living00s: { x: 24, y: 40, w: 120, h: 150 },
+    living10flat: { x: 24, y: 40, w: 120, h: 150 },
+    living20s: { x: 24, y: 40, w: 120, h: 150 },
+    living50s: { x: 18, y: 520, w: 110, h: 140 },
+    living70f: { x: 20, y: 40, w: 120, h: 150 }
   };
   var IMG_W = 1280, IMG_H = 720;
   var DB_NAME = "edgevision-ads", DB_STORE = "kv", LS_KEY = "edgevision.ads.v1";
@@ -181,6 +192,9 @@
     layer.style.transform = img.style.transform || "";
     var stageW = stage.clientWidth;
     var stageH = stage.clientHeight;
+    var room = (window.EDGEVISION_ROOMS || []).filter(function (r) { return r.id === currentRoom(); })[0];
+    var IMG_W = (room && room.imgW) || 1280;
+    var IMG_H = (room && room.imgH) || 720;
     Array.prototype.forEach.call(layer.querySelectorAll(".sponsor-poster"), function (el) {
       var x = Number(el.dataset.x), y = Number(el.dataset.y), w = Number(el.dataset.w), h = Number(el.dataset.h);
       el.style.left = (x / IMG_W * stageW) + "px";

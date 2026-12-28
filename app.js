@@ -8,6 +8,9 @@
     { id: "90s", label: "1990s", defaultRoom: "store", defaultChannel: "b02" }
   ];
   var IMG_W = 1280, IMG_H = 720;
+  function roomSize(r) {
+    return { w: (r && r.imgW) || 1280, h: (r && r.imgH) || 720 };
+  }
   var EPOCH = Date.UTC(2026, 0, 1, 0, 0, 0); // fixed schedule start so every viewer sees the same "live" point
   var LS_KEY = "edgevision.v1";
   var DB_NAME = "edgevision", DB_STORE = "kv";
@@ -371,11 +374,10 @@
     applySound();
   }
   function movieButton() {
-    var inStore = state.room === "store";
     var b = $("btnMovies");
-    if (b) b.hidden = !inStore;
-    if ($("btnMoviesMore")) $("btnMoviesMore").hidden = !inStore;
-    if ($("btnMoviesStage")) $("btnMoviesStage").hidden = !inStore || document.body.classList.contains("streamer");
+    if (b) b.hidden = false;
+    if ($("btnMoviesMore")) $("btnMoviesMore").hidden = false;
+    if ($("btnMoviesStage")) $("btnMoviesStage").hidden = document.body.classList.contains("streamer");
     var layer = $("shelfLayer");
     if (layer) layer.hidden = state.room !== "store" || document.body.classList.contains("streamer");
     var back = $("btnBackLive");
@@ -442,7 +444,6 @@
     if (!list.children.length) list.innerHTML = '<p class="hint">No movies match.</p>';
   }
   function openMovies() {
-    if (state.room !== "store") return;
     renderMovies();
     openSheet("movieSheet");
   }
@@ -761,6 +762,7 @@
   function enterFakeFull() {
     fakeFull = true;
     syncFullButtons();
+    layout();
   }
   function exitTvFull() {
     if (fakeFull) {
@@ -805,6 +807,50 @@
     enterFakeFull();
   }
 
+
+  function applyQuad(el, r, boxW, boxH, pxPerImg) {
+    if (!r.quad || isTvFull()) {
+      el.style.transform = "";
+      el.style.transformOrigin = "";
+      return;
+    }
+    var q = r.quad;
+    var xs = q.map(function (p) { return p[0]; });
+    var ys = q.map(function (p) { return p[1]; });
+    var minX = Math.min.apply(null, xs), minY = Math.min.apply(null, ys);
+    var dst = q.map(function (p) { return [(p[0] - minX) * pxPerImg, (p[1] - minY) * pxPerImg]; });
+    el.style.transformOrigin = "0 0";
+    el.style.transform = quadMatrix(boxW, boxH, dst);
+  }
+
+  function quadMatrix(w, h, d) {
+    // Map rectangle (0,0),(w,0),(w,h),(0,h) onto quad d[0..3] (TL, TR, BR, BL).
+    var x0 = d[0][0], y0 = d[0][1], x1 = d[1][0], y1 = d[1][1];
+    var x2 = d[2][0], y2 = d[2][1], x3 = d[3][0], y3 = d[3][1];
+    var dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3;
+    var dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3;
+    var a, b, c, dd, e, f, g, hh;
+    if (Math.abs(dx3) < 1e-6 && Math.abs(dy3) < 1e-6) {
+      a = x1 - x0; b = x3 - x0; c = x0;
+      dd = y1 - y0; e = y3 - y0; f = y0;
+      g = 0; hh = 0;
+    } else {
+      var den = dx1 * dy2 - dx2 * dy1;
+      g = (dx3 * dy2 - dx2 * dy3) / den;
+      hh = (dx1 * dy3 - dx3 * dy1) / den;
+      a = x1 - x0 + g * x1;
+      b = x3 - x0 + hh * x3;
+      c = x0;
+      dd = y1 - y0 + g * y1;
+      e = y3 - y0 + hh * y3;
+      f = y0;
+    }
+    // normalize to element size: source coords are pixels of the box
+    a /= w; dd /= w; g /= w;
+    b /= h; e /= h; hh /= h;
+    return "matrix3d(" + [a, dd, 0, g, b, e, 0, hh, 0, 0, 1, 0, c, f, 0, 1].join(",") + ")";
+  }
+
   function layout() {
     var wrap = $("stageWrap"), stage = $("stage");
     var r = roomById(state.room);
@@ -816,6 +862,9 @@
     } else {
       availH = Infinity;
     }
+    var dim = roomSize(r);
+    var IMG_W = dim.w, IMG_H = dim.h;
+    stage.style.aspectRatio = IMG_W + " / " + IMG_H;
     var scale = availW / IMG_W; // stage width in px per image px, before zoom
     var stageW = availW, stageH = availW * IMG_H / IMG_W;
     if (streamer) {
@@ -860,6 +909,7 @@
       el.style.width = (w * z) + "px";
       el.style.height = (h * z) + "px";
       el.style.borderRadius = (Math.min(w, h) * z * r.radius) + "px";
+      applyQuad(el, r, w * z, h * z, stageW / IMG_W * z);
     });
     $("screenOff").hidden = state.power;
     $("screenBox").style.visibility = state.power ? "visible" : "hidden";
@@ -1564,8 +1614,8 @@
     $("btnZoom").addEventListener("click", function () { state.zoomOut = !state.zoomOut; layout(); save(); });
     if ($("btnFull")) $("btnFull").addEventListener("click", enterTvFull);
     if ($("btnExitFull")) $("btnExitFull").addEventListener("click", exitTvFull);
-    document.addEventListener("fullscreenchange", syncFullButtons);
-    document.addEventListener("webkitfullscreenchange", syncFullButtons);
+    document.addEventListener("fullscreenchange", function () { syncFullButtons(); layout(); });
+    document.addEventListener("webkitfullscreenchange", function () { syncFullButtons(); layout(); });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && fakeFull) exitTvFull();
     });
