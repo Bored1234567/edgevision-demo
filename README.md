@@ -30,7 +30,7 @@ Then open http://localhost:8080/. Opening index.html directly from disk also wor
 
 ## Known limitations
 
-- Videos play only through YouTube's embedded player. A video can stop working later if it is removed or embedding is disabled.
+- Videos play through YouTube, Internet Archive, Wikimedia Commons, Dailymotion, and other public sources. A video can stop working later if it is removed or embedding is disabled.
 - On the development computer, embedded YouTube videos sometimes stall or stop after seeking, including in plain YouTube embeds outside EdgeVision. Live-style scheduling is kept.
 - A custom playlist channel follows the live schedule only after each of its videos has played once and its length is known.
 - Share and OBS links only work for other people once the site is hosted online.

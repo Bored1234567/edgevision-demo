@@ -380,6 +380,7 @@
     if (data.event === "play" || data.event === "playing") dmState.paused = false;
   });
 
+  var dmHeldSrc = "";
   function playDm(it, offset) {
     var f = dmEl();
     if (!f) return;
@@ -388,7 +389,14 @@
     showDm(true);
     dmState = { paused: false, time: offset || 0, duration: it.dur || 0 };
     var start = Math.max(0, Math.floor(offset || 0));
-    f.src = "https://geo.dailymotion.com/player/x2dszu5.html?video=" + encodeURIComponent(it.dm) + "&autoplay=true&mute=true&startTime=" + start;
+    var dmSrc = "https://geo.dailymotion.com/player/x2dszu5.html?video=" + encodeURIComponent(it.dm) + "&autoplay=true&mute=true&startTime=" + start;
+    if (radioOn) {
+      dmHeldSrc = dmSrc;
+      f.removeAttribute("src");
+    } else {
+      dmHeldSrc = "";
+      f.src = dmSrc;
+    }
   }
 
   function archiveEl() { return $("archivePlayer"); }
@@ -2144,155 +2152,51 @@
   }
   var RADIO_STATIONS = {
     "60s": [
-      { name: "Old Time Radio", credit: "The Lone Ranger and Suspense, Internet Archive old-time radio", tracks: [
-        iaAudio("TheLoneRanger380429TrainWreckPlot", "The Lone Ranger 38-04-29 Train Wreck Plot.mp3"),
-        iaAudio("Suspense430119TheDevilsSaint", "Suspense 43-01-19 The Devils Saint.mp3")
-      ]},
-      { name: "Jazz and Dance", credit: "1920s and 1930s jazz, public domain mark, Internet Archive", tracks: [
-        iaAudio("10MemoriesOfYou", "10 Memories of You.mp3"),
-        iaAudio("10MemoriesOfYou", "16 A Good Man Is Hard To Find.mp3"),
-        iaAudio("10MemoriesOfYou", "Baby  1928.mp3")
-      ]},
-      { name: "Classical Hour", credit: "Musopen, public domain mark", tracks: [
-        iaAudio("MusopenChopinWaltzOp69no1", "F. Chopin - Waltz in A flat major, Op. 69 no. 1 (Luke Faulkner).mp3"),
-        iaAudio("Musopen-Libre", "SymphonyNo.3InEFlatMajorEroica_Op.55-1.AllegroC.mp3")
-      ]},
-      { name: "Calm Music", credit: "Thomas Park, Satie in Dub, CC BY 4.0", tracks: [
-        iaAudio("SatieInDub", "Satie_In_Dub_1.mp3"),
-        iaAudio("SatieInDub", "Satie_In_Dub_2.mp3")
-      ]}
+      { name: "60s on Radio", credit: "0 N 60s on Radio: 1960s rock, pop and soul", tracks: ["https://0n-60s.radionetz.de/0n-60s.mp3"] },
+      { name: "Greatest Hits Radio 60s", credit: "Greatest Hits Radio 60s", tracks: ["https://stream-al.hellorayo.co.uk/ghr60s.aac?aw_0_1st.skey=1602676850&direct=true&rp_source=1"] },
+      { name: "FluxFM 60s", credit: "FluxFM 60s: 1960s pop and rock", tracks: ["https://fluxmusic.api.radiosphere.io/channels/60s/stream.mp3?quality=1"] },
+      { name: "4U Motown", credit: "4U Motown: Motown and soul", tracks: ["https://live.4uradios.com/4umotown.mp3?provider=radiobrowser"] }
     ],
     "70s": [
-      { name: "Old Time Radio", credit: "Gunsmoke and Dragnet, Internet Archive old-time radio", tracks: [
-        iaAudio("91c6b110-0f15-49f9-9c4c-68d5a9b88c65", "5548b09db19ff201d99f7d3c679363f164883a6d9366b0e734d836d9267d47d7.mp3"),
-        iaAudio("abdbdc05-32f6-4bb9-8c2b-8b2744123d7f", "Dragnet 500406 043 The Big Book - 1b97b625bf84e385.mp3")
-      ]},
-      { name: "Jazz and Dance", credit: "1920s and 1930s jazz, public domain mark, Internet Archive", tracks: [
-        iaAudio("10MemoriesOfYou", "Baby (Oh Where Can You Be).mp3"),
-        iaAudio("10MemoriesOfYou", "10 Memories of You.mp3")
-      ]},
-      { name: "Classical Hour", credit: "Musopen, public domain and CC BY-SA", tracks: [
-        iaAudio("Musopen-Libre", "SymphonyNo.3InEFlatMajorEroica_Op.55-2.MarciaF.mp3"),
-        iaAudio("MusopenChopinWaltzOp69no1", "F. Chopin - Waltz in A flat major, Op. 69 no. 1 (Luke Faulkner).mp3")
-      ]},
-      { name: "Calm Music", credit: "Lauris Subatniexs, Out Of The Box, CC BY 4.0", tracks: [
-        iaAudio("laurissubatniexsoutofthebox", "Lauris Subatniexs - Out of the Box.mp3")
-      ]}
+      { name: "Super 70s", credit: "181.FM Super 70s", tracks: ["https://listen.181fm.com/181-70s_128k.mp3"] },
+      { name: "Disco and Funk", credit: "70s 80s Disco Funk Modern Soul Boogie", tracks: ["https://discofunk.streamingmedia.it/usa"] },
+      { name: "70s on Radio", credit: "0 N 70s on Radio: 1970s pop and classic hits", tracks: ["https://0n-70s.radionetz.de/0n-70s.mp3"] }
     ],
     "80s": [
-      { name: "Synthwave Boombox", credit: "Deadknife, Sakebe! Deadknife FM, CC BY 4.0", tracks: [
-        iaAudio("sakebe-deadknife-fm", "01 - Analog Heart.mp3"),
-        iaAudio("sakebe-deadknife-fm", "02 - Artificial Blood.mp3"),
-        iaAudio("sakebe-deadknife-fm", "03 - Beautiful War.mp3")
-      ]},
-      { name: "Old Time Radio", credit: "The Lone Ranger, Internet Archive old-time radio", tracks: [
-        iaAudio("TheLoneRanger380429TrainWreckPlot", "The Lone Ranger 38-04-29 Train Wreck Plot.mp3")
-      ]},
-      { name: "Jazz and Dance", credit: "1920s and 1930s jazz, public domain mark, Internet Archive", tracks: [
-        iaAudio("10MemoriesOfYou", "16 A Good Man Is Hard To Find.mp3"),
-        iaAudio("10MemoriesOfYou", "Baby  1928.mp3")
-      ]},
-      { name: "Calm Music", credit: "Artificial.Music, CC BY 4.0", tracks: [
-        iaAudio("SRS02607", "Artificial.Music - Chillin' In Tonight's Sky - 01 And So It Begins.mp3"),
-        iaAudio("SRS02607", "Artificial.Music - Chillin' In Tonight's Sky - 03 Nighttime Stroll.mp3")
-      ]}
+      { name: "Heart 80s", credit: "Heart 80s: 1980s pop", tracks: ["https://media-ssl.musicradio.com/Heart80sMP3"] },
+      { name: "80s New Wave", credit: "BeGoodRadio 80s New Wave", tracks: ["https://ors.cdnstream1.com/5214_128"] },
+      { name: "Oxygen 80s Hits", credit: "Oxygen The 80s Hits", tracks: ["https://oxygenmusic.hu:8443/oxygenthe80shits"] }
     ],
     "90s": [
-      { name: "Night Synth", credit: "Deadknife, After Midnight, CC BY 4.0", tracks: [
-        iaAudio("deadknife-after-midnight", "01 - 808 Error Code.mp3"),
-        iaAudio("deadknife-after-midnight", "02 - Barons of the Syndicate.mp3"),
-        iaAudio("deadknife-after-midnight", "03 - Black Glass Throne.mp3")
-      ]},
-      { name: "Old Time Radio", credit: "Suspense, Internet Archive old-time radio", tracks: [
-        iaAudio("Suspense430119TheDevilsSaint", "Suspense 43-01-19 The Devils Saint.mp3")
-      ]},
-      { name: "Jazz and Dance", credit: "1920s and 1930s jazz, public domain mark, Internet Archive", tracks: [
-        iaAudio("10MemoriesOfYou", "10 Memories of You.mp3"),
-        iaAudio("10MemoriesOfYou", "Baby (Oh Where Can You Be).mp3")
-      ]},
-      { name: "Calm Music", credit: "Thomas Park, Satie in Dub, CC BY 4.0", tracks: [
-        iaAudio("SatieInDub", "Satie_In_Dub_3.mp3"),
-        iaAudio("SatieInDub", "Satie_In_Dub_4.mp3")
-      ]}
+      { name: "Heart 90s", credit: "Heart 90s: 1990s pop", tracks: ["https://media-ssl.musicradio.com/Heart90sMP3"] },
+      { name: "Grunge FM", credit: "Big R Radio Grunge FM", tracks: ["https://ais-edge82-bigr-dal03.cdnstream.com/5200_128"] },
+      { name: "90s Hip Hop", credit: "90s90s Hip Hop", tracks: ["https://streams.90s90s.de/hiphop/aac-64/surfmusik/"] },
+      { name: "90s Soul and R&B", credit: "90s90s Soul and R&B", tracks: ["https://regiocast.streamabc.net/regc-90s90srnb9791660-mp3-192-2459421"] }
     ],
     "00s": [
-      { name: "Digital Hits", credit: "Deadknife, CC BY 4.0", tracks: [
-        iaAudio("the-e.o.t.w.-99.9-deadknife", "01 - Acid Yakuza.mp3"),
-        iaAudio("the-e.o.t.w.-99.9-deadknife", "02 - Across the Divide.mp3"),
-        iaAudio("sakebe-deadknife-fm", "04 - Beyond the Glass.mp3")
-      ]},
-      { name: "Chill Mix", credit: "Artificial.Music, CC BY 4.0", tracks: [
-        iaAudio("SRS02607", "Artificial.Music - Chillin' In Tonight's Sky - 02 Talking With You.mp3"),
-        iaAudio("SRS02607", "Artificial.Music - Chillin' In Tonight's Sky - 04 we will float forever.mp3")
-      ]},
-      { name: "Classical Hour", credit: "Musopen, public domain mark", tracks: [
-        iaAudio("MusopenChopinWaltzOp69no1", "F. Chopin - Waltz in A flat major, Op. 69 no. 1 (Luke Faulkner).mp3")
-      ]},
-      { name: "Old Time Radio", credit: "Dragnet, Internet Archive old-time radio", tracks: [
-        iaAudio("abdbdc05-32f6-4bb9-8c2b-8b2744123d7f", "Dragnet 500406 043 The Big Book - 1b97b625bf84e385.mp3")
-      ]}
+      { name: "2000s on Radio", credit: "0 N 2000s on Radio: 2000s pop and hits", tracks: ["https://0n-2000s.radionetz.de/0n-2000s.mp3"] },
+      { name: "Hit FM 2000s", credit: "Hit FM 2000s Hits", tracks: ["https://radio3.dixi.md/listen/hit_fm_2000s_hits/hitfm2000hit128.aac"] },
+      { name: "2000s R&B", credit: "Cherie FM RNB 2000", tracks: ["https://streaming.nrjaudio.fm/oupqhgbgddr9"] }
     ],
     "10s": [
-      { name: "Electronic Mix", credit: "Deadknife, CC BY 4.0", tracks: [
-        iaAudio("deadknife-after-midnight", "04 - Bleed the Light.mp3"),
-        iaAudio("the-e.o.t.w.-99.9-deadknife", "03 - After the Sugar Rush.mp3"),
-        iaAudio("the-e.o.t.w.-99.9-deadknife", "04 - Always Watching.mp3")
-      ]},
-      { name: "Chill Mix", credit: "Artificial.Music, CC BY 4.0", tracks: [
-        iaAudio("SRS02607", "Artificial.Music - Chillin' In Tonight's Sky - 01 And So It Begins.mp3"),
-        iaAudio("SRS02607", "Artificial.Music - Chillin' In Tonight's Sky - 02 Talking With You.mp3")
-      ]},
-      { name: "Jazz Dub", credit: "Thomas Park, Satie in Dub, CC BY 4.0", tracks: [
-        iaAudio("SatieInDub", "Satie_In_Dub_1.mp3"),
-        iaAudio("SatieInDub", "Satie_In_Dub_4.mp3")
-      ]},
-      { name: "Calm Music", credit: "Lauris Subatniexs, CC BY 4.0", tracks: [
-        iaAudio("laurissubatniexsoutofthebox", "Lauris Subatniexs - Out of the Box.mp3")
-      ]}
+      { name: "2010s on Radio", credit: "0 N 2010s on Radio: 2010s pop and hits", tracks: ["https://0n-2010s.radionetz.de/0n-2010s.mp3"] },
+      { name: "2010er Hits", credit: "Antenne Bayern 2010er Hits", tracks: ["https://s8-webradio.antenne.de/2010er-hits/stream/mp3"] },
+      { name: "Boomerang 2010s", credit: "Boomerang 2010s", tracks: ["https://drive.uber.radio/uber/boomerang2010s/icecast.audio"] }
     ],
     "20s": [
-      { name: "Chill Electronic", credit: "Artificial.Music, CC BY 4.0", tracks: [
-        iaAudio("SRS02607", "Artificial.Music - Chillin' In Tonight's Sky - 03 Nighttime Stroll.mp3"),
-        iaAudio("SRS02607", "Artificial.Music - Chillin' In Tonight's Sky - 04 we will float forever.mp3")
-      ]},
-      { name: "Night Synth", credit: "Deadknife, CC BY 4.0", tracks: [
-        iaAudio("deadknife-after-midnight", "02 - Barons of the Syndicate.mp3"),
-        iaAudio("sakebe-deadknife-fm", "01 - Analog Heart.mp3")
-      ]},
-      { name: "Calm Music", credit: "Lauris Subatniexs, CC BY 4.0", tracks: [
-        iaAudio("laurissubatniexsoutofthebox", "Lauris Subatniexs - Out of the Box.mp3")
-      ]},
-      { name: "Classical Hour", credit: "Musopen, CC BY-SA", tracks: [
-        iaAudio("Musopen-Libre", "SymphonyNo.3InEFlatMajorEroica_Op.55-3.Scherzo.mp3")
-      ]}
+      { name: "Best Hits 2020-2026", credit: "NRJ Best Hits 2020-2026", tracks: ["https://streaming.nrjaudio.fm/ouue4t5n3nje"] },
+      { name: "Boomerang 2020s", credit: "Boomerang 2020s", tracks: ["https://drive.uber.radio/uber/boomerang2020s/icecast.audio"] },
+      { name: "Power 181 Top 40", credit: "181.FM Power 181 Top 40", tracks: ["https://listen.181fm.com/181-power_128k.mp3"] }
     ],
     "50s": [
-      { name: "Future Electronic", credit: "Deadknife, CC BY 4.0", tracks: [
-        iaAudio("the-e.o.t.w.-99.9-deadknife", "01 - Acid Yakuza.mp3"),
-        iaAudio("deadknife-after-midnight", "01 - 808 Error Code.mp3"),
-        iaAudio("sakebe-deadknife-fm", "02 - Artificial Blood.mp3")
-      ]},
-      { name: "Orbital Ambient", credit: "Artificial.Music, CC BY 4.0", tracks: [
-        iaAudio("SRS02607", "Artificial.Music - Chillin' In Tonight's Sky - 04 we will float forever.mp3"),
-        iaAudio("SRS02607", "Artificial.Music - Chillin' In Tonight's Sky - 01 And So It Begins.mp3")
-      ]},
-      { name: "Future Calm", credit: "Lauris Subatniexs, CC BY 4.0", tracks: [
-        iaAudio("laurissubatniexsoutofthebox", "Lauris Subatniexs - Out of the Box.mp3")
-      ]}
+      { name: "Nightride FM", credit: "Nightride FM: synthwave and electronic", tracks: ["https://stream.nightride.fm/nightride.mp3"] },
+      { name: "Spacesynth", credit: "Nightride FM Spacesynth: space synth and electronic", tracks: ["https://stream.nightride.fm/spacesynth.mp3"] },
+      { name: "Datawave", credit: "Nightride FM Datawave: glitchy electronic", tracks: ["https://stream.nightride.fm/datawave.mp3"] }
     ],
     "2070s": [
-      { name: "Starlight Electronic", credit: "Deadknife, CC BY 4.0", tracks: [
-        iaAudio("deadknife-after-midnight", "03 - Black Glass Throne.mp3"),
-        iaAudio("the-e.o.t.w.-99.9-deadknife", "04 - Always Watching.mp3"),
-        iaAudio("sakebe-deadknife-fm", "03 - Beautiful War.mp3")
-      ]},
-      { name: "Deep Space Ambient", credit: "Artificial.Music, CC BY 4.0", tracks: [
-        iaAudio("SRS02607", "Artificial.Music - Chillin' In Tonight's Sky - 02 Talking With You.mp3"),
-        iaAudio("SatieInDub", "Satie_In_Dub_2.mp3")
-      ]},
-      { name: "Future Calm", credit: "Lauris Subatniexs, CC BY 4.0", tracks: [
-        iaAudio("laurissubatniexsoutofthebox", "Lauris Subatniexs - Out of the Box.mp3")
-      ]}
+      { name: "Datawave", credit: "Nightride FM Datawave: glitchy electronic", tracks: ["https://stream.nightride.fm/datawave.mp3"] },
+      { name: "Nightride FM", credit: "Nightride FM: synthwave and electronic", tracks: ["https://stream.nightride.fm/nightride.mp3"] },
+      { name: "Spacesynth", credit: "Nightride FM Spacesynth: space synth and electronic", tracks: ["https://stream.nightride.fm/spacesynth.mp3"] }
     ]
   };
   var radioStation = 0;
@@ -2351,7 +2255,15 @@
   }
   function muteTvForRadio() {
     applySound();
-    try { if (typeof dmShowing === "function" && dmShowing()) dmCommand("mute"); } catch (e) {}
+    try {
+      var dm = dmEl();
+      if (dm && !dm.hidden && dm.getAttribute("src")) {
+        dmHeldSrc = dm.getAttribute("src");
+        var t = Math.max(0, Math.floor(dmState.time || 0));
+        if (t > 0 && dmHeldSrc.indexOf("startTime=") >= 0) dmHeldSrc = dmHeldSrc.replace(/startTime=\d+/, "startTime=" + t);
+        dm.removeAttribute("src");
+      }
+    } catch (e) {}
   }
   function startRadio() {
     radioOn = true;
@@ -2366,7 +2278,13 @@
     if (audio) { try { audio.pause(); } catch (e) {} }
     if (!keepTvMuted) applySound();
     else applySound();
-    try { if (typeof dmShowing === "function" && dmShowing()) dmCommand("unmute"); } catch (e) {}
+    try {
+      var dmBack = dmEl();
+      if (dmHeldSrc && dmBack && !dmBack.hidden) {
+        dmBack.src = dmHeldSrc;
+        dmHeldSrc = "";
+      }
+    } catch (e) {}
     renderRadioPanel();
   }
   function stepRadio(dir) {
