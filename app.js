@@ -656,6 +656,40 @@
     save();
   }
 
+
+  function renderRoomsGallery() {
+    var wrap = $("roomsGallery");
+    if (!wrap) return;
+    wrap.innerHTML = "";
+    DECADES.forEach(function (d) {
+      ROOMS.filter(function (r) { return (r.decade || "90s") === d.id; }).forEach(function (r) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "room-card" + (state.room === r.id ? " on" : "");
+        b.dataset.room = r.id;
+        var flag = r.paid ? '<span class="paid-tag small">PAID EXTRA</span>' : '<span class="room-flag free">FREE</span>';
+        b.innerHTML = '<img alt="" src="' + escapeHtml(r.img) + '" loading="lazy">' +
+          '<span class="room-card-meta"><b>' + escapeHtml(r.name) + '</b><small>' + escapeHtml(d.label) + '</small>' + flag + '</span>';
+        b.addEventListener("click", function () { chooseRoomFromGallery(r.id); });
+        wrap.appendChild(b);
+      });
+    });
+  }
+  function chooseRoomFromGallery(id) {
+    var r = roomById(id);
+    var dec = r.decade || "90s";
+    closeSheet("roomsSheet");
+    if (state.decade !== dec || decadeOfRoom(state.room) !== dec) {
+      setDecade(dec, { room: r.id, force: true });
+    } else if (state.room !== r.id) {
+      setRoom(r.id);
+    }
+  }
+  function openRoomsGallery() {
+    renderRoomsGallery();
+    openSheet("roomsSheet");
+  }
+
   function renderRooms() {
     var wrap = $("roomSwitch");
     wrap.innerHTML = "";
@@ -1573,6 +1607,9 @@
     $("btnStreamer").addEventListener("click", function () { openSheet("streamerSheet"); });
     $("btnSettings").addEventListener("click", function () { openSheet("settingsSheet"); });
     $("btnMore").addEventListener("click", function () { openSheet("moreSheet"); });
+    if ($("btnRooms")) $("btnRooms").addEventListener("click", openRoomsGallery);
+    if ($("btnRoomsTop")) $("btnRoomsTop").addEventListener("click", openRoomsGallery);
+    if ($("btnRoomsMore")) $("btnRoomsMore").addEventListener("click", function () { closeSheet("moreSheet"); openRoomsGallery(); });
     if ($("guideCats")) $("guideCats").addEventListener("click", function (e) {
       var b = e.target.closest ? e.target.closest("[data-cat]") : null;
       if (!b) return;
