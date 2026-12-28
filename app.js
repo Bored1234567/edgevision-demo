@@ -739,6 +739,72 @@
 
   // ---------- layout: align the player to the CRT glass ----------
   var zoomed = false;
+
+  var fakeFull = false;
+  function fullscreenElement() {
+    return document.fullscreenElement || document.webkitFullscreenElement || null;
+  }
+  function isTvFull() {
+    return fakeFull || fullscreenElement() === $("screenBox");
+  }
+  function syncFullButtons() {
+    var on = isTvFull();
+    var exit = $("btnExitFull");
+    var btn = $("btnFull");
+    if (exit) exit.hidden = !on;
+    if (btn) {
+      btn.textContent = on ? "Exit full screen" : "Full screen";
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    document.body.classList.toggle("tv-fullscreen", fakeFull);
+  }
+  function enterFakeFull() {
+    fakeFull = true;
+    syncFullButtons();
+  }
+  function exitTvFull() {
+    if (fakeFull) {
+      fakeFull = false;
+      syncFullButtons();
+      layout();
+      return;
+    }
+    var doc = document;
+    if (fullscreenElement()) {
+      var exit = doc.exitFullscreen || doc.webkitExitFullscreen;
+      if (exit) {
+        try {
+          var ret = exit.call(doc);
+          if (ret && ret.catch) ret.catch(function () {});
+        } catch (e) {}
+      }
+    }
+    syncFullButtons();
+  }
+  function enterTvFull() {
+    var box = $("screenBox");
+    if (isTvFull()) { exitTvFull(); return; }
+    var req = box.requestFullscreen || box.webkitRequestFullscreen;
+    if (req) {
+      try {
+        var ret = req.call(box);
+        if (ret && ret.then) {
+          ret.then(function () { syncFullButtons(); }).catch(function () { enterFakeFull(); });
+        } else {
+          setTimeout(function () {
+            if (fullscreenElement() !== box) enterFakeFull();
+            else syncFullButtons();
+          }, 250);
+        }
+        return;
+      } catch (e) {
+        enterFakeFull();
+        return;
+      }
+    }
+    enterFakeFull();
+  }
+
   function layout() {
     var wrap = $("stageWrap"), stage = $("stage");
     var r = roomById(state.room);
@@ -1496,6 +1562,13 @@
       });
     }
     $("btnZoom").addEventListener("click", function () { state.zoomOut = !state.zoomOut; layout(); save(); });
+    if ($("btnFull")) $("btnFull").addEventListener("click", enterTvFull);
+    if ($("btnExitFull")) $("btnExitFull").addEventListener("click", exitTvFull);
+    document.addEventListener("fullscreenchange", syncFullButtons);
+    document.addEventListener("webkitfullscreenchange", syncFullButtons);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && fakeFull) exitTvFull();
+    });
     $("guideSearch").addEventListener("input", renderGuide);
     $("guideFavOnly").addEventListener("change", renderGuide);
 

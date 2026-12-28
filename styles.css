@@ -259,3 +259,16 @@ body.streamer.ui-hidden .exit-streamer { display: none !important; }
 @media (max-width: 860px) {
   .movies-stage:not([hidden]) { display: inline-block; }
 }
+
+.full-btn { position: absolute; right: 10px; top: 10px; z-index: 6; background: rgba(10,7,16,.86); border: 1px solid #ffb547; color: #ffe2a8; border-radius: 999px; padding: 8px 12px; font-weight: 700; }
+.exit-full { position: absolute; right: 12px; top: 12px; z-index: 8; background: rgba(10,7,16,.82); border: 1px solid #ffb547; color: #ffe2a8; border-radius: 999px; padding: 10px 14px; font-weight: 700; }
+#screenBox:fullscreen, #screenBox:-webkit-full-screen {
+  width: 100% !important; height: 100% !important; left: 0 !important; top: 0 !important;
+  border-radius: 0 !important; background: #000;
+}
+body.tv-fullscreen { overflow: hidden; }
+body.tv-fullscreen #screenBox {
+  position: fixed !important; inset: 0 !important; left: 0 !important; top: 0 !important;
+  width: 100vw !important; height: 100vh !important; height: 100dvh !important;
+  border-radius: 0 !important; z-index: 80 !important;
+}
