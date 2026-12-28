@@ -235,7 +235,9 @@
   // Items as they play. A YouTube playlist entry is expanded into its videos once the
   // player has reported the playlist contents, so playlist channels follow the live schedule too.
   var failedLive = {};
-  var movieMode = null; // { movie, startedAt } while a picked movie plays from the beginning
+  var movieMode = null;
+  var manualHold = false;
+  var userPaused = false; // pause or manual seek; drift correction must not undo it // { movie, startedAt } while a picked movie plays from the beginning
   function playItems(ch) {
     var out = [];
     var source = ch.items || [];
@@ -389,6 +391,7 @@
   var movieGenre = "all";
   function playMovie(movie, resume) {
     if (!movie) return;
+    manualHold = false;
     movieMode = { movie: movie, startedAt: Date.now() };
     state.power = true;
     document.body.classList.remove("powered-off");
@@ -451,6 +454,8 @@
   function tune(chId, opts) {
     opts = opts || {};
     if (movieMode && opts.auto && !opts.leaveMovie) { renderNow(); return; }
+    if (manualHold && opts.auto && !opts.leaveMovie) { renderNow(); return; }
+    if (!opts.keepHold) { manualHold = false; userPaused = false; }
     if (!opts.keepMovie) movieMode = null;
     var ch = findChannel(chId) || allChannels()[0];
     state.channel = ch.id;
@@ -543,7 +548,7 @@
       save();
       // Now that timing is known, join the live schedule point.
       var pos = scheduleAt(ch, Date.now());
-      if (pos && !pos.unknown) tune(ch.id, { auto: true });
+      if (pos && !pos.unknown && !manualHold) tune(ch.id, { auto: true });
     }
   }
 
@@ -565,12 +570,109 @@
       return { yt: id, dur: dur };
     });
     save();
-    tune(ch.id, { auto: true });
+    if (!manualHold) tune(ch.id, { auto: true });
   }
 
   // Keep playback close to the channel's schedule (e.g. after buffering or a skipped video).
+
+  function archiveShowing() {
+    var v = archiveEl();
+    return !!(v && !v.hidden);
+  }
+  function currentPlayItem() {
+    if (movieMode && movieMode.movie) return movieMode.movie;
+    var ch = findChannel(current.chId || state.channel);
+    if (!ch) return null;
+    var items = playItems(ch);
+    return items[current.index] || null;
+  }
+  function isLiveItem() {
+    var it = currentPlayItem();
+    return !!(it && it.live);
+  }
+  function playbackPaused() {
+    if (archiveShowing()) {
+      var v = archiveEl();
+      return !!(v && v.paused);
+    }
+    if (userPaused) return true;
+    try {
+      if (player && playerReady && player.getPlayerState) return player.getPlayerState() === 2;
+    } catch (e) {}
+    return false;
+  }
+  function syncTransport() {
+    var paused = playbackPaused();
+    var label = paused ? "Play" : "Pause";
+    ["rbPause", "fsPause"].forEach(function (id) {
+      var b = $(id);
+      if (!b) return;
+      b.textContent = label;
+      b.setAttribute("aria-label", label);
+    });
+    var showLive = !!(manualHold || movieMode);
+    ["rbLive", "fsLive"].forEach(function (id) {
+      var b = $(id);
+      if (b) b.hidden = !showLive;
+    });
+    var ft = $("fullTransport");
+    if (ft) ft.hidden = !(isTvFull() || (typeof isRoomFull === "function" && isRoomFull()));
+  }
+  function togglePause() {
+    if (!state.power) return;
+    manualHold = true;
+    if (archiveShowing()) {
+      var v = archiveEl();
+      if (v.paused) { userPaused = false; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      else { userPaused = true; v.pause(); }
+    } else if (player && playerReady) {
+      try {
+        if (userPaused || player.getPlayerState() === 2) { userPaused = false; player.playVideo(); }
+        else { userPaused = true; player.pauseVideo(); }
+      } catch (e) {}
+    }
+    syncTransport();
+    setNowStatus(playbackPaused() ? "Paused" : "");
+  }
+  function seekBy(delta) {
+    if (!state.power) return;
+    if (isLiveItem()) {
+      setNowStatus("This is a live stream, so rewind and fast forward aren't available.");
+      return;
+    }
+    manualHold = true;
+    if (archiveShowing()) {
+      var v = archiveEl();
+      var dur = isFinite(v.duration) ? v.duration : null;
+      var next = (v.currentTime || 0) + delta;
+      if (next < 0) next = 0;
+      if (dur && next > dur - 0.5) next = Math.max(0, dur - 0.5);
+      try { v.currentTime = next; } catch (e) {}
+    } else if (player && playerReady) {
+      try {
+        var ct = player.getCurrentTime() || 0;
+        var d = player.getDuration() || 0;
+        var n = ct + delta;
+        if (n < 0) n = 0;
+        if (d && n > d - 0.5) n = Math.max(0, d - 0.5);
+        player.seekTo(n, true);
+      } catch (e) {}
+    }
+    syncTransport();
+    setNowStatus(delta < 0 ? "Rewound 30 seconds" : "Skipped ahead 30 seconds");
+  }
+  function returnToLive() {
+    manualHold = false;
+    userPaused = false;
+    if (movieMode) { backToLive(); syncTransport(); return; }
+    tune(state.channel, { auto: true, leaveMovie: true });
+    if (archiveShowing()) { try { archiveEl().play(); } catch (e) {} }
+    else if (player && playerReady) { try { player.playVideo(); } catch (e) {} }
+    syncTransport();
+  }
+
   function checkDrift() {
-    if (movieMode) return;
+    if (movieMode || manualHold) return;
     var ch = findChannel(current.chId);
     if (!ch || !state.power) return;
     var items0 = playItems(ch);
@@ -775,6 +877,90 @@
   // ---------- layout: align the player to the CRT glass ----------
   var zoomed = false;
 
+
+  var fakeRoomFull = false;
+  var roomFullZoomSaved = null;
+  function isRoomFull() {
+    var stage = $("stageWrap");
+    return fakeRoomFull || fullscreenElement() === stage;
+  }
+  function syncRoomFullButtons() {
+    if (typeof restoreSheetsFromRoomFull === "function") restoreSheetsFromRoomFull();
+    var on = isRoomFull();
+    if (!on && roomFullZoomSaved !== null && !fakeRoomFull) {
+      state.zoomOut = roomFullZoomSaved;
+      roomFullZoomSaved = null;
+    }
+    document.body.classList.toggle("room-fullscreen", on || fakeRoomFull);
+    var b = $("btnFullRoom");
+    if (b) {
+      b.textContent = on ? "Exit room full screen" : "Full screen room";
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    var exit = $("btnExitFull");
+    if (exit && on) {
+      exit.hidden = false;
+      exit.textContent = "Exit full screen";
+    }
+    if (typeof syncTransport === "function") syncTransport();
+  }
+  function enterFakeRoomFull() {
+    fakeRoomFull = true;
+    syncRoomFullButtons();
+    layout();
+  }
+  function exitRoomFull() {
+    if (roomFullZoomSaved !== null) {
+      state.zoomOut = roomFullZoomSaved;
+      roomFullZoomSaved = null;
+    }
+    if (fakeRoomFull) {
+      fakeRoomFull = false;
+      syncRoomFullButtons();
+      syncFullButtons();
+      layout();
+      return;
+    }
+    if (fullscreenElement() === $("stageWrap")) {
+      var doc = document;
+      var exit = doc.exitFullscreen || doc.webkitExitFullscreen;
+      if (exit) {
+        try {
+          var ret = exit.call(doc);
+          if (ret && ret.catch) ret.catch(function () {});
+        } catch (e) {}
+      }
+    }
+    syncRoomFullButtons();
+    layout();
+  }
+  function enterRoomFull() {
+    if (isRoomFull()) { exitRoomFull(); return; }
+    if (isTvFull()) exitTvFull();
+    if (roomFullZoomSaved === null) roomFullZoomSaved = !!state.zoomOut;
+    state.zoomOut = true; // show the entire room, not a zoom into the TV
+    var stage = $("stageWrap");
+    var req = stage.requestFullscreen || stage.webkitRequestFullscreen;
+    if (req) {
+      try {
+        var ret = req.call(stage);
+        if (ret && ret.then) {
+          ret.then(function () { syncRoomFullButtons(); layout(); }).catch(function () { enterFakeRoomFull(); });
+        } else {
+          setTimeout(function () {
+            if (fullscreenElement() !== stage) enterFakeRoomFull();
+            else { syncRoomFullButtons(); layout(); }
+          }, 250);
+        }
+        return;
+      } catch (e) {
+        enterFakeRoomFull();
+        return;
+      }
+    }
+    enterFakeRoomFull();
+  }
+
   var fakeFull = false;
   function fullscreenElement() {
     return document.fullscreenElement || document.webkitFullscreenElement || null;
@@ -788,10 +974,18 @@
     var btn = $("btnFull");
     if (exit) exit.hidden = !on;
     if (btn) {
-      btn.textContent = on ? "Exit full screen" : "Full screen";
+      btn.textContent = on ? "Exit full screen TV" : "Full screen TV";
       btn.setAttribute("aria-pressed", on ? "true" : "false");
     }
     document.body.classList.toggle("tv-fullscreen", fakeFull);
+    var ft = $("fullTransport");
+    var box = $("screenBox");
+    var stage = $("stage");
+    if (ft && box && stage) {
+      if (on && ft.parentNode !== box) box.appendChild(ft);
+      else if (!on && ft.parentNode !== stage) stage.appendChild(ft);
+    }
+    if (typeof syncTransport === "function") syncTransport();
   }
   function enterFakeFull() {
     fakeFull = true;
@@ -820,6 +1014,7 @@
   function enterTvFull() {
     var box = $("screenBox");
     if (isTvFull()) { exitTvFull(); return; }
+    if (isRoomFull()) exitRoomFull();
     var req = box.requestFullscreen || box.webkitRequestFullscreen;
     if (req) {
       try {
@@ -891,7 +1086,8 @@
     var streamer = document.body.classList.contains("streamer");
     var availW = wrap.clientWidth;
     var availH;
-    if (streamer) {
+    var roomFull = typeof isRoomFull === "function" && isRoomFull();
+    if (streamer || roomFull) {
       availW = window.innerWidth; availH = window.innerHeight;
     } else {
       availH = Infinity;
@@ -901,7 +1097,7 @@
     stage.style.aspectRatio = IMG_W + " / " + IMG_H;
     var scale = availW / IMG_W; // stage width in px per image px, before zoom
     var stageW = availW, stageH = availW * IMG_H / IMG_W;
-    if (streamer) {
+    if (streamer || roomFull) {
       // fit the whole room inside the window
       scale = Math.min(availW / IMG_W, availH / IMG_H);
       stageW = IMG_W * scale; stageH = IMG_H * scale;
@@ -917,7 +1113,7 @@
     var screenH = scr.h * (stageH / IMG_H);
     // On small screens the CRT would be too small for YouTube's minimum player size (200x200),
     // so zoom into the TV unless the viewer asks to see the whole room.
-    var needsZoom = !streamer && (screenW < 230 || screenH < 150);
+    var needsZoom = !streamer && !roomFull && (screenW < 230 || screenH < 150);
     zoomed = needsZoom && !state.zoomOut;
     var z = 1, tx = 0, ty = 0;
     if (zoomed) {
@@ -1516,7 +1712,21 @@
 
   // ---------- sheets ----------
   var openSheets = [];
+  function hostSheetsInRoomFull() {
+    var wrap = $("stageWrap");
+    if (!wrap || typeof isRoomFull !== "function" || !isRoomFull()) return;
+    Array.prototype.forEach.call(document.querySelectorAll(".sheet"), function (sheet) {
+      if (sheet.parentNode !== wrap) wrap.appendChild(sheet);
+    });
+  }
+  function restoreSheetsFromRoomFull() {
+    if (typeof isRoomFull === "function" && isRoomFull()) return;
+    Array.prototype.forEach.call(document.querySelectorAll(".sheet"), function (sheet) {
+      if (sheet.parentNode !== document.body) document.body.appendChild(sheet);
+    });
+  }
   function openSheet(id) {
+    hostSheetsInRoomFull();
     var el = $(id);
     el.hidden = false;
     openSheets.push(id);
@@ -1637,6 +1847,10 @@
       playMovie(m);
     });
     if ($("btnBackLive")) $("btnBackLive").addEventListener("click", backToLive);
+    ["rbPause", "fsPause"].forEach(function (id) { if ($(id)) $(id).addEventListener("click", togglePause); });
+    ["rbRew", "fsRew"].forEach(function (id) { if ($(id)) $(id).addEventListener("click", function () { seekBy(-30); }); });
+    ["rbFfwd", "fsFfwd"].forEach(function (id) { if ($(id)) $(id).addEventListener("click", function () { seekBy(30); }); });
+    ["rbLive", "fsLive"].forEach(function (id) { if ($(id)) $(id).addEventListener("click", returnToLive); });
     if (archiveEl()) {
       archiveEl().addEventListener("ended", function () {
         if (movieMode) { setNowStatus("Movie finished. Back to live TV when you are ready."); return; }
@@ -1650,11 +1864,16 @@
     }
     $("btnZoom").addEventListener("click", function () { state.zoomOut = !state.zoomOut; layout(); save(); });
     if ($("btnFull")) $("btnFull").addEventListener("click", enterTvFull);
-    if ($("btnExitFull")) $("btnExitFull").addEventListener("click", exitTvFull);
-    document.addEventListener("fullscreenchange", function () { syncFullButtons(); layout(); });
-    document.addEventListener("webkitfullscreenchange", function () { syncFullButtons(); layout(); });
+    if ($("btnFullRoom")) $("btnFullRoom").addEventListener("click", enterRoomFull);
+    if ($("btnExitFull")) $("btnExitFull").addEventListener("click", function () {
+      if (isRoomFull()) exitRoomFull();
+      else exitTvFull();
+    });
+    document.addEventListener("fullscreenchange", function () { syncFullButtons(); syncRoomFullButtons(); layout(); });
+    document.addEventListener("webkitfullscreenchange", function () { syncFullButtons(); syncRoomFullButtons(); layout(); });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && fakeFull) exitTvFull();
+      if (e.key === "Escape" && fakeRoomFull) exitRoomFull();
     });
     $("guideSearch").addEventListener("input", renderGuide);
     $("guideFavOnly").addEventListener("change", renderGuide);

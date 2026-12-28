@@ -64,10 +64,18 @@
         <video id="archivePlayer" class="archive-player" playsinline hidden></video>
         <button id="btnExitFull" class="exit-full" type="button" hidden>Exit full screen</button>
       </div>
-      <button id="btnFull" class="full-btn" type="button">Full screen</button>
+      <button id="btnFull" class="full-btn" type="button">Full screen TV</button>
+      <button id="btnFullRoom" class="full-room-btn" type="button">Full screen room</button>
       <button id="btnRooms" class="rooms-btn" type="button">Rooms</button>
       <button id="btnMoviesStage" class="movies-stage" type="button" hidden>Movies</button>
       <button id="btnBackLive" class="back-live" type="button" hidden>Back to live TV</button>
+      <div id="fullTransport" class="full-transport" hidden>
+        <button class="rb transport" id="fsRew" type="button" aria-label="Rewind 30 seconds">&#8634; 30s</button>
+        <button class="rb transport" id="fsPause" type="button" aria-label="Pause">Pause</button>
+        <button class="rb transport" id="fsFfwd" type="button" aria-label="Fast forward 30 seconds">30s &#8635;</button>
+        <button class="rb transport liveback" id="fsLive" type="button" hidden>Back to live</button>
+      </div>
+
       <div id="screenOff" class="screen-off" hidden></div>
       <div id="tuneOverlay" class="tune" hidden>
         <button id="btnTune" class="tune-btn" type="button"><span class="tune-power">&#9211;</span> Turn on the TV</button>
@@ -129,6 +137,12 @@
         <button class="rb key fav" id="rbFav" type="button" aria-label="Next favorite channel">&#9733;</button>
         <button class="rb key" type="button" data-digit="0">0</button>
         <button class="rb key" id="rbGuide" type="button" aria-label="Channel guide">GUIDE</button>
+      </div>
+      <div class="remote-transport" role="group" aria-label="Playback controls">
+        <button class="rb transport" id="rbRew" type="button" aria-label="Rewind 30 seconds">&#8634; 30s</button>
+        <button class="rb transport" id="rbPause" type="button" aria-label="Pause">Pause</button>
+        <button class="rb transport" id="rbFfwd" type="button" aria-label="Fast forward 30 seconds">30s &#8635;</button>
+        <button class="rb transport liveback" id="rbLive" type="button" hidden>Back to live</button>
       </div>
       <div class="remote-entry" id="remoteEntry" aria-live="polite"></div>
     </div>

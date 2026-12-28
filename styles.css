@@ -325,3 +325,53 @@ body.streamer .rooms-btn, body.tv-fullscreen .rooms-btn { display: none !importa
 .room-card small { display: block; color: var(--muted); margin-top: 3px; font-size: 12px; }
 .room-card .room-flag { display: inline-block; margin-top: 6px; font-size: 11px; font-weight: 800; letter-spacing: .03em; }
 .room-card .room-flag.free { color: #9ff7ee; }
+
+
+/* Playback controls on the remote and in full screen */
+.remote-transport { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 8px; margin: 10px 0 4px; }
+.remote-transport .liveback { grid-column: 1 / -1; }
+.rb.transport { min-height: 44px; font-size: 14px; }
+.rb.transport.liveback { border-color: #ffb547; color: #ffe2a8; }
+.full-transport {
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+  z-index: 9; display: flex; gap: 8px; align-items: center;
+  background: rgba(10,7,16,.78); border: 1px solid #6a5280; border-radius: 999px; padding: 6px;
+}
+.full-transport[hidden] { display: none !important; }
+.full-transport .rb { min-height: 44px; border-radius: 999px; }
+@media (max-width: 520px) {
+  .remote-transport { grid-column: 1 / span 2; margin: 4px 0 0; }
+}
+
+
+/* Full screen room: the whole room, TV still playing */
+.full-room-btn {
+  position: absolute; right: 10px; top: 62px; z-index: 7;
+  background: rgba(10,7,16,.86); border: 1px solid #ffb547; color: #ffe2a8;
+  border-radius: 999px; padding: 8px 12px; font-weight: 700; min-height: 44px;
+}
+body.streamer .full-room-btn { display: none !important; }
+body.room-fullscreen { overflow: hidden; background: #000; }
+body.room-fullscreen #stageWrap {
+  position: fixed; inset: 0; z-index: 70; background: #000;
+  display: flex; align-items: center; justify-content: center;
+}
+#stageWrap:fullscreen, #stageWrap:-webkit-full-screen {
+  width: 100vw !important; height: 100vh !important; height: 100dvh !important;
+  max-width: none; border-radius: 0; background: #000;
+  display: flex; align-items: center; justify-content: center;
+}
+body.room-fullscreen .full-room-btn { top: 62px; }
+
+#stageWrap:fullscreen .stage, #stageWrap:-webkit-full-screen .stage, body.room-fullscreen .stage {
+  border-radius: 0;
+}
+
+.full-transport { bottom: 12px; }
+body.room-fullscreen .full-transport,
+#stageWrap:fullscreen .full-transport {
+  position: fixed;
+  bottom: 16px;
+  z-index: 12;
+}
+body.room-fullscreen #btnExitFull { display: none !important; }
