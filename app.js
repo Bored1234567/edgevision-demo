@@ -980,6 +980,7 @@
     renderDecades();
     layout();
     if (typeof syncRadioRoom === "function") syncRadioRoom();
+    if (typeof renderRoomObjects === "function") renderRoomObjects();
     save();
   }
 
@@ -1326,6 +1327,7 @@
       });
     }
     movieButton();
+    if (typeof layoutRoomObjects === "function") layoutRoomObjects();
   }
 
   // ---------- channel changes ----------
@@ -2396,10 +2398,173 @@
   }
 
 
+
+  var ROOM_OBJECTS = {
+    store: [
+      { name: "Popcorn machine", action: "fun", text: "Fresh popcorn. The movie shelves are right beside it.", x: 20, y: 180, w: 180, h: 360 },
+      { name: "Tape shelves", action: "movies", x: 20, y: 80, w: 250, h: 120 },
+      { name: "Neon lights", action: "lamp", x: 360, y: 10, w: 560, h: 70 }
+    ],
+    basement: [
+      { name: "Lava lamp", action: "lamp", x: 900, y: 20, w: 120, h: 180 },
+      { name: "Game console", action: "guide", x: 760, y: 500, w: 280, h: 160 },
+      { name: "Tape stack", action: "movies", x: 860, y: 280, w: 120, h: 200 }
+    ],
+    living80s: [
+      { name: "Floor lamp", action: "lamp", x: 300, y: 80, w: 160, h: 360 },
+      { name: "VHS tapes", action: "movies", x: 760, y: 330, w: 180, h: 140 },
+      { name: "Rubik's cube", action: "fun", text: "The cube is scrambled. Give it a twist.", x: 930, y: 360, w: 90, h: 80 }
+    ],
+    living10s: [
+      { name: "Floor lamp", action: "lamp", x: 120, y: 180, w: 140, h: 280 },
+      { name: "Window plants", action: "fun", text: "The plants by the window look freshly watered.", x: 1100, y: 280, w: 160, h: 140 },
+      { name: "Media console", action: "movies", x: 400, y: 380, w: 420, h: 140 }
+    ],
+    living60s: [
+      { name: "Table lamp", action: "lamp", x: 200, y: 140, w: 150, h: 280 },
+      { name: "TV Guide", action: "guide", x: 470, y: 470, w: 180, h: 120 },
+      { name: "Magazines", action: "movies", x: 300, y: 450, w: 160, h: 120 }
+    ],
+    living70a: [
+      { name: "Table lamp", action: "lamp", x: 540, y: 140, w: 160, h: 220 },
+      { name: "LIFE magazine", action: "guide", x: 330, y: 430, w: 180, h: 110 },
+      { name: "Plant", action: "fun", text: "The big plant beside the sofa is doing fine.", x: 380, y: 120, w: 180, h: 220 }
+    ],
+    living70b: [
+      { name: "Table lamp", action: "lamp", x: 300, y: 150, w: 140, h: 220 },
+      { name: "LIFE magazine", action: "guide", x: 250, y: 470, w: 180, h: 120 },
+      { name: "Record stack", action: "radio", x: 430, y: 560, w: 180, h: 90 }
+    ],
+    living80pink: [
+      { name: "Floor lamp", action: "lamp", x: 180, y: 180, w: 150, h: 280 },
+      { name: "Tape shelves", action: "movies", x: 820, y: 180, w: 180, h: 280 },
+      { name: "TV Guide", action: "guide", x: 560, y: 470, w: 160, h: 100 }
+    ],
+    living90a: [
+      { name: "Table lamp", action: "lamp", x: 220, y: 250, w: 140, h: 200 },
+      { name: "Tape shelves", action: "movies", x: 500, y: 160, w: 140, h: 180 },
+      { name: "Remote", action: "guide", x: 400, y: 500, w: 120, h: 60 }
+    ],
+    living90b: [
+      { name: "Table lamp", action: "lamp", x: 180, y: 250, w: 140, h: 200 },
+      { name: "Tape shelves", action: "movies", x: 470, y: 120, w: 280, h: 120 },
+      { name: "Remote", action: "guide", x: 620, y: 500, w: 120, h: 60 }
+    ],
+    living00s: [
+      { name: "Table lamp", action: "lamp", x: 20, y: 250, w: 140, h: 200 },
+      { name: "Shelf movies", action: "movies", x: 300, y: 180, w: 120, h: 260 },
+      { name: "Remote", action: "guide", x: 430, y: 500, w: 110, h: 50 }
+    ],
+    living10flat: [
+      { name: "Floor lamp", action: "lamp", x: 10, y: 180, w: 120, h: 260 },
+      { name: "Books", action: "movies", x: 430, y: 430, w: 140, h: 80 },
+      { name: "Remote", action: "guide", x: 560, y: 430, w: 120, h: 60 }
+    ],
+    living20s: [
+      { name: "Floor lamp", action: "lamp", x: 330, y: 160, w: 110, h: 280 },
+      { name: "Wall panel", action: "radio", x: 1120, y: 180, w: 70, h: 90 },
+      { name: "Books", action: "movies", x: 430, y: 460, w: 140, h: 70 }
+    ],
+    living50s: [
+      { name: "Tablet", action: "guide", x: 180, y: 400, w: 140, h: 100 },
+      { name: "Wall panel", action: "lamp", x: 230, y: 180, w: 80, h: 180 },
+      { name: "Chair controls", action: "fun", text: "The chair panel lights up. Comfort mode.", x: 960, y: 520, w: 160, h: 70 }
+    ],
+    living70f: [
+      { name: "Wall panel", action: "guide", x: 930, y: 250, w: 80, h: 110 },
+      { name: "Sofa controls", action: "lamp", x: 280, y: 600, w: 150, h: 60 },
+      { name: "Speaker", action: "radio", x: 180, y: 400, w: 80, h: 80 }
+    ]
+  };
+  var CUSTOM_OBJECTS = [
+    { name: "Room lights", action: "lamp", x: 40, y: 40, w: 160, h: 90 },
+    { name: "Movies", action: "movies", x: 40, y: 560, w: 160, h: 90 },
+    { name: "Guide", action: "guide", x: 1080, y: 40, w: 150, h: 90 }
+  ];
+  function objectsForRoom() {
+    var r = roomById(state.room);
+    if (r && (r.custom || r.imgData)) return CUSTOM_OBJECTS;
+    return ROOM_OBJECTS[state.room] || CUSTOM_OBJECTS;
+  }
+  function runRoomObject(obj) {
+    if (!obj) return;
+    if (obj.action === "movies") openMovies();
+    else if (obj.action === "guide") openSheet("guideSheet");
+    else if (obj.action === "radio") {
+      var panel = $("radioPanel");
+      if (panel) { panel.hidden = false; renderRadioPanel(); }
+    } else if (obj.action === "lamp") {
+      var dim = $("lightsDim");
+      if (dim) dim.hidden = !dim.hidden;
+      toast(dim && !dim.hidden ? "Lights dimmed" : "Lights back up");
+    } else if (obj.action === "clock") {
+      toast(new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }));
+    } else {
+      toast(obj.text || obj.name);
+    }
+  }
+  function renderRoomObjects() {
+    var layer = $("objectLayer");
+    if (!layer) return;
+    var list = objectsForRoom();
+    layer.innerHTML = "";
+    list.forEach(function (obj, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "room-object";
+      b.dataset.obj = String(i);
+      b.setAttribute("aria-label", obj.name);
+      b.innerHTML = "<span>" + escapeHtml(obj.name) + "</span>";
+      b.addEventListener("click", function () { runRoomObject(obj); });
+      layer.appendChild(b);
+    });
+    var things = $("thingsList");
+    if (things) {
+      things.innerHTML = "";
+      list.forEach(function (obj) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = obj.name;
+        b.addEventListener("click", function () { $("thingsPanel").hidden = true; runRoomObject(obj); });
+        things.appendChild(b);
+      });
+    }
+    layoutRoomObjects();
+  }
+  function layoutRoomObjects() {
+    var layer = $("objectLayer");
+    var img = $("roomImg");
+    var stage = $("stage");
+    if (!layer || !stage) return;
+    layer.style.transformOrigin = "0 0";
+    layer.style.transform = (img && img.style.transform) || "";
+    var sw = stage.clientWidth, sh = stage.clientHeight;
+    var list = objectsForRoom();
+    Array.prototype.forEach.call(layer.querySelectorAll(".room-object"), function (el) {
+      var obj = list[Number(el.dataset.obj)];
+      if (!obj) return;
+      el.style.left = (obj.x / 1280 * sw) + "px";
+      el.style.top = (obj.y / 720 * sh) + "px";
+      el.style.width = (obj.w / 1280 * sw) + "px";
+      el.style.height = (obj.h / 720 * sh) + "px";
+    });
+  }
+  function bindRoomObjects() {
+    if ($("btnThings")) $("btnThings").addEventListener("click", function () {
+      var panel = $("thingsPanel");
+      panel.hidden = !panel.hidden;
+      $("btnThings").setAttribute("aria-expanded", panel.hidden ? "false" : "true");
+      renderRoomObjects();
+    });
+    if ($("thingsClose")) $("thingsClose").addEventListener("click", function () { $("thingsPanel").hidden = true; });
+    renderRoomObjects();
+  }
+
   // ---------- boot ----------
   loadState().then(function () {
     bind();
     bindRadio();
+    bindRoomObjects();
     setRoom(state.room);
     document.body.classList.toggle("powered-off", !state.power);
     renderNow();

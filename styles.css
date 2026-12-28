@@ -483,3 +483,41 @@ body.tv-fullscreen .room-radio, body.tv-fullscreen .radio-panel { display: none 
   min-height: 40px; border-radius: 8px; border: 1px solid #8d7350; background: #2a2118; color: #ffe7c2; padding: 6px 10px; font-weight: 700;
 }
 .continue-resume { flex: 1; text-align: left; }
+.object-layer { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.room-object {
+  position: absolute; pointer-events: auto; border: 2px solid rgba(255, 224, 160, .0);
+  background: rgba(20, 12, 8, 0); color: #fff6df; border-radius: 10px; cursor: pointer; padding: 0;
+}
+.room-object span {
+  position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%);
+  background: rgba(16, 10, 8, .78); border: 1px solid rgba(255, 214, 140, .75);
+  border-radius: 999px; padding: 2px 7px; font-size: 11px; font-weight: 700; white-space: nowrap;
+  opacity: .92;
+}
+.room-object:hover, .room-object:focus-visible { border-color: rgba(255, 224, 160, .85); background: rgba(255, 214, 140, .12); }
+.lights-dim { position: absolute; inset: 0; background: rgba(4, 3, 8, .48); z-index: 4; pointer-events: none; }
+.things-btn {
+  position: absolute; left: 108px; bottom: 18px; z-index: 7;
+  background: rgba(10,7,16,.82); border: 1px solid #c9a36a; color: #ffe7c2;
+  border-radius: 999px; padding: 7px 12px; font-size: 13px; font-weight: 700;
+}
+.things-panel {
+  position: absolute; left: 10px; bottom: 146px; z-index: 8;
+  width: min(280px, calc(100% - 20px));
+  background: rgba(16, 12, 22, .94); color: #f6efe4;
+  border: 1px solid #c9a36a; border-radius: 12px; padding: 8px;
+}
+.things-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.things-list button {
+  min-height: 40px; border-radius: 8px; border: 1px solid #8d7350; background: #2a2118; color: #ffe7c2; padding: 6px 8px; font-weight: 700; text-align: left;
+}
+body.tv-fullscreen .things-btn, body.tv-fullscreen .things-panel, body.tv-fullscreen .object-layer { display: none !important; }
+@media (max-width: 700px), (max-height: 540px) {
+  .things-panel {
+    position: fixed; left: 10px; right: 10px; bottom: 12px; top: auto; width: auto;
+    max-width: calc(100vw - 20px); max-height: min(72vh, 460px); overflow: auto; z-index: 70; box-sizing: border-box;
+  }
+}
+@media (max-height: 540px) {
+  .things-panel { top: 8px; bottom: auto; }
+}

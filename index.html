@@ -83,6 +83,9 @@
         <span class="radio-label">Radio</span>
       </button>
       <audio id="radioAudio" preload="none"></audio>
+      <div id="objectLayer" class="object-layer" aria-label="Room objects"></div>
+      <div id="lightsDim" class="lights-dim" hidden></div>
+      <button id="btnThings" class="things-btn" type="button" aria-expanded="false">Things</button>
       <div id="screenOff" class="screen-off" hidden></div>
       <div id="tuneOverlay" class="tune" hidden>
         <button id="btnTune" class="tune-btn" type="button"><span class="tune-power">&#9211;</span> Turn on the TV</button>
@@ -412,5 +415,9 @@
         <div id="radioStations" class="radio-stations"></div>
         <p id="radioCredit" class="radio-credit"></p>
       </div>
+<div id="thingsPanel" class="things-panel" hidden>
+    <div class="radio-panel-head"><b>Things in this room</b><button id="thingsClose" type="button" aria-label="Close things">&times;</button></div>
+    <div id="thingsList" class="things-list"></div>
+  </div>
 </body>
 </html>
