@@ -8166,6 +8166,4356 @@ window.EDGEVISION_CHANNELS = [
       }
     ],
     "streamSafe": true
+  },
+  {
+    "id": "s22",
+    "num": 22,
+    "call": "WEST",
+    "name": "Classic Westerns",
+    "desc": "AN EMPIRE WITH GUN IN ITS FIST! 🔥 Cimarron (1931) Western Classic, HE FAKED HIS OWN DEATH to Catch a Gold Thief 💰 Bar 20 Justice (1938), She's Hunting The FIVE SAVAGE MEN Who Left Her For Dead (1970 Western)",
+    "decade": "60s",
+    "cat": "movies",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "4kF2WDLa1U8",
+        "dur": 7398,
+        "title": "AN EMPIRE WITH GUN IN ITS FIST! 🔥 Cimarron (1931) Western Classic",
+        "by": "Cult Cinema Classics"
+      },
+      {
+        "yt": "6yeh3cq34hM",
+        "dur": 3727,
+        "title": "HE FAKED HIS OWN DEATH to Catch a Gold Thief 💰 Bar 20 Justice (1938) | Western",
+        "by": "Cult Cinema Classics"
+      },
+      {
+        "yt": "ySzCz26KQy8",
+        "dur": 5271,
+        "title": "She's Hunting The FIVE SAVAGE MEN Who Left Her For Dead (1970 Western)",
+        "by": "Cult Cinema Classics"
+      }
+    ]
+  },
+  {
+    "id": "s23",
+    "num": 23,
+    "call": "NOIR",
+    "name": "Film Noir",
+    "desc": "D.O.A., Film-Noir",
+    "decade": "60s",
+    "cat": "movies",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "BhbPMf7Jz10",
+        "dur": 5018,
+        "title": "D.O.A. | 1949 | Film Noir | Edmond O'Brien, Pamela Britton | Full Movie | with subtitles",
+        "by": "Cult Cinema Classics"
+      },
+      {
+        "yt": "VWzpJTvUG-A",
+        "dur": 6660,
+        "title": "Film-Noir | Impact (1949) | Brian Donlevy, Helen Walker, Ella Raines | Movie, subtitles",
+        "by": "Cult Cinema Classics"
+      }
+    ]
+  },
+  {
+    "id": "s24",
+    "num": 24,
+    "call": "SLNT",
+    "name": "Silent Film Classics",
+    "desc": "The Phantom Of The Opera, The General",
+    "decade": "60s",
+    "cat": "movies",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "088-WLog_4Y",
+        "dur": 4722,
+        "title": "The Phantom Of The Opera | 1925 | FULL MOVIE | Lon Chaney | B&W Silent Film Horror",
+        "by": "Shout! Studios"
+      },
+      {
+        "yt": "s-bTA1AhQtA",
+        "dur": 4743,
+        "title": "The General | FULL MOVIE | Buster Keaton, Clyde Bruckman | B&W Adventure Comedy Silent Film",
+        "by": "Shout! Studios"
+      }
+    ]
+  },
+  {
+    "id": "s25",
+    "num": 25,
+    "call": "POP",
+    "name": "Classic Popeye",
+    "desc": "Childhood Daze, Jingle Jangle Jungle, Popeye the Popular Mechanic, Popeye in Haweye, Dog Catcher Popeye / Popeye the Piano Mover / Take It Easel / Popeye the Fireman, Foola-Foola Bird, Sweapea Thru the Looking Glass, Skyscraper Capers & More, Golden-Type Fleece / Dead-Eye Popeye / Coffee House / The Billionaire",
+    "decade": "60s",
+    "cat": "cartoons",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "P2irLRneaFA",
+        "dur": 1383,
+        "title": "Childhood Daze, Jingle Jangle Jungle, Popeye the Popular Mechanic, Popeye in Haweye | Classic Popeye",
+        "by": "FilmRise Television"
+      },
+      {
+        "yt": "34pB3Y0qVBk",
+        "dur": 1380,
+        "title": "Dog Catcher Popeye / Popeye the Piano Mover / Take It Easel / Popeye the Fireman | Classic Popeye",
+        "by": "FilmRise Television"
+      },
+      {
+        "yt": "GE1q9Ec47zY",
+        "dur": 1377,
+        "title": "Foola-Foola Bird, Sweapea Thru the Looking Glass, Skyscraper Capers & More | Classic Popeye",
+        "by": "FilmRise Television"
+      },
+      {
+        "yt": "VGWq_mzLeXE",
+        "dur": 1381,
+        "title": "Golden-Type Fleece / Dead-Eye Popeye / Coffee House / The Billionaire | Classic Popeye",
+        "by": "FilmRise Television"
+      },
+      {
+        "yt": "7ZkKe0t77Ys",
+        "dur": 1388,
+        "title": "Hits and Missiles / Plumbers Pipe Dream / Jeep Tale / From Way Out | Classic Popeye",
+        "by": "FilmRise Television"
+      },
+      {
+        "yt": "awkrfoce0ts",
+        "dur": 1383,
+        "title": "Hoppy Jalopy / Popeye's Pep-Up Emporium / Baby Phase / Weather Watchers | Classic Popeye",
+        "by": "FilmRise Television"
+      },
+      {
+        "yt": "xSQznXdT4Oo",
+        "dur": 1382,
+        "title": "Incident at Missile City, Fashion Fotography, Sea No Evil, Popeye's Junior Headache | Classic Popeye",
+        "by": "FilmRise Television"
+      }
+    ]
+  },
+  {
+    "id": "v20",
+    "num": 20,
+    "call": "POP",
+    "name": "Popeye Cartoon Matinee",
+    "desc": "Irate Pirate / Muskels Shmuskels / Interrupted Lullaby / Goon With the Wind, Popeye and the Phantom, Mueller's Mad Monster, Popeye's Pet Store & Blinkin' Beacon, Sheepish Sheep-Herder / Sea Serpent / Little Olive Riding Hood / Invisible Popeye, Ski-Jump Chump / Popeye's Car Wash / Popeye and the Dragon / Mississippi Sissy",
+    "decade": "70s",
+    "cat": "cartoons",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "lMBTWTtAlfM",
+        "dur": 1377,
+        "title": "Irate Pirate / Muskels Shmuskels / Interrupted Lullaby / Goon With the Wind | Classic Popeye",
+        "by": "FilmRise Television"
+      },
+      {
+        "yt": "V4spBMowiuQ",
+        "dur": 1376,
+        "title": "Popeye and the Phantom, Mueller's Mad Monster, Popeye's Pet Store & Blinkin' Beacon | Classic Popeye",
+        "by": "FilmRise Television"
+      },
+      {
+        "yt": "mpEYF-V_a3g",
+        "dur": 1377,
+        "title": "Sheepish Sheep-Herder / Sea Serpent / Little Olive Riding Hood / Invisible Popeye | Classic Popeye",
+        "by": "FilmRise Television"
+      },
+      {
+        "yt": "AiD6sfCC0U8",
+        "dur": 1383,
+        "title": "Ski-Jump Chump / Popeye's Car Wash / Popeye and the Dragon / Mississippi Sissy | Classic Popeye",
+        "by": "FilmRise Television"
+      },
+      {
+        "yt": "0XkTf8XdFx4",
+        "dur": 1381,
+        "title": "Track Meet Cheat / Scairdy Cat / Popeye's Trojan Horse / Aladdin's Lamp | Classic Popeye",
+        "by": "FilmRise Television"
+      },
+      {
+        "yt": "1bNUwzasR8o",
+        "dur": 1383,
+        "title": "What's News, Voo-Doo to You Too, Matinee Idol Popeye, Popeye and the Giant | Classic Popeye | S1E12",
+        "by": "FilmRise Television"
+      }
+    ]
+  },
+  {
+    "id": "s26",
+    "num": 26,
+    "call": "WAR",
+    "name": "Soviet War Cinema",
+    "desc": "Stalingrad, Part One, The Ascent, The End of “Saturn” (1960s Soviet Spy Thriller), TRAPPED IN THE BATTLE OF MANILA! 🔥 The Walls of Hell (1964)",
+    "decade": "60s",
+    "cat": "movies",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "0ydz0d3Ba0o",
+        "dur": 5456,
+        "title": "Stalingrad, Part One | WAR FILM | FULL MOVIE",
+        "by": "Mosfilm"
+      },
+      {
+        "yt": "v21lQ449T3Y",
+        "dur": 6549,
+        "title": "The Ascent | DRAMA | FULL MOVIE",
+        "by": "Mosfilm"
+      },
+      {
+        "yt": "Rl8C21m_rNo",
+        "dur": 5708,
+        "title": "The End of “Saturn” (1960s Soviet Spy Thriller) | WWII Soviet Intelligence | English Subtitles",
+        "by": "Mosfilm"
+      },
+      {
+        "yt": "qkcL51KdvE8",
+        "dur": 5326,
+        "title": "TRAPPED IN THE BATTLE OF MANILA! 🔥 The Walls of Hell (1964) | War Classic",
+        "by": "Cult Cinema Classics"
+      }
+    ]
+  },
+  {
+    "id": "v21",
+    "num": 21,
+    "call": "MOS",
+    "name": "Soviet Romantic Comedy",
+    "desc": "Office Romance, The Most Charming and Attractive, Kidnapping, Caucasian Style",
+    "decade": "70s",
+    "cat": "movies",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "mi4gQMDgB_g",
+        "dur": 9392,
+        "title": "Office Romance | ROMANTIC COMEDY | FULL MOVIE",
+        "by": "Mosfilm"
+      },
+      {
+        "yt": "eXaYYMvmNZ4",
+        "dur": 5017,
+        "title": "The Most Charming and Attractive | ROMANTIC COMEDY | FULL MOVIE",
+        "by": "Mosfilm"
+      },
+      {
+        "yt": "8KYUSLtXJyo",
+        "dur": 4797,
+        "title": "Kidnapping, Caucasian Style | COMEDY | FULL MOVIE",
+        "by": "Mosfilm"
+      }
+    ]
+  },
+  {
+    "id": "v22",
+    "num": 22,
+    "call": "MOS",
+    "name": "Soviet Drama",
+    "desc": "A Cruel Romance, Moscow does not believe in tears, Anna Pavlova (4K) A Legend of World Ballet, Courier (with english subtitles)",
+    "decade": "70s",
+    "cat": "movies",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "_394TmF4DKY",
+        "dur": 8550,
+        "title": "A Cruel Romance | MELODRAMA | FULL MOVIE",
+        "by": "Mosfilm"
+      },
+      {
+        "yt": "NTWA_7-ld_U",
+        "dur": 8888,
+        "title": "Moscow does not believe in tears | AWARD WINNING | FULL MOVIE",
+        "by": "Mosfilm"
+      },
+      {
+        "yt": "W1k7hYGlMAY",
+        "dur": 9096,
+        "title": "Anna Pavlova (4K) A Legend of World Ballet",
+        "by": "Mosfilm"
+      },
+      {
+        "yt": "HZslzk4GEPI",
+        "dur": 5016,
+        "title": "Courier (with english subtitles)",
+        "by": "Mosfilm"
+      }
+    ]
+  },
+  {
+    "id": "s27",
+    "num": 27,
+    "call": "XMAS",
+    "name": "Classic Christmas Films",
+    "desc": "Scrooge, The Dancing Squirrel That Saved Christmas: The Great Rupert(1950), A Christmas Wish (1950)",
+    "decade": "60s",
+    "cat": "movies",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "1GqRhvgc0IQ",
+        "dur": 3609,
+        "title": "Scrooge | FULL MOVIE | Charles Dickens, Seymour Hicks | B&W Christmas Family Fantasy Drama",
+        "by": "Shout! Studios"
+      },
+      {
+        "yt": "QH5hMcMrAEQ",
+        "dur": 5050,
+        "title": "The Dancing Squirrel That Saved Christmas: The Great Rupert(1950)",
+        "by": "Cult Cinema Classics"
+      },
+      {
+        "yt": "z9kYsxM7lI4",
+        "dur": 5050,
+        "title": "A Christmas Wish (1950) | When Christmas Miracles Do Happen",
+        "by": "Cult Cinema Classics"
+      }
+    ]
+  },
+  {
+    "id": "s28",
+    "num": 28,
+    "call": "CULT",
+    "name": "Vintage Cult Horror",
+    "desc": "Trapped on a Mountain With Alien Monsters (1958), Roger Corman's Killer Plant Classic (1960), Reefer Madness (1936) Cult Classic, VIY",
+    "decade": "60s",
+    "cat": "movies",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "2cdKoHo0kdU",
+        "dur": 5011,
+        "title": "Trapped on a Mountain With Alien Monsters (1958)",
+        "by": "Cult Cinema Classics"
+      },
+      {
+        "yt": "8PSJqJzg4go",
+        "dur": 4310,
+        "title": "Roger Corman's Killer Plant Classic (1960)",
+        "by": "Cult Cinema Classics"
+      },
+      {
+        "yt": "8kg0sK-dY98",
+        "dur": 3940,
+        "title": "Reefer Madness (1936) Cult Classic | Full Movie | Subtitled",
+        "by": "Cult Cinema Classics"
+      },
+      {
+        "yt": "4YmQn6q36HQ",
+        "dur": 4586,
+        "title": "VIY | HORROR | FULL MOVIE",
+        "by": "Mosfilm"
+      }
+    ]
+  },
+  {
+    "id": "v23",
+    "num": 23,
+    "call": "CRIM",
+    "name": "1970s Crime Cinema",
+    "desc": "ESCAPED FROM PRISON, HUNTING EVERY WITNESS! 🚨 Ferocious (1977), ROGUE COPS BREAK EVERY RULE! 🚨 Stunt Squad (1977), EXILED COP EXPOSES A CARTEL! 🚨 Convoy Busters (1978), SWEETEST $80 Million Smuggled in Candy 💍 The New Godfathers (1979)",
+    "decade": "70s",
+    "cat": "movies",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "EnLipocgNL4",
+        "dur": 5614,
+        "title": "ESCAPED FROM PRISON, HUNTING EVERY WITNESS! 🚨 Ferocious (1977) | Italian Crime",
+        "by": "Cult Cinema Classics"
+      },
+      {
+        "yt": "UJ5_0w6Y1GE",
+        "dur": 5811,
+        "title": "ROGUE COPS BREAK EVERY RULE! 🚨 Stunt Squad (1977) | Crime Thriller",
+        "by": "Cult Cinema Classics"
+      },
+      {
+        "yt": "RqsDOy3uNbg",
+        "dur": 6041,
+        "title": "EXILED COP EXPOSES A CARTEL! 🚨 Convoy Busters (1978)",
+        "by": "Cult Cinema Classics"
+      },
+      {
+        "yt": "sD7FwgJea1U",
+        "dur": 5593,
+        "title": "SWEETEST $80 Million Smuggled in Candy 💍 The New Godfathers (1979)",
+        "by": "Cult Cinema Classics"
+      }
+    ]
+  },
+  {
+    "id": "e36",
+    "num": 36,
+    "call": "CULT",
+    "name": "Cult Comedy Movies",
+    "desc": "DAVID BOWIE PLOTS A HEIST! 💰 The Linguini Incident (1991), EHE VORGETÄUSCHT, UM DEN EIGENEN MANN AUSZURAUBEN! 💰 Skrupellos (1986)",
+    "decade": "80s",
+    "cat": "comedy",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "oAeT31IBh3k",
+        "dur": 5566,
+        "title": "DAVID BOWIE PLOTS A HEIST! 💰 The Linguini Incident (1991) | Full Cult Comedy Movie",
+        "by": "Cult Cinema Classics"
+      },
+      {
+        "yt": "cnDL8KvfN_I",
+        "dur": 5599,
+        "title": "EHE VORGETÄUSCHT, UM DEN EIGENEN MANN AUSZURAUBEN! 💰 Skrupellos (1986)",
+        "by": "Cult Cinema Classics"
+      }
+    ]
+  },
+  {
+    "id": "b60",
+    "num": 60,
+    "call": "CULT",
+    "name": "1990s Cult Thrillers",
+    "desc": "HACKED TO CRASH WALL STREET! 📉 High Risk (1993), NEVER CROSS DIRTY MAO! 🕶️ Crazy Six (1997), AVENGE HIS FATHER FOR $3 MILLION! 💰 Malicious Intent (2000)",
+    "decade": "90s",
+    "cat": "movies",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "Y0EL7ihXK5c",
+        "dur": 5378,
+        "title": "HACKED TO CRASH WALL STREET! 📉 High Risk (1993) | Cyber Thriller",
+        "by": "Cult Cinema Classics"
+      },
+      {
+        "yt": "LBktTtf9aoQ",
+        "dur": 5694,
+        "title": "NEVER CROSS DIRTY MAO! 🕶️ Crazy Six (1997) | Neo-Noir Thriller",
+        "by": "Cult Cinema Classics"
+      },
+      {
+        "yt": "mzOTXjjexE0",
+        "dur": 5163,
+        "title": "AVENGE HIS FATHER FOR $3 MILLION! 💰 Malicious Intent (2000) | Thriller",
+        "by": "Cult Cinema Classics"
+      }
+    ]
+  },
+  {
+    "id": "s29",
+    "num": 29,
+    "call": "MYST",
+    "name": "Classic Mystery Shorts",
+    "desc": "PRISON BREAK BY CHRISTMAS PUDDING! 🗝️ Sherlock Holmes Cracks the Case (1955), Why Nobody Wanted to Leave This Diner on Christmas Eve",
+    "decade": "60s",
+    "cat": "movies",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "vfCJHv9-q8k",
+        "dur": 1598,
+        "title": "PRISON BREAK BY CHRISTMAS PUDDING! 🗝️ Sherlock Holmes Cracks the Case (1955)",
+        "by": "Cult Cinema Classics"
+      },
+      {
+        "yt": "t2ohs6v4cDU",
+        "dur": 1548,
+        "title": "Why Nobody Wanted to Leave This Diner on Christmas Eve",
+        "by": "Cult Cinema Classics"
+      }
+    ]
+  },
+  {
+    "id": "s30",
+    "num": 30,
+    "call": "INTL",
+    "name": "International and Classic Comedy",
+    "desc": "Jorge Negrete: ¡DOBLE IDENTIDAD! 🎬 No basta ser charro (1945), Entraron por POR LA PUERTA FALSA... y lo perdieron todo ⚡ (1950), Meet John Doe (1941) Gary Cooper & Barbara Stanwyck",
+    "decade": "60s",
+    "cat": "movies",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "PxWlQA7eWbQ",
+        "dur": 6403,
+        "title": "Jorge Negrete: ¡DOBLE IDENTIDAD! 🎬 No basta ser charro (1945)",
+        "by": "Cult Cinema Classics"
+      },
+      {
+        "yt": "wU75SojeXig",
+        "dur": 5701,
+        "title": "Entraron por POR LA PUERTA FALSA... y lo perdieron todo ⚡ (1950)",
+        "by": "Cult Cinema Classics"
+      },
+      {
+        "yt": "3ZOV4YhquXI",
+        "dur": 7373,
+        "title": "Meet John Doe (1941) Gary Cooper & Barbara Stanwyck",
+        "by": "Cult Cinema Classics"
+      }
+    ]
+  },
+  {
+    "id": "e37",
+    "num": 37,
+    "call": "ZOMB",
+    "name": "Zombie Movies",
+    "desc": "Day of the Dead (2008) - Full Zombie Movie, Wicked Little Things (Zombies), NO ONE ESCAPES HIS ZOMBIE CULT! 🐍 Isle of the Snake People (1971)",
+    "decade": "80s",
+    "cat": "movies",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "ArEnBmZgpxo",
+        "dur": 5096,
+        "title": "Day of the Dead (2008) - Full Zombie Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "uPBWSFV0PGg",
+        "dur": 5652,
+        "title": "Wicked Little Things (Zombies) | Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "6T6VT8W3pLI",
+        "dur": 5461,
+        "title": "NO ONE ESCAPES HIS ZOMBIE CULT! 🐍 Isle of the Snake People (1971) | Horror Classic",
+        "by": "Cult Cinema Classics"
+      }
+    ]
+  },
+  {
+    "id": "e38",
+    "num": 38,
+    "call": "HORR",
+    "name": "Slasher and Cult Horror",
+    "desc": "Prom Night, Puppet Master 4, The Stuff, Class Of 1984",
+    "decade": "80s",
+    "cat": "movies",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "ouVDididpws",
+        "dur": 5579,
+        "title": "Prom Night | Cult Horror | Slasher | Jamie Lee Curtis | Leslie Nielsen | Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "8d7ct2tMZog",
+        "dur": 4754,
+        "title": "Puppet Master 4 | Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "hpSYf_AxyoI",
+        "dur": 5196,
+        "title": "The Stuff | Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "HVa_uk-_0bU",
+        "dur": 5893,
+        "title": "Class Of 1984 | FULL MOVIE | Roddy McDowall, Michael J. Fox | Cult Horror Thriller",
+        "by": "Shout! Studios"
+      },
+      {
+        "yt": "U_-c5F4tEQI",
+        "dur": 4410,
+        "title": "Shiver Me Timbers | FULL MOVIE | Popeye Slasher Horror Comedy WTF",
+        "by": "Shout! Studios"
+      }
+    ]
+  },
+  {
+    "id": "b61",
+    "num": 61,
+    "call": "HORR",
+    "name": "Supernatural Horror",
+    "desc": "Don't Open Your Eyes, Witches, Mortuary, Haunting Sarah",
+    "decade": "90s",
+    "cat": "movies",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "mw8DD1RBrC0",
+        "dur": 5227,
+        "title": "Don't Open Your Eyes | FULL MOVIE | Horror",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "qS-2ap2R5bs",
+        "dur": 5577,
+        "title": "Witches | FULL MOVIE | HP Lovecraft | Horror | Dean Stockwell",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "Ekfn-RVo8XI",
+        "dur": 5576,
+        "title": "Mortuary | Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "LgatG42Uqko",
+        "dur": 5322,
+        "title": "Haunting Sarah | FULL MOVIE | 2005 | Horror, Supernatural",
+        "by": "Popcornflix"
+      },
+      {
+        "yt": "KEY-aQW0NXo",
+        "dur": 5492,
+        "title": "The Legend of Sleepy Hollow - Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "-rx3ZAoXnRI",
+        "dur": 4853,
+        "title": "The House In Between - Paranormal Documentary - FULL MOVIE",
+        "by": "Gravitas Ventures"
+      },
+      {
+        "yt": "lfxmhvRHzkI",
+        "dur": 5386,
+        "title": "Nightmare at the End of the Hall | FULL MOVIE | Horror, Lifetime Movie Network | Kavan Smith",
+        "by": "Popcornflix"
+      }
+    ]
+  },
+  {
+    "id": "b62",
+    "num": 62,
+    "call": "CREA",
+    "name": "Creature Features",
+    "desc": "Shark Attack 2 - Full Movie, Spiders 3D, Tourist Trap, Gargoyles",
+    "decade": "90s",
+    "cat": "movies",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "eabqT_ETbUo",
+        "dur": 5569,
+        "title": "Shark Attack 2 - Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "zqhNSULfn3g",
+        "dur": 5381,
+        "title": "Spiders 3D | Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "raz1Zn0BajQ",
+        "dur": 5389,
+        "title": "Tourist Trap | Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "Zms0yohasXg",
+        "dur": 4506,
+        "title": "Gargoyles | FULL MOVIE | Scott Glenn, Stan Winston | Creatures WTF Fantasy Horror",
+        "by": "Shout! Studios"
+      },
+      {
+        "yt": "bkyLGNX-7Rk",
+        "dur": 5390,
+        "title": "Messiah of Evil (1974) Influenced by the Mysterious Undead Cult | Full Horror Movie",
+        "by": "Cult Cinema Classics"
+      }
+    ]
+  },
+  {
+    "id": "t36",
+    "num": 36,
+    "call": "HORR",
+    "name": "Modern Horror",
+    "desc": "Preservation (2015), Lair (2021), DarkGame, Sound of Violence",
+    "decade": "10s",
+    "cat": "movies",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "QRqB4T28fuU",
+        "dur": 4757,
+        "title": "Preservation (2015) | FULL MOVIE | HORROR | Pablo Schreiber | Survivalist, Thriller",
+        "by": "Popcornflix"
+      },
+      {
+        "yt": "_9uzCpsANQs",
+        "dur": 5384,
+        "title": "Lair (2021) | FULL MOVIE I HORROR, Demonic Posession I Oded Fehr, Corey Johnson, Alexandra Gilbreath",
+        "by": "Popcornflix"
+      },
+      {
+        "yt": "yl9sR0Jbv60",
+        "dur": 6057,
+        "title": "DarkGame | FULL MOVIE | Ed Westwick | Horror Thriller Game Show WTF",
+        "by": "Shout! Studios"
+      },
+      {
+        "yt": "bifq0stKPck",
+        "dur": 5666,
+        "title": "Sound of Violence | FULL MOVIE | Jasmin Savoy Brown | Crime Horror Thriller",
+        "by": "Shout! Studios"
+      }
+    ]
+  },
+  {
+    "id": "z19",
+    "num": 19,
+    "call": "XMAS",
+    "name": "Christmas Romance Movies",
+    "desc": "Christmas On Holly Lane, A Merry Single Christmas, My Best Friend's Christmas, Christmas In The Highlands",
+    "decade": "00s",
+    "cat": "movies",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "7nsBKfgjjvE",
+        "dur": 5184,
+        "title": "Christmas On Holly Lane | Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "kNgIDzfoSKs",
+        "dur": 5329,
+        "title": "A Merry Single Christmas | Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "qZbf1yDVX8I",
+        "dur": 5435,
+        "title": "My Best Friend's Christmas",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "8LkW-nSdzUU",
+        "dur": 5245,
+        "title": "Christmas In The Highlands | Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "c45TWzwITKM",
+        "dur": 4228,
+        "title": "Christmas Lights | Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "YllC-K1l2yg",
+        "dur": 4612,
+        "title": "Stuck on Christmas | Full Movie | Office Rivals Trapped Together on Christmas Eve",
+        "by": "Maverick Movies"
+      },
+      {
+        "yt": "a5V50qc5lxA",
+        "dur": 5758,
+        "title": "Merry Little Baby | Full Movie | A Baby by Christmas? Love Has Other Plans",
+        "by": "Maverick Movies"
+      }
+    ]
+  },
+  {
+    "id": "b63",
+    "num": 63,
+    "call": "XMAS",
+    "name": "Christmas Family Movies",
+    "desc": "A Great North Christmas, Elliot: The Littlest Reindeer, A Very Corgi Christmas, Santa and the Three Bears",
+    "decade": "90s",
+    "cat": "movies",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "Zd6VxvuMiTE",
+        "dur": 5005,
+        "title": "A Great North Christmas | Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "a7Wbgp3KwdI",
+        "dur": 5401,
+        "title": "Elliot: The Littlest Reindeer | Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "5wk_r_sOSis",
+        "dur": 5420,
+        "title": "A Very Corgi Christmas | Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "OakUVmbZdnM",
+        "dur": 2750,
+        "title": "Santa and the Three Bears | Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "GzKcEorHJE4",
+        "dur": 2954,
+        "title": "Miracle In Toyland | Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "l3IDvLdpDF8",
+        "dur": 3279,
+        "title": "A Child's Christmas In Wales | Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "PbSMGBJaEr8",
+        "dur": 5573,
+        "title": "Clash of The Santas | Full Movie",
+        "by": "FilmRise Movies"
+      }
+    ]
+  },
+  {
+    "id": "z20",
+    "num": 20,
+    "call": "XMAS",
+    "name": "Holiday Comedy Movies",
+    "desc": "Sappy Holiday, The Snowball Effect, A Christmas Song, Mistletoe Mixup",
+    "decade": "00s",
+    "cat": "comedy",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "UIdLpUztHaI",
+        "dur": 5408,
+        "title": "Sappy Holiday | Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "8FKNwAukHMs",
+        "dur": 5266,
+        "title": "The Snowball Effect | Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "JMXH_SEfwwk",
+        "dur": 5533,
+        "title": "A Christmas Song",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "x4JAw2-hsCE",
+        "dur": 5012,
+        "title": "Mistletoe Mixup | FULL MOVIE | Joey Lawrence, Matthew Lawrence | Seasonal Romance Xmas Comedy",
+        "by": "Shout! Studios"
+      },
+      {
+        "yt": "ZyZf9o1WecM",
+        "dur": 5256,
+        "title": "Wishin' And Hopin' | FULL MOVIE | Molly Ringwald, Cheri Oteri | Seasonal Family Comedy Drama",
+        "by": "Shout! Studios"
+      },
+      {
+        "yt": "wwLyY6cR5FU",
+        "dur": 5558,
+        "title": "The Christmas That Almost Wasn't | FULL MOVIE | WTF Seasonal MST3K Family Drama",
+        "by": "Shout! Studios"
+      },
+      {
+        "yt": "2_CxqeNDJjI",
+        "dur": 5811,
+        "title": "Noel | Full Movie",
+        "by": "FilmRise Movies"
+      }
+    ]
+  },
+  {
+    "id": "t37",
+    "num": 37,
+    "call": "XMAS",
+    "name": "Holiday Drama",
+    "desc": "Hard Holiday, Thanksgiving Roast 2",
+    "decade": "10s",
+    "cat": "movies",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "BKnKv5hs08Y",
+        "dur": 7072,
+        "title": "Hard Holiday | Full Movie | A Single Mother’s Fight for a Second Chance",
+        "by": "Maverick Movies"
+      },
+      {
+        "yt": "Xx5-y6RbRS8",
+        "dur": 4478,
+        "title": "Thanksgiving Roast 2 | Full Movie | A Fake Boyfriend for Thanksgiving",
+        "by": "Maverick Movies"
+      }
+    ]
+  },
+  {
+    "id": "e39",
+    "num": 39,
+    "call": "WEST",
+    "name": "Western Movies",
+    "desc": "Cowboys Don't Cry - Full Movie, Cowboys and Indians, Once Upon a Texas Train, Black Fox III: Good Men and Bad – Full Movie",
+    "decade": "80s",
+    "cat": "movies",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "d5BZ9uFHB24",
+        "dur": 5979,
+        "title": "Cowboys Don't Cry - Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "zRrdO7OBxb8",
+        "dur": 5134,
+        "title": "Cowboys and Indians | Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "tvMKe3zraQ8",
+        "dur": 5460,
+        "title": "Once Upon a Texas Train | FULL MOVIE | Western",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "TIPX8b1V4Iw",
+        "dur": 5502,
+        "title": "Black Fox III: Good Men and Bad – Full Movie",
+        "by": "FilmRise Movies"
+      }
+    ]
+  },
+  {
+    "id": "b64",
+    "num": 64,
+    "call": "CRIM",
+    "name": "Crime Thrillers",
+    "desc": "Point of Entry, Blood and Money, NICOLAS CAGE, The Contract - Full Movie",
+    "decade": "90s",
+    "cat": "movies",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "cx3RQg32Vhk",
+        "dur": 5349,
+        "title": "Point of Entry | FULL MOVIE | Crime Thriller",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "lUsbhHisRj0",
+        "dur": 5377,
+        "title": "Blood and Money | FULL MOVIE | Survival Crime Thriller",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "aKkHaIlvfUo",
+        "dur": 5854,
+        "title": "NICOLAS CAGE | Grand Isle | FULL MOVIE | Crime Thriller",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "57YMa7kaZCA",
+        "dur": 5778,
+        "title": "The Contract - Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "oAou6N4tlrg",
+        "dur": 5273,
+        "title": "Raw Nerve | Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "jhnQuT3t3Bo",
+        "dur": 5374,
+        "title": "Trespass | Full Movie",
+        "by": "FilmRise Movies"
+      }
+    ]
+  },
+  {
+    "id": "b65",
+    "num": 65,
+    "call": "MYST",
+    "name": "Murder Mysteries",
+    "desc": "Murder Among Friends, Murder At The Mansion, Unsolved Mysteries: The Sleepwalker Killing, Shadow of Fear",
+    "decade": "90s",
+    "cat": "movies",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "skmYK1jBIoo",
+        "dur": 5185,
+        "title": "Murder Among Friends | Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "X41y8Sb78Ao",
+        "dur": 5333,
+        "title": "Murder At The Mansion | Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "0QF5d9hsCE4",
+        "dur": 5319,
+        "title": "Unsolved Mysteries: The Sleepwalker Killing | FULL MOVIE | Murder Mystery",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "QeoFgWwGD1Q",
+        "dur": 5319,
+        "title": "Shadow of Fear | Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "mzHsEll-Fxo",
+        "dur": 5355,
+        "title": "The Perfect Stalker | Full Movie",
+        "by": "FilmRise Movies"
+      }
+    ]
+  },
+  {
+    "id": "z21",
+    "num": 21,
+    "call": "ACTN",
+    "name": "Action Crime Movies",
+    "desc": "Hard Time, Hard Time: The Premonition, Hijack (1998), Banger (2018)",
+    "decade": "00s",
+    "cat": "movies",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "zVZIvwqguj8",
+        "dur": 5448,
+        "title": "Hard Time | FULL MOVIE | 1998 | Action, Crime | Burt Reynolds, Robert Loggia",
+        "by": "Popcornflix"
+      },
+      {
+        "yt": "36kL6LreQDg",
+        "dur": 5507,
+        "title": "Hard Time: The Premonition | FULL MOVIE | 1999 | Action, Thriller | Burt Reynolds",
+        "by": "Popcornflix"
+      },
+      {
+        "yt": "oOzODYq1i1A",
+        "dur": 5431,
+        "title": "Hijack (1998) | FULL MOVIE | Action, Ernie Hudson, Jeff Fahey | Train Thriller",
+        "by": "Popcornflix"
+      },
+      {
+        "yt": "ds_VNsWnqxs",
+        "dur": 5006,
+        "title": "Banger (2018) | FULL MOVIE | Action, Crime | Omar Gooding",
+        "by": "Popcornflix"
+      },
+      {
+        "yt": "e_dJRW5H4gM",
+        "dur": 5476,
+        "title": "Klippers | FULL MOVIE | Crime, Action (2018)",
+        "by": "Popcornflix"
+      },
+      {
+        "yt": "SC68ayjjw1A",
+        "dur": 4823,
+        "title": "Expo (2019) | FULL MOVIE | Action, Thriller, Crime",
+        "by": "Popcornflix"
+      },
+      {
+        "yt": "JX1Iekc-LlM",
+        "dur": 6645,
+        "title": "To Serve, Protect and Deceive - \"T.A.C.T.I.C.A.L.\" - Full Free Maverick Movie!!",
+        "by": "Maverick Movies"
+      }
+    ]
+  },
+  {
+    "id": "t38",
+    "num": 38,
+    "call": "ACTN",
+    "name": "Modern Action Thrillers",
+    "desc": "THRILLER! The Cleaner, The Scrapper, Free, Dead or Alive, 24 Seven",
+    "decade": "10s",
+    "cat": "movies",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "OIG-xG6VC2Y",
+        "dur": 5289,
+        "title": "THRILLER! The Cleaner | FULL MOVIE | 2021| Shiloh Fernandez, Luke Wilson, Lynda Carter",
+        "by": "Popcornflix"
+      },
+      {
+        "yt": "OJXp6kMcmvo",
+        "dur": 5173,
+        "title": "The Scrapper | FULL MOVIE | 2021 | Action, Thriller",
+        "by": "Popcornflix"
+      },
+      {
+        "yt": "DiVWMrFv-r0",
+        "dur": 6400,
+        "title": "Free, Dead or Alive | FULL MOVIE | 2022 | Action, Thriller | Patricia Velasquez",
+        "by": "Popcornflix"
+      },
+      {
+        "yt": "I7Poye0FJfg",
+        "dur": 5647,
+        "title": "24 Seven | FULL MOVIE | Action, Danny Trejo",
+        "by": "Popcornflix"
+      },
+      {
+        "yt": "nqFKzohbL3s",
+        "dur": 5035,
+        "title": "Sins | FULL MOVIE | Action, Thriller | Danny Glover",
+        "by": "Popcornflix"
+      },
+      {
+        "yt": "tET8UQ6QNgY",
+        "dur": 5499,
+        "title": "All Things to All Men (Free Full Movie) Crime Thriller",
+        "by": "Popcornflix"
+      }
+    ]
+  },
+  {
+    "id": "z22",
+    "num": 22,
+    "call": "SPY",
+    "name": "Hitman and Spy Movies",
+    "desc": "Drive, Safe House, Strategic Command, Transsiberian - Full Movie",
+    "decade": "00s",
+    "cat": "movies",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "uDEGZwk_nOI",
+        "dur": 5987,
+        "title": "Drive | Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "FfKXGy07DIc",
+        "dur": 6737,
+        "title": "Safe House | Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "xvwtsSfFjbY",
+        "dur": 5711,
+        "title": "Strategic Command | Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "zq8TuNWFl4g",
+        "dur": 6681,
+        "title": "Transsiberian - Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "QRDq6wvBcb0",
+        "dur": 5457,
+        "title": "Today You Die | FULL MOVIE | Steven Seagal, Chloë Grace Moretz | Action Crime WTF Thriller",
+        "by": "Shout! Studios"
+      }
+    ]
+  },
+  {
+    "id": "b66",
+    "num": 66,
+    "call": "COUR",
+    "name": "Courtroom Dramas",
+    "desc": "A Reasonable Man, Trial By Jury, In Her Defense (Full Movie) Thrilling Courtroom Drama, The Trials Of Darryl Hunt",
+    "decade": "90s",
+    "cat": "movies",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "dCDW-v-auIM",
+        "dur": 6223,
+        "title": "A Reasonable Man | FULL MOVIE | Nigel Hawthorne | Crime Court Mystery Drama",
+        "by": "Shout! Studios"
+      },
+      {
+        "yt": "XfUJKL_TMEM",
+        "dur": 6405,
+        "title": "Trial By Jury | FULL MOVIE | Armand Assante, Gabriel Byrne, William Hurt | Crime Drama Thriller",
+        "by": "Shout! Studios"
+      },
+      {
+        "yt": "eZWCI-db99s",
+        "dur": 5823,
+        "title": "In Her Defense (Full Movie) Thrilling Courtroom Drama",
+        "by": "Popcornflix"
+      },
+      {
+        "yt": "7qoIhbsTmC8",
+        "dur": 6405,
+        "title": "The Trials Of Darryl Hunt | FULL MOVIE | Crime Biography Documentary",
+        "by": "Shout! Studios"
+      }
+    ]
+  },
+  {
+    "id": "z23",
+    "num": 23,
+    "call": "TRUE",
+    "name": "True Crime Movies",
+    "desc": "Victim of Love: The Shannon Mohr Story, A Friend's Betrayal, Betrayal of Trust",
+    "decade": "00s",
+    "cat": "movies",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "eTUzTNhUtjA",
+        "dur": 5583,
+        "title": "Victim of Love: The Shannon Mohr Story | FULL MOVIE | True Crime Story",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "T3exKsYDk0Y",
+        "dur": 5363,
+        "title": "A Friend's Betrayal | FULL MOVIE | Romance Crime Thriller",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "wK8JdBKjsqs",
+        "dur": 5599,
+        "title": "Betrayal of Trust | Full Movie",
+        "by": "FilmRise Movies"
+      }
+    ]
+  },
+  {
+    "id": "e40",
+    "num": 40,
+    "call": "SCFI",
+    "name": "Sci-Fi Movies",
+    "desc": "Trancers, FARRAH BATTLES ROBOT! Saturn 3, Static (2008)",
+    "decade": "80s",
+    "cat": "movies",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "IV1no2B0g5I",
+        "dur": 4615,
+        "title": "Trancers | Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "wgBnLO4Pnb0",
+        "dur": 5231,
+        "title": "FARRAH BATTLES ROBOT! Saturn 3 | FULL MOVIE | Sci Fi Cult Classic | Farrah Fawcett, Kirk Douglas",
+        "by": "Popcornflix"
+      },
+      {
+        "yt": "eyihLtR4BH0",
+        "dur": 5459,
+        "title": "Static (2008) | FULL MOVIE | Sci-Fi, Action, Thriller | Kathleen Robertson",
+        "by": "Popcornflix"
+      }
+    ]
+  },
+  {
+    "id": "t39",
+    "num": 39,
+    "call": "SCFI",
+    "name": "Alien and Future Movies",
+    "desc": "The Host, Tomorrow Before After, The Coming, We've Forgotten More Than We Ever Knew",
+    "decade": "10s",
+    "cat": "movies",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "Rw0tUfwcOts",
+        "dur": 7519,
+        "title": "The Host | FULL MOVIE | Saoirse Ronan, Diane Kruger, William Hurt | Aliens Action Sci-Fi Thriller",
+        "by": "Shout! Studios"
+      },
+      {
+        "yt": "v9K9EAm0zvs",
+        "dur": 6140,
+        "title": "Tomorrow Before After | FULL MOVIE | Natalia Reyes | Post-Apocalyptic Sci-Fi Drama",
+        "by": "Shout! Studios"
+      },
+      {
+        "yt": "zcvpZ1Kuta8",
+        "dur": 5546,
+        "title": "The Coming | FULL MOVIE | 2020 | Action, Sci-Fi",
+        "by": "Popcornflix"
+      },
+      {
+        "yt": "73X2Dru7cWU",
+        "dur": 5086,
+        "title": "We've Forgotten More Than We Ever Knew | FULL MOVIE | Post Apocalyptic, Science Fiction, Thriller",
+        "by": "Popcornflix"
+      },
+      {
+        "yt": "RNhrBGZZ_Tc",
+        "dur": 5695,
+        "title": "Fallout | FULL MOVIE | Action, Thriller, Space Wars | Daniel Baldwin, Frank Zagarino",
+        "by": "Popcornflix"
+      },
+      {
+        "yt": "eXPFCTYqCag",
+        "dur": 5483,
+        "title": "Halo 4: Forward Unto Dawn | FULL MOVIE | Action, Sci Fi | Master Cheif",
+        "by": "Popcornflix"
+      }
+    ]
+  },
+  {
+    "id": "z24",
+    "num": 24,
+    "call": "KIDS",
+    "name": "Family Animated Movies",
+    "desc": "Khumba, A Monster In Paris, Albert: Up, Up And Away!, Deep Sea",
+    "decade": "00s",
+    "cat": "kids",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "tf7sVfOjWYU",
+        "dur": 5131,
+        "title": "Khumba | FULL MOVIE | Liam Neeson | Laurence Fishburne | Animals Friendship Animation Kids",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "MdMhe5BEw_w",
+        "dur": 5392,
+        "title": "A Monster In Paris | FULL MOVIE | Family Animation Music Adventure",
+        "by": "Shout! Studios"
+      },
+      {
+        "yt": "orI0kGFOncY",
+        "dur": 4821,
+        "title": "Albert: Up, Up And Away! | FULL MOVIE | Family Animation Adventure",
+        "by": "Shout! Studios"
+      },
+      {
+        "yt": "3-dwGGwoIcQ",
+        "dur": 6744,
+        "title": "Deep Sea | FULL MOVIE | Family Ocean Animals Animation Adventure",
+        "by": "Shout! Studios"
+      },
+      {
+        "yt": "sXuXuVoQrJ0",
+        "dur": 4829,
+        "title": "Dreambuilders | FULL MOVIE | Family Fantasy Animation Adventure",
+        "by": "Shout! Studios"
+      },
+      {
+        "yt": "4pJKCjejgCs",
+        "dur": 5243,
+        "title": "Postman Pat: The Movie | FULL MOVIE | Rupert Grint, David Tennant | Family Animation Adventure",
+        "by": "Shout! Studios"
+      },
+      {
+        "yt": "ginVeOgYhF0",
+        "dur": 5840,
+        "title": "The Jungle Bunch | FULL MOVIE | Animals Family Animation Adventure",
+        "by": "Shout! Studios"
+      },
+      {
+        "yt": "1y1B03RysOc",
+        "dur": 5628,
+        "title": "The Last Warrior | FULL MOVIE | Family Animation Action Fantasy Adventure",
+        "by": "Shout! Studios"
+      }
+    ]
+  },
+  {
+    "id": "b67",
+    "num": 67,
+    "call": "KIDS",
+    "name": "Kids Adventure Movies",
+    "desc": "A Bear Named Winnie, Miracle Dogs, Call of the Wild (1994)",
+    "decade": "90s",
+    "cat": "kids",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "OR8keG3OEPg",
+        "dur": 5405,
+        "title": "A Bear Named Winnie | Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "hZf6pQbm028",
+        "dur": 5646,
+        "title": "Miracle Dogs | Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "qDd3Wuliw3E",
+        "dur": 5838,
+        "title": "Call of the Wild (1994) | FULL MOVIE | Classic Adventure, Rick Schroder",
+        "by": "Popcornflix"
+      }
+    ]
+  },
+  {
+    "id": "z25",
+    "num": 25,
+    "call": "GEO",
+    "name": "Curious George",
+    "desc": "Flying Trash!!! 🐵 Curious George 🐵 Kids Cartoon 🐵 Kids Movies, George Protects The Package📦🙉 🐵 Curious George 🐵 Kids Cartoon 🐵 Kids Movies, George the Digger!  🐵 Curious George 🐵 Kids Cartoon 🐵 Kids Movies, Monkey Can Fly?! 🐵 Curious George 🐵 Kids Cartoon 🐵 Kids Movies",
+    "decade": "00s",
+    "cat": "kids",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "qWLkaly59IY",
+        "dur": 5894,
+        "title": "Flying Trash!!! 🐵 Curious George 🐵 Kids Cartoon 🐵 Kids Movies",
+        "by": "Curious George"
+      },
+      {
+        "yt": "Utn-JanJvv8",
+        "dur": 4363,
+        "title": "George Protects The Package📦🙉 🐵 Curious George 🐵 Kids Cartoon 🐵 Kids Movies",
+        "by": "Curious George"
+      },
+      {
+        "yt": "2TZ6z8plCzo",
+        "dur": 5767,
+        "title": "George the Digger!  🐵 Curious George 🐵 Kids Cartoon 🐵 Kids Movies",
+        "by": "Curious George"
+      },
+      {
+        "yt": "_PFY0D4JXG4",
+        "dur": 5891,
+        "title": "Monkey Can Fly?! 🐵 Curious George 🐵 Kids Cartoon 🐵 Kids Movies",
+        "by": "Curious George"
+      },
+      {
+        "yt": "KXN9B_WAOHY",
+        "dur": 4363,
+        "title": "Vacation Time😄☀️ 🐵 Curious George 🐵 Kids Cartoon 🐵 Kids Movies",
+        "by": "Curious George"
+      }
+    ]
+  },
+  {
+    "id": "z26",
+    "num": 26,
+    "call": "ROM",
+    "name": "Romantic Dramas",
+    "desc": "Lover’s Prayer, Stuck In Love, Another Country, The Swearing Jar",
+    "decade": "00s",
+    "cat": "movies",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "DGJfl0E_084",
+        "dur": 6361,
+        "title": "Lover’s Prayer | Love, Obsession, and Heartbreak | Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "H9Yjuul5GIU",
+        "dur": 5826,
+        "title": "Stuck In Love | Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "4E8e2uaKMGE",
+        "dur": 5429,
+        "title": "Another Country | FULL MOVIE | Colin Firth, Rupert Everett, Cary Elwes | Romance Drama",
+        "by": "Shout! Studios"
+      },
+      {
+        "yt": "QajZIi15W9U",
+        "dur": 6629,
+        "title": "The Swearing Jar | FULL MOVIE | Kathleen Turner, Patrick J. Adams | Romance Drama",
+        "by": "Shout! Studios"
+      },
+      {
+        "yt": "H8qD8fSj8kU",
+        "dur": 7736,
+        "title": "Song To Song | FULL MOVIE | Ryan Gosling, Michael Fassbender, Natalie Portman | Music Drama Romance",
+        "by": "Shout! Studios"
+      },
+      {
+        "yt": "1-DjcP0FaNk",
+        "dur": 7248,
+        "title": "Paris Je T'aime | Full Movie",
+        "by": "FilmRise Movies"
+      }
+    ]
+  },
+  {
+    "id": "t40",
+    "num": 40,
+    "call": "DRAM",
+    "name": "Relationship Dramas",
+    "desc": "The Perfect Challenge, The Wrong Someone, Through Sickness and Hell, ToxiCity",
+    "decade": "10s",
+    "cat": "movies",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "pYqppGsCoRs",
+        "dur": 4657,
+        "title": "The Perfect Challenge | Full Movie | A Family Fights for a Marriage",
+        "by": "Maverick Movies"
+      },
+      {
+        "yt": "n-6mdi7FhxY",
+        "dur": 5002,
+        "title": "The Wrong Someone | Full Movie | Her Ex Returns as Her Husband Strays",
+        "by": "Maverick Movies"
+      },
+      {
+        "yt": "Cyb1Bdvll4A",
+        "dur": 6376,
+        "title": "Through Sickness and Hell | Full Movie | A Cop Trapped in an Abusive Marriage",
+        "by": "Maverick Movies"
+      },
+      {
+        "yt": "Ib2BLobRQFE",
+        "dur": 5841,
+        "title": "ToxiCity | Full Movie | A Dating App Founder’s Love Life Turns Toxic",
+        "by": "Maverick Movies"
+      },
+      {
+        "yt": "JBftttlaE_0",
+        "dur": 5945,
+        "title": "Sneaky Links | Full Movie | An Influencer's Secret Life Puts Her Engagement on the Line",
+        "by": "Maverick Movies"
+      },
+      {
+        "yt": "A2ogyo81f-E",
+        "dur": 6709,
+        "title": "Will She Stay Or Leave??? - \"Imprisoned By Love\" - Full Free Maverick Movie!!",
+        "by": "Maverick Movies"
+      }
+    ]
+  },
+  {
+    "id": "t41",
+    "num": 41,
+    "call": "THR",
+    "name": "Domestic Thrillers",
+    "desc": "Bruised 2, He’ll Still Never Let Go, My Killer Ex-Girlfriend, Love Beat the Hell Out of Me",
+    "decade": "10s",
+    "cat": "movies",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "y5BHPVP-Cs8",
+        "dur": 5116,
+        "title": "Bruised 2 | Full Movie | She Escaped Her Husband, Now a Stalker Wants Revenge",
+        "by": "Maverick Movies"
+      },
+      {
+        "yt": "AR3EEumXJ5M",
+        "dur": 4848,
+        "title": "He’ll Still Never Let Go | Full Movie | Her Abusive Ex Is Still Watching",
+        "by": "Maverick Movies"
+      },
+      {
+        "yt": "tKZKwBmFqFA",
+        "dur": 4333,
+        "title": "My Killer Ex-Girlfriend | Full Movie | He Moved On. She Refused to Let Go.",
+        "by": "Maverick Movies"
+      },
+      {
+        "yt": "6QVrnMBshIU",
+        "dur": 4601,
+        "title": "Love Beat the Hell Out of Me | Full Movie | She Fights for Her Life",
+        "by": "Maverick Movies"
+      },
+      {
+        "yt": "Ox4gk7zDZ9g",
+        "dur": 8345,
+        "title": "Counteract | Full Movie | An Influencer’s Dream Job Hides Dangerous Secrets",
+        "by": "Maverick Movies"
+      }
+    ]
+  },
+  {
+    "id": "t42",
+    "num": 42,
+    "call": "COMD",
+    "name": "Indie Comedies",
+    "desc": "A Birder's Guide To Everything, Operator, The Sweet Life, Flower",
+    "decade": "10s",
+    "cat": "comedy",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "bopJV_Xk_Ls",
+        "dur": 5184,
+        "title": "A Birder's Guide To Everything | FULL MOVIE | Comedy | Kodi Smit-McPhee, Alex Wolff, Ben Kingsley",
+        "by": "Popcornflix"
+      },
+      {
+        "yt": "uAN5oS7GSxA",
+        "dur": 5296,
+        "title": "Operator | FULL MOVIE | Comedy | SXSW Indie Fave | Mae Whitman, Martin Starr, Retta, Nat Faxon",
+        "by": "Popcornflix"
+      },
+      {
+        "yt": "Ux7mQo2xto8",
+        "dur": 5224,
+        "title": "The Sweet Life | FULL MOVIE | Chris Messina, Abigail Spencer, Comedy, Romance",
+        "by": "Popcornflix"
+      },
+      {
+        "yt": "58Id__gyyA8",
+        "dur": 5087,
+        "title": "Flower | FULL MOVIE | Zoey Deutch, Kathryn Hahn, Adam Scott | Comedy, Romance",
+        "by": "Popcornflix"
+      },
+      {
+        "yt": "RhnJ-TsMaWw",
+        "dur": 5772,
+        "title": "Stone of Destiny | FULL MOVIE | Charlie Cox, Kate Mara | Adventure, Comedy",
+        "by": "Popcornflix"
+      },
+      {
+        "yt": "uWtlMjwLqtY",
+        "dur": 5262,
+        "title": "The Sasquatch Gang (Free Full Movie) Comedy. Justin Long",
+        "by": "Popcornflix"
+      },
+      {
+        "yt": "nhX-JhXTzL8",
+        "dur": 4821,
+        "title": "A Stand Up Guy | FULL MOVIE | 2016 | Action, Comedy",
+        "by": "Popcornflix"
+      },
+      {
+        "yt": "rOriUu7g2T0",
+        "dur": 5486,
+        "title": "Gone to Maui | FULL MOVIE | Action, Comedy | Pat Morita",
+        "by": "Popcornflix"
+      },
+      {
+        "yt": "-rtL_J08nfY",
+        "dur": 5366,
+        "title": "\"Outrighteous\" - Romantic Comedy starring Tabitha Brown - Full, Free Maverick Movie",
+        "by": "Maverick Movies"
+      }
+    ]
+  },
+  {
+    "id": "b68",
+    "num": 68,
+    "call": "COMD",
+    "name": "Dark Comedies",
+    "desc": "Flower, Frauds (Full Movie) Thriller, Dark Comedy, Phil Collins, Hugo Weaving, Paper Man",
+    "decade": "90s",
+    "cat": "comedy",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "3OtmHQE6T2s",
+        "dur": 5627,
+        "title": "Flower | FULL MOVIE | Dark Comedy",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "fmJuaReRV9I",
+        "dur": 5625,
+        "title": "Frauds (Full Movie) Thriller, Dark Comedy, Phil Collins, Hugo Weaving",
+        "by": "Popcornflix"
+      },
+      {
+        "yt": "BDdyKWZrdng",
+        "dur": 6646,
+        "title": "Paper Man | FULL MOVIE | UNCUT | Ryan Reynolds, Jeff Daniels, Emma Stone | Superhero Comedy Drama",
+        "by": "Shout! Studios"
+      }
+    ]
+  },
+  {
+    "id": "z27",
+    "num": 27,
+    "call": "DRAM",
+    "name": "Indie Dramas",
+    "desc": "Northern Borders, The Humbling, Marvelous and The Black Hole, Upside Down",
+    "decade": "00s",
+    "cat": "movies",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "b5DaNJQBOKI",
+        "dur": 6551,
+        "title": "Northern Borders | FULL MOVIE | Bruce Dern | Based on a True Story",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "ciDB2PPl5H8",
+        "dur": 6788,
+        "title": "The Humbling | Al Pacino | Philip Roth Adaptation | Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "3Eh7dVNKWNU",
+        "dur": 4901,
+        "title": "Marvelous and The Black Hole | Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "difxuFbSbRA",
+        "dur": 6489,
+        "title": "Upside Down | Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "K79PhYb2C2Y",
+        "dur": 5695,
+        "title": "Little Brother | FULL MOVIE | J.K. Simmons | Brothers Road Trip Drama",
+        "by": "Shout! Studios"
+      },
+      {
+        "yt": "qk3m3DJxjvg",
+        "dur": 6593,
+        "title": "Pretty Red Dress | FULL MOVIE | Alexandra Burke | London Drama",
+        "by": "Shout! Studios"
+      },
+      {
+        "yt": "dIZcD3g5Etc",
+        "dur": 5252,
+        "title": "92 In The Shade | FULL MOVIE | Peter Fonda, Margot Kidder, Harry Dean Stanton | Drama",
+        "by": "Shout! Studios"
+      }
+    ]
+  },
+  {
+    "id": "z28",
+    "num": 28,
+    "call": "BIO",
+    "name": "Biography Dramas",
+    "desc": "In A Class Of His Own, Last Call, Puncture - Full Movie, The Long Walk Home",
+    "decade": "00s",
+    "cat": "movies",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "3-48do27NZ4",
+        "dur": 5621,
+        "title": "In A Class Of His Own | FULL MOVIE | Lou Diamond Phillips, Joan Chen | True Story Biography Drama",
+        "by": "Shout! Studios"
+      },
+      {
+        "yt": "6wadSCuKxwY",
+        "dur": 6476,
+        "title": "Last Call | FULL MOVIE | Jeremy Irons, Neve Campbell, Sissy Spacek | True Story Biography Drama",
+        "by": "Shout! Studios"
+      },
+      {
+        "yt": "_YCLxSHVwLA",
+        "dur": 5998,
+        "title": "Puncture - Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "OsuY1bDCMe8",
+        "dur": 5765,
+        "title": "The Long Walk Home | Free Full Movie | FilmRise",
+        "by": "FilmRise Movies"
+      }
+    ]
+  },
+  {
+    "id": "e41",
+    "num": 41,
+    "call": "ADVN",
+    "name": "Adventure Movies",
+    "desc": "Robert the Bruce, Wilderness (2006) - Full Movie, The Ranger, The Cook and a Hole in the Sky, Knightriders",
+    "decade": "80s",
+    "cat": "movies",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "6yenmPC1jOM",
+        "dur": 7420,
+        "title": "Robert the Bruce | FULL MOVIE | Medieval Action Drama",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "-zhGK1EMaRY",
+        "dur": 5554,
+        "title": "Wilderness (2006) - Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "3sZpzJLmtFs",
+        "dur": 5576,
+        "title": "The Ranger, The Cook and a Hole in the Sky | FULL MOVIE | Sam Elliot, Jerry O'Connell",
+        "by": "Popcornflix"
+      },
+      {
+        "yt": "B7RsU9_DTfU",
+        "dur": 8792,
+        "title": "Knightriders | FULL MOVIE | 1981 | Ed Harris | Directed by George A. Romero, cosplay, motorcycles",
+        "by": "Popcornflix"
+      },
+      {
+        "yt": "PCoR2-3_Acs",
+        "dur": 4850,
+        "title": "Safari | FULL MOVIE | Found Footage, Action | Carly Bailey, Carl Beukes, Kim Argetsinger",
+        "by": "Popcornflix"
+      },
+      {
+        "yt": "QyL5UHMUsHA",
+        "dur": 5167,
+        "title": "Can Tarzan Save Them from the High Priest of Zar? 🌿 Tarzan the Invincible (1933) Colorized 4K",
+        "by": "Cult Cinema Classics"
+      },
+      {
+        "yt": "yNB3YmKJh54",
+        "dur": 5647,
+        "title": "The Runner (1999) | FilmRise Movies",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "gYp_hRYT7dw",
+        "dur": 5016,
+        "title": "Miracle at Sage Creek - Full Movie",
+        "by": "FilmRise Movies"
+      }
+    ]
+  },
+  {
+    "id": "t43",
+    "num": 43,
+    "call": "HERO",
+    "name": "Superhero and Comic Action",
+    "desc": "Rendel: Dark Vengeance, The Savant",
+    "decade": "10s",
+    "cat": "movies",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "ra0vF8YSvps",
+        "dur": 6325,
+        "title": "Rendel: Dark Vengeance | FULL MOVIE | Action, Crime | Superhero",
+        "by": "Popcornflix"
+      },
+      {
+        "yt": "ElnVwfLTkEY",
+        "dur": 4844,
+        "title": "The Savant | FULL MOVIE | Drama, Action | MMA Fighter Crime Story",
+        "by": "Popcornflix"
+      }
+    ]
+  },
+  {
+    "id": "z29",
+    "num": 29,
+    "call": "MYST",
+    "name": "Mystery Dramas",
+    "desc": "The Canterville Ghost (1996), Fever, The Daniel Connection (Full Movie) Thriller, Mystery, 2015, Stonehearst Asylum - Full Movie",
+    "decade": "00s",
+    "cat": "movies",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "oWMJSl_ARSA",
+        "dur": 5504,
+        "title": "The Canterville Ghost (1996) | FULL MOVIE | Mystery | Patrick Stewart, Neve Campbell | Oscar Wilde",
+        "by": "Popcornflix"
+      },
+      {
+        "yt": "NG4UEfI2qes",
+        "dur": 5318,
+        "title": "Fever | FULL MOVIE | Mystery, Dark Thriller | Teri Hatcher, Henry Thomas",
+        "by": "Popcornflix"
+      },
+      {
+        "yt": "--1SYALseco",
+        "dur": 5511,
+        "title": "The Daniel Connection (Full Movie) Thriller, Mystery, 2015",
+        "by": "Popcornflix"
+      },
+      {
+        "yt": "gGUr7m3WVF0",
+        "dur": 6774,
+        "title": "Stonehearst Asylum - Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "VOmcalrh5Nw",
+        "dur": 5374,
+        "title": "The Order | Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "_AlhOE9iSdc",
+        "dur": 6092,
+        "title": "The Silver Screen: Color Me Lavender | Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "paIAWYmmRb4",
+        "dur": 5682,
+        "title": "Eyes of a Witness | FULL MOVIE | Mystery, Crime | Jennifer Grey",
+        "by": "Popcornflix"
+      },
+      {
+        "yt": "fLU_6lgUImc",
+        "dur": 5543,
+        "title": "Lake City (Full Movie) Crime Drama Drugs.  Sissy Spacek, Dave Matthews, Troy Garity, Rebecca Romijn",
+        "by": "Popcornflix"
+      }
+    ]
+  },
+  {
+    "id": "w21",
+    "num": 21,
+    "call": "CRIM",
+    "name": "Urban Crime Dramas",
+    "desc": "Born Again Baddie, Hoodie Girls Gang, Just Caught a Body, A Masquerade Trapp",
+    "decade": "20s",
+    "cat": "movies",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "pB8yV4fevkg",
+        "dur": 9303,
+        "title": "Born Again Baddie | Full Movie | A Queenpin Faces Her Past",
+        "by": "Maverick Movies"
+      },
+      {
+        "yt": "0UtHvm3XN4Q",
+        "dur": 4408,
+        "title": "Hoodie Girls Gang | Full Movie | A $10,000 Bail Rescue Turns Into a Dangerous Heist",
+        "by": "Maverick Movies"
+      },
+      {
+        "yt": "BjFUImLSv7A",
+        "dur": 4427,
+        "title": "Just Caught a Body | Full Movie | He Robbed a Drug Dealer to Pay His Gambling Debt",
+        "by": "Maverick Movies"
+      },
+      {
+        "yt": "YLc5pu1AQSY",
+        "dur": 4517,
+        "title": "A Masquerade Trapp | Full Movie | A Pastor by Day, a Pimp by Night",
+        "by": "Maverick Movies"
+      },
+      {
+        "yt": "ux_qLt4mpZs",
+        "dur": 7083,
+        "title": "False Profits | Full Movie | Adina Howard | A Gospel Group’s Fraud Exposed",
+        "by": "Maverick Movies"
+      },
+      {
+        "yt": "rtlYP4NKOa8",
+        "dur": 4921,
+        "title": "Quiet as Kept | Full Movie | A Wrongful Detention Exposes Dangerous Secrets",
+        "by": "Maverick Movies"
+      }
+    ]
+  },
+  {
+    "id": "b69",
+    "num": 69,
+    "call": "DRAM",
+    "name": "Family Dramas",
+    "desc": "Broken Buckets, Mama's Hands, His Masterpiece, The Hot Potato",
+    "decade": "90s",
+    "cat": "movies",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "-CLoreO-S7M",
+        "dur": 7359,
+        "title": "Broken Buckets | Full Movie | A Father & Son Fight for a Second Chance",
+        "by": "Maverick Movies"
+      },
+      {
+        "yt": "FmBWb2CICko",
+        "dur": 3843,
+        "title": "Mama's Hands | Full Movie | A Daughter's Journey to Forgive Her Mother",
+        "by": "Maverick Movies"
+      },
+      {
+        "yt": "a1DRySTLliQ",
+        "dur": 5235,
+        "title": "His Masterpiece | Full Movie | Art, Ambition & Dangerous Jealousy",
+        "by": "Maverick Movies"
+      },
+      {
+        "yt": "yLSAAok0uIs",
+        "dur": 5757,
+        "title": "The Hot Potato | Full Movie",
+        "by": "FilmRise Movies"
+      },
+      {
+        "yt": "ML6maJQUpMA",
+        "dur": 10111,
+        "title": "Shattered City | Full Movie",
+        "by": "FilmRise Movies"
+      }
+    ]
+  },
+  {
+    "id": "t44",
+    "num": 44,
+    "call": "ART",
+    "name": "Music and Art Dramas",
+    "desc": "The Company, My Best Fiend, The Great Ecstasy Of Woodcarver Steiner, When We Went MAD!",
+    "decade": "10s",
+    "cat": "movies",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "yNxdGCPEqms",
+        "dur": 6730,
+        "title": "The Company | 2003 | FULL MOVIE | Neve Campbell, James Franco, Malcolm McDowell | Ballet Drama",
+        "by": "Shout! Studios"
+      },
+      {
+        "yt": "Dt1B-KXwqPQ",
+        "dur": 5923,
+        "title": "My Best Fiend | FULL MOVIE | Werner Herzog, Klaus Kinski | Movie Industry Biography Documentary",
+        "by": "Shout! Studios"
+      },
+      {
+        "yt": "HH-KR5v9eDM",
+        "dur": 2721,
+        "title": "The Great Ecstasy Of Woodcarver Steiner | FULL MOVIE | Werner Herzog | Skiing Biography Documentary",
+        "by": "Shout! Studios"
+      },
+      {
+        "yt": "7Ya1nRpyzfI",
+        "dur": 6461,
+        "title": "When We Went MAD! | FULL MOVIE | Quentin Tarantino, Bryan Cranston | Cult Documentary",
+        "by": "Shout! Studios"
+      },
+      {
+        "yt": "xStAz5K2qXI",
+        "dur": 10684,
+        "title": "The Iceman Cometh | FULL MOVIE | John Frankenheimer, Lee Marvin, Jeff Bridges | Drama",
+        "by": "Shout! Studios"
+      }
+    ]
+  },
+  {
+    "id": "t45",
+    "num": 45,
+    "call": "DRAM",
+    "name": "Independent Dramedies",
+    "desc": "Go Back to China with Anna Akana - FULL MOVIE - Comedy, Drama, Asian American, If I Were You (1080p) FULL MOVIE - Comedy, Drama, Dramedy, Promised (1080p) FULL MOVIE - Comedy, Drama, Romance, Doonby",
+    "decade": "10s",
+    "cat": "movies",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "FqfbvfzrHxc",
+        "dur": 5739,
+        "title": "Go Back to China with Anna Akana - FULL MOVIE - Comedy, Drama, Asian American",
+        "by": "Gravitas Ventures"
+      },
+      {
+        "yt": "TBMlBjq9f0k",
+        "dur": 6900,
+        "title": "If I Were You (1080p) FULL MOVIE - Comedy, Drama, Dramedy",
+        "by": "Gravitas Ventures"
+      },
+      {
+        "yt": "JOKTe-wIHGA",
+        "dur": 5606,
+        "title": "Promised (1080p) FULL MOVIE - Comedy, Drama, Romance",
+        "by": "Gravitas Ventures"
+      },
+      {
+        "yt": "ut2s6vta6Ik",
+        "dur": 6271,
+        "title": "Doonby",
+        "by": "Gravitas Ventures"
+      }
+    ]
+  },
+  {
+    "id": "b70",
+    "num": 70,
+    "call": "THR",
+    "name": "Stalker Thrillers",
+    "desc": "The Very Edge, Freeway, The Return Of Hunter: Everyone Walks In L.A., The Patriot",
+    "decade": "90s",
+    "cat": "movies",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "GMxObivo6t0",
+        "dur": 5148,
+        "title": "The Very Edge | FULL MOVIE | B&W Stalker Thriller Drama",
+        "by": "Shout! Studios"
+      },
+      {
+        "yt": "WCRnnIGbtO4",
+        "dur": 5459,
+        "title": "Freeway | FULL MOVIE | Richard Belzer, Billy Drago, Joe Delia | Serial Killer Thriller Action Drama",
+        "by": "Shout! Studios"
+      },
+      {
+        "yt": "ss-cDHbwDug",
+        "dur": 5303,
+        "title": "The Return Of Hunter: Everyone Walks In L.A. | FULL MOVIE | Fred Dryer, Barry Bostwick | Crime Drama",
+        "by": "Shout! Studios"
+      },
+      {
+        "yt": "fY_uuCnxFxM",
+        "dur": 5418,
+        "title": "The Patriot | Full Movie",
+        "by": "FilmRise Movies"
+      }
+    ]
+  },
+  {
+    "id": "t46",
+    "num": 46,
+    "call": "CONT",
+    "name": "Continuum",
+    "desc": "2-Minute Warning, 3 Minutes to Midnight, John Doe Reveals a Shocking Past to Kiera, Kiera Faces the Truth About Her Killer",
+    "decade": "10s",
+    "cat": "shows",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "EkEgMQC1EXY",
+        "dur": 2658,
+        "title": "2-Minute Warning | Continuum",
+        "by": "FilmRise Television"
+      },
+      {
+        "yt": "TS4IrpVIjsQ",
+        "dur": 2658,
+        "title": "3 Minutes to Midnight | Continuum",
+        "by": "FilmRise Television"
+      },
+      {
+        "yt": "4MkaPuN8d00",
+        "dur": 2659,
+        "title": "John Doe Reveals a Shocking Past to Kiera | Continuum",
+        "by": "FilmRise Television"
+      },
+      {
+        "yt": "C3EW7ImHTbg",
+        "dur": 2658,
+        "title": "Kiera Faces the Truth About Her Killer | Continuum",
+        "by": "FilmRise Television"
+      },
+      {
+        "yt": "yqarYN3p_BM",
+        "dur": 2658,
+        "title": "Last Minute | Continuum",
+        "by": "FilmRise Television"
+      },
+      {
+        "yt": "t69j8QZcDE0",
+        "dur": 2656,
+        "title": "Lost Hours | Continuum",
+        "by": "FilmRise Television"
+      },
+      {
+        "yt": "r1VpjXWmB0o",
+        "dur": 2659,
+        "title": "Minute of Silence | Continuum",
+        "by": "FilmRise Television"
+      },
+      {
+        "yt": "7bh5wQIXe_s",
+        "dur": 2656,
+        "title": "Power Hour | Continuum",
+        "by": "FilmRise Television"
+      },
+      {
+        "yt": "idKUvzB_7A4",
+        "dur": 2656,
+        "title": "Rush Hour | Continuum",
+        "by": "FilmRise Television"
+      },
+      {
+        "yt": "DW4nuyidBFA",
+        "dur": 1712,
+        "title": "Waning Minutes | Continuum",
+        "by": "FilmRise Television"
+      },
+      {
+        "yt": "9w1jWPlJ_KQ",
+        "dur": 2656,
+        "title": "Zero Hour | Continuum",
+        "by": "FilmRise Television"
+      }
+    ]
+  },
+  {
+    "id": "w22",
+    "num": 22,
+    "call": "GHST",
+    "name": "Ghosting",
+    "desc": "Auchmar Manor, Castle Kilbride, Ghost Encounter in a Haunted Mansion in Brockville, He Heard Something Inside the Haunted Caribou Hotel",
+    "decade": "20s",
+    "cat": "shows",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "EflRgkCojdQ",
+        "dur": 1302,
+        "title": "Auchmar Manor | Ghosting | Case 106",
+        "by": "FilmRise Television"
+      },
+      {
+        "yt": "scTYYRsTeMU",
+        "dur": 1309,
+        "title": "Castle Kilbride | Ghosting | Case 103",
+        "by": "FilmRise Television"
+      },
+      {
+        "yt": "Nn-f8PDmh28",
+        "dur": 1425,
+        "title": "Ghost Encounter in a Haunted Mansion in Brockville | Ghosting | Case 205",
+        "by": "FilmRise Television"
+      },
+      {
+        "yt": "EwiOMnNf8g0",
+        "dur": 1425,
+        "title": "He Heard Something Inside the Haunted Caribou Hotel | Ghosting | Case 203",
+        "by": "FilmRise Television"
+      },
+      {
+        "yt": "LFM-1fnnrdU",
+        "dur": 1425,
+        "title": "Something Answered Nikki Roumel at Lunenburg Academy | Ghosting | Case 205",
+        "by": "FilmRise Television"
+      },
+      {
+        "yt": "Idoo4nITShw",
+        "dur": 1425,
+        "title": "Something Followed Them at Bell Island's Number 2 Mine | Ghosting | Case 204",
+        "by": "FilmRise Television"
+      },
+      {
+        "yt": "qP36i2_Y3A4",
+        "dur": 1425,
+        "title": "The Mansion | Ghosting | Case 201",
+        "by": "FilmRise Television"
+      },
+      {
+        "yt": "ujZny51yY3Q",
+        "dur": 1304,
+        "title": "The Orillia Opera House | Ghosting | Case 108",
+        "by": "FilmRise Television"
+      },
+      {
+        "yt": "UYnsuni6Dac",
+        "dur": 1299,
+        "title": "The SDG Jail | Ghosting | Case 104",
+        "by": "FilmRise Television"
+      },
+      {
+        "yt": "l7jY8HmUGlM",
+        "dur": 1292,
+        "title": "The Wellington County Poorhouse | Ghosting | Case 107",
+        "by": "FilmRise Television"
+      },
+      {
+        "yt": "PgxZBotY3G8",
+        "dur": 1425,
+        "title": "Wednesday Star Percy Hynes White Joins a Ghost Hunt at a Haunted Castle | Ghosting | Case 202",
+        "by": "FilmRise Television"
+      },
+      {
+        "yt": "yqLoTFmaWPY",
+        "dur": 1306,
+        "title": "Yellowjackets Actor Kevin Alves Finds Out if an Old Log Cabin Is Haunted | Ghosting | Case 105",
+        "by": "FilmRise Television"
+      }
+    ]
+  },
+  {
+    "id": "b71",
+    "num": 71,
+    "call": "PSI",
+    "name": "PSI Factor",
+    "desc": "Death at Sunset/Collision, Fire Within/Fate, Perestroika",
+    "decade": "90s",
+    "cat": "shows",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "7MZHY53e-_w",
+        "dur": 2732,
+        "title": "Death at Sunset/Collision | PSI Factor: Chronicles of the Paranormal | S1E21",
+        "by": "FilmRise Television"
+      },
+      {
+        "yt": "VupOf_ScEck",
+        "dur": 2731,
+        "title": "Fire Within/Fate | PSI Factor: Chronicles of the Paranormal | S1E20",
+        "by": "FilmRise Television"
+      },
+      {
+        "yt": "kW6zyhZBBs0",
+        "dur": 2732,
+        "title": "Perestroika | PSI Factor: Chronicles of the Paranormal | S1E22",
+        "by": "FilmRise Television"
+      }
+    ]
+  },
+  {
+    "id": "s31",
+    "num": 31,
+    "call": "DVD",
+    "name": "The Dick Van Dyke Show Encores",
+    "desc": "The Dick Van Dyke Show - Season 1, Episode 6 - Harrison B. Harding of Camp Crowder... - Full Episode, The Dick Van Dyke Show - Season 4, Episode 2 - The Ghost of A. Chantz - Full Episode",
+    "decade": "60s",
+    "cat": "shows",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "HiTYaNUxvZA",
+        "dur": 1553,
+        "title": "The Dick Van Dyke Show - Season 1, Episode 6 - Harrison B. Harding of Camp Crowder... - Full Episode",
+        "by": "FilmRise Television"
+      },
+      {
+        "yt": "5GO-xYJzfVQ",
+        "dur": 1499,
+        "title": "The Dick Van Dyke Show - Season 4, Episode 2 - The Ghost of A. Chantz - Full Episode",
+        "by": "FilmRise Television"
+      }
+    ]
+  },
+  {
+    "id": "b72",
+    "num": 72,
+    "call": "FORN",
+    "name": "Forensic Files",
+    "desc": "Forensic Files - Season 7, Episode 22 - Frozen in Time - Full Episode, Forensic Files Season 8, Episode 10 - Dinner and a Movie - Full Episode, Forensic Files, Forensic Files",
+    "decade": "90s",
+    "cat": "shows",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "sOiKIeh5b_g",
+        "dur": 1377,
+        "title": "Forensic Files - Season 7, Episode 22 - Frozen in Time - Full Episode",
+        "by": "FilmRise True Crime"
+      },
+      {
+        "yt": "R69ecUUfsMQ",
+        "dur": 1328,
+        "title": "Forensic Files Season 8, Episode 10 - Dinner and a Movie - Full Episode",
+        "by": "FilmRise True Crime"
+      },
+      {
+        "yt": "RFrQ1KR8AFM",
+        "dur": 1302,
+        "title": "Forensic Files | Innocence Lost | FULL EPISODE | HD | True Crime Procedure Investigation Drama",
+        "by": "FilmRise True Crime"
+      },
+      {
+        "yt": "7chW-M3uPgE",
+        "dur": 1302,
+        "title": "Forensic Files | Ultimate Betrayal | FULL EPISODE | HD | True Crime Procedure Investigation Drama",
+        "by": "FilmRise True Crime"
+      }
+    ]
+  },
+  {
+    "id": "z30",
+    "num": 30,
+    "call": "TRUE",
+    "name": "Horror at the Hotel",
+    "desc": "A Rapper Is Shot and Killed in a Deadly Revenge Plot, A Young Woman Is Found Murdered in a Luxury Hotel",
+    "decade": "00s",
+    "cat": "shows",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "_8983guRVcc",
+        "dur": 2712,
+        "title": "A Rapper Is Shot and Killed in a Deadly Revenge Plot | Horror at the Hotel | S1E2",
+        "by": "FilmRise True Crime"
+      },
+      {
+        "yt": "5D2Le8dJ5fw",
+        "dur": 2726,
+        "title": "A Young Woman Is Found Murdered in a Luxury Hotel | Horror at the Hotel | S1E1",
+        "by": "FilmRise True Crime"
+      }
+    ]
+  },
+  {
+    "id": "z31",
+    "num": 31,
+    "call": "YGO",
+    "name": "Yu-Gi-Oh!",
+    "desc": "Attack from the Deep, Everything's Relative",
+    "decade": "00s",
+    "cat": "cartoons",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "TTQTLLyFoJc",
+        "dur": 1227,
+        "title": "Attack from the Deep | Yu-Gi-Oh! | FULL EPISODE | S1 E7 | RetroCrush",
+        "by": "RetroCrush"
+      },
+      {
+        "yt": "HtGyKDvJNAo",
+        "dur": 1225,
+        "title": "Everything's Relative | Yu-Gi-Oh! | FULL EPISODE | S1 E8 | RetroCrush",
+        "by": "RetroCrush"
+      }
+    ]
+  },
+  {
+    "id": "b73",
+    "num": 73,
+    "call": "IPPO",
+    "name": "Retro Anime",
+    "desc": "Hajime No Ippo, Hajime No Ippo, Hajime No Ippo, Robot Carnival",
+    "decade": "90s",
+    "cat": "cartoons",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "R2xiXwSwOTg",
+        "dur": 1424,
+        "title": "Hajime No Ippo | FULL EPISODE | S1 E1 | RetroCrush",
+        "by": "RetroCrush"
+      },
+      {
+        "yt": "fu5E43TqZx8",
+        "dur": 1470,
+        "title": "Hajime No Ippo | FULL EPISODE | S1 E4 | RetroCrush",
+        "by": "RetroCrush"
+      },
+      {
+        "yt": "uZmfbATi_vs",
+        "dur": 1431,
+        "title": "Hajime No Ippo | FULL EPISODE | S1 E8 | RetroCrush",
+        "by": "RetroCrush"
+      },
+      {
+        "yt": "id1eRjO4p_0",
+        "dur": 5479,
+        "title": "Robot Carnival | Full Anime Movie (English Subbed) | Katsuhiro Otomo, Joe Hisaishi",
+        "by": "RetroCrush"
+      }
+    ]
+  },
+  {
+    "id": "e42",
+    "num": 42,
+    "call": "DUNH",
+    "name": "Jeff Dunham Comedy",
+    "desc": "30 Minutes of Christmas With Achmed the Dead Terrorist, 45 Minutes Compilation: Every Retail Worker on Black Friday, 45 mins of Jeff Dunham: The Grumpiest Christmas Special Guest Ever, Jeff Dunham's Christmas Special: Walter, Achmed, Bubba J & Peanut",
+    "decade": "80s",
+    "cat": "comedy",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "man8l9POMYs",
+        "dur": 1824,
+        "title": "30 Minutes of Christmas With Achmed the Dead Terrorist | Jeff Dunham",
+        "by": "Comedy Dynamics"
+      },
+      {
+        "yt": "nI1s-TvCYDg",
+        "dur": 2776,
+        "title": "45 Minutes Compilation: Every Retail Worker on Black Friday | Jeff Dunham",
+        "by": "Comedy Dynamics"
+      },
+      {
+        "yt": "thbZV1iKtmU",
+        "dur": 2734,
+        "title": "45 mins of Jeff Dunham: The Grumpiest Christmas Special Guest Ever",
+        "by": "Comedy Dynamics"
+      },
+      {
+        "yt": "_ktXSRvFGpo",
+        "dur": 1811,
+        "title": "Jeff Dunham's Christmas Special: Walter, Achmed, Bubba J & Peanut | Full Comedy",
+        "by": "Comedy Dynamics"
+      },
+      {
+        "yt": "FwnhcJT_aXs",
+        "dur": 1221,
+        "title": "Jeff Dunham: Peanut's Christmas Wish Is Very Specific | Christmas Comedy",
+        "by": "Comedy Dynamics"
+      },
+      {
+        "yt": "RBXOXXWBfAU",
+        "dur": 4607,
+        "title": "🔴 Jeff Dunham: Spark of Insanity \"Full Special Livestream\"",
+        "by": "Comedy Dynamics"
+      }
+    ]
+  },
+  {
+    "id": "b74",
+    "num": 74,
+    "call": "COMD",
+    "name": "Holiday Stand-Up",
+    "desc": "45 mins of Larry the Cable Guy: Christmas Food, Walmart and Regret, From His Wife's Guilt Trips to His Disastrous Santa Joke, Lavell Crawford - Home for the Holidays [Full Special Livestream]",
+    "decade": "90s",
+    "cat": "comedy",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "Di4S9cBxNzk",
+        "dur": 2719,
+        "title": "45 mins of Larry the Cable Guy: Christmas Food, Walmart and Regret",
+        "by": "Comedy Dynamics"
+      },
+      {
+        "yt": "jiPhT_6X7h8",
+        "dur": 1213,
+        "title": "From His Wife's Guilt Trips to His Disastrous Santa Joke | Jim Gaffigan",
+        "by": "Comedy Dynamics"
+      },
+      {
+        "yt": "i40yt1mcsBY",
+        "dur": 3415,
+        "title": "Lavell Crawford - Home for the Holidays [Full Special Livestream]",
+        "by": "Comedy Dynamics"
+      }
+    ]
+  },
+  {
+    "id": "z32",
+    "num": 32,
+    "call": "COMD",
+    "name": "Stand-Up Specials",
+    "desc": "45 Minutes of Tom Papa’s Funniest Stand-Up, Best of Dan Cummins: Get Outta Here; Devil - Stand-Up Comedy, Best of Dennis Gaxiola: Before the Wall Goes Up - stand-up comedy, Billy Sorrells: Closing Out the Year in Therapy",
+    "decade": "00s",
+    "cat": "comedy",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "SMw5K7mj95w",
+        "dur": 2781,
+        "title": "45 Minutes of Tom Papa’s Funniest Stand-Up",
+        "by": "Comedy Dynamics"
+      },
+      {
+        "yt": "QI5GiTnmltM",
+        "dur": 1787,
+        "title": "Best of Dan Cummins: Get Outta Here; Devil - Stand-Up Comedy",
+        "by": "Comedy Dynamics"
+      },
+      {
+        "yt": "p-gCUPbo2vg",
+        "dur": 2010,
+        "title": "Best of Dennis Gaxiola: Before the Wall Goes Up - stand-up comedy",
+        "by": "Comedy Dynamics"
+      },
+      {
+        "yt": "H5Qf8xTzhDE",
+        "dur": 1675,
+        "title": "Billy Sorrells: Closing Out the Year in Therapy | Stand-Up Comedy",
+        "by": "Comedy Dynamics"
+      },
+      {
+        "yt": "JccqcG4I_u8",
+        "dur": 1827,
+        "title": "Helen Hong: Catholic School When You’re Not Even Catholic | 30 Minute Stand Up",
+        "by": "Comedy Dynamics"
+      },
+      {
+        "yt": "2J1S5UlmHOw",
+        "dur": 2705,
+        "title": "Michael Yo: 45 Minutes of Stand-Up Comedy | Comedy Compilation",
+        "by": "Comedy Dynamics"
+      }
+    ]
+  },
+  {
+    "id": "t47",
+    "num": 47,
+    "call": "COMD",
+    "name": "Comedy Special Livestreams",
+    "desc": "[Full Special Livestream] Zarna Garg: One in a Billion, 🔴 Jimmy O. Yang: Good Deal [FULL SPECIAL LIVESTREAM], 🔴 Kathleen Madigan: Madigan Again [Full Special Livestream]",
+    "decade": "10s",
+    "cat": "comedy",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "e1pHpNmsu3M",
+        "dur": 3579,
+        "title": "[Full Special Livestream] Zarna Garg: One in a Billion",
+        "by": "Comedy Dynamics"
+      },
+      {
+        "yt": "25fwICgRidU",
+        "dur": 3318,
+        "title": "🔴 Jimmy O. Yang: Good Deal [FULL SPECIAL LIVESTREAM]",
+        "by": "Comedy Dynamics"
+      },
+      {
+        "yt": "A0VLLMIJQFs",
+        "dur": 3590,
+        "title": "🔴 Kathleen Madigan: Madigan Again [Full Special Livestream]",
+        "by": "Comedy Dynamics"
+      }
+    ]
+  },
+  {
+    "id": "v24",
+    "num": 24,
+    "call": "JAZZ",
+    "name": "Jazz Legends",
+    "desc": "John Scofield, Joe Lovano, Dave Holland, Al Foster - Full Concert [HD], Lou Donaldson Quartet ft. Lonnie Smith - Full Concert - Live at North Sea Jazz 2003, Dave Brubeck - Full Concert [HD], Cleo Laine & John Dankworth - Full Concert [HD]",
+    "decade": "70s",
+    "cat": "music",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "0STOv7A56ME",
+        "dur": 4588,
+        "title": "John Scofield, Joe Lovano, Dave Holland, Al Foster - Full Concert [HD] | Live at North Sea Jazz 2002",
+        "by": "North Sea Jazz Archive"
+      },
+      {
+        "yt": "Lg8qL1Zsgqk",
+        "dur": 4315,
+        "title": "Lou Donaldson Quartet ft. Lonnie Smith - Full Concert - Live at North Sea Jazz 2003",
+        "by": "North Sea Jazz Archive"
+      },
+      {
+        "yt": "PesGwOhsruc",
+        "dur": 4442,
+        "title": "Dave Brubeck - Full Concert [HD] | Live at North Sea Jazz Festival 2004",
+        "by": "North Sea Jazz Archive"
+      },
+      {
+        "yt": "sBa2Ruhqqxs",
+        "dur": 5546,
+        "title": "Cleo Laine & John Dankworth - Full Concert [HD] | Live at North Sea Jazz Festival 2008",
+        "by": "North Sea Jazz Archive"
+      }
+    ]
+  },
+  {
+    "id": "v25",
+    "num": 25,
+    "call": "JAZZ",
+    "name": "Latin Jazz Concerts",
+    "desc": "Eddie Palmieri - Full Concert [HD], Buena Vista Social Club presents Ibrahim Ferrer - Full Concert [HD], Richard Bona Mandekan Cubano - Full Concert [HD]",
+    "decade": "70s",
+    "cat": "music",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "uyENUVqcW2U",
+        "dur": 4674,
+        "title": "Eddie Palmieri - Full Concert [HD] | Live at North Sea Jazz Festival 2004",
+        "by": "North Sea Jazz Archive"
+      },
+      {
+        "yt": "a9RmhRUab7g",
+        "dur": 4416,
+        "title": "Buena Vista Social Club presents Ibrahim Ferrer - Full Concert [HD] | Live at North Sea Jazz 2005",
+        "by": "North Sea Jazz Archive"
+      },
+      {
+        "yt": "lKrAQflrVZo",
+        "dur": 3982,
+        "title": "Richard Bona Mandekan Cubano - Full Concert [HD] | Live at North Sea Jazz Festival 2017",
+        "by": "North Sea Jazz Archive"
+      }
+    ]
+  },
+  {
+    "id": "e43",
+    "num": 43,
+    "call": "SOUL",
+    "name": "Soul and Funk Concerts",
+    "desc": "Jill Scott - Full Concert [HD], Cory Henry & The Funk Apostles - Full Concert [HD], Earth, Wind & Fire - Full Concert [HD], THE NEW POWER GENERATION CELEBRATING PRINCE - Full Concert [HD]",
+    "decade": "80s",
+    "cat": "music",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "O1Man8qB3_w",
+        "dur": 4391,
+        "title": "Jill Scott - Full Concert [HD] | Live at North Sea Jazz Festival 2008",
+        "by": "North Sea Jazz Archive"
+      },
+      {
+        "yt": "V0roMx25OWs",
+        "dur": 5011,
+        "title": "Cory Henry & The Funk Apostles - Full Concert [HD] | Live at North Sea Jazz Festival 2016",
+        "by": "North Sea Jazz Archive"
+      },
+      {
+        "yt": "Li0g--DEfac",
+        "dur": 5127,
+        "title": "Earth, Wind & Fire - Full Concert [HD] | Live at North Sea Jazz Festival 2016",
+        "by": "North Sea Jazz Archive"
+      },
+      {
+        "yt": "SaXy1Grmn0M",
+        "dur": 5088,
+        "title": "THE NEW POWER GENERATION CELEBRATING PRINCE - Full Concert [HD] | Live at North Sea Jazz 2017",
+        "by": "North Sea Jazz Archive"
+      }
+    ]
+  },
+  {
+    "id": "e44",
+    "num": 44,
+    "call": "BLUE",
+    "name": "Blues and Jazz Guitar",
+    "desc": "B.B. King - Full Concert [HD], Medeski, Scofield, Martin & Wood - Full Concert [HD], Roy Hargrove's The RH Factor - Full Concert [HD]",
+    "decade": "80s",
+    "cat": "music",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "VDe_Wl1zSsk",
+        "dur": 4695,
+        "title": "B.B. King - Full Concert [HD] | Live at North Sea Jazz Festival 2009",
+        "by": "North Sea Jazz Archive"
+      },
+      {
+        "yt": "86grO_EIszo",
+        "dur": 1988,
+        "title": "Medeski, Scofield, Martin & Wood - Full Concert [HD] | Live at North Sea Festival 2007",
+        "by": "North Sea Jazz Archive"
+      },
+      {
+        "yt": "zPr_qhiVLak",
+        "dur": 4822,
+        "title": "Roy Hargrove's The RH Factor - Full Concert [HD] | Live at North Sea Jazz Festival 2009",
+        "by": "North Sea Jazz Archive"
+      }
+    ]
+  },
+  {
+    "id": "z33",
+    "num": 33,
+    "call": "JAZZ",
+    "name": "Modern Jazz Concerts",
+    "desc": "Norah Jones - Full Concert [HD], Esperanza Spalding - Full Concert [HD], Metro Special Edition - Full Concert [HD]",
+    "decade": "00s",
+    "cat": "music",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "7TGgM8HVwUg",
+        "dur": 4334,
+        "title": "Norah Jones - Full Concert [HD] | Live at the North Sea Jazz Festival 2010",
+        "by": "North Sea Jazz Archive"
+      },
+      {
+        "yt": "E41aJtQbzis",
+        "dur": 4768,
+        "title": "Esperanza Spalding - Full Concert [HD] | Live at North Sea Jazz Festival 2012",
+        "by": "North Sea Jazz Archive"
+      },
+      {
+        "yt": "qgAebCWQupE",
+        "dur": 4145,
+        "title": "Metro Special Edition - Full Concert [HD] | Live at North Sea Jazz Festival 2008",
+        "by": "North Sea Jazz Archive"
+      }
+    ]
+  },
+  {
+    "id": "z34",
+    "num": 34,
+    "call": "OCEA",
+    "name": "Ocean Wildlife",
+    "desc": "David Attenborough Presents: Whale Wisdom, Forgotten Islands: The Last Coral Paradise, Raja Ampat: Life in the Coral Kingdom, The Banda Sea: The Deepest Sea on Earth",
+    "decade": "00s",
+    "cat": "nature",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "XU42NmaD4HI",
+        "dur": 2994,
+        "title": "David Attenborough Presents: Whale Wisdom | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      },
+      {
+        "yt": "vHmL6xdkdAg",
+        "dur": 3010,
+        "title": "Forgotten Islands: The Last Coral Paradise | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      },
+      {
+        "yt": "MGWxPFAm8ig",
+        "dur": 3011,
+        "title": "Raja Ampat: Life in the Coral Kingdom | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      },
+      {
+        "yt": "aHuLeiTBR_U",
+        "dur": 3021,
+        "title": "The Banda Sea: The Deepest Sea on Earth | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      },
+      {
+        "yt": "X9eDQXod3gU",
+        "dur": 3015,
+        "title": "The Secret Life Of Seals | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      },
+      {
+        "yt": "wHfqsu-3DOk",
+        "dur": 5735,
+        "title": "Wonders of the Ocean: Islands Of Life | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      },
+      {
+        "yt": "wBYW2NRtcX8",
+        "dur": 3007,
+        "title": "Spice Islands: Deadly Waters | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      },
+      {
+        "yt": "co0jhFssox8",
+        "dur": 2552,
+        "title": "Jellyfish - The ocean's new rulers? | DW Documentary",
+        "by": "DW Documentary"
+      }
+    ]
+  },
+  {
+    "id": "t48",
+    "num": 48,
+    "call": "ISLE",
+    "name": "Island Wildlife",
+    "desc": "Destination Wild: Wild Islands, Wild Malaysia: Life on the Emerald Islands, Indonesia’s Bali: Wild Blue Paradise, Indonesia’s Komodo: Land of Dragons",
+    "decade": "10s",
+    "cat": "nature",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "JMI_jWFLET0",
+        "dur": 12483,
+        "title": "Destination Wild: Wild Islands | FULL SERIES | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      },
+      {
+        "yt": "ZgCo04RNjIc",
+        "dur": 3366,
+        "title": "Wild Malaysia: Life on the Emerald Islands | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      },
+      {
+        "yt": "_X3i1bxm9yU",
+        "dur": 3041,
+        "title": "Indonesia’s Bali: Wild Blue Paradise | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      },
+      {
+        "yt": "5xdZNHf5T2k",
+        "dur": 3004,
+        "title": "Indonesia’s Komodo: Land of Dragons | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      },
+      {
+        "yt": "MPqcJIzLN9c",
+        "dur": 3070,
+        "title": "Triton Bay: The Last Wild Paradise | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      }
+    ]
+  },
+  {
+    "id": "z35",
+    "num": 35,
+    "call": "AFRI",
+    "name": "African Wildlife",
+    "desc": "Destination Wild: Ethiopia - Animal Kingdom, Destination Wild: Rwanda - Heart of Africa, Destination Wild: The Sahara, Africa’s Wildest Coast: Life At The Sweeping Edge",
+    "decade": "00s",
+    "cat": "nature",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "iLqK9IvGtqI",
+        "dur": 2655,
+        "title": "Destination Wild: Ethiopia - Animal Kingdom | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      },
+      {
+        "yt": "BzpdP2APcIM",
+        "dur": 2655,
+        "title": "Destination Wild: Rwanda - Heart of Africa | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      },
+      {
+        "yt": "Q4dtGQtqYZI",
+        "dur": 2655,
+        "title": "Destination Wild: The Sahara | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      },
+      {
+        "yt": "d7qSqK9tjy8",
+        "dur": 3121,
+        "title": "Africa’s Wildest Coast: Life At The Sweeping Edge | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      },
+      {
+        "yt": "EnkWqUk2aA8",
+        "dur": 3112,
+        "title": "Wonder Shore: Africa’s Most Spectacular Coastline | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      },
+      {
+        "yt": "zZBQ-JGY2PM",
+        "dur": 3121,
+        "title": "Wonder Shore: Africa’s Wild Paradise | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      },
+      {
+        "yt": "yidzaqr6PhM",
+        "dur": 2883,
+        "title": "Madagascar's Legendary Lemurs | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      }
+    ]
+  },
+  {
+    "id": "t49",
+    "num": 49,
+    "call": "WILD",
+    "name": "Forest and Prairie Wildlife",
+    "desc": "Forests of Our World: Where Wildlife and Wilderness Thrive, Dr. Woodpecker: The Forest’s Feathered Doctor, Prairie Dogs: Life in the Wild West, A Wolf’s Journey: The Wolf With Golden Eyes",
+    "decade": "10s",
+    "cat": "nature",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "vl_lZO7Ttb4",
+        "dur": 5379,
+        "title": "Forests of Our World: Where Wildlife and Wilderness Thrive | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      },
+      {
+        "yt": "ro_9CKmnkM8",
+        "dur": 3094,
+        "title": "Dr. Woodpecker: The Forest’s Feathered Doctor | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      },
+      {
+        "yt": "Xeqf3jQbzNA",
+        "dur": 3104,
+        "title": "Prairie Dogs: Life in the Wild West | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      },
+      {
+        "yt": "fPXdpzU-XQQ",
+        "dur": 5205,
+        "title": "A Wolf’s Journey: The Wolf With Golden Eyes | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      },
+      {
+        "yt": "blScLWNLRpc",
+        "dur": 3030,
+        "title": "Bee Wild: A Hive in the Wild | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      }
+    ]
+  },
+  {
+    "id": "w23",
+    "num": 23,
+    "call": "WILD",
+    "name": "Animal Behavior",
+    "desc": "Animal Record Breakers: Fastest, Strongest, Deadliest, Nature's Greatest Talents: Smart And Smarter, Nature's Greatest Talents: The Ultimate Animal Survival Guide, Nature’s Smartest Animals",
+    "decade": "20s",
+    "cat": "nature",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "exvKNRE9MFs",
+        "dur": 2945,
+        "title": "Animal Record Breakers: Fastest, Strongest, Deadliest | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      },
+      {
+        "yt": "Z_5CiV7WyEA",
+        "dur": 2971,
+        "title": "Nature's Greatest Talents: Smart And Smarter | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      },
+      {
+        "yt": "FFnFTQVh_40",
+        "dur": 8879,
+        "title": "Nature's Greatest Talents: The Ultimate Animal Survival Guide | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      },
+      {
+        "yt": "wPWizlEtfKE",
+        "dur": 2880,
+        "title": "Nature’s Smartest Animals | Wildest Survival | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      },
+      {
+        "yt": "8LYmId3c5TI",
+        "dur": 2880,
+        "title": "Nature’s Social Network | Wildest Survival | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      },
+      {
+        "yt": "S0Y2NCKGnpQ",
+        "dur": 3000,
+        "title": "Moody Beasts | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      },
+      {
+        "yt": "ApunUhUyoMY",
+        "dur": 3002,
+        "title": "King of the Beasts: The World's Deadliest Cats | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      },
+      {
+        "yt": "D8uGCdzHCsY",
+        "dur": 3017,
+        "title": "Zebras: Stars With Stripes | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      }
+    ]
+  },
+  {
+    "id": "t50",
+    "num": 50,
+    "call": "ATTN",
+    "name": "Attenborough Nature",
+    "desc": "David Attenborough Presents: Tasmania - Weird & Wonderful, David Attenborough presents: Wild City Singapore, David Attenborough: Nature’s Most Fascinating Creatures, David Attenborough’s Light on Earth",
+    "decade": "10s",
+    "cat": "nature",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "2U8X41dCfpU",
+        "dur": 3002,
+        "title": "David Attenborough Presents: Tasmania - Weird & Wonderful | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      },
+      {
+        "yt": "zPzwWlcMkQE",
+        "dur": 10847,
+        "title": "David Attenborough presents: Wild City Singapore | Full Series | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      },
+      {
+        "yt": "EYJm7hIYLSU",
+        "dur": 12169,
+        "title": "David Attenborough: Nature’s Most Fascinating Creatures | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      },
+      {
+        "yt": "0rpmiaCxyEk",
+        "dur": 3093,
+        "title": "David Attenborough’s Light on Earth | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      },
+      {
+        "yt": "dRMSKlnqsZI",
+        "dur": 15226,
+        "title": "David Attenborough’s Most Breathtaking Journeys | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      }
+    ]
+  },
+  {
+    "id": "w24",
+    "num": 24,
+    "call": "WILD",
+    "name": "Wild Americas",
+    "desc": "Mexico Untamed: At the Crossroads of the Wild, Mexico Untamed: Life in Wilderness of Mexico, Mexico's Wild Side: The Heart of the Wild, Wild Canada - Nature's Untamed Beauty",
+    "decade": "20s",
+    "cat": "nature",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "KT7qDgGe46w",
+        "dur": 2885,
+        "title": "Mexico Untamed: At the Crossroads of the Wild | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      },
+      {
+        "yt": "47sPJSEgk8I",
+        "dur": 2885,
+        "title": "Mexico Untamed: Life in Wilderness of Mexico | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      },
+      {
+        "yt": "xJ9_I1JtV-w",
+        "dur": 2885,
+        "title": "Mexico's Wild Side: The Heart of the Wild | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      },
+      {
+        "yt": "hK0M14SfFI0",
+        "dur": 12489,
+        "title": "Wild Canada - Nature's Untamed Beauty | Full Series | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      },
+      {
+        "yt": "R3LKUayne0U",
+        "dur": 8591,
+        "title": "Wild Colombia: A Wildlife Paradise Between Rainforest and Ocean | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      },
+      {
+        "yt": "95Koh7QO1Cg",
+        "dur": 2880,
+        "title": "Wild Peru: The Extraordinary Wildlife of the Pacific and Andes | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      }
+    ]
+  },
+  {
+    "id": "z36",
+    "num": 36,
+    "call": "WILD",
+    "name": "Wild Australia and Asia",
+    "desc": "Wild Australia: Continent of Extremes, Wild Taiwan: Into the Mountain Wilderness, Wildest Indochina, Call of the Wild",
+    "decade": "00s",
+    "cat": "nature",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "G4nGSftEa3o",
+        "dur": 2999,
+        "title": "Wild Australia: Continent of Extremes | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      },
+      {
+        "yt": "wbR8dxmUOrY",
+        "dur": 2885,
+        "title": "Wild Taiwan: Into the Mountain Wilderness | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      },
+      {
+        "yt": "Nb1xaiPFzi8",
+        "dur": 3122,
+        "title": "Wildest Indochina | Episode 3: Thailand - Nature's Survivors | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      },
+      {
+        "yt": "aynticr6rr0",
+        "dur": 2880,
+        "title": "Call of the Wild | Wildest Survival | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      },
+      {
+        "yt": "kmsV1iT7T_Q",
+        "dur": 2945,
+        "title": "Our Nature: Call of the Wild | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      }
+    ]
+  },
+  {
+    "id": "f21",
+    "num": 21,
+    "call": "WILD",
+    "name": "Wildlife Survival",
+    "desc": "Extreme Nature: Earth’s Wildest Frontiers, Rumble in the Jungle, Nature Never Sleeps, Under Cover: Every Body Needs A Coat",
+    "decade": "50s",
+    "cat": "nature",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "0caXgaHJG48",
+        "dur": 2880,
+        "title": "Extreme Nature: Earth’s Wildest Frontiers | Wildest Survival | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      },
+      {
+        "yt": "8qLu1xnLRmA",
+        "dur": 2880,
+        "title": "Rumble in the Jungle | Wildest Survival | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      },
+      {
+        "yt": "SskpOg4DUv4",
+        "dur": 3036,
+        "title": "Nature Never Sleeps | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      },
+      {
+        "yt": "oGBANl1PV18",
+        "dur": 3001,
+        "title": "Under Cover: Every Body Needs A Coat | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      },
+      {
+        "yt": "ign2VmA-LHo",
+        "dur": 3456,
+        "title": "The Mystery of Water: Nature’s Strangest Liquid | Free Documentary Nature",
+        "by": "Free Documentary Nature"
+      }
+    ]
+  },
+  {
+    "id": "t51",
+    "num": 51,
+    "call": "BBC",
+    "name": "BBC Earth in 4K",
+    "desc": "3 Hours of Epic Nature Footage in 4K, 3 Hours of Incredible 4K Nature Footage, 4 Hours Of Remarkable Wildlife Narrated By David Attenborough, A Planet of Wildlife Wonders Narrated By David Attenborough",
+    "decade": "10s",
+    "cat": "nature",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "8DIv6eU5kM8",
+        "dur": 10975,
+        "title": "3 Hours of Epic Nature Footage in 4K | 4K UHD | BBC Earth",
+        "by": "BBC Earth"
+      },
+      {
+        "yt": "5PQYM_KSXag",
+        "dur": 10975,
+        "title": "3 Hours of Incredible 4K Nature Footage | BBC Earth",
+        "by": "BBC Earth"
+      },
+      {
+        "yt": "asaBsrIJ25c",
+        "dur": 14322,
+        "title": "4 Hours Of Remarkable Wildlife Narrated By David Attenborough | 4K UHD | BBC Earth",
+        "by": "BBC Earth"
+      },
+      {
+        "yt": "kLbnahmm4NY",
+        "dur": 10859,
+        "title": "A Planet of Wildlife Wonders Narrated By David Attenborough | 4K UHD | BBC Earth",
+        "by": "BBC Earth"
+      },
+      {
+        "yt": "pJxeyK7it0o",
+        "dur": 4043,
+        "title": "Breathtaking Nature in 4K | BBC Earth",
+        "by": "BBC Earth"
+      },
+      {
+        "yt": "7ZhdXgRfxHI",
+        "dur": 14322,
+        "title": "Incredible 4K Nature Scenes Narrated By David Attenborough | BBC Earth",
+        "by": "BBC Earth"
+      },
+      {
+        "yt": "4IV1tTf0CZs",
+        "dur": 7190,
+        "title": "The Hidden World of Nature in 4K Narrated by Sir David Attenborough | BBC Earth",
+        "by": "BBC Earth"
+      }
+    ]
+  },
+  {
+    "id": "w25",
+    "num": 25,
+    "call": "BBC",
+    "name": "Blue Planet Oceans",
+    "desc": "Blue Planet II in 4K Narrated By Sir David Attenborough, Travel to the Depths of Our Mysterious Oceans, Epic Animal Battles: Nature's Most Brutal Showdowns in 4K",
+    "decade": "20s",
+    "cat": "nature",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "fPzadO3WXdk",
+        "dur": 3994,
+        "title": "Blue Planet II in 4K Narrated By Sir David Attenborough | BBC Earth",
+        "by": "BBC Earth"
+      },
+      {
+        "yt": "EF8C4v7JIbA",
+        "dur": 4043,
+        "title": "Travel to the Depths of Our Mysterious Oceans | 4K UHD | Blue Planet II | BBC Earth",
+        "by": "BBC Earth"
+      },
+      {
+        "yt": "UQbxbDju-rQ",
+        "dur": 3659,
+        "title": "Epic Animal Battles: Nature's Most Brutal Showdowns in 4K | BBC Earth",
+        "by": "BBC Earth"
+      }
+    ]
+  },
+  {
+    "id": "f22",
+    "num": 22,
+    "call": "NASA",
+    "name": "Space Documentaries",
+    "desc": "Cosmic Dawn (NASA+ Original Documentary), Planetary Defenders (NASA+ Original Documentary), The Europa Concept (Full Documentary), The Year of Pluto - New Horizons Documentary Brings Humanity Closer to the Edge of the Solar System",
+    "decade": "50s",
+    "cat": "nature",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "uSMGENDH_QI",
+        "dur": 5806,
+        "title": "Cosmic Dawn (NASA+ Original Documentary)",
+        "by": "NASA"
+      },
+      {
+        "yt": "jOb2DQWvDvc",
+        "dur": 4503,
+        "title": "Planetary Defenders (NASA+ Original Documentary)",
+        "by": "NASA"
+      },
+      {
+        "yt": "Lbnb_HZP9io",
+        "dur": 3767,
+        "title": "The Europa Concept (Full Documentary)",
+        "by": "NASA"
+      },
+      {
+        "yt": "EJxwWpaGoJs",
+        "dur": 3514,
+        "title": "The Year of Pluto - New Horizons Documentary Brings Humanity Closer to the Edge of the Solar System",
+        "by": "NASA"
+      },
+      {
+        "yt": "kZc8B3IMzHg",
+        "dur": 5997,
+        "title": "Mission Control (1080p) FULL DOCUMENTARY - NASA, Apollo, Space, Science",
+        "by": "Gravitas Documentaries"
+      }
+    ]
+  },
+  {
+    "id": "u20",
+    "num": 20,
+    "call": "ESA",
+    "name": "ESA Space Missions",
+    "desc": "FIRE, Journeying through stunning cosmic views with James Webb Space Telescope, Let’s Smile (the full story), The making of Juice: the film",
+    "decade": "2070s",
+    "cat": "nature",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "5vagg4F6xK8",
+        "dur": 1981,
+        "title": "FIRE | An ESA documentary",
+        "by": "ESA"
+      },
+      {
+        "yt": "lFiOZqyymUY",
+        "dur": 2606,
+        "title": "Journeying through stunning cosmic views with James Webb Space Telescope",
+        "by": "ESA"
+      },
+      {
+        "yt": "4_Dw3DumXoQ",
+        "dur": 2676,
+        "title": "Let’s Smile (the full story)",
+        "by": "ESA"
+      },
+      {
+        "yt": "TOKyzXulb-Y",
+        "dur": 7358,
+        "title": "The making of Juice: the film",
+        "by": "ESA"
+      },
+      {
+        "yt": "OMGK9WWa2oM",
+        "dur": 5600,
+        "title": "Unveiling Gaia’s biggest data release yet (Official ESA broadcast)",
+        "by": "ESA"
+      }
+    ]
+  },
+  {
+    "id": "f23",
+    "num": 23,
+    "call": "NOVA",
+    "name": "Cosmos and Physics",
+    "desc": "Decoding the Universe: Cosmos, Decoding the Universe: Quantum, Einstein's Quantum Riddle, Pluto is Stranger Than We Ever Imagined",
+    "decade": "50s",
+    "cat": "nature",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "5BNPeFHU7QQ",
+        "dur": 3236,
+        "title": "Decoding the Universe: Cosmos | Full Documentary | NOVA | PBS",
+        "by": "NOVA"
+      },
+      {
+        "yt": "t06aTX9jM34",
+        "dur": 3238,
+        "title": "Decoding the Universe: Quantum | Full Documentary | NOVA | PBS",
+        "by": "NOVA"
+      },
+      {
+        "yt": "068rdc75mHM",
+        "dur": 3199,
+        "title": "Einstein's Quantum Riddle | Full Documentary | NOVA | PBS",
+        "by": "NOVA"
+      },
+      {
+        "yt": "4XVgg8bJjiU",
+        "dur": 3261,
+        "title": "Pluto is Stranger Than We Ever Imagined | Full Documentary | NOVA | PBS",
+        "by": "NOVA"
+      }
+    ]
+  },
+  {
+    "id": "u21",
+    "num": 21,
+    "call": "NOVA",
+    "name": "Earth Science",
+    "desc": "When the Earth Swallows You Whole, When Whales Could Walk, The story of our planet, retold, The Mysteries of Earth's Largest Ocean",
+    "decade": "2070s",
+    "cat": "nature",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "QYNogDijAYI",
+        "dur": 3250,
+        "title": "When the Earth Swallows You Whole | Full Documentary | NOVA | PBS",
+        "by": "NOVA"
+      },
+      {
+        "yt": "J5rxaBv9_IU",
+        "dur": 3213,
+        "title": "When Whales Could Walk | Full Documentary | NOVA | PBS",
+        "by": "NOVA"
+      },
+      {
+        "yt": "xdkTBD7EMno",
+        "dur": 5156,
+        "title": "The story of our planet, retold | DW Documentary",
+        "by": "DW Documentary"
+      },
+      {
+        "yt": "WeCiFVDm3pk",
+        "dur": 3246,
+        "title": "The Mysteries of Earth's Largest Ocean | Big Pacific | Full Episode 1 | PBS",
+        "by": "PBS"
+      }
+    ]
+  },
+  {
+    "id": "f24",
+    "num": 24,
+    "call": "SCI",
+    "name": "Brain and Invention",
+    "desc": "Your Brain: Perception Deception, Decoding da Vinci, The History of the Telescope, The Innovations Powering Space Travel",
+    "decade": "50s",
+    "cat": "other",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "HU6LfXNeQM4",
+        "dur": 3213,
+        "title": "Your Brain: Perception Deception | Full Documentary | NOVA | PBS",
+        "by": "NOVA"
+      },
+      {
+        "yt": "NGsUFvwgvCo",
+        "dur": 3216,
+        "title": "Decoding da Vinci | Full Documentary | NOVA | PBS",
+        "by": "NOVA"
+      },
+      {
+        "yt": "eChiW3coNcY",
+        "dur": 3286,
+        "title": "The History of the Telescope | Breakthrough: The Ideas That Changed the World | Full Episode 1 | PBS",
+        "by": "PBS"
+      },
+      {
+        "yt": "W6xnXMPtg_k",
+        "dur": 3434,
+        "title": "The Innovations Powering Space Travel | Power Trip: The Story of Energy | Full Episode | PBS",
+        "by": "PBS"
+      }
+    ]
+  },
+  {
+    "id": "u22",
+    "num": 22,
+    "call": "AI",
+    "name": "Artificial Intelligence Docs",
+    "desc": "AI out of control? - Why Artificial Intelligence experts are sounding the alarm, Space power struggle: Is a new space race looming?, General Magic (1080p) FULL DOCUMENTARY - History, Technology, Business",
+    "decade": "2070s",
+    "cat": "other",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "2I4qMBiK6hg",
+        "dur": 5332,
+        "title": "AI out of control? - Why Artificial Intelligence experts are sounding the alarm | DW Documentary",
+        "by": "DW Documentary"
+      },
+      {
+        "yt": "GC7w_HFW64I",
+        "dur": 1686,
+        "title": "Space power struggle: Is a new space race looming? | DW Documentary",
+        "by": "DW Documentary"
+      },
+      {
+        "yt": "JQymn5flcek",
+        "dur": 5568,
+        "title": "General Magic (1080p) FULL DOCUMENTARY - History, Technology, Business",
+        "by": "Gravitas Documentaries"
+      }
+    ]
+  },
+  {
+    "id": "v26",
+    "num": 26,
+    "call": "HIST",
+    "name": "Space Race History",
+    "desc": "PBS, PBS",
+    "decade": "70s",
+    "cat": "other",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "uWmd-6vsdus",
+        "dur": 6839,
+        "title": "PBS | The Untold Story of the Space Race (1957-1963) | Full Documentary | American Experience | PBS",
+        "by": "American Experience"
+      },
+      {
+        "yt": "Pp8mh8iZTe4",
+        "dur": 5012,
+        "title": "PBS | Why the U.S. Hid the Truth About the Atomic Bomb | Full Documentary | American Experience | PBS",
+        "by": "American Experience"
+      }
+    ]
+  },
+  {
+    "id": "u23",
+    "num": 23,
+    "call": "HIST",
+    "name": "World History Documentaries",
+    "desc": "Mao's Red Terror in China, The Wannsee Conference: How the Holocaust Was Organized, The Nehru-Gandhi dynasty - Power and legacy (1/2), The Nehru-Gandhi dynasty - Power and legacy (2/2)",
+    "decade": "2070s",
+    "cat": "other",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "Lw-8_TNOVOY",
+        "dur": 6438,
+        "title": "Mao's Red Terror in China | Free Documentary History",
+        "by": "Free Documentary - History"
+      },
+      {
+        "yt": "PViEh1afbnQ",
+        "dur": 2733,
+        "title": "The Wannsee Conference: How the Holocaust Was Organized | Free Documentary History",
+        "by": "Free Documentary - History"
+      },
+      {
+        "yt": "JMKXmKvi0nQ",
+        "dur": 3112,
+        "title": "The Nehru-Gandhi dynasty - Power and legacy (1/2) | DW Documentary",
+        "by": "DW Documentary"
+      },
+      {
+        "yt": "LHEeo45Ajr4",
+        "dur": 3201,
+        "title": "The Nehru-Gandhi dynasty - Power and legacy (2/2) | DW Documentary",
+        "by": "DW Documentary"
+      },
+      {
+        "yt": "VJ-2zqbY33E",
+        "dur": 2546,
+        "title": "Machu Picchu - The secrets of the Inca builders | DW Documentary",
+        "by": "DW Documentary"
+      }
+    ]
+  },
+  {
+    "id": "t52",
+    "num": 52,
+    "call": "TRVL",
+    "name": "Travel Documentaries",
+    "desc": "Paris by night - Fashion capital and city of dreams, Winter on remote North Sea islands, Dresden's patisseries - The art of sweet temptation, Flashpoint North Atlantic: The Faroe Islands and the Arctic power struggle",
+    "decade": "10s",
+    "cat": "other",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "uZ771BmXa6w",
+        "dur": 3222,
+        "title": "Paris by night - Fashion capital and city of dreams | DW Documentary",
+        "by": "DW Documentary"
+      },
+      {
+        "yt": "w9GIutdmCj8",
+        "dur": 2631,
+        "title": "Winter on remote North Sea islands | DW Documentary",
+        "by": "DW Documentary"
+      },
+      {
+        "yt": "-tq2HFcLlVU",
+        "dur": 2552,
+        "title": "Dresden's patisseries - The art of sweet temptation | DW Documentary",
+        "by": "DW Documentary"
+      },
+      {
+        "yt": "bmYc2hUcxaM",
+        "dur": 1661,
+        "title": "Flashpoint North Atlantic: The Faroe Islands and the Arctic power struggle | DW Documentary",
+        "by": "DW Documentary"
+      }
+    ]
+  },
+  {
+    "id": "w26",
+    "num": 26,
+    "call": "NEWS",
+    "name": "World Affairs",
+    "desc": "Decoding conflicts - Sudan: The forgotten war, Inside Gaza - Journalists in the danger zone, North Korea - Propaganda and the next generation, State of emergency, blackouts, protests - Has Cuba hit a turning point?",
+    "decade": "20s",
+    "cat": "shows",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "0ZDvKTJSpS4",
+        "dur": 1695,
+        "title": "Decoding conflicts - Sudan: The forgotten war | DW Documentary",
+        "by": "DW Documentary"
+      },
+      {
+        "yt": "IJmCmU8XZQs",
+        "dur": 3501,
+        "title": "Inside Gaza - Journalists in the danger zone | DW Documentary",
+        "by": "DW Documentary"
+      },
+      {
+        "yt": "Vn80aXWj0O0",
+        "dur": 2632,
+        "title": "North Korea - Propaganda and the next generation | DW Documentary",
+        "by": "DW Documentary"
+      },
+      {
+        "yt": "NwwXYCUjAnI",
+        "dur": 1691,
+        "title": "State of emergency, blackouts, protests - Has Cuba hit a turning point? | DW Documentary",
+        "by": "DW Documentary"
+      },
+      {
+        "yt": "SBqa2Plno8A",
+        "dur": 3062,
+        "title": "Brazil: The power of the evangelicals | DW Documentary",
+        "by": "DW Documentary"
+      },
+      {
+        "yt": "k0qYVy8Qc2Q",
+        "dur": 5146,
+        "title": "From the Netherlands to Colombia - Tanja's fight in the FARC | DW Documentary",
+        "by": "DW Documentary"
+      }
+    ]
+  },
+  {
+    "id": "t53",
+    "num": 53,
+    "call": "NEWS",
+    "name": "Investigative Documentaries",
+    "desc": "Official and 2 more, Official, Official, Official",
+    "decade": "10s",
+    "cat": "shows",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "H7mqWt1xTbY",
+        "dur": 3201,
+        "title": "Official and 2 more | The Deportation Project (full documentary) | FRONTLINE",
+        "by": "FRONTLINE PBS"
+      },
+      {
+        "yt": "Y44fyh4ap7k",
+        "dur": 8598,
+        "title": "Official | Democracy on Trial (full documentary) | FRONTLINE",
+        "by": "FRONTLINE PBS"
+      },
+      {
+        "yt": "is90Nr9FYDI",
+        "dur": 3201,
+        "title": "Official | Inside Appalachia’s Black Lung Crisis | Coal’s Human Cost (full documentary) | FRONTLINE (PBS)",
+        "by": "FRONTLINE PBS"
+      },
+      {
+        "yt": "yKSaeIKN5EU",
+        "dur": 3264,
+        "title": "Official | Inside the Shadowy World of International Bribery (full documentary) | FRONTLINE",
+        "by": "FRONTLINE PBS"
+      },
+      {
+        "yt": "V8I2b1TK2EY",
+        "dur": 5003,
+        "title": "Official | Investigating the Online Scam Epidemic | Scammed (full documentary) | FRONTLINE + Associated Press",
+        "by": "FRONTLINE PBS"
+      },
+      {
+        "yt": "1W3BLcQGQQc",
+        "dur": 3281,
+        "title": "Official | The O.J. Verdict (full documentary) | Inside the Simpson Trial & Its Impact on the U.S. | FRONTLINE",
+        "by": "FRONTLINE PBS"
+      },
+      {
+        "yt": "kaUemcqIQ-k",
+        "dur": 6798,
+        "title": "Official | United States of Secrets, Part One (full documentary) | FRONTLINE",
+        "by": "FRONTLINE PBS"
+      },
+      {
+        "yt": "KH35GrWN9Gg",
+        "dur": 2592,
+        "title": "Confessions of a money launderer | DW Documentary",
+        "by": "DW Documentary"
+      }
+    ]
+  },
+  {
+    "id": "w27",
+    "num": 27,
+    "call": "SOC",
+    "name": "Society Documentaries",
+    "desc": "Autism in the working world: The Italian pizzeria making inclusion a reality, From hate to peace - The power of reconciliation, From hoarding to Diogenes syndrome - Life between isolation, chaos and trash, From overwhelm to hope - Families struggling for support with disabilities",
+    "decade": "20s",
+    "cat": "other",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "ZQpbWt2Hnvs",
+        "dur": 1738,
+        "title": "Autism in the working world: The Italian pizzeria making inclusion a reality | DW Documentary",
+        "by": "DW Documentary"
+      },
+      {
+        "yt": "QP4Yh1i3wpk",
+        "dur": 2595,
+        "title": "From hate to peace - The power of reconciliation | DW Documentary",
+        "by": "DW Documentary"
+      },
+      {
+        "yt": "rQdoQcPZhg8",
+        "dur": 2631,
+        "title": "From hoarding to Diogenes syndrome - Life between isolation, chaos and trash | DW Documentary",
+        "by": "DW Documentary"
+      },
+      {
+        "yt": "Vy1i8-kOCPg",
+        "dur": 3162,
+        "title": "From overwhelm to hope - Families struggling for support with disabilities | DW Documentary",
+        "by": "DW Documentary"
+      },
+      {
+        "yt": "yqkHcexusDI",
+        "dur": 1761,
+        "title": "Living with dwarfism and fighting prejudice | DW Documentary",
+        "by": "DW Documentary"
+      },
+      {
+        "yt": "-rGpz3omwaw",
+        "dur": 1681,
+        "title": "Living with grief - How to cope with loss | DW Documentary",
+        "by": "DW Documentary"
+      },
+      {
+        "yt": "Q9GmRTsO7Sg",
+        "dur": 2575,
+        "title": "Racism in the church - People of Color battle for representation | DW Documentary",
+        "by": "DW Documentary"
+      },
+      {
+        "yt": "SN_JTajRpBo",
+        "dur": 1702,
+        "title": "Young Roma - Between heritage and future | DW Documentary",
+        "by": "DW Documentary"
+      }
+    ]
+  },
+  {
+    "id": "t54",
+    "num": 54,
+    "call": "SOC",
+    "name": "Money and Power",
+    "desc": "Luxury living and the ultra-rich - When money is no object, Private jets - How the richest travel, The diamond rush - Myth, power and marketing, Housing crisis despite empty homes",
+    "decade": "10s",
+    "cat": "other",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "0SzJQFYbeUY",
+        "dur": 2631,
+        "title": "Luxury living and the ultra-rich - When money is no object | DW Documentary",
+        "by": "DW Documentary"
+      },
+      {
+        "yt": "hB7dGK8kbC4",
+        "dur": 3072,
+        "title": "Private jets - How the richest travel | DW Documentary",
+        "by": "DW Documentary"
+      },
+      {
+        "yt": "1AEqyI-cE9E",
+        "dur": 5359,
+        "title": "The diamond rush - Myth, power and marketing | DW Documentary",
+        "by": "DW Documentary"
+      },
+      {
+        "yt": "uOwXisPtU-0",
+        "dur": 1712,
+        "title": "Housing crisis despite empty homes | DW Documentary",
+        "by": "DW Documentary"
+      },
+      {
+        "yt": "p-OZbIDCFJA",
+        "dur": 2576,
+        "title": "The Fichtelberg sell-off - Balancing tradition, money and power | DW Documentary",
+        "by": "DW Documentary"
+      }
+    ]
+  },
+  {
+    "id": "w28",
+    "num": 28,
+    "call": "CULT",
+    "name": "Culture Documentaries",
+    "desc": "Fantasy - Our longing for other worlds, How to survive a worldwide hit record, How does fear influence how we think and act?, Killing time - The science of boredom",
+    "decade": "20s",
+    "cat": "other",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "6hRVbq6cxu4",
+        "dur": 3145,
+        "title": "Fantasy - Our longing for other worlds | DW Documentary",
+        "by": "DW Documentary"
+      },
+      {
+        "yt": "iRk8kaM3jFk",
+        "dur": 5161,
+        "title": "How to survive a worldwide hit record | DW Documentary",
+        "by": "DW Documentary"
+      },
+      {
+        "yt": "K99JNqKayyI",
+        "dur": 2471,
+        "title": "How does fear influence how we think and act? | DW Documentary",
+        "by": "DW Documentary"
+      },
+      {
+        "yt": "YKG6GQ3fiWs",
+        "dur": 3092,
+        "title": "Killing time - The science of boredom | DW Documentary",
+        "by": "DW Documentary"
+      },
+      {
+        "yt": "csVJOYVW2VY",
+        "dur": 1702,
+        "title": "Powerful voices - How singing together makes us happy | DW Documentary",
+        "by": "DW Documentary"
+      },
+      {
+        "yt": "6EJfgkVcYCU",
+        "dur": 3121,
+        "title": "The unicorn - In pursuit of magic | DW Documentary",
+        "by": "DW Documentary"
+      },
+      {
+        "yt": "gqFO7GvK_t0",
+        "dur": 1702,
+        "title": "Stronger than the regime - Bodybuilders in East Germany | DW Documentary",
+        "by": "DW Documentary"
+      },
+      {
+        "yt": "Ua4HCOkbhGY",
+        "dur": 1752,
+        "title": "Nature and risk for likes  - How social media is changing extreme sports | DW Documentary",
+        "by": "DW Documentary"
+      },
+      {
+        "yt": "TR8NfxFWGYg",
+        "dur": 1702,
+        "title": "Magdeburg: Forgotten after the attack | DW Documentary",
+        "by": "DW Documentary"
+      },
+      {
+        "yt": "7gR4OzMKJe0",
+        "dur": 2632,
+        "title": "My body. My pregnancy. - Between anxiety and anticipation | DW Documentary",
+        "by": "DW Documentary"
+      },
+      {
+        "yt": "Mtc413WusxA",
+        "dur": 1621,
+        "title": "Renaturing a river - Can the Lech be brought back to life? | DW Documentary",
+        "by": "DW Documentary"
+      }
+    ]
+  },
+  {
+    "id": "t55",
+    "num": 55,
+    "call": "HIST",
+    "name": "History and Rebellion Docs",
+    "desc": "No Man's Land (1080p) FULL MOVIE - Documentary, History, Rebellion, A Good American (1080p) FULL MOVIE - Documentary, Official",
+    "decade": "10s",
+    "cat": "other",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "O2Vy52pqV6k",
+        "dur": 4899,
+        "title": "No Man's Land (1080p) FULL MOVIE - Documentary, History, Rebellion",
+        "by": "Gravitas Ventures"
+      },
+      {
+        "yt": "N6KeImNEmgg",
+        "dur": 6020,
+        "title": "A Good American (1080p) FULL MOVIE - Documentary",
+        "by": "Gravitas Documentaries"
+      },
+      {
+        "yt": "JN8FM1NCOSk",
+        "dur": 6583,
+        "title": "Official | From Jesus to Christ: The First Christians, Part One (full documentary) | FRONTLINE",
+        "by": "FRONTLINE PBS"
+      }
+    ]
+  },
+  {
+    "id": "z37",
+    "num": 37,
+    "call": "FOOD",
+    "name": "Chopped Challenges",
+    "desc": "BINGE: Turning Holiday Treats into Delicious Feasts 🎄 Chopped, Chopped: Seafood-Filled Baskets 🦀 🦐, The ULTIMATE Offal Challenges 🫀🧠 Chopped, The WILDEST Fast Food Challenges 🍔🍟",
+    "decade": "00s",
+    "cat": "other",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "V2Usu--vpEc",
+        "dur": 4481,
+        "title": "BINGE: Turning Holiday Treats into Delicious Feasts 🎄 Chopped | Food Network",
+        "by": "Food Network"
+      },
+      {
+        "yt": "XiYnydjpKEs",
+        "dur": 3681,
+        "title": "Chopped: Seafood-Filled Baskets 🦀 🦐 | Food Network",
+        "by": "Food Network"
+      },
+      {
+        "yt": "6PMtqCvzctM",
+        "dur": 3896,
+        "title": "The ULTIMATE Offal Challenges 🫀🧠 Chopped | Food Network",
+        "by": "Food Network"
+      },
+      {
+        "yt": "7TNNY7SaCqA",
+        "dur": 3480,
+        "title": "The WILDEST Fast Food Challenges 🍔🍟 | Chopped | Food Network",
+        "by": "Food Network"
+      }
+    ]
+  },
+  {
+    "id": "t56",
+    "num": 56,
+    "call": "FOOD",
+    "name": "Holiday Baking",
+    "desc": "BINGE Holiday Baking Championship Season 11🎄, Brad and Andy Try to Make the Perfect Turkey & Cranberry Sauce",
+    "decade": "10s",
+    "cat": "other",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "Bce5Bu_3qcA",
+        "dur": 6921,
+        "title": "BINGE Holiday Baking Championship Season 11🎄| Season 11 Recap | Food Network",
+        "by": "Food Network"
+      },
+      {
+        "yt": "brAJ7pEudFU",
+        "dur": 3519,
+        "title": "Brad and Andy Try to Make the Perfect Turkey & Cranberry Sauce | Making Perfect: Thanksgiving Ep 1",
+        "by": "Bon Appétit"
+      }
+    ]
+  },
+  {
+    "id": "t57",
+    "num": 57,
+    "call": "FOOD",
+    "name": "Kitchen Stories",
+    "desc": "A Day with the Sous Chef at One of America's Most Influential Restaurants, Carla and Molly Try to Make the Perfect Pizza Cheese, Claire Tries To Make the Perfect Pizza Dough",
+    "decade": "10s",
+    "cat": "other",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "67M1c8cpbvg",
+        "dur": 1248,
+        "title": "A Day with the Sous Chef at One of America's Most Influential Restaurants | Bon Appétit",
+        "by": "Bon Appétit"
+      },
+      {
+        "yt": "Z0TcF-pe3As",
+        "dur": 3039,
+        "title": "Carla and Molly Try to Make the Perfect Pizza Cheese | Making Perfect: Episode 3 | Bon Appétit",
+        "by": "Bon Appétit"
+      },
+      {
+        "yt": "Yan892RXh5A",
+        "dur": 2248,
+        "title": "Claire Tries To Make the Perfect Pizza Dough | Making Perfect: Episode 1 | Bon Appétit",
+        "by": "Bon Appétit"
+      }
+    ]
+  },
+  {
+    "id": "w29",
+    "num": 29,
+    "call": "OLYM",
+    "name": "Olympic Skiing",
+    "desc": "Men's 50km Mass Start Classic, Women's 50km Mass Start Classic, Cross-Country Skiing - Men's 15km Classic",
+    "decade": "20s",
+    "cat": "sports",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "6zP0ZAfj37Q",
+        "dur": 10983,
+        "title": "Men's 50km Mass Start Classic | Milano Cortina 2026 | Full Replays",
+        "by": "Olympic Games"
+      },
+      {
+        "yt": "JGp86cwhEPA",
+        "dur": 11627,
+        "title": "Women's 50km Mass Start Classic | Milano Cortina 2026 | Full Replays",
+        "by": "Olympic Games"
+      },
+      {
+        "yt": "FcWdga8uT4A",
+        "dur": 7953,
+        "title": "Cross-Country Skiing - Men's 15km Classic | Full Replay | #Beijing2022",
+        "by": "Olympic Games"
+      }
+    ]
+  },
+  {
+    "id": "e45",
+    "num": 45,
+    "call": "NHL",
+    "name": "NHL Classic Games",
+    "desc": "NHL Classic Games: 1976 MTL vs. PHI, Stanley Cup Final, Gm 4, NHL Classic Games: 1977 MTL vs. BOS, NHL Classic Games: 1983 Conference Final, Gm1: Blackhawks vs Oilers, NHL Classic Games: Canadiens send Bruins home in 1979 Semi-Final",
+    "decade": "80s",
+    "cat": "sports",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "7n5F3di1Mu4",
+        "dur": 7667,
+        "title": "NHL Classic Games: 1976 MTL vs. PHI, Stanley Cup Final, Gm 4",
+        "by": "NHL"
+      },
+      {
+        "yt": "ZK7VF2-gIwg",
+        "dur": 6096,
+        "title": "NHL Classic Games: 1977 MTL vs. BOS | SCF, Gm4",
+        "by": "NHL"
+      },
+      {
+        "yt": "_jsgYuW_l10",
+        "dur": 7037,
+        "title": "NHL Classic Games: 1983 Conference Final, Gm1: Blackhawks vs Oilers",
+        "by": "NHL"
+      },
+      {
+        "yt": "35qj69ww9fs",
+        "dur": 5602,
+        "title": "NHL Classic Games: Canadiens send Bruins home in 1979 Semi-Final",
+        "by": "NHL"
+      }
+    ]
+  },
+  {
+    "id": "b75",
+    "num": 75,
+    "call": "PPG",
+    "name": "Powerpuff Girls",
+    "desc": "FULL EPISODE: Moral Decay/Meet the Beat Alls, FULL EPISODE: Bubblevicious/The Bare Facts",
+    "decade": "90s",
+    "cat": "cartoons",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "O9Nw51J1r8E",
+        "dur": 1391,
+        "title": "FULL EPISODE: Moral Decay/Meet the Beat Alls | Powerpuff Girls",
+        "by": "Cartoon Network"
+      },
+      {
+        "yt": "c0KlvkCKpE4",
+        "dur": 1324,
+        "title": "FULL EPISODE: Bubblevicious/The Bare Facts | Powerpuff Girls",
+        "by": "Cartoon Network"
+      }
+    ]
+  },
+  {
+    "id": "s32",
+    "num": 32,
+    "call": "LOON",
+    "name": "Looney Tunes and Tom and Jerry",
+    "desc": "Looney Tunes, Tom and Jerry, Looney Tunes",
+    "decade": "60s",
+    "cat": "cartoons",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "7fVDbAPnBAg",
+        "dur": 2706,
+        "title": "Looney Tunes | Classic Daffy Duck Mega Compilation",
+        "by": "Warner Bros. Classics"
+      },
+      {
+        "yt": "07vhWgZg89w",
+        "dur": 2403,
+        "title": "Tom and Jerry | Mega Compilation | Vol. 51",
+        "by": "Warner Bros. Classics"
+      },
+      {
+        "yt": "1GhBxBgQ_-0",
+        "dur": 3653,
+        "title": "Looney Tunes | Classic Christmas Full Episodes Mega Compilation",
+        "by": "Warner Bros. Classics"
+      }
+    ]
+  },
+  {
+    "id": "u24",
+    "num": 24,
+    "call": "LIVE",
+    "name": "Space Station Live",
+    "desc": "Live Video from the International Space Station (Official NASA Stream), Live High-Definition Views from the International Space Station (Official NASA Stream)",
+    "decade": "2070s",
+    "cat": "live",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "-7rurBIgjgw",
+        "dur": 0,
+        "title": "Live Video from the International Space Station (Official NASA Stream)",
+        "by": "NASA",
+        "live": true
+      },
+      {
+        "yt": "1NnJYU17ulc",
+        "dur": 0,
+        "title": "Live High-Definition Views from the International Space Station (Official NASA Stream)",
+        "by": "NASA",
+        "live": true
+      }
+    ]
+  },
+  {
+    "id": "w30",
+    "num": 30,
+    "call": "LIVE",
+    "name": "Aquarium and Reef Live Cams",
+    "desc": "Live sea otter / fur seal cam - Seattle Aquarium, Coral City Camera",
+    "decade": "20s",
+    "cat": "live",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "NqOmHpwMUxs",
+        "dur": 0,
+        "title": "Live sea otter / fur seal cam - Seattle Aquarium",
+        "by": "Seattle Aquarium",
+        "live": true
+      },
+      {
+        "yt": "7i8ARjIeM2k",
+        "dur": 0,
+        "title": "Coral City Camera | Live Underwater Coral Reef Cam 24/7",
+        "by": "Coral Morphologic",
+        "live": true
+      }
+    ]
+  },
+  {
+    "id": "t58",
+    "num": 58,
+    "call": "TRVL",
+    "name": "Travel Man",
+    "desc": "Richard Ayoade & Paul Rudd's 48hrs in Helsinki - the FULL episode, Noel Fielding & Richard Ayoade's Iconic Travel Man Episode, in Full, Richard Ayoade & Mel Giedroyc's Parisian Adventure, Aisling Bea & Richard Ayoade Take on Budapest",
+    "decade": "10s",
+    "cat": "shows",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "wI5vqa2ds9g",
+        "dur": 1441,
+        "title": "Richard Ayoade & Paul Rudd's 48hrs in Helsinki - the FULL episode",
+        "by": "Travel Man"
+      },
+      {
+        "yt": "7M8Bs5PJmBw",
+        "dur": 1390,
+        "title": "Noel Fielding & Richard Ayoade's Iconic Travel Man Episode, in Full",
+        "by": "Travel Man"
+      },
+      {
+        "yt": "oYBr54dykug",
+        "dur": 1404,
+        "title": "Richard Ayoade & Mel Giedroyc's Parisian Adventure | Travel Man",
+        "by": "Travel Man"
+      },
+      {
+        "yt": "G9PtL9cMJ1w",
+        "dur": 1417,
+        "title": "Aisling Bea & Richard Ayoade Take on Budapest | Travel Man",
+        "by": "Travel Man"
+      }
+    ]
+  },
+  {
+    "id": "z38",
+    "num": 38,
+    "call": "SHAUN",
+    "name": "Shaun the Sheep",
+    "desc": "Shaun the Sheep, Shaun the Sheep",
+    "decade": "00s",
+    "cat": "kids",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "IEPNwMLtOyk",
+        "dur": 14040,
+        "title": "Shaun the Sheep | Full Episodes | Full Season 1",
+        "by": "Shaun the Sheep Official"
+      },
+      {
+        "yt": "C0x-tkF5wyA",
+        "dur": 3600,
+        "title": "Shaun the Sheep | Full Episodes Compilation",
+        "by": "Shaun the Sheep Official"
+      }
+    ]
+  },
+  {
+    "id": "z39",
+    "num": 39,
+    "call": "CAIL",
+    "name": "Caillou",
+    "desc": "Caillou - 5+ Hour Long Full Episodes Compilation, Caillou Full Episodes",
+    "decade": "00s",
+    "cat": "kids",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "u6VKXKzUySo",
+        "dur": 21323,
+        "title": "Caillou - 5+ Hour Long Full Episodes Compilation",
+        "by": "Caillou - WildBrain"
+      },
+      {
+        "yt": "KO1HgG0RQJE",
+        "dur": 14176,
+        "title": "Caillou Full Episodes",
+        "by": "Caillou - WildBrain"
+      }
+    ]
+  },
+  {
+    "id": "t59",
+    "num": 59,
+    "call": "CLAS",
+    "name": "Classical Concerts",
+    "desc": "Concert Gala: International Classical Music Awards 2025, HAUSER - Live in Zagreb FULL Classical Concert, Ludovico Einaudi - Live From The Steve Jobs Theatre, 2CELLOS - Back to the Roots FULL CONCERT 2015",
+    "decade": "10s",
+    "cat": "music",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "JrNLG91T4FA",
+        "dur": 10420,
+        "title": "Concert Gala: International Classical Music Awards 2025",
+        "by": "DW Classical Music"
+      },
+      {
+        "yt": "g91kQyy4G7E",
+        "dur": 5485,
+        "title": "HAUSER - Live in Zagreb FULL Classical Concert",
+        "by": "HAUSER"
+      },
+      {
+        "yt": "NXD-WJYtkyc",
+        "dur": 4270,
+        "title": "Ludovico Einaudi - Live From The Steve Jobs Theatre",
+        "by": "Ludovico Einaudi"
+      },
+      {
+        "yt": "5plwCvBOpzs",
+        "dur": 6480,
+        "title": "2CELLOS - Back to the Roots FULL CONCERT 2015",
+        "by": "2CELLOS"
+      }
+    ]
+  },
+  {
+    "id": "s33",
+    "num": 33,
+    "call": "RADI",
+    "name": "Old Time Radio Mysteries",
+    "desc": "Classic Johnny Dollar Radio Marathon, The Shadow Radio Program: Classic Detective Adventures, Nero Wolfe & The Falcon Old Time Radio Marathon",
+    "decade": "60s",
+    "cat": "shows",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "XKYrYQX7AmU",
+        "dur": 42901,
+        "title": "Classic Johnny Dollar Radio Marathon",
+        "by": "Golden Radio Hour"
+      },
+      {
+        "yt": "BkHLf08l0JI",
+        "dur": 18000,
+        "title": "The Shadow Radio Program: Classic Detective Adventures",
+        "by": "Golden Age Radio"
+      },
+      {
+        "yt": "INxsOBOUU2k",
+        "dur": 42899,
+        "title": "Nero Wolfe & The Falcon Old Time Radio Marathon",
+        "by": "Golden Radio Hour"
+      }
+    ]
+  },
+  {
+    "id": "v27",
+    "num": 27,
+    "call": "JAZZ",
+    "name": "Vintage Jazz Radio",
+    "desc": "24/7 Vintage Noir Jazz Radio, Vintage Evening Radio Jazz – 1930s 1940s Smooth Swing",
+    "decade": "70s",
+    "cat": "music",
+    "streamSafe": true,
+    "items": [
+      {
+        "yt": "X6uPtUNOrPs",
+        "dur": 0,
+        "title": "24/7 Vintage Noir Jazz Radio",
+        "by": "The Sunday Parlor",
+        "live": true
+      },
+      {
+        "yt": "AZRWixZJr-Y",
+        "dur": 0,
+        "title": "Vintage Evening Radio Jazz – 1930s 1940s Smooth Swing",
+        "by": "The Vintage Dreamers",
+        "live": true
+      }
+    ]
   }
 ];
 
