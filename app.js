@@ -4,6 +4,9 @@
 
   var BUILTIN = window.EDGEVISION_CHANNELS || [];
   var ROOMS = window.EDGEVISION_ROOMS || [];
+  var DECADES = window.EDGEVISION_DECADES || [
+    { id: "90s", label: "1990s", defaultRoom: "store", defaultChannel: "b02" }
+  ];
   var IMG_W = 1280, IMG_H = 720;
   var EPOCH = Date.UTC(2026, 0, 1, 0, 0, 0); // fixed schedule start so every viewer sees the same "live" point
   var LS_KEY = "edgevision.v1";
@@ -19,6 +22,7 @@
   function defaults() {
     return {
       v: 1, room: "store", channel: "b02", lastChannel: null, favorites: [], custom: [],
+      decade: "90s", decadeMemory: {},
       power: true, volume: 60, muted: true, zoomOut: false,
       streamer: { brand: "EdgeVision", tag: "", color: "#ff3fa4", brandPos: "tl", bg: "room", cam: true, camPos: "br", camShape: "rect", camLive: false, info: true },
       durs: {}, playlists: {}
@@ -38,6 +42,15 @@
     s.playlists = (s.playlists && typeof s.playlists === "object") ? s.playlists : {};
     s.streamer = Object.assign(defaults().streamer, s.streamer || {});
     if (!ROOMS.some(function (r) { return r.id === s.room; })) s.room = "store";
+    if (!s.decadeMemory || typeof s.decadeMemory !== "object") s.decadeMemory = {};
+    if (!DECADES.some(function (d) { return d.id === s.decade; })) s.decade = decadeOfRoom(s.room);
+    if (decadeOfRoom(s.room) !== s.decade) s.room = decadeById(s.decade).defaultRoom;
+    var cur = BUILTIN.filter(function (c) { return c.id === s.channel; })[0];
+    if (cur && decadeOfChannel(cur) !== s.decade) s.channel = decadeById(s.decade).defaultChannel;
+    if (!cur && !s.custom.some(function (c) { return c.id === s.channel; })) {
+      var fallback = decadeById(s.decade).defaultChannel;
+      if (!BUILTIN.some(function (c) { return c.id === s.channel; })) s.channel = fallback;
+    }
     s.volume = Math.max(0, Math.min(100, Number(s.volume) || 0));
     return s;
   }
@@ -160,8 +173,37 @@
 
   // ---------- channels ----------
   function customChannels() { return state.custom; }
+  function decadeOfChannel(c) { return (c && c.decade) || "90s"; }
+  function decadeOfRoom(id) {
+    var r = ROOMS.filter(function (x) { return x.id === id; })[0];
+    return (r && r.decade) || "90s";
+  }
+  function decadeById(id) {
+    return DECADES.filter(function (d) { return d.id === id; })[0] || DECADES.filter(function (d) { return d.id === "90s"; })[0] || DECADES[0];
+  }
+  function builtinForDecade(decade) {
+    return BUILTIN.filter(function (c) { return decadeOfChannel(c) === decade; });
+  }
+  function channelFitsDecade(ch, decade) {
+    if (!ch) return false;
+    if (ch.custom) return true;
+    return decadeOfChannel(ch) === decade;
+  }
+  function everyChannels() {
+    var saved = state.decade;
+    var out = [];
+    DECADES.forEach(function (d) {
+      state.decade = d.id;
+      allChannels().forEach(function (c) {
+        if (!out.some(function (x) { return x.id === c.id; })) out.push(c);
+      });
+    });
+    state.decade = saved;
+    return out;
+  }
   function allChannels() {
-    var list = BUILTIN.map(function (c) { return Object.assign({ custom: false }, c); });
+    var decade = (state && state.decade) || "90s";
+    var list = builtinForDecade(decade).map(function (c) { return Object.assign({ custom: false }, c); });
     var used = {};
     BUILTIN.forEach(function (c) { used[c.num] = true; });
     var next = CUSTOM_NUM_START;
@@ -179,7 +221,7 @@
     });
     return list.sort(function (a, b) { return a.num - b.num; });
   }
-  function findChannel(id) { return allChannels().filter(function (c) { return c.id === id; })[0] || null; }
+  function findChannel(id) { return everyChannels().filter(function (c) { return c.id === id; })[0] || null; }
   function findByNum(n) { return allChannels().filter(function (c) { return c.num === n; })[0] || null; }
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function itemDur(it) {
@@ -417,10 +459,50 @@
   // ---------- rendering ----------
   function roomById(id) { return ROOMS.filter(function (r) { return r.id === id; })[0] || ROOMS[0]; }
 
+  function renderDecades() {
+    var wrap = $("decadeSwitch");
+    if (!wrap) return;
+    wrap.innerHTML = "";
+    DECADES.forEach(function (d) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.dataset.decade = d.id;
+      b.className = state.decade === d.id ? "on" : "";
+      b.setAttribute("aria-pressed", state.decade === d.id ? "true" : "false");
+      b.textContent = d.label;
+      b.addEventListener("click", function () { setDecade(d.id); });
+      wrap.appendChild(b);
+    });
+  }
+  function rememberDecade() {
+    if (!state.decadeMemory || typeof state.decadeMemory !== "object") state.decadeMemory = {};
+    state.decadeMemory[state.decade] = { room: state.room, channel: state.channel };
+  }
+  function setDecade(id, opts) {
+    opts = opts || {};
+    var d = decadeById(id);
+    if (!opts.force && state.decade === d.id && decadeOfRoom(state.room) === d.id) {
+      renderDecades();
+      return;
+    }
+    if (state.decade !== d.id) rememberDecade();
+    state.decade = d.id;
+    var mem = state.decadeMemory[d.id] || {};
+    var room = opts.room || mem.room || d.defaultRoom;
+    if (decadeOfRoom(room) !== d.id) room = d.defaultRoom;
+    var chId = opts.channel || mem.channel || d.defaultChannel;
+    var ch = findChannel(chId);
+    if (!channelFitsDecade(ch, d.id)) chId = d.defaultChannel;
+    setRoom(room);
+    if (state.channel !== chId) changeChannel(chId, { auto: true });
+    else { renderNow(); renderDecades(); }
+    save();
+  }
+
   function renderRooms() {
     var wrap = $("roomSwitch");
     wrap.innerHTML = "";
-    ROOMS.forEach(function (r) {
+    ROOMS.filter(function (r) { return (r.decade || "90s") === state.decade; }).forEach(function (r) {
       var b = document.createElement("button");
       b.type = "button";
       b.dataset.room = r.id;
@@ -431,14 +513,16 @@
     });
   }
   function setRoom(id) {
-    state.room = id;
     var r = roomById(id);
+    state.room = r.id;
+    if (r.decade && state.decade !== r.decade) state.decade = r.decade;
     Array.prototype.slice.call(document.body.classList).forEach(function (c) { if (c.indexOf("room-") === 0) document.body.classList.remove(c); });
     document.body.classList.add("room-" + r.id);
     var img = $("roomImg");
     img.src = r.imgData || r.img;
-    img.alt = r.id === "store" ? "A 1990s video rental store with a CRT television on the counter" : "A 1990s basement rec room with a CRT television on a wooden stand";
+    img.alt = r.alt || r.name;
     renderRooms();
+    renderDecades();
     layout();
     save();
   }
@@ -555,6 +639,13 @@
   function changeChannel(id, opts) {
     var ch = findChannel(id);
     if (!ch) return;
+    if (!ch.custom && decadeOfChannel(ch) !== state.decade) {
+      rememberDecade();
+      state.decade = decadeOfChannel(ch);
+      var mem = (state.decadeMemory && state.decadeMemory[state.decade]) || {};
+      var room = mem.room && decadeOfRoom(mem.room) === state.decade ? mem.room : decadeById(state.decade).defaultRoom;
+      setRoom(room);
+    }
     if (state.channel !== ch.id) { state.lastChannel = state.channel; }
     errorSkips = 0;
     state.channel = ch.id;
@@ -796,12 +887,13 @@
   function renderFavs() {
     var list = $("favList");
     list.innerHTML = "";
-    var favs = allChannels().filter(function (c) { return state.favorites.indexOf(c.id) >= 0; });
+    var favs = everyChannels().filter(function (c) { return state.favorites.indexOf(c.id) >= 0; });
     if (!favs.length) { list.innerHTML = '<p class="hint">No favorites yet.</p>'; return; }
     favs.forEach(function (ch) {
       var row = document.createElement("div");
       row.className = "mrow";
-      row.innerHTML = '<div class="minfo"><b>CH ' + pad(ch.num) + " · " + escapeHtml(ch.name) + '</b></div>' +
+      var era = ch.custom ? "" : " · " + decadeById(decadeOfChannel(ch)).label;
+      row.innerHTML = '<div class="minfo"><b>CH ' + pad(ch.num) + " · " + escapeHtml(ch.name) + escapeHtml(era) + '</b></div>' +
         '<button class="btn" type="button" data-tune="' + ch.id + '">Watch</button>' +
         '<button class="btn" type="button" data-unfav="' + ch.id + '">Remove</button>';
       list.appendChild(row);
@@ -823,11 +915,11 @@
   }
   function baseUrl() { return location.href.split("#")[0]; }
   function channelSharePayload(ch) {
-    if (!ch.custom) return { t: "ch", b: ch.id, r: state.room };
-    return { t: "cu", r: state.room, c: { name: ch.name, items: ch.items.map(function (i) { return [i.yt || "", i.list || "", i.title || "", i.by || "", i.dur || 0]; }) } };
+    if (!ch.custom) return { t: "ch", b: ch.id, r: state.room, d: state.decade };
+    return { t: "cu", r: state.room, d: state.decade, c: { name: ch.name, items: ch.items.map(function (i) { return [i.yt || "", i.list || "", i.title || "", i.by || "", i.dur || 0]; }) } };
   }
   function allSharePayload() {
-    return { t: "all", r: state.room, fav: state.favorites.filter(function (f) { return findChannel(f) && !findChannel(f).custom; }),
+    return { t: "all", r: state.room, d: state.decade, fav: state.favorites.filter(function (f) { return findChannel(f) && !findChannel(f).custom; }),
       c: state.custom.map(function (c) { return { name: c.name, fav: state.favorites.indexOf(c.id) >= 0, items: c.items.map(function (i) { return [i.yt || "", i.list || "", i.title || "", i.by || "", i.dur || 0]; }) }; }) };
   }
   function shareLink(payload) { return baseUrl() + "#ev=" + b64urlEncode(JSON.stringify(payload)); }
@@ -883,7 +975,10 @@
     var p;
     try { p = JSON.parse(b64urlDecode(m[1])); } catch (e) { toast("That share link couldn't be read."); return; }
     if (!p || typeof p !== "object") return;
+    if (p.d && DECADES.some(function (d) { return d.id === p.d; })) state.decade = p.d;
+    else if (p.r && ROOMS.some(function (r) { return r.id === p.r; })) state.decade = decadeOfRoom(p.r);
     if (p.r && ROOMS.some(function (r) { return r.id === p.r; })) setRoom(p.r);
+    else if (p.d && DECADES.some(function (d) { return d.id === p.d; })) setRoom(decadeById(p.d).defaultRoom);
     if (p.t === "ch" && findChannel(p.b)) {
       changeChannel(p.b);
       toast("Tuned to " + findChannel(p.b).name);
@@ -1015,7 +1110,7 @@
   function streamerLink() {
     // OBS Browser Source has its own storage, so carry the streamer settings, room and channel in the link.
     var ch = findChannel(state.channel);
-    var payload = { s: state.streamer, r: state.room, ch: state.channel };
+    var payload = { s: state.streamer, r: state.room, d: state.decade, ch: state.channel };
     if (ch && ch.custom) payload.c = { name: ch.name, items: ch.items.map(function (i) { return [i.yt || "", i.list || "", i.title || "", i.by || "", i.dur || 0]; }) };
     return baseUrl() + "#streamer=1&obs=1&st=" + b64urlEncode(JSON.stringify(payload));
   }
@@ -1027,6 +1122,9 @@
       if (!st || typeof st !== "object") return false;
       if (st.s && typeof st.s === "object") state.streamer = Object.assign(defaults().streamer, st.s);
       if (st.r && ROOMS.some(function (r) { return r.id === st.r; })) state.room = st.r;
+      if (st.d && DECADES.some(function (d) { return d.id === st.d; })) state.decade = st.d;
+      else state.decade = decadeOfRoom(state.room);
+      if (decadeOfRoom(state.room) !== state.decade) state.room = decadeById(state.decade).defaultRoom;
       if (st.c && Array.isArray(st.c.items)) {
         var items = itemsFromArr(st.c.items);
         if (items.length) {
@@ -1179,6 +1277,7 @@
         state = fresh;
         try { localStorage.removeItem(LS_KEY); } catch (e) {}
         dbPut(LS_KEY, Object.assign(snapshot(), { savedAt: Date.now() }));
+        state.decade = "90s";
         setRoom("store");
         tune(state.channel, { auto: true });
         saveNow();

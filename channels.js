@@ -268,12 +268,230 @@ window.EDGEVISION_CHANNELS = [
     { yt: "n61ULEU7CO0", dur: 22258, title: "Best of lofi hip hop 2021 ✨ [beats to relax/study to]", by: "Lofi Girl" },
     { yt: "inmtIsvuLQ0", dur: 3947, title: "cozy winter music ❄️ lofi beats to study / relax to", by: "Lofi Girl" },
     { yt: "L0d8SMP4lQ0", dur: 7336, title: "Chillhop Yearmix 2026 🍻 [lo-fi & jazz hiphop beats]", by: "Chillhop Music" }
+  ]},
+  { id: "e02", num: 2, call: "TOON", name: "Saturday Morning", desc: "Official 1980s cartoon episodes", decade: "80s", items: [
+    {"yt": "Y1ujpoDlgRU", "dur": 1374, "title": "More Than Meets the Eye, Part 1 | Transformers: Generation 1 | Season 1 | E01 | Hasbro Pulse", "by": "Hasbro Pulse"},
+    {"yt": "CdeazdZCDfg", "dur": 1364, "title": "Starscream's Brigade | Transformers: Generation 1 | Season 2 | E46 | Hasbro Pulse", "by": "Hasbro Pulse"},
+    {"yt": "MBaZHONIWOM", "dur": 1366, "title": "The Cobra Strikes | G.I. Joe: A Real American Hero | Mini Series | S01 | E01 | Full Episode", "by": "Hasbro"},
+    {"yt": "_B8_J6ldl0Q", "dur": 1339, "title": "Excalibur | G.I. Joe: A Real American Hero | S01 | E35 | Full Episode", "by": "Hasbro"},
+    {"yt": "7zTXTYMLsE8", "dur": 1338, "title": "Satellite Down | G.I. Joe: A Real American Hero | S01 | E08 | Full Episode", "by": "Hasbro"},
+    {"yt": "roV4dIuhSNk", "dur": 1328, "title": "TMNT (1987) FULL EPISODE: \"Usagi Yojimbo\" 🐰 | Teenage Mutant Ninja Turtles", "by": "Teenage Mutant Ninja Turtles"},
+    {"yt": "CJDBuCBCh_A", "dur": 1322, "title": "TMNT (1987) FULL EPISODE: \"Return of the Technodrome\" 🌎 | Teenage Mutant Ninja Turtles", "by": "Teenage Mutant Ninja Turtles"},
+    {"yt": "y7U8cvAXERY", "dur": 1327, "title": "TMNT (1987) FULL EPISODE: \"Back to the Egg\" | Teenage Mutant Ninja Turtles", "by": "Teenage Mutant Ninja Turtles"}
+  ]},
+  { id: "e03", num: 3, call: "CARE", name: "Care Bears & Friends", desc: "Classic Care Bears and the 1987 TMNT theme", decade: "80s", items: [
+    {"yt": "8mH-stCeanM", "dur": 1404, "title": "Classic Care Bears | FULL EPISODE! Thanksgiving Showdown! Grams Bears Vs. Sour Sam!", "by": "Care Bears"},
+    {"yt": "44-Ufd2oiKE", "dur": 178, "title": "The Care Bears Movie | Care Bear Stare Together!", "by": "Care Bears"},
+    {"yt": "2lpeFfAA2LQ", "dur": 74, "title": "Care Bears | Care Bears Countdown – Classic Care Bears Theme Song", "by": "Care Bears"},
+    {"yt": "MvJwbbsQeuU", "dur": 59, "title": "Teenage Mutant Ninja Turtles (1987) - Opening Theme Song 🎶 | TMNT", "by": "Teenage Mutant Ninja Turtles"},
+    {"yt": "v6a0WyI6bsc", "dur": 308, "title": "The Turtles Meet The Shredder For the First Time! | TMNT (1987)", "by": "Teenage Mutant Ninja Turtles"}
+  ]},
+  { id: "e04", num: 4, call: "POP8", name: "80s Pop Videos", desc: "Official 1980s pop music videos", decade: "80s", items: [
+    {"yt": "sOnqjkJTMaA", "dur": 822, "title": "Michael Jackson - Thriller (Official 4K Video)", "by": "michaeljacksonVEVO"},
+    {"yt": "PIb6AZdTr-A", "dur": 267, "title": "Cyndi Lauper - Girls Just Want To Have Fun (Official Video)", "by": "CyndiLauperVEVO"},
+    {"yt": "VdQY7BusJNU", "dur": 297, "title": "Cyndi Lauper - Time After Time (Official HD Video)", "by": "CyndiLauperVEVO"},
+    {"yt": "lDK9QqIzhwk", "dur": 249, "title": "Bon Jovi - Livin' On A Prayer", "by": "BonJoviVEVO"},
+    {"yt": "KrZHPOeOxQQ", "dur": 231, "title": "Bon Jovi - You Give Love A Bad Name", "by": "BonJoviVEVO"},
+    {"yt": "SRvCvsRp5ho", "dur": 250, "title": "Bon Jovi - Wanted Dead Or Alive (Official Music Video)", "by": "BonJoviVEVO"},
+    {"yt": "pIgZ7gMze7A", "dur": 233, "title": "Wham! - Wake Me Up Before You Go-Go (Official Video)", "by": "WhamVEVO"},
+    {"yt": "WYX0sjP6Za8", "dur": 266, "title": "Wham! - Club Tropicana (Official Video)", "by": "WhamVEVO"},
+    {"yt": "JmcA9LIIXWw", "dur": 238, "title": "Culture Club - Karma Chameleon (Official Music Video)", "by": "CultureClubVEVO"},
+    {"yt": "mHONNcZbwDY", "dur": 326, "title": "Lionel Richie - Hello (Official Music Video)", "by": "LionelRichieVEVO"}
+  ]},
+  { id: "e05", num: 5, call: "WAVE", name: "New Wave & Synth", desc: "Official new wave and synth-pop videos from the 1980s", decade: "80s", items: [
+    {"yt": "oJL-lCzEXgI", "dur": 222, "title": "Duran Duran - Hungry like the Wolf (Official Music Video)", "by": "DuranDuranVEVO"},
+    {"yt": "J5ebkj9x5Ko", "dur": 271, "title": "Duran Duran - The Reflex (Official Music Video)", "by": "DuranDuranVEVO"},
+    {"yt": "nTizYn3-QN0", "dur": 305, "title": "Duran Duran - Rio (Official Music Video)", "by": "DuranDuranVEVO"},
+    {"yt": "p3j2NYZ8FKs", "dur": 234, "title": "Pet Shop Boys - West End Girls (Official Video) [HD REMASTERED]", "by": "PetShopBoys Parlophone"},
+    {"yt": "dRHetRTOD1Q", "dur": 301, "title": "Pet Shop Boys - It's A Sin (Official Video) [HD REMASTERED]", "by": "PetShopBoys Parlophone"},
+    {"yt": "_6FBfAQ-NDE", "dur": 218, "title": "Depeche Mode - Just Can't Get Enough (Official Video)", "by": "DepecheModeVEVO"},
+    {"yt": "MzGnX-MbYE4", "dur": 220, "title": "Depeche Mode - People Are People (Official Video)", "by": "DepecheModeVEVO"},
+    {"yt": "1t-gK-9EIq4", "dur": 239, "title": "Depeche Mode - Everything Counts (Official Video)", "by": "DepecheModeVEVO"},
+    {"yt": "qeMFqkcPYcg", "dur": 214, "title": "Eurythmics, Annie Lennox, Dave Stewart - Sweet Dreams (Are Made Of This) (Official Video)", "by": "EurythmicsVEVO"},
+    {"yt": "aGCdLKXNF3w", "dur": 291, "title": "Tears For Fears - Everybody Wants To Rule The World (Official Music Video)", "by": "TearsForFearsVEVO"},
+    {"yt": "Ye7FKc1JQe4", "dur": 360, "title": "Tears For Fears - Shout (Official Music Video)", "by": "TearsForFearsVEVO"},
+    {"yt": "dQw4w9WgXcQ", "dur": 213, "title": "Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster)", "by": "Rick Astley"}
+  ]},
+  { id: "e06", num: 6, call: "ROCK", name: "Arena Rock", desc: "Official 1980s rock music videos", decade: "80s", items: [
+    {"yt": "LatorN4P9aA", "dur": 266, "title": "Journey - Separate Ways (Worlds Apart) (Official HD Video)", "by": "journeyVEVO"},
+    {"yt": "OMD8hBsA-RI", "dur": 267, "title": "Journey - Faithfully (Official HD Video)", "by": "journeyVEVO"},
+    {"yt": "FTQbiNvZqaY", "dur": 271, "title": "Toto - Africa (Official HD Video)", "by": "TotoVEVO"},
+    {"yt": "qmOLtTGvsbM", "dur": 332, "title": "Toto - Rosanna (Official HD Video)", "by": "TotoVEVO"},
+    {"yt": "129kuDCQtHs", "dur": 238, "title": "Bruce Springsteen - Dancing In the Dark (Official Video)", "by": "BruceSpringsteenVEVO"},
+    {"yt": "EPhWR4d3FJQ", "dur": 283, "title": "Bruce Springsteen - Born in the U.S.A. (Official Video)", "by": "BruceSpringsteenVEVO"},
+    {"yt": "6vQpW9XRiyM", "dur": 342, "title": "Bruce Springsteen - Glory Days (Official Video)", "by": "BruceSpringsteenVEVO"},
+    {"yt": "yRYFKcMa_Ek", "dur": 265, "title": "Daryl Hall & John Oates - Maneater (Official Video)", "by": "hallandoatesVEVO"},
+    {"yt": "EErSKhC0CZs", "dur": 183, "title": "Daryl Hall & John Oates - You Make My Dreams (Official HD Video)", "by": "hallandoatesVEVO"},
+    {"yt": "D00M2KZH1J0", "dur": 274, "title": "Daryl Hall & John Oates - Out Of Touch (Official HD Video)", "by": "hallandoatesVEVO"}
+  ]},
+  { id: "e07", num: 7, call: "FLIX", name: "80s Movie Trailers", desc: "Official trailers for 1980s movies", decade: "80s", items: [
+    {"yt": "qvsgGtivCgs", "dur": 103, "title": "Back To The Future (1985) Theatrical Trailer - Michael J. Fox Movie HD", "by": "Rotten Tomatoes Classic Trailers"},
+    {"yt": "DSx8Jobx-Gs", "dur": 94, "title": "E.T.: The Extra-Terrestrial Official Trailer #1 - Steven Spielberg Movie (1982) HD", "by": "Rotten Tomatoes Classic Trailers"},
+    {"yt": "6hDkhw5Wkas", "dur": 138, "title": "Ghostbusters (1984) Trailer #1 | Movieclips Classic Trailers", "by": "Rotten Tomatoes Classic Trailers"},
+    {"yt": "Rh_BJXG1-44", "dur": 143, "title": "Raiders of the Lost Ark (1981) Trailer #1 | Movieclips Classic Trailers", "by": "Rotten Tomatoes Classic Trailers"},
+    {"yt": "xa_z57UatDY", "dur": 89, "title": "Top Gun (1986) Official Trailer - Tom Cruise Movie", "by": "Rotten Tomatoes Classic Trailers"},
+    {"yt": "jaJuwKCmJbY", "dur": 154, "title": "Die Hard (1988) Trailer #1 | Movieclips Classic Trailers", "by": "Rotten Tomatoes Classic Trailers"},
+    {"yt": "dgC9Q0uhX70", "dur": 108, "title": "Batman (1989) Official Trailer #1 - Tim Burton Superhero Movie", "by": "Rotten Tomatoes Classic Trailers"},
+    {"yt": "hJ2j4oWdQtU", "dur": 151, "title": "The Goonies (1985) Official Trailer - Sean Astin, Josh Brolin Adventure Movie HD", "by": "Rotten Tomatoes Classic Trailers"},
+    {"yt": "nPE0f-MB_bQ", "dur": 128, "title": "The Little Mermaid (1989) Trailer #1 | Movieclips Classic Trailers", "by": "Rotten Tomatoes Classic Trailers"},
+    {"yt": "O2yd4em1I6M", "dur": 85, "title": "Labyrinth (1986) Official Trailer - David Bowie, Jennifer Connelly Movie HD", "by": "Rotten Tomatoes Classic Trailers"}
+  ]},
+  { id: "e08", num: 8, call: "LOL8", name: "80s Comedy Trailers", desc: "Official trailers for 1980s comedies", decade: "80s", items: [
+    {"yt": "BSXBvor47Zs", "dur": 86, "title": "The Breakfast Club Official Trailer #1 - Paul Gleason Movie (1985) HD", "by": "Rotten Tomatoes Classic Trailers"},
+    {"yt": "D6gABQFR94U", "dur": 84, "title": "Ferris Bueller's Day Off (1986) Official Trailer - Matthew Broderick Movie", "by": "Rotten Tomatoes Classic Trailers"},
+    {"yt": "ickbVzajrk0", "dur": 96, "title": "Beetlejuice (1988) Trailer #1 | Movieclips Classic Trailers", "by": "Rotten Tomatoes Classic Trailers"},
+    {"yt": "FHThGmVfE3A", "dur": 78, "title": "National Lampoon's Vacation (1983) Official Trailer - Chevy Chase Comedy Movie HD", "by": "Rotten Tomatoes Classic Trailers"},
+    {"yt": "dCVh4lBfW-c", "dur": 114, "title": "A Nightmare on Elm Street (1984) Official Trailer - Wes Craven, Johnny Depp Horror Movie HD", "by": "Rotten Tomatoes Classic Trailers"}
+  ]},
+  { id: "e09", num: 9, call: "ADS8", name: "80s Commercials", desc: "Television commercials from the 1980s", decade: "80s", items: [
+    {"yt": "JOptQ0Ye1NU", "dur": 29, "title": "Mr. T Cereal commercial 1984", "by": "MrClassicAds1980s"},
+    {"yt": "7jQkBiU_2rg", "dur": 30, "title": "Pac-Man cereal commercial (early 80's)", "by": "divishion"},
+    {"yt": "aKkSsrQiGmA", "dur": 31, "title": "McDonald's Hamburglar commercial 1986", "by": "Kevin Noonan"},
+    {"yt": "_KjbL0cnQPE", "dur": 30, "title": "Toys R Us \"I'm a Toys R Us Kid\" Ad (1983)", "by": "Remember These Ads?"},
+    {"yt": "_Rx6erWaQp4", "dur": 30, "title": "1984 G.I. Joe Hovercraft Toy Commercial", "by": "Retropolis Channel"},
+    {"yt": "fqegLgyg_Co", "dur": 30, "title": "ad - Nintendo Entertainment System (NES) - First Commercial (1985-12) [60FPS]", "by": "RetroCCN"},
+    {"yt": "ct_I2C_9Kf8", "dur": 30, "title": "Atari Space Invaders 1980 TV commercial", "by": "robatsea2009"}
+  ]},
+  { id: "e10", num: 10, call: "ARCD", name: "Arcade Classics", desc: "1980s arcade gameplay", decade: "80s", items: [
+    {"yt": "01qo6LRxBNM", "dur": 3582, "title": "PAC-MAN Game Plays | PAC-MAN Arcade", "by": "PAC-MAN Official"},
+    {"yt": "dScq4P5gn4A", "dur": 1664, "title": "Arcade Game: Pac-Man (1980 Namco (Midway License for US release))", "by": "Old Classic Retro Gaming"},
+    {"yt": "AMto2HJJSSA", "dur": 245, "title": "1981 Atari Tempest Arcade Video Gameplay HD", "by": "EC"},
+    {"yt": "HKIbhaQfs-A", "dur": 4261, "title": "Arcade Game: Q*bert (1982 Gottlieb)", "by": "Old Classic Retro Gaming"}
+  ]},
+  { id: "e11", num: 11, call: "KIDS", name: "Kids TV", desc: "Mister Rogers Neighborhood full episodes", decade: "80s", items: [
+    {"yt": "T1-ni3UbFVU", "dur": 1690, "title": "Snow Day | Full Episode | Mister Rogers' Neighborhood", "by": "Mister Rogers’ Neighborhood"},
+    {"yt": "W0gUGfYRYtQ", "dur": 1714, "title": "Where Toys Come From | Full Episode | Mister Rogers' Neighborhood", "by": "Mister Rogers’ Neighborhood"},
+    {"yt": "E7poXzF9G1Y", "dur": 1719, "title": "Spiders and Spiderwebs | Full Episode | Mister Rogers' Neighborhood", "by": "Mister Rogers’ Neighborhood"}
+  ]},
+  { id: "e12", num: 12, call: "MUPT", name: "Muppet Music", desc: "Official Muppet music videos", decade: "80s", items: [
+    {"yt": "tgbNymZ7vqY", "dur": 286, "title": "Bohemian Rhapsody | Muppet Music Video | The Muppets", "by": "The Muppets"},
+    {"yt": "6_01zRwJOPw", "dur": 261, "title": "Kodachrome | Muppets Music Video | The Muppets", "by": "The Muppets"},
+    {"yt": "h4Bq69HfR0Y", "dur": 189, "title": "Jungle Boogie | Muppets Music Video | The Muppets", "by": "The Muppets"}
+  ]},
+  { id: "e13", num: 13, call: "SPRT", name: "80s Sports", desc: "Official NBA, NFL and wrestling from the 1980s", decade: "80s", items: [
+    {"yt": "o_pp7ah2goU", "dur": 1367, "title": "NBA80'S: VOLUME 1 (FULL EPISODE)", "by": "NBA"},
+    {"yt": "PyGZ-OqLHb8", "dur": 6835, "title": "NB80's Greatest Hits (Full Episode Compilation)", "by": "NBA"},
+    {"yt": "3j3td5tmPQE", "dur": 150, "title": "1980 NFC Divisional Round: Cowboys vs. Falcons highlights", "by": "NFL"},
+    {"yt": "h2ai8Fr7BWw", "dur": 2278, "title": "Walter Payton: \"Sweetness\" Career Highlights | NFL Legends", "by": "NFL Throwback"},
+    {"yt": "KMP0y5jXWkY", "dur": 7978, "title": "FULL EVENT: WWE at Boston Garden, March 8, 1986 | Hogan & JYD vs. The Funks AND MORE!", "by": "WWE Vault"}
+  ]},
+  { id: "e14", num: 14, call: "OLYM", name: "Los Angeles 1984", desc: "Official highlights from the 1984 Olympics", decade: "80s", items: [
+    {"yt": "QcWF96wSjGM", "dur": 97, "title": "Opening Ceremony Highlights - Los Angeles 1984 Olympic Games", "by": "Olympic Games"},
+    {"yt": "QdHJEDsBzew", "dur": 179, "title": "Amazing Classic Highlights - Los Angeles 1984 Olympics", "by": "Olympic Games"},
+    {"yt": "FHTcYxpzhR0", "dur": 173, "title": "When Michael Jordan scored 20 points at L.A. 1984 🏀 I Olympic Flashbacks", "by": "Olympic Games"},
+    {"yt": "WGRGRuFTFQc", "dur": 198, "title": "Athletics - Women's Marathon - Los Angeles 1984 Summer Olympic Games", "by": "Olympic Games"}
+  ]},
+  { id: "e15", num: 15, call: "NASA", name: "Space Shuttle", desc: "Official NASA footage of the first Space Shuttle mission, 1981", decade: "80s", items: [
+    {"yt": "9zu6gReRV98", "dur": 163, "title": "STS-1: The First Space Shuttle Mission, April 12-14, 1981", "by": "NASA Armstrong Flight Research Center"}
+  ]},
+  { id: "t02", num: 2, call: "POP1", name: "Late 2010s Pop", desc: "Official pop videos published 2014-2019", decade: "10s", items: [
+    {"yt": "JGwWNGJdvx8", "dur": 263, "title": "Ed Sheeran - Shape of You (Official Music Video)", "by": "Ed Sheeran"},
+    {"yt": "nfWlot6h_JM", "dur": 242, "title": "Taylor Swift - Shake It Off", "by": "Taylor Swift"},
+    {"yt": "e-ORhEE9VVg", "dur": 272, "title": "Taylor Swift - Blank Space", "by": "Taylor Swift"},
+    {"yt": "OPf0YbXqDm0", "dur": 270, "title": "Mark Ronson - Uptown Funk (Official Video) ft. Bruno Mars", "by": "MarkRonsonVEVO"},
+    {"yt": "09R8_2nJtjg", "dur": 301, "title": "Maroon 5 - Sugar (Official Music Video)", "by": "Maroon5VEVO"},
+    {"yt": "KEI4qSrkPAs", "dur": 218, "title": "The Weeknd - Can't Feel My Face (Official Video)", "by": "TheWeekndVEVO"}
+  ]},
+  { id: "t03", num: 3, call: "CHRT", name: "Chart Toppers", desc: "Official hits published 2014-2019", decade: "10s", items: [
+    {"yt": "kJQP7kiw5Fk", "dur": 282, "title": "Luis Fonsi - Despacito ft. Daddy Yankee", "by": "LuisFonsiVEVO"},
+    {"yt": "DyDfgMOUjCI", "dur": 206, "title": "Billie Eilish - bad guy", "by": "BillieEilishVEVO"},
+    {"yt": "gl1aHhXnN1k", "dur": 331, "title": "Ariana Grande - thank u, next (Official Video)", "by": "ArianaGrandeVevo"},
+    {"yt": "7wtfhZwyrcc", "dur": 217, "title": "Imagine Dragons - Believer (Official Music Video)", "by": "ImagineDragonsVEVO"},
+    {"yt": "uxpDa-c-4Mc", "dur": 296, "title": "Drake - Hotline Bling", "by": "DrakeVEVO"},
+    {"yt": "UqyT8IEBkvY", "dur": 227, "title": "Bruno Mars - 24K Magic (Official Music Video)", "by": "Bruno Mars"}
+  ]},
+  { id: "t04", num: 4, call: "HITS", name: "More 2010s Hits", desc: "Official music videos published 2014-2019", decade: "10s", items: [
+    {"yt": "2Vv-BfVoq4g", "dur": 282, "title": "Ed Sheeran - Perfect (Official Music Video)", "by": "Ed Sheeran"},
+    {"yt": "lp-EO5I60KA", "dur": 289, "title": "Ed Sheeran - Thinking Out Loud (Official Music Video)", "by": "Ed Sheeran"},
+    {"yt": "-CmadmM5cOk", "dur": 243, "title": "Taylor Swift - Style", "by": "Taylor Swift"},
+    {"yt": "IdneKLhsWOQ", "dur": 235, "title": "Taylor Swift - Wildest Dreams", "by": "Taylor Swift"},
+    {"yt": "34Na4j8AVgA", "dur": 273, "title": "The Weeknd - Starboy ft. Daft Punk (Official Video)", "by": "TheWeekndVEVO"},
+    {"yt": "yzTuBuRdAyA", "dur": 234, "title": "The Weeknd - The Hills (Official Video)", "by": "TheWeekndVEVO"},
+    {"yt": "PMivT7MJ41M", "dur": 211, "title": "Bruno Mars - That’s What I Like [Official Music Video]", "by": "Bruno Mars"}
+  ]},
+  { id: "t05", num: 5, call: "NEON", name: "Pop & Dance", desc: "Official pop and dance videos published 2015-2019", decade: "10s", items: [
+    {"yt": "3tmd-ClpJxA", "dur": 256, "title": "Taylor Swift - Look What You Made Me Do", "by": "Taylor Swift"},
+    {"yt": "ffxKSjUwKdU", "dur": 238, "title": "Ariana Grande - no tears left to cry (Official Video)", "by": "ArianaGrandeVevo"},
+    {"yt": "fKopy74weus", "dur": 204, "title": "Imagine Dragons - Thunder", "by": "ImagineDragonsVEVO"},
+    {"yt": "HUHC9tYz8ik", "dur": 212, "title": "Billie Eilish - bury a friend", "by": "BillieEilishVEVO"},
+    {"yt": "pbMwTqkKSps", "dur": 193, "title": "Billie Eilish - when the party's over", "by": "BillieEilishVEVO"},
+    {"yt": "ALZHF5UqnU4", "dur": 200, "title": "Marshmello - Alone (Official Music Video)", "by": "Marshmello"},
+    {"yt": "m7Bc3pLyij0", "dur": 233, "title": "Marshmello ft. Bastille - Happier (Official Music Video)", "by": "Marshmello"},
+    {"yt": "Mgfe5tIwOj0", "dur": 231, "title": "Dua Lipa - IDGAF (Official Music Video)", "by": "Dua Lipa"},
+    {"yt": "-rey3m8SWQI", "dur": 204, "title": "Dua Lipa - Be The One (Official Music Video)", "by": "Dua Lipa"},
+    {"yt": "K0ibBPhiaG0", "dur": 288, "title": "Ed Sheeran - Castle On The Hill [Official Music Video]", "by": "Ed Sheeran"}
+  ]},
+  { id: "t06", num: 6, call: "GAME", name: "Game Trailers", desc: "Official game trailers published 2015-2017", decade: "10s", items: [
+    {"yt": "NcQnHvvnehY", "dur": 195, "title": "Fortnite - Launch Cinematic Trailer", "by": "Fortnite"},
+    {"yt": "gZWg4iXp_lE", "dur": 266, "title": "Fortnite - E3 2017 Gameplay Trailer", "by": "Fortnite"},
+    {"yt": "2sj2iQyBTQs", "dur": 185, "title": "Discover Pokémon in the Real World with Pokémon GO!", "by": "The Official Pokémon YouTube channel"},
+    {"yt": "SWtDeeXtMZM", "dur": 115, "title": "Pokémon GO - Get Up and Go!", "by": "Pokémon GO"},
+    {"yt": "1rPxiXXxftE", "dur": 199, "title": "The Legend of Zelda: Breath of the Wild - Official Game Trailer - Nintendo E3 2016", "by": "Nintendo of America"},
+    {"yt": "wGQHQc_3ycE", "dur": 152, "title": "Super Mario Odyssey - Game Trailer - Nintendo E3 2017", "by": "Nintendo of America"},
+    {"yt": "5kcdRBHM7kM", "dur": 163, "title": "Super Mario Odyssey - Nintendo Switch Presentation 2017 Trailer", "by": "Nintendo of America"}
+  ]},
+  { id: "t07", num: 7, call: "FLIX", name: "Movie Trailers", desc: "Official movie trailers published 2015-2019", decade: "10s", items: [
+    {"yt": "TcMBFSGVi1c", "dur": 146, "title": "Marvel Studios' Avengers: Endgame - Official Trailer", "by": "Marvel Entertainment"},
+    {"yt": "xjDjIWPwcPU", "dur": 138, "title": "Marvel Studios' Black Panther - Official Trailer", "by": "Marvel Entertainment"},
+    {"yt": "sGbxmsDFVnE", "dur": 155, "title": "Star Wars: The Force Awakens Trailer (Official)", "by": "Star Wars"},
+    {"yt": "Q0CbN8sfihY", "dur": 154, "title": "Star Wars: The Last Jedi Trailer (Official)", "by": "Star Wars"},
+    {"yt": "6ZfuNTqbHE8", "dur": 144, "title": "Marvel Studios' Avengers: Infinity War Official Trailer", "by": "Marvel Entertainment"}
+  ]},
+  { id: "t08", num: 8, call: "ANIM", name: "Animation", desc: "Official animation trailers published 2015-2019", decade: "10s", items: [
+    {"yt": "g4Hbz2jLxvQ", "dur": 160, "title": "SPIDER-MAN: INTO THE SPIDER-VERSE - Official Trailer (HD)", "by": "Sony Pictures Entertainment"},
+    {"yt": "tg52up16eq0", "dur": 163, "title": "SPIDER-MAN: INTO THE SPIDER-VERSE - Official Trailer #2 (HD)", "by": "Sony Pictures Entertainment"},
+    {"yt": "Rvr68u6k5sI", "dur": 130, "title": "Coco Official Final Trailer", "by": "Pixar"},
+    {"yt": "xlnPHQ3TLX8", "dur": 88, "title": "Coco - Official US Trailer", "by": "Pixar"},
+    {"yt": "Zi4LMpSDccc", "dur": 113, "title": "Frozen 2 Official Trailer", "by": "Walt Disney Animation Studios"},
+    {"yt": "WNhH00OIPP0", "dur": 154, "title": "\"Rick and Morty\" Season 1 Promos", "by": "Starburns Industries"}
+  ]},
+  { id: "t09", num: 9, call: "TV10", name: "TV Trailers", desc: "Official TV trailers published 2016-2018", decade: "10s", items: [
+    {"yt": "b9EkMc79ZSU", "dur": 131, "title": "Stranger Things | Official Final Trailer | Netflix", "by": "Netflix"},
+    {"yt": "R1ZXOOLMJ8s", "dur": 168, "title": "Stranger Things 2 | Official Final Trailer | Netflix", "by": "Netflix"},
+    {"yt": "mnd7sFt5c3A", "dur": 157, "title": "Stranger Things Season 1 Trailer 1 | Rotten Tomatoes TV", "by": "Rotten Tomatoes TV"},
+    {"yt": "giYeaKsXnsI", "dur": 109, "title": "Game of Thrones Season 7: Official Trailer (HBO)", "by": "GameofThrones"}
+  ]},
+  { id: "t10", num: 10, call: "NET", name: "Internet Videos", desc: "Official internet videos published 2014-2018", decade: "10s", items: [
+    {"yt": "LWGJA9i18Co", "dur": 202, "title": "OK Go - Upside Down & Inside Out", "by": "OKGoVEVO"},
+    {"yt": "u1ZB_rGFyeU", "dur": 321, "title": "OK Go - I Won't Let You Down - Official Video", "by": "OK Go"},
+    {"yt": "QvW61K2s0tA", "dur": 252, "title": "OK Go – The One Moment – Official Video", "by": "OK Go"},
+    {"yt": "NfuiB52K7X8", "dur": 69, "title": "PIKOTARO - PPAP (Pen Pineapple Apple Pen) [Official Video]", "by": "Ultra Records"},
+    {"yt": "Ct6BUPvE2sM", "dur": 154, "title": "PIKOTARO - PPAP (Pen Pineapple Apple Pen) (Long Version) (Official Video) [Ultra Records]", "by": "Ultra Records"},
+    {"yt": "FzG4uDgje3M", "dur": 152, "title": "El Chombo, Dancing Green Alien - Dame Tu Cosita feat. Cutty Ranks (Official Video)", "by": "Ultra Records"}
+  ]},
+  { id: "t11", num: 11, call: "TOON", name: "Animated Stories", desc: "Storytime animation published in 2017", decade: "10s", items: [
+    {"yt": "6fFJLaSo-_Q", "dur": 403, "title": "My Teachers", "by": "TheOdd1sOut"},
+    {"yt": "THO_t-Dhaa0", "dur": 348, "title": "Getting Recognized", "by": "TheOdd1sOut"},
+    {"yt": "0R7MQwmbiQc", "dur": 458, "title": "My Childhood Stories", "by": "JaidenAnimations"}
+  ]},
+  { id: "t12", num: 12, call: "SCI", name: "Science & Space", desc: "Kurzgesagt and NASA videos published 2015-2017", decade: "10s", items: [
+    {"yt": "MBRqu0YOH14", "dur": 446, "title": "Optimistic Nihilism", "by": "Kurzgesagt – In a Nutshell"},
+    {"yt": "sNhhvQGsMEc", "dur": 380, "title": "The Fermi Paradox — Where Are All The Aliens? (1/2)", "by": "Kurzgesagt – In a Nutshell"},
+    {"yt": "4nC3FeWiH_8", "dur": 107, "title": "NASA 2016 Look Ahead", "by": "NASA"}
+  ]},
+  { id: "t13", num: 13, call: "TRIK", name: "Trick Shots", desc: "Dude Perfect trick shots published in 2019", decade: "10s", items: [
+    {"yt": "qlzVPauUgw8", "dur": 199, "title": "Real Life Trick Shots 3", "by": "Dude Perfect"}
   ]}
 ];
 
 window.EDGEVISION_ROOMS = [
-  { id: "store", name: "90s Video Store", img: "assets/room-video-store.webp", paid: false,
+  { id: "store", name: "90s Video Store", img: "assets/room-video-store.webp", paid: false, decade: "90s",
+    alt: "A 1990s video rental store with a CRT television on the counter",
     screen: { x: 469, y: 193, w: 347, h: 253 }, radius: 0.035 },
-  { id: "basement", name: "90s Basement", img: "assets/room-basement.webp", paid: true,
-    screen: { x: 491, y: 81, w: 308, h: 205 }, radius: 0.03 }
+  { id: "basement", name: "90s Basement", img: "assets/room-basement.webp", paid: true, decade: "90s",
+    alt: "A 1990s basement rec room with a CRT television on a wooden stand",
+    screen: { x: 491, y: 81, w: 308, h: 205 }, radius: 0.03 },
+  { id: "living80s", name: "80s Living Room", img: "assets/room-1980s-living.webp", paid: false, decade: "80s",
+    alt: "A wood-paneled 1980s family living room with a CRT television on a wooden console",
+    screen: { x: 618, y: 163, w: 234, h: 174 }, radius: 0.045 },
+  { id: "living10s", name: "Late 2010s Living Room", img: "assets/room-2010s-living.webp", paid: false, decade: "10s",
+    alt: "A late-2010s living room with a flat-screen television on a light wood console",
+    screen: { x: 474, y: 152, w: 351, h: 217 }, radius: 0.012 }
 ];
+
+window.EDGEVISION_DECADES = [
+  { id: "80s", label: "1980s", defaultRoom: "living80s", defaultChannel: "e02" },
+  { id: "90s", label: "1990s", defaultRoom: "store", defaultChannel: "b02" },
+  { id: "10s", label: "2014–2019", defaultRoom: "living10s", defaultChannel: "t02" }
+];
+

@@ -44,6 +44,9 @@ button { cursor: pointer; }
 .btn.icon { padding: 7px 10px; font-size: 17px; }
 .btn.paid-outline { border-color: rgba(255,63,164,.5); }
 #btnMore { display: none; }
+.decade-switch { display: flex; background: #0f0b15; border: 1px solid #c9892e; border-radius: 10px; padding: 3px; gap: 3px; }
+.decade-switch button { background: transparent; border: 0; border-radius: 8px; padding: 6px 10px; font-size: 13px; font-weight: 800; min-height: 32px; color: var(--muted); }
+.decade-switch button.on { background: #3a2a12; color: #ffd48a; box-shadow: inset 0 0 0 1px #e0a24a; }
 .room-switch { display: flex; background: #0f0b15; border: 1px solid var(--line); border-radius: 10px; padding: 3px; gap: 3px; }
 .room-switch button { background: transparent; border: 0; border-radius: 8px; padding: 6px 10px; font-size: 13px; min-height: 32px; color: var(--muted); }
 .room-switch button.on { background: var(--panel2); color: var(--text); box-shadow: inset 0 0 0 1px #6a5280; }
@@ -188,6 +191,8 @@ body.streamer.ui-hidden .exit-streamer { display: none !important; }
   .remote { max-width: none; padding: 10px 12px 12px; border-radius: 20px; }
   .topbar { padding: 6px 8px; flex-wrap: wrap; }
   .top-actions .btn:not(#btnMore):not(.room-keep) { display: none; }
+  .decade-switch, .room-switch { flex-wrap: wrap; }
+  .decade-switch button, .room-switch button { padding: 6px 8px; font-size: 12px; }
   #btnMore { display: inline-block; }
   .top-actions { width: 100%; justify-content: space-between; }
   .brand-name { font-size: 18px; }
