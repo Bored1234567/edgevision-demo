@@ -521,3 +521,17 @@ body.tv-fullscreen .things-btn, body.tv-fullscreen .things-panel, body.tv-fullsc
 @media (max-height: 540px) {
   .things-panel { top: 8px; bottom: auto; }
 }
+.upload-room-bar { margin: 8px 0; }
+.upload-room-panel { display: grid; gap: 8px; margin: 8px 0 12px; }
+.upload-room-panel label { display: grid; gap: 4px; font-size: 13px; }
+.upload-preview { position: relative; width: fit-content; max-width: 100%; margin: 0 auto; background: #000; border-radius: 8px; overflow: hidden; touch-action: none; }
+.upload-preview img { display: block; width: 100%; height: auto; }
+.upload-tv-box {
+  position: absolute; border: 3px solid #ffe08a; background: rgba(0,0,0,.35); color: #ffe08a;
+  display: flex; align-items: center; justify-content: center; font-weight: 800; cursor: move; touch-action: none;
+}
+.upload-room-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.room-card-delete { margin-top: 4px; font-size: 12px; }
+.upload-preview { max-height: 280px; }
+.upload-preview img { width: auto; max-width: 100%; max-height: 280px; }
+.upload-tv-box { /* positioned against preview; if image is centered, percentages are of preview box */ }

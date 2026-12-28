@@ -156,7 +156,10 @@
       var pick = null;
       if (fromDb && fromLs) pick = (fromDb.savedAt || 0) >= (fromLs.savedAt || 0) ? fromDb : fromLs;
       else pick = fromDb || fromLs || null;
-      state = sanitize(pick);
+      return dbGet(CUSTOM_ROOM_KEY).then(function (savedRooms) {
+        applyCustomRooms(savedRooms);
+        state = sanitize(pick);
+      });
       // Probe whether storage works at all, so the status is honest before the first change.
       var probeLs = false;
       try { localStorage.setItem(LS_KEY + ".probe", "1"); probeLs = localStorage.getItem(LS_KEY + ".probe") === "1"; localStorage.removeItem(LS_KEY + ".probe"); } catch (e) { probeLs = false; }
@@ -933,9 +936,17 @@
         b.dataset.room = r.id;
         var flag = '';
         b.innerHTML = '<img alt="" src="' + escapeHtml(r.img) + '" loading="lazy">' +
-          '<span class="room-card-meta"><b>' + escapeHtml(r.name) + '</b><small>' + escapeHtml(d.label) + '</small>' + flag + '</span>';
+          '<span class="room-card-meta"><b>' + escapeHtml(r.name) + '</b><small>' + escapeHtml(d.label) + (r.custom ? " · yours" : "") + '</small>' + flag + '</span>';
         b.addEventListener("click", function () { chooseRoomFromGallery(r.id); });
         wrap.appendChild(b);
+        if (r.custom) {
+          var del = document.createElement("button");
+          del.type = "button";
+          del.className = "room-card-delete";
+          del.textContent = "Remove";
+          del.addEventListener("click", function (e) { e.stopPropagation(); deleteCustomRoom(r.id); });
+          b.appendChild(del);
+        }
       });
     });
   }
@@ -2560,11 +2571,134 @@
     renderRoomObjects();
   }
 
+
+  var CUSTOM_ROOM_KEY = "edgevision.customRooms";
+  var uploadDraft = null;
+  function applyCustomRooms(list) {
+    if (!Array.isArray(list)) return;
+    list.forEach(function (r) {
+      if (!r || !r.id || !r.img) return;
+      if (ROOMS.some(function (x) { return x.id === r.id; })) return;
+      r.custom = true;
+      r.paid = false;
+      r.imgData = r.img;
+      ROOMS.push(r);
+    });
+  }
+  function saveCustomRooms() {
+    var list = ROOMS.filter(function (r) { return r.custom; }).map(function (r) {
+      return { id: r.id, name: r.name, decade: r.decade, img: r.img, imgW: r.imgW, imgH: r.imgH, screen: r.screen, alt: r.alt, custom: true, paid: false };
+    });
+    return dbPut(CUSTOM_ROOM_KEY, list);
+  }
+  function placeUploadBox() {
+    var box = $("uploadTvBox");
+    if (!box) return;
+    box.style.left = $("tvLeft").value + "%";
+    box.style.top = $("tvTop").value + "%";
+    box.style.width = $("tvWidth").value + "%";
+    box.style.height = $("tvHeight").value + "%";
+  }
+  function bindUploadRoom() {
+    var file = $("uploadRoomFile");
+    if (!$("btnUploadRoom") || !file) return;
+    $("btnUploadRoom").addEventListener("click", function () { file.click(); });
+    file.addEventListener("change", function () {
+      var f = file.files && file.files[0];
+      file.value = "";
+      if (!f) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        var img = new Image();
+        img.onload = function () {
+          var max = 1400;
+          var scale = Math.min(1, max / Math.max(img.width, img.height));
+          var w = Math.max(1, Math.round(img.width * scale));
+          var h = Math.max(1, Math.round(img.height * scale));
+          var c = document.createElement("canvas");
+          c.width = w; c.height = h;
+          c.getContext("2d").drawImage(img, 0, 0, w, h);
+          var data = c.toDataURL("image/jpeg", 0.82);
+          uploadDraft = { img: data, imgW: w, imgH: h };
+          $("uploadPreviewImg").src = data;
+          $("uploadRoomPanel").hidden = false;
+          placeUploadBox();
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(f);
+    });
+    ["tvLeft", "tvTop", "tvWidth", "tvHeight"].forEach(function (id) {
+      $(id).addEventListener("input", placeUploadBox);
+    });
+    var drag = null;
+    var box = $("uploadTvBox");
+    box.addEventListener("pointerdown", function (e) {
+      var prev = $("uploadPreview").getBoundingClientRect();
+      drag = { x: e.clientX, y: e.clientY, left: Number($("tvLeft").value), top: Number($("tvTop").value), w: prev.width, h: prev.height };
+      box.setPointerCapture(e.pointerId);
+      e.preventDefault();
+    });
+    box.addEventListener("pointermove", function (e) {
+      if (!drag) return;
+      var dx = (e.clientX - drag.x) / drag.w * 100;
+      var dy = (e.clientY - drag.y) / drag.h * 100;
+      var bw = Number($("tvWidth").value), bh = Number($("tvHeight").value);
+      $("tvLeft").value = String(Math.max(0, Math.min(100 - bw, drag.left + dx)));
+      $("tvTop").value = String(Math.max(0, Math.min(100 - bh, drag.top + dy)));
+      placeUploadBox();
+    });
+    box.addEventListener("pointerup", function () { drag = null; });
+    $("btnCancelUploadRoom").addEventListener("click", function () { $("uploadRoomPanel").hidden = true; uploadDraft = null; });
+    $("btnSaveUploadRoom").addEventListener("click", function () {
+      if (!uploadDraft) return;
+      var left = Number($("tvLeft").value) / 100;
+      var top = Number($("tvTop").value) / 100;
+      var ww = Number($("tvWidth").value) / 100;
+      var hh = Number($("tvHeight").value) / 100;
+      var room = {
+        id: "custom-" + Date.now(),
+        name: ($("uploadRoomName").value || "My living room").slice(0, 40),
+        decade: $("uploadRoomDecade").value || "90s",
+        img: uploadDraft.img,
+        imgData: uploadDraft.img,
+        imgW: uploadDraft.imgW,
+        imgH: uploadDraft.imgH,
+        screen: {
+          x: Math.round(left * uploadDraft.imgW),
+          y: Math.round(top * uploadDraft.imgH),
+          w: Math.round(ww * uploadDraft.imgW),
+          h: Math.round(hh * uploadDraft.imgH)
+        },
+        alt: "Your uploaded living room",
+        custom: true,
+        paid: false
+      };
+      ROOMS.push(room);
+      saveCustomRooms().then(function () {
+        $("uploadRoomPanel").hidden = true;
+        uploadDraft = null;
+        renderRoomsGallery();
+        chooseRoomFromGallery(room.id);
+        toast("Your living room is saved on this device");
+      });
+    });
+  }
+  function deleteCustomRoom(id) {
+    var idx = ROOMS.findIndex(function (r) { return r.id === id && r.custom; });
+    if (idx < 0) return;
+    ROOMS.splice(idx, 1);
+    saveCustomRooms();
+    if (state.room === id) setRoom("store");
+    renderRoomsGallery();
+  }
+
   // ---------- boot ----------
   loadState().then(function () {
     bind();
     bindRadio();
     bindRoomObjects();
+    bindUploadRoom();
     setRoom(state.room);
     document.body.classList.toggle("powered-off", !state.power);
     renderNow();

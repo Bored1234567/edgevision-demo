@@ -296,6 +296,33 @@
   <div class="sheet-card wide">
     <div class="sheet-head"><h2 id="roomsTitle">Rooms</h2><button class="x" type="button" data-close="roomsSheet" aria-label="Close">&times;</button></div>
     <p class="hint">Tap a room to go there. Every room is free.</p>
+    <div class="upload-room-bar">
+      <button id="btnUploadRoom" class="btn" type="button">Upload your living room</button>
+      <input id="uploadRoomFile" type="file" accept="image/*" hidden>
+    </div>
+    <div id="uploadRoomPanel" class="upload-room-panel" hidden>
+      <p class="hint">Drag the TV box onto the screen in your photo, or use the sliders. Saved only on this device.</p>
+      <div id="uploadPreview" class="upload-preview">
+        <img id="uploadPreviewImg" alt="Your uploaded living room">
+        <div id="uploadTvBox" class="upload-tv-box"><span>TV</span></div>
+      </div>
+      <label>Room name <input id="uploadRoomName" type="text" maxlength="40" value="My living room"></label>
+      <label>Decade style for the radio
+        <select id="uploadRoomDecade">
+          <option value="60s">1960s</option><option value="70s">1970s</option><option value="80s">1980s</option>
+          <option value="90s" selected>1990s</option><option value="00s">2000s</option><option value="10s">2010s</option>
+          <option value="20s">2020s</option><option value="50s">2050s</option><option value="2070s">2070s</option>
+        </select>
+      </label>
+      <label>Left <input id="tvLeft" type="range" min="0" max="100" value="35"></label>
+      <label>Top <input id="tvTop" type="range" min="0" max="100" value="18"></label>
+      <label>Width <input id="tvWidth" type="range" min="8" max="90" value="32"></label>
+      <label>Height <input id="tvHeight" type="range" min="8" max="90" value="36"></label>
+      <div class="upload-room-actions">
+        <button id="btnSaveUploadRoom" class="btn" type="button">Save room on this device</button>
+        <button id="btnCancelUploadRoom" class="btn" type="button">Cancel</button>
+      </div>
+    </div>
     <div id="roomsGallery" class="rooms-gallery"></div>
   </div>
 </div>
