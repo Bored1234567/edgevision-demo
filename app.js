@@ -2443,7 +2443,6 @@
       b.className = "room-object";
       b.dataset.obj = String(i);
       b.setAttribute("aria-label", obj.name);
-      b.innerHTML = "<span>" + escapeHtml(obj.name) + "</span>";
       b.addEventListener("click", function () { runRoomObject(obj); });
       layer.appendChild(b);
     });
