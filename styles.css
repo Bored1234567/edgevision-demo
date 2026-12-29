@@ -1049,3 +1049,42 @@ body.streamer .room-device-strip { display: none !important; }
 .real-obj.real-placed[data-blended] > img.real-obj-img,
 .real-obj.real-placed[data-blended]:hover > img.real-obj-img,
 .real-obj.real-placed[data-blended]:active > img.real-obj-img { filter: none; }
+
+/* v32: small, auto-hiding exit for the full-screen room */
+#btnRoomExitFull {
+  display: none;
+  position: fixed;
+  top: env(safe-area-inset-top, 0px);
+  right: env(safe-area-inset-right, 0px);
+  z-index: 77;
+  width: 48px; height: 48px; min-width: 48px; min-height: 48px;
+  margin: 0; padding: 6px 6px 0 0;
+  align-items: flex-start; justify-content: flex-end;
+  border: 0; border-radius: 12px; background: transparent; box-shadow: none;
+  opacity: .9; transition: opacity .3s ease;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+body.room-fullscreen #btnRoomExitFull:not([hidden]) { display: flex; }
+#btnRoomExitFull .room-exit-icon {
+  display: flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: rgba(12,10,14,.55); border: 1px solid rgba(255,255,255,.28);
+  color: rgba(255,248,235,.9); pointer-events: none;
+}
+#btnRoomExitFull svg { display: block; width: 16px; height: 16px; }
+body.room-fullscreen #btnRoomExitFull.is-idle { opacity: 0; }
+#btnRoomExitFull:focus-visible { opacity: 1; outline: 2px solid #ffe2a8; outline-offset: -3px; }
+@media (hover: hover) and (pointer: fine) {
+  #btnRoomExitFull:hover { opacity: 1; }
+}
+body.room-fullscreen #btnFullRoom,
+body.room-fullscreen #stageWrap:has(> .sheet:not([hidden])) > #btnRoomExitFull,
+body.streamer #btnRoomExitFull {
+  display: none !important;
+}
+@media (max-width: 700px), (max-height: 540px) {
+  body.room-fullscreen:has(.things-panel:not([hidden])) #btnRoomExitFull { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #btnRoomExitFull { transition: none; }
+}

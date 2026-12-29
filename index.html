@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex">
 <title>EdgeVision · Retro TV Beta</title>
 <meta name="description" content="EdgeVision: an original retro TV beta with rooms from the 1960s to the 2070s and an arcade.">
-<link rel="stylesheet" href="styles.css?v=31">
+<link rel="stylesheet" href="styles.css?v=32">
 <meta name="theme-color" content="#0d0a12">
-<link rel="manifest" href="manifest.webmanifest?v=31">
+<link rel="manifest" href="manifest.webmanifest?v=32">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -104,6 +104,7 @@
       <button id="btnZoom" class="zoom-btn" type="button" hidden>See whole room</button>
       <button id="btnBackLive" class="back-live" type="button" hidden>Back to live TV</button>
     </div>
+    <button id="btnRoomExitFull" class="room-exit-full" type="button" aria-label="Exit room full screen" hidden><span class="room-exit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/></svg></span></button>
     <button id="roomControlsToggle" class="room-controls-toggle" type="button" aria-expanded="false" aria-controls="roomControls" aria-label="Show room controls" hidden>&#9776; Controls</button>
   </section>
 
@@ -431,8 +432,8 @@
   </div>
 </div>
 
-<script src="channels.js?v=31"></script>
-<script src="ads.js?v=31"></script>
+<script src="channels.js?v=32"></script>
+<script src="ads.js?v=32"></script>
 <script>
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
     var swHadController = !!navigator.serviceWorker.controller;
@@ -451,7 +452,7 @@
     window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(function () {}); });
   }
 </script>
-<script src="app.js?v=31"></script>
+<script src="app.js?v=32"></script>
       <div id="radioPanel" class="radio-panel" hidden>
         <div class="radio-panel-head"><b id="radioEra">Radio</b><button id="radioClose" type="button" aria-label="Close radio">&times;</button></div>
         <p id="radioNow" class="radio-now">Off</p>
@@ -467,7 +468,7 @@
     <div class="radio-panel-head"><b>Things in this room</b><button id="thingsClose" type="button" aria-label="Close things">&times;</button></div>
     <div id="thingsList" class="things-list"></div>
   </div>
-<link rel="stylesheet" href="arcade/chess-host.css?v=31">
-<script src="arcade/chess-host.js?v=31" defer></script>
+<link rel="stylesheet" href="arcade/chess-host.css?v=32">
+<script src="arcade/chess-host.js?v=32" defer></script>
 </body>
 </html>

@@ -1104,6 +1104,7 @@
       b.textContent = on ? "Exit room full screen" : "Full screen room";
       b.setAttribute("aria-pressed", on ? "true" : "false");
     }
+    syncRoomExitIcon(on);
     var exit = $("btnExitFull");
     if (exit && on) {
       exit.hidden = false;
@@ -1111,6 +1112,47 @@
     }
     if (typeof syncTransport === "function") syncTransport();
   }
+  var roomExitActive = false;
+  var roomExitTimer = null;
+  function wakeRoomExit() {
+    var btn = $("btnRoomExitFull");
+    if (!btn || !roomExitActive) return;
+    btn.classList.remove("is-idle");
+    clearTimeout(roomExitTimer);
+    roomExitTimer = setTimeout(function () {
+      roomExitTimer = null;
+      if (!roomExitActive) return;
+      var keyboardFocus = false;
+      try { keyboardFocus = btn.matches(":focus-visible"); } catch (e) {}
+      if (keyboardFocus) return;
+      if (btn.matches(":hover") && window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+      btn.classList.add("is-idle");
+    }, 2500);
+  }
+  function syncRoomExitIcon(on) {
+    var btn = $("btnRoomExitFull");
+    if (!btn) return;
+    btn.hidden = !on;
+    if (!!on === roomExitActive) return;
+    roomExitActive = !!on;
+    clearTimeout(roomExitTimer);
+    roomExitTimer = null;
+    btn.classList.remove("is-idle");
+    if (on) wakeRoomExit();
+  }
+  ["pointerdown", "pointermove", "touchstart", "wheel", "keydown", "click"].forEach(function (type) {
+    document.addEventListener(type, function () { if (roomExitActive) wakeRoomExit(); }, { capture: true, passive: true });
+  });
+  window.addEventListener("resize", function () { if (roomExitActive) wakeRoomExit(); });
+  if ($("btnRoomExitFull")) {
+    $("btnRoomExitFull").addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (isRoomFull()) exitRoomFull();
+    });
+    $("btnRoomExitFull").addEventListener("pointerleave", wakeRoomExit);
+    $("btnRoomExitFull").addEventListener("blur", wakeRoomExit);
+  }
+
   function enterFakeRoomFull() {
     fakeRoomFull = true;
     syncRoomFullButtons();
@@ -2894,16 +2936,16 @@
       var lk = document.createElement("link");
       lk.id = "evArcadeCss";
       lk.rel = "stylesheet";
-      lk.href = "arcade/arcade.css?v=31";
+      lk.href = "arcade/arcade.css?v=32";
       document.head.appendChild(lk);
     }
     var chain = Promise.resolve();
     ["arcade/arcade-art.js", "arcade/arcade-games.js", "arcade/arcade-more-games.js", "arcade/arcade.js", "arcade/room-console.js"].forEach(function (src) {
       chain = chain.then(function () {
         return new Promise(function (resolve, reject) {
-          if (document.querySelector('script[src="' + src + '?v=31"]')) return resolve();
+          if (document.querySelector('script[src="' + src + '?v=32"]')) return resolve();
           var sc = document.createElement("script");
-          sc.src = src + "?v=31"; sc.onload = resolve; sc.onerror = reject;
+          sc.src = src + "?v=32"; sc.onload = resolve; sc.onerror = reject;
           document.body.appendChild(sc);
         });
       });
@@ -3021,7 +3063,7 @@ $("btnGames").addEventListener("click", function () {
     function loadScript(src) {
       return new Promise(function (resolve, reject) {
         var s = document.createElement("script");
-        s.src = src + "?v=31";
+        s.src = src + "?v=32";
         s.onload = resolve;
         s.onerror = reject;
         document.body.appendChild(s);
@@ -3034,11 +3076,11 @@ $("btnGames").addEventListener("click", function () {
           var lk = document.createElement("link");
           lk.id = "evArcadeCss";
           lk.rel = "stylesheet";
-          lk.href = "arcade/arcade.css?v=31";
+          lk.href = "arcade/arcade.css?v=32";
           document.head.appendChild(lk);
         }
         var loadOnce = function (src) {
-          if (document.querySelector('script[src="' + src + '?v=31"]')) return Promise.resolve();
+          if (document.querySelector('script[src="' + src + '?v=32"]')) return Promise.resolve();
           return loadScript(src);
         };
         arcadeLoading = loadOnce("arcade/arcade-art.js")
@@ -3073,7 +3115,7 @@ $("btnGames").addEventListener("click", function () {
   function setRealImg(btn, kind, era, roomId) {
     if (!btn) return;
     var blended = !!(roomId && (window.EDGEVISION_OBJECT_SPOTS || {})[roomId] && window.EDGEVISION_OBJECT_SPOTS[roomId][kind]);
-    var src = blended ? "assets/objects/rooms/" + roomId + "-" + kind + ".webp?v=31" : realObjSrc(kind, era);
+    var src = blended ? "assets/objects/rooms/" + roomId + "-" + kind + ".webp?v=32" : realObjSrc(kind, era);
     if (blended) btn.setAttribute("data-blended", "1"); else btn.removeAttribute("data-blended");
     var img = btn.querySelector("img.real-obj-img");
     if (!img) {
