@@ -2702,7 +2702,8 @@
           lk.href = "arcade/arcade.css";
           document.head.appendChild(lk);
         }
-        arcadeLoading = loadScript("arcade/arcade-games.js")
+        arcadeLoading = loadScript("arcade/arcade-art.js")
+          .then(function () { return loadScript("arcade/arcade-games.js"); })
           .then(function () { return loadScript("arcade/arcade-more-games.js"); })
           .then(function () { return loadScript("arcade/arcade.js"); });
       }

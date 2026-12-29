@@ -330,11 +330,11 @@
           '<button type="button" class="arc-pill" data-floor="owner">My Arcade</button>' +
         '</div>' +
         '<div class="arc-hud-tools">' +
-          '<button type="button" class="arc-ticket-chip" id="arcBtnShop" title="Prize Shop">🎟️ <span id="arcTicketCount">0</span></button>' +
+          '<button type="button" class="arc-ticket-chip" id="arcBtnShop" title="Prize Shop" aria-label="Prize Shop"><span class="arc-tic-ico" aria-hidden="true">🎟️</span><span id="arcTicketCount">0</span><span class="arc-shop-word">Prize Shop</span></button>' +
+                  '<button type="button" class="arc-pill" id="arcBtnBadges" title="Badges &amp; Streak" aria-label="Badges and streak">🏅 <span class="arc-badge-word">Badges</span> <span class="arc-streak-pill"><span id="arcStreakCount">0</span>d</span></button>' +
           '<button type="button" class="arc-pill" id="arcBtnFinder">🔍 Finder</button>' +
           '<button type="button" class="arc-pill gold" id="arcBtnDaily">📅 Daily</button>' +
           '<button type="button" class="arc-pill" id="arcBtnTourney">🏆 Tourney</button>' +
-          '<button type="button" class="arc-pill" id="arcBtnBadges">🏅 <span id="arcStreakCount">0</span>d</button>' +
           '<button type="button" class="arc-pill" id="arcBtnJukebox">🔇 Sound</button>' +
           '<button type="button" class="arc-pill" id="arcBtnBuilder">🏗️ Build</button>' +
           '<button type="button" class="arc-pill exit" id="arcBtnExit">✕ Back to TV</button>' +
@@ -354,6 +354,7 @@
           '<div class="arc-event-tag" id="arcEventTag"></div>' +
         '</div>' +
         '<div class="arc-cabinet-row" id="arcCabinetRow" aria-label="Arcade cabinets"></div>' +
+        '<button type="button" class="arc-swipe-hint" id="arcSwipeHint" hidden>Swipe for more cabinets <span aria-hidden="true">›</span></button>' +
       '</div>' +
       '<div class="arc-play-view" id="arcPlayView" hidden>' +
         '<div class="arc-play-head">' +
@@ -609,16 +610,88 @@
       btn.setAttribute("aria-label", "Play " + g.title + (g.twoPlayer ? " (1P or 2P)" : ""));
       btn.setAttribute("data-game", g.id);
       btn.innerHTML =
-        '<div class="cab-marquee"><span class="cab-marquee-art">' + g.title + '</span></div>' +
-        '<div class="cab-bezel"><div class="cab-screen"><span class="cab-art-icon" aria-hidden="true">' + g.icon + '</span></div></div>' +
-        '<div class="cab-deck" aria-hidden="true"><span class="cab-stick"></span><span class="cab-btns"><span></span><span></span></span></div>' +
-        '<div class="cab-coin-door" aria-hidden="true"><span class="cab-slot"></span><span class="cab-slot"></span></div>';
+        '<div class="cab-top" aria-hidden="true"></div>' +
+        '<div class="cab-marquee"><span class="cab-marquee-art">' + g.title + '</span>' + (daily.gameId === gid ? '<span class="cab-daily-tag">DAILY 2X</span>' : '') + '</div>' +
+        '<div class="cab-bezel"><div class="cab-screen"><canvas class="cab-preview" data-preview="' + g.id + '" width="120" height="90" aria-hidden="true"></canvas><span class="cab-screen-glass" aria-hidden="true"></span></div></div>' +
+        '<div class="cab-deck" aria-hidden="true"><span class="cab-stick"><i></i></span><span class="cab-btns"><span></span><span></span><span></span></span></div>' +
+        '<div class="cab-coin-door" aria-hidden="true"><span class="cab-slot"></span><span class="cab-slot"></span></div>' +
+        '<div class="cab-kick" aria-hidden="true"></div>' +
+        '<div class="cab-side cab-side-l" aria-hidden="true"></div><div class="cab-side cab-side-r" aria-hidden="true"></div>';
       btn.addEventListener("click", function () { openCabinet(g.id, { mode: "normal" }); });
       row.appendChild(btn);
     });
 
     renderDecorations();
     if (jukeboxPlaying) startJukebox(0);
+    row.scrollLeft = 0;
+    updateSwipeHint();
+    if (!row.dataset.swipeWired) {
+      row.dataset.swipeWired = "1";
+      row.addEventListener("scroll", updateSwipeHint, { passive: true });
+      window.addEventListener("resize", updateSwipeHint);
+      var sh = document.getElementById("arcSwipeHint");
+      if (sh) sh.addEventListener("click", function () { row.scrollBy({ left: row.clientWidth * 0.7, behavior: "smooth" }); });
+    }
+  }
+
+  function updateSwipeHint() {
+    var row = document.getElementById("arcCabinetRow");
+    var hint = document.getElementById("arcSwipeHint");
+    if (!row || !hint) return;
+    var more = row.scrollWidth - row.clientWidth - row.scrollLeft > 12;
+    hint.hidden = !more;
+    row.classList.toggle("has-more", more);
+  }
+
+  // Animated cabinet screen previews
+  var previewRaf = null, previewLast = 0, previewBuf = null;
+  function startPreviewLoop() {
+    if (previewRaf) return;
+    var t0 = performance.now();
+    function step(now) {
+      if (!isOpen) { previewRaf = null; return; }
+      previewRaf = requestAnimationFrame(step);
+      if (now - previewLast < 80) return; // ~12 fps is plenty for attract screens
+      previewLast = now;
+      var pv = document.getElementById("arcPlayView");
+      if (pv && !pv.hidden) return;
+      var art = window.EV_ARCADE_ART;
+      if (!art || !art.drawPreview) return;
+      root.querySelectorAll("canvas.cab-preview").forEach(function (cv) {
+        var r = cv.getBoundingClientRect();
+        if (r.width === 0 || r.right < 0 || r.left > window.innerWidth) return;
+        var dpr = Math.min(2, window.devicePixelRatio || 1);
+        var w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
+        if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+        var c = cv.getContext("2d");
+        var id = cv.getAttribute("data-preview");
+        if (!previewBuf) { previewBuf = document.createElement("canvas"); previewBuf.width = 480; previewBuf.height = 360; }
+        var pc = previewBuf.getContext("2d");
+        pc.setTransform(1, 0, 0, 1, 0, 0);
+        art.drawPreview(pc, id, (now - t0) / 1000 + (id.length * 0.7), 480, 360);
+        // cover-fit the 4:3 preview into the tall cabinet screen, centered
+        var sc = Math.max(w / 480, Math.min(h / 360, w / 330));
+        // fill the tall screen with the preview's edge colors, then fit the whole scene
+        var edgeTop = "#0a0618", edgeBot = "#0a0618";
+        var dw = 480 * sc, dh = 360 * sc;
+        c.setTransform(1, 0, 0, 1, 0, 0);
+        c.imageSmoothingEnabled = false;
+        c.fillStyle = "#020106"; c.fillRect(0, 0, w, h);
+        var oy = (h - dh) / 2;
+        if (h > dh + 2) {
+          var eg = pc.getImageData ? null : null;
+          try {
+            var topPx = pc.getImageData(0, 0, 480, 4).data, botPx = pc.getImageData(0, 356, 480, 4).data;
+            function avgc(d) { var r = 0, g = 0, b = 0, n = 0; for (var i = 0; i < d.length; i += 16) { r += d[i]; g += d[i+1]; b += d[i+2]; n++; } return "rgb(" + Math.round(r/n) + "," + Math.round(g/n) + "," + Math.round(b/n) + ")"; }
+            edgeTop = avgc(topPx); edgeBot = avgc(botPx);
+          } catch (e) {}
+          c.fillStyle = edgeTop; c.fillRect(0, 0, w, Math.ceil(oy) + 1);
+          c.fillStyle = edgeBot; c.fillRect(0, Math.floor(oy + dh) - 1, w, h - oy - dh + 1);
+        }
+        c.drawImage(previewBuf, (w - dw) / 2, oy, dw, dh);
+      });
+    }
+    previewRaf = requestAnimationFrame(step);
   }
 
   // ---------- Walk-Up Cabinet & Active Game Runner ----------
@@ -636,11 +709,71 @@
     Object.keys(inp).forEach(function (k) { inp[k] = false; });
   }
 
+  // ---------- Touch detection & labels ----------
+  function isTouchPlay() {
+    try {
+      if (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) return true;
+      if (window.matchMedia && window.matchMedia("(hover: none)").matches && (navigator.maxTouchPoints || 0) > 0) return true;
+    } catch (e) {}
+    return false;
+  }
+
+  var ACTION_LABELS = {
+    "star-viper": { a: "FIRE" },
+    "meteor-drift": { a: "FIRE", b: "DASH" },
+    "brick-breaker": { a: "LAUNCH" },
+    "turbo-brawl": { a: "PUNCH", b: "BLAST" },
+    "highway-rush": { a: "TURBO" },
+    "pixel-hopper": { a: "JUMP" },
+    "block-drop": { a: "CYCLE" },
+    "hyper-kart": { a: "BOOST" },
+    "claw-machine": { a: "DROP" },
+    "skee-ball": { a: "HOLD & ROLL" },
+    "basketball": { a: "SHOOT" },
+    "pinball-flux": { a: "LEFT FLIP", b: "RIGHT FLIP" }
+  };
+  function actionLabel(def, which) {
+    var m = ACTION_LABELS[def.id] || {};
+    return m[which] || (which === "a" ? "A" : "B");
+  }
+  function actLabel(text) {
+    var sp = document.createElement("span");
+    sp.className = "arc-act-label";
+    sp.textContent = text;
+    return sp;
+  }
+
+  var TOUCH_HINTS = {
+    "star-viper": "D-pad moves your ship · FIRE shoots · grab orbs for spread shot & shield",
+    "meteor-drift": "◀ ▶ turn · ▲ thrust · FIRE shoots · DASH dodges",
+    "neon-chomp": "Use the D-pad to steer · grab Power Orbs to zap drones",
+    "brick-breaker": "◀ ▶ or drag the screen to move · LAUNCH starts the ball",
+    "turbo-brawl": "D-pad moves & jumps · PUNCH hits · BLAST fires",
+    "highway-rush": "◀ ▶ steer · TURBO speeds up · dodge traffic & grab nitro",
+    "pixel-hopper": "◀ ▶ run · JUMP to hop and stomp bots",
+    "block-drop": "◀ ▶ move · CYCLE changes gems · ▼ fast drop",
+    "beat-pulse": "Tap the colored pads when notes reach the ring",
+    "hyper-kart": "◀ ▶ steer · BOOST speeds up · finish 3 laps",
+    "laser-range": "Tap targets on the screen · avoid red X decoys",
+    "air-hockey": "Drag your mallet or use the D-pad",
+    "claw-machine": "◀ ▶ move the claw · DROP to grab",
+    "skee-ball": "◀ ▶ aim · hold SHOOT, then let go to roll",
+    "basketball": "◀ ▶ aim · SHOOT, or tap the screen",
+    "pinball-flux": "LEFT FLIP and RIGHT FLIP work the flippers"
+  };
+  function touchHintFor(def, twoPlayer) {
+    if (twoPlayer) return "Each player uses the buttons on their own side";
+    return TOUCH_HINTS[def.id] || "Use the on-screen buttons to play";
+  }
+
   function buildControlsForGame(def, twoPlayer) {
     var box = document.getElementById("arcControls");
     var hint = document.getElementById("arcKbHint");
     box.innerHTML = "";
-    hint.textContent = def.hint || "";
+    var touch = isTouchPlay();
+    hint.textContent = touch ? touchHintFor(def, twoPlayer) : (def.hint || "");
+    hint.classList.toggle("is-touch", touch);
+    root.classList.toggle("is-touch", touch);
 
     function bindHold(el, key) {
       var down = function (e) { e.preventDefault(); inp[key] = true; el.classList.add("pressed"); };
@@ -685,6 +818,7 @@
           bt.type = "button";
           bt.className = "arc-pad-btn";
           bt.textContent = kv[0];
+          if (kv[1].slice(-1) === "A" || kv[1].slice(-1) === "B") { bt.textContent = ""; bt.appendChild(actLabel(actionLabel(def, kv[1].slice(-1) === "A" ? "a" : "b"))); bt.classList.add("is-action"); }
           bindHold(bt, kv[1]);
           side.appendChild(bt);
         });
@@ -696,6 +830,7 @@
       [["◀", "left"], ["▲", "up"], ["▶", "right"], ["A", "a"], ["B", "b"]].forEach(function (kv) {
         var bt = document.createElement("button");
         bt.type = "button"; bt.className = "arc-pad-btn"; bt.textContent = kv[0];
+        if (kv[1] === "a" || kv[1] === "b") { bt.textContent = ""; bt.appendChild(actLabel(actionLabel(def, kv[1]))); bt.classList.add("is-action"); }
         bindHold(bt, kv[1]); s1.appendChild(bt);
       });
       row.appendChild(s1);
@@ -722,15 +857,30 @@
 
     var acts = document.createElement("div");
     acts.className = "arc-action-group";
-    var bA = document.createElement("button");
-    bA.type = "button"; bA.className = "arc-act-btn"; bA.textContent = def.id === "claw-machine" ? "DROP" : (def.id === "basketball" || def.id === "skee-ball" ? "SHOOT" : "A");
-    bindHold(bA, "a");
-    acts.appendChild(bA);
+    var pointerOnly = def.controls === "pointer";
+    if (def.controls === "dpad") {
+      // movement-only game: no action button needed
+    } else if (!pointerOnly) {
+      var bA = document.createElement("button");
+      bA.type = "button"; bA.className = "arc-act-btn";
+      bA.appendChild(actLabel(def.id === "pinball-flux" ? "LEFT FLIP" : actionLabel(def, "a")));
+      bA.setAttribute("aria-label", def.id === "pinball-flux" ? "Left flipper" : actionLabel(def, "a"));
+      bindHold(bA, "a");
+      acts.appendChild(bA);
+    }
     if (def.controls === "dpad-ab" || def.controls === "fight" || def.id === "pinball-flux") {
       var bB = document.createElement("button");
-      bB.type = "button"; bB.className = "arc-act-btn alt"; bB.textContent = "B";
+      bB.type = "button"; bB.className = "arc-act-btn alt";
+      bB.appendChild(actLabel(def.id === "pinball-flux" ? "RIGHT FLIP" : actionLabel(def, "b")));
+      bB.setAttribute("aria-label", def.id === "pinball-flux" ? "Right flipper" : actionLabel(def, "b"));
       bindHold(bB, "b");
       acts.appendChild(bB);
+    }
+    if (pointerOnly) {
+      var tapNote = document.createElement("div");
+      tapNote.className = "arc-tap-note";
+      tapNote.textContent = "Tap targets on the screen";
+      acts.appendChild(tapNote);
     }
     box.appendChild(acts);
   }
@@ -777,7 +927,29 @@
       banner.hidden = true;
     }
 
+    buildControlsForGame(def, false);
     showCabinetOverlay("ready");
+    drawReadyPreview(def);
+  }
+
+  // Attract preview on the cabinet screen before the game starts
+  var readyRaf = null;
+  function drawReadyPreview(def) {
+    if (readyRaf) cancelAnimationFrame(readyRaf);
+    var canvas = document.getElementById("arcGameCanvas");
+    canvas.width = 480; canvas.height = 360;
+    fitCanvasDisplay();
+    var ctx = canvas.getContext("2d");
+    var t0 = performance.now();
+    function step() {
+      var ov = document.getElementById("arcScreenOverlay");
+      if (!ov || ov.hidden || document.getElementById("arcPlayView").hidden) { readyRaf = null; return; }
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      if (window.EV_ARCADE_ART && window.EV_ARCADE_ART.drawPreview) window.EV_ARCADE_ART.drawPreview(ctx, def.id, (performance.now() - t0) / 1000, 480, 360);
+      presentGame(canvas);
+      readyRaf = requestAnimationFrame(step);
+    }
+    readyRaf = requestAnimationFrame(step);
   }
 
   function showCabinetOverlay(kind, finalScore, msg) {
@@ -793,7 +965,8 @@
       title.textContent = activeGameDef.icon + " " + activeGameDef.title;
       scEl.hidden = true;
       var best = state.highScores[activeGameDef.id] || 0;
-      sub.textContent = activeGameDef.hint + (best ? " · Your Best: " + best : "");
+      var hintTxt = isTouchPlay() ? touchHintFor(activeGameDef, false) : activeGameDef.hint;
+      sub.textContent = hintTxt + (best ? " · Your Best: " + best : "");
 
       var b1 = document.createElement("button");
       b1.type = "button"; b1.className = "arc-btn-primary"; b1.textContent = activeGameDef.twoPlayer ? "Play 1P" : "Start Game";
@@ -904,7 +1077,6 @@
     buildControlsForGame(activeGameDef, !!twoP);
 
     var canvas = document.getElementById("arcGameCanvas");
-    var ctx = canvas.getContext("2d");
     activeGame = activeGameDef.create({
       seed: activeRunOpts.seed,
       twoPlayer: !!twoP,
@@ -917,8 +1089,11 @@
         showCabinetOverlay("over", finalScore, msg);
       }
     });
-    canvas.width = activeGame.width || 480;
-    canvas.height = activeGame.height || 360;
+    var gw = activeGame.width || 480, gh = activeGame.height || 360;
+    if (!gameBuf) gameBuf = document.createElement("canvas");
+    gameBuf.width = gw; gameBuf.height = gh;
+    var ctx = gameBuf.getContext("2d");
+    fitCanvasDisplay();
 
     // Pointer events for direct-touch games (Laser Range, Brick Breaker, Air Hockey, Skee-Ball, Basketball)
     canvas.onpointerdown = function (e) { forwardPointer(canvas, e, "down"); };
@@ -928,22 +1103,120 @@
     function loop() {
       if (!activeGame) return;
       activeGame.update(inp);
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
       activeGame.draw(ctx);
+      presentGame(canvas);
       gameRaf = requestAnimationFrame(loop);
     }
     gameRaf = requestAnimationFrame(loop);
   }
 
+  // ---------- Canvas presentation: fill the play area, extend the backdrop into spare space ----------
+  var gameBuf = null;
+  var presentInfo = { dx: 0, dy: 0, dw: 480, dh: 360, scale: 1 };
+  var blurBuf = null;
+
+  function fitCanvasDisplay() {
+    var canvas = document.getElementById("arcGameCanvas");
+    var wrap = canvas.parentElement;
+    var cw = Math.max(1, wrap.clientWidth), ch = Math.max(1, wrap.clientHeight);
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var pw = Math.round(cw * dpr), ph = Math.round(ch * dpr);
+    if (canvas.width !== pw || canvas.height !== ph) { canvas.width = pw; canvas.height = ph; }
+  }
+
+  var edgeCache = { t: 0, val: null, src: null };
+  function sampleEdges(buf) {
+    var now = performance.now();
+    if (edgeCache.val && edgeCache.src === buf && now - edgeCache.t < 250) return edgeCache.val;
+    var c = buf.getContext("2d", { willReadFrequently: true });
+    var w = buf.width, h = buf.height;
+    function avg(x, y, ww, hh) {
+      try {
+        var d = c.getImageData(x, y, ww, hh).data;
+        var r = 0, g = 0, b = 0, n = 0;
+        for (var i = 0; i < d.length; i += 16) { r += d[i]; g += d[i + 1]; b += d[i + 2]; n++; }
+        n = Math.max(1, n);
+        return "rgb(" + Math.round(r / n) + "," + Math.round(g / n) + "," + Math.round(b / n) + ")";
+      } catch (e) { return "#05030a"; }
+    }
+    var val = { top: avg(0, 0, w, 3), bottom: avg(0, h - 3, w, 3), left: avg(0, 0, 3, h), right: avg(w - 3, 0, 3, h) };
+    edgeCache = { t: now, val: val, src: buf };
+    return val;
+  }
+  function shade(rgb, f) {
+    var m = /rgb\((\d+),(\d+),(\d+)\)/.exec(rgb);
+    if (!m) return rgb;
+    return "rgb(" + Math.round(m[1] * f) + "," + Math.round(m[2] * f) + "," + Math.round(m[3] * f) + ")";
+  }
+
+  function presentGame(canvas) {
+    if (!gameBuf) return;
+    fitCanvasDisplay();
+    var ctx = canvas.getContext("2d");
+    var cw = canvas.width, ch = canvas.height;
+    var gw = gameBuf.width, gh = gameBuf.height;
+    var scale = Math.min(cw / gw, ch / gh);
+    // On tall portrait screens allow the game to grow a little past "contain" only if it still fits width.
+    var dw = Math.round(gw * scale), dh = Math.round(gh * scale);
+    var dx = Math.round((cw - dw) / 2), dy = Math.round((ch - dh) / 2);
+    presentInfo = { dx: dx, dy: dy, dw: dw, dh: dh, scaleX: dw / gw, scaleY: dh / gh };
+
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.imageSmoothingEnabled = false;
+    var spare = dw < cw - 2 || dh < ch - 2;
+    ctx.fillStyle = "#05030a";
+    ctx.fillRect(0, 0, cw, ch);
+    if (spare) {
+      // Fill spare bands with the game's own edge colors, fading darker outward,
+      // so the screen reads as one continuous play area instead of black bars.
+      var edge = sampleEdges(gameBuf);
+      if (dy > 1) {
+        var gt = ctx.createLinearGradient(0, 0, 0, dy + 1);
+        gt.addColorStop(0, shade(edge.top, 0.45)); gt.addColorStop(1, edge.top);
+        ctx.fillStyle = gt; ctx.fillRect(0, 0, cw, dy + 1);
+        var gb = ctx.createLinearGradient(0, dy + dh - 1, 0, ch);
+        gb.addColorStop(0, edge.bottom); gb.addColorStop(1, shade(edge.bottom, 0.45));
+        ctx.fillStyle = gb; ctx.fillRect(0, dy + dh - 1, cw, ch - (dy + dh) + 1);
+      }
+      if (dx > 1) {
+        var gl = ctx.createLinearGradient(0, 0, dx + 1, 0);
+        gl.addColorStop(0, shade(edge.left, 0.45)); gl.addColorStop(1, edge.left);
+        ctx.fillStyle = gl; ctx.fillRect(0, dy, dx + 1, dh);
+        var gr = ctx.createLinearGradient(dx + dw - 1, 0, cw, 0);
+        gr.addColorStop(0, edge.right); gr.addColorStop(1, shade(edge.right, 0.45));
+        ctx.fillStyle = gr; ctx.fillRect(dx + dw - 1, dy, cw - (dx + dw) + 1, dh);
+        // corners
+        ctx.fillStyle = shade(edge.top, 0.6);
+        ctx.fillRect(0, 0, dx, dy); ctx.fillRect(dx + dw, 0, cw - dx - dw, dy);
+        ctx.fillStyle = shade(edge.bottom, 0.6);
+        ctx.fillRect(0, dy + dh, dx, ch - dy - dh); ctx.fillRect(dx + dw, dy + dh, cw - dx - dw, ch - dy - dh);
+      }
+    }
+    ctx.drawImage(gameBuf, dx, dy, dw, dh);
+    if (false) {
+      // soft edge so the game screen blends into the extended backdrop
+      ctx.strokeStyle = "rgba(255,255,255,0.10)";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(dx - 1, dy - 1, dw + 2, dh + 2);
+    }
+  }
+  window.addEventListener("resize", function () { fitCanvasDisplay(); });
+  window.addEventListener("orientationchange", function () { setTimeout(fitCanvasDisplay, 150); });
+
   function forwardPointer(canvas, e, type) {
     if (!activeGame || !activeGame.onPointer) return;
     var r = canvas.getBoundingClientRect();
-    var nx = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
-    var ny = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+    var px = (e.clientX - r.left) * (canvas.width / Math.max(1, r.width));
+    var py = (e.clientY - r.top) * (canvas.height / Math.max(1, r.height));
+    var nx = Math.max(0, Math.min(1, (px - presentInfo.dx) / Math.max(1, presentInfo.dw)));
+    var ny = Math.max(0, Math.min(1, (py - presentInfo.dy) / Math.max(1, presentInfo.dh)));
     activeGame.onPointer(nx, ny, type);
   }
 
   function closeCabinet() {
     if (gameRaf) { cancelAnimationFrame(gameRaf); gameRaf = null; }
+    if (readyRaf) { cancelAnimationFrame(readyRaf); readyRaf = null; }
     activeGame = null;
     resetInput();
     var pv = document.getElementById("arcPlayView");
@@ -1386,6 +1659,7 @@
       }
       switchFloor(startFloor);
       startFloorFxLoop();
+      startPreviewLoop();
 
       if (opts.bms) {
         var parts = String(opts.bms).split(".");

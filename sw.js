@@ -1,7 +1,7 @@
 /* EdgeVision service worker: enables "Add to Home screen" / install on Android.
    Network first, falling back to the last cached copy of the app shell when offline.
    YouTube requests are never intercepted. */
-var CACHE = "edgevision-shell-v19";
+var CACHE = "edgevision-shell-v20";
 var SHELL = ["./", "./index.html", "./styles.css", "./app.js", "./channels.js", "./ads.js", "./ads/ads.json", "./manifest.webmanifest",
   "./assets/room-video-store.webp", "./assets/room-basement.webp",
   "./assets/room-1980s-living.webp", "./assets/room-2010s-living.webp",
@@ -13,7 +13,7 @@ var SHELL = ["./", "./index.html", "./styles.css", "./app.js", "./channels.js", 
   "./assets/room-2070s-immersive-wall-screen.webp",
   "./assets/icon-192.png", "./assets/icon-512.png", "./assets/icon-maskable-512.png", "./assets/apple-touch-icon.png",
   "./assets/arcade-1980s.webp", "./assets/arcade-1990s.webp", "./assets/arcade-2000s.webp",
-  "./arcade/arcade.css", "./arcade/arcade-games.js", "./arcade/arcade-more-games.js", "./arcade/arcade.js", "./arcade/credits.json"];
+  "./arcade/arcade.css", "./arcade/arcade-art.js", "./arcade/arcade-games.js", "./arcade/arcade-more-games.js", "./arcade/arcade.js", "./arcade/credits.json"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
