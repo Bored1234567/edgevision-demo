@@ -2894,16 +2894,16 @@
       var lk = document.createElement("link");
       lk.id = "evArcadeCss";
       lk.rel = "stylesheet";
-      lk.href = "arcade/arcade.css?v=30";
+      lk.href = "arcade/arcade.css?v=31";
       document.head.appendChild(lk);
     }
     var chain = Promise.resolve();
     ["arcade/arcade-art.js", "arcade/arcade-games.js", "arcade/arcade-more-games.js", "arcade/arcade.js", "arcade/room-console.js"].forEach(function (src) {
       chain = chain.then(function () {
         return new Promise(function (resolve, reject) {
-          if (document.querySelector('script[src="' + src + '?v=30"]')) return resolve();
+          if (document.querySelector('script[src="' + src + '?v=31"]')) return resolve();
           var sc = document.createElement("script");
-          sc.src = src + "?v=30"; sc.onload = resolve; sc.onerror = reject;
+          sc.src = src + "?v=31"; sc.onload = resolve; sc.onerror = reject;
           document.body.appendChild(sc);
         });
       });
@@ -3021,7 +3021,7 @@ $("btnGames").addEventListener("click", function () {
     function loadScript(src) {
       return new Promise(function (resolve, reject) {
         var s = document.createElement("script");
-        s.src = src + "?v=30";
+        s.src = src + "?v=31";
         s.onload = resolve;
         s.onerror = reject;
         document.body.appendChild(s);
@@ -3034,11 +3034,11 @@ $("btnGames").addEventListener("click", function () {
           var lk = document.createElement("link");
           lk.id = "evArcadeCss";
           lk.rel = "stylesheet";
-          lk.href = "arcade/arcade.css?v=30";
+          lk.href = "arcade/arcade.css?v=31";
           document.head.appendChild(lk);
         }
         var loadOnce = function (src) {
-          if (document.querySelector('script[src="' + src + '?v=30"]')) return Promise.resolve();
+          if (document.querySelector('script[src="' + src + '?v=31"]')) return Promise.resolve();
           return loadScript(src);
         };
         arcadeLoading = loadOnce("arcade/arcade-art.js")
@@ -3070,9 +3070,11 @@ $("btnGames").addEventListener("click", function () {
   // ---------- realistic room objects (chessboard, game system, radio) ----------
   function realEraKey(e) { return e === "2070s" ? "70f" : (e || "90s"); }
   function realObjSrc(kind, era) { return "assets/objects/" + kind + "-" + realEraKey(era) + ".webp"; }
-  function setRealImg(btn, kind, era) {
+  function setRealImg(btn, kind, era, roomId) {
     if (!btn) return;
-    var src = realObjSrc(kind, era);
+    var blended = !!(roomId && (window.EDGEVISION_OBJECT_SPOTS || {})[roomId] && window.EDGEVISION_OBJECT_SPOTS[roomId][kind]);
+    var src = blended ? "assets/objects/rooms/" + roomId + "-" + kind + ".webp?v=31" : realObjSrc(kind, era);
+    if (blended) btn.setAttribute("data-blended", "1"); else btn.removeAttribute("data-blended");
     var img = btn.querySelector("img.real-obj-img");
     if (!img) {
       img = document.createElement("img");
@@ -3119,6 +3121,13 @@ $("btnGames").addEventListener("click", function () {
     btn.style.bottom = "auto";
     btn.classList.add("real-placed");
     btn.style.visibility = "";
+    if (btn.hasAttribute("data-blended")) {
+      var exactH = w * ratio;
+      btn.style.height = exactH + "px";
+      btn.style.top = (spot[1] * ky + ty - exactH) + "px";
+      btn.removeAttribute("data-tv-hidden");
+      return;
+    }
     btn.removeAttribute("data-tv-hidden");
     var h = btn.offsetHeight || w * 0.6;
     btn.style.top = (spot[1] * ky + ty - h) + "px";
@@ -3129,10 +3138,10 @@ $("btnGames").addEventListener("click", function () {
     var rr = roomById(state.room);
     var era = radioEraSafe();
     var radio = $("roomRadio"), con = $("roomConsole"), chess = $("roomChess");
-    setRealImg(radio, "radio", era);
-    setRealImg(con, "console", era);
-    setRealImg(chess, "chess", era);
     var spots = (!rr || rr.custom) ? null : ((window.EDGEVISION_OBJECT_SPOTS || {})[rr.id] || null);
+    setRealImg(radio, "radio", era, spots && spots.radio ? rr.id : null);
+    setRealImg(con, "console", era, spots && spots.console ? rr.id : null);
+    setRealImg(chess, "chess", era, spots && spots.chess ? rr.id : null);
     var lv = lastView;
     placeRealOne(chess, spots && spots.chess, lv);
     placeRealOne(con, spots && spots.console, lv);
