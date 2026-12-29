@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex">
 <title>EdgeVision · Retro TV Beta</title>
 <meta name="description" content="EdgeVision: an original retro TV beta with rooms from the 1960s to the 2070s and an arcade.">
-<link rel="stylesheet" href="styles.css?v=33">
+<link rel="stylesheet" href="styles.css?v=34">
 <meta name="theme-color" content="#0d0a12">
-<link rel="manifest" href="manifest.webmanifest?v=33">
+<link rel="manifest" href="manifest.webmanifest?v=34">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -64,7 +64,7 @@
         <div id="player"></div>
         <video id="archivePlayer" class="archive-player" playsinline hidden></video>
         <iframe id="dmPlayer" class="dm-player" title="Dailymotion player" hidden allow="autoplay; fullscreen" allowfullscreen></iframe>
-        <button id="btnExitFull" class="exit-full" type="button" hidden>Exit full screen</button>
+        <button id="btnExitFull" class="exit-full" type="button" aria-label="Exit full screen" hidden><span class="room-exit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/></svg></span></button>
       </div>
       <div id="fullTransport" class="full-transport" hidden>
         <button class="rb transport" id="fsRew" type="button" aria-label="Rewind 30 seconds">&#8634; 30s</button>
@@ -432,8 +432,8 @@
   </div>
 </div>
 
-<script src="channels.js?v=33"></script>
-<script src="ads.js?v=33"></script>
+<script src="channels.js?v=34"></script>
+<script src="ads.js?v=34"></script>
 <script>
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
     var swHadController = !!navigator.serviceWorker.controller;
@@ -452,7 +452,7 @@
     window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(function () {}); });
   }
 </script>
-<script src="app.js?v=33"></script>
+<script src="app.js?v=34"></script>
       <div id="radioPanel" class="radio-panel" hidden>
         <div class="radio-panel-head"><b id="radioEra">Radio</b><button id="radioClose" type="button" aria-label="Close radio">&times;</button></div>
         <p id="radioNow" class="radio-now">Off</p>
@@ -468,7 +468,7 @@
     <div class="radio-panel-head"><b>Things in this room</b><button id="thingsClose" type="button" aria-label="Close things">&times;</button></div>
     <div id="thingsList" class="things-list"></div>
   </div>
-<link rel="stylesheet" href="arcade/chess-host.css?v=33">
-<script src="arcade/chess-host.js?v=33" defer></script>
+<link rel="stylesheet" href="arcade/chess-host.css?v=34">
+<script src="arcade/chess-host.js?v=34" defer></script>
 </body>
 </html>

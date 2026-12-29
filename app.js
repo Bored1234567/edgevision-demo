@@ -1108,49 +1108,182 @@
     var exit = $("btnExitFull");
     if (exit && on) {
       exit.hidden = false;
-      exit.textContent = "Exit full screen";
     }
     if (typeof syncTransport === "function") syncTransport();
   }
-  var roomExitActive = false;
-  var roomExitTimer = null;
+  var fsMode = "";
+  var fsTimer = null;
+  var fsPointer = "mouse";
+  var fsGesture = false;
+  var fsReleaseTimer = null;
+  var fsAutoIds = ["fullTransport", "roomControlsToggle", "btnExitFull", "btnRoomExitFull"];
+  var fsWake = document.createElement("div");
+  fsWake.id = "fullscreenWake";
+  fsWake.hidden = true;
+  fsWake.setAttribute("aria-hidden", "true");
+  ["top", "bottom", "left", "right"].forEach(function (side) {
+    var strip = document.createElement("div");
+    strip.className = "fullscreen-wake-" + side;
+    fsWake.appendChild(strip);
+  });
+  document.body.appendChild(fsWake);
+
+  function fsKeyboardFocus(el) {
+    var a = document.activeElement;
+    if (!a || !el.contains(a)) return false;
+    try { return a.matches(":focus-visible"); } catch (e) { return true; }
+  }
+  function fsKeepVisible(el) {
+    if (el.id === "roomControlsToggle" && document.body.classList.contains("room-controls-open")) return true;
+    if (fsKeyboardFocus(el)) return true;
+    return fsPointer === "mouse" && el.matches(":hover");
+  }
+  function fsUpdateWakeZones() {
+    var idle = false;
+    fsAutoIds.forEach(function (id) {
+      var el = $(id);
+      if (el && !el.hidden && el.classList.contains("is-idle")) idle = true;
+    });
+    if (!fsMode) {
+      fsWake.hidden = true;
+    } else if (!fsGesture) {
+      fsWake.hidden = !idle;
+    }
+  }
+  function fsReleaseGesture() {
+    clearTimeout(fsReleaseTimer);
+    fsReleaseTimer = null;
+    fsGesture = false;
+    fsAutoIds.forEach(function (id) {
+      var el = $(id);
+      if (el) el.classList.remove("fs-wake-through");
+    });
+    fsUpdateWakeZones();
+  }
+  function fsScheduleRelease(delay) {
+    if (!fsGesture) return;
+    clearTimeout(fsReleaseTimer);
+    fsReleaseTimer = setTimeout(fsReleaseGesture, delay);
+  }
   function wakeRoomExit() {
-    var btn = $("btnRoomExitFull");
-    if (!btn || !roomExitActive) return;
-    btn.classList.remove("is-idle");
-    clearTimeout(roomExitTimer);
-    roomExitTimer = setTimeout(function () {
-      roomExitTimer = null;
-      if (!roomExitActive) return;
-      var keyboardFocus = false;
-      try { keyboardFocus = btn.matches(":focus-visible"); } catch (e) {}
-      if (keyboardFocus) return;
-      if (btn.matches(":hover") && window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-      btn.classList.add("is-idle");
+    if (!fsMode) return;
+    fsAutoIds.forEach(function (id) {
+      var el = $(id);
+      if (el) el.classList.remove("is-idle");
+    });
+    document.body.classList.remove("fullscreen-idle");
+    fsUpdateWakeZones();
+    clearTimeout(fsTimer);
+    fsTimer = setTimeout(function () {
+      fsTimer = null;
+      if (!fsMode) return;
+      if (fsGesture) { wakeRoomExit(); return; }
+      document.body.classList.add("fullscreen-idle");
+      fsAutoIds.forEach(function (id) {
+        var el = $(id);
+        if (el) el.classList.toggle("is-idle", !fsKeepVisible(el));
+      });
+      fsUpdateWakeZones();
     }, 2500);
+  }
+  function syncFullscreenAutoHide() {
+    var room = isRoomFull();
+    var tv = !room && isTvFull();
+    var mode = room ? "room" : tv ? "tv" : "";
+    var host = room ? $("stageWrap") : tv ? $("screenBox") : document.body;
+    if (host && fsWake.parentNode !== host) host.appendChild(fsWake);
+    document.body.classList.toggle("fullscreen-ui", !!mode);
+    if (mode === fsMode) return;
+    fsMode = mode;
+    clearTimeout(fsTimer);
+    fsTimer = null;
+    fsReleaseGesture();
+    fsAutoIds.forEach(function (id) {
+      var el = $(id);
+      if (el) el.classList.remove("is-idle");
+    });
+    document.body.classList.remove("fullscreen-idle");
+    if (mode) wakeRoomExit();
+    fsUpdateWakeZones();
   }
   function syncRoomExitIcon(on) {
     var btn = $("btnRoomExitFull");
-    if (!btn) return;
-    btn.hidden = !on;
-    if (!!on === roomExitActive) return;
-    roomExitActive = !!on;
-    clearTimeout(roomExitTimer);
-    roomExitTimer = null;
-    btn.classList.remove("is-idle");
-    if (on) wakeRoomExit();
+    if (btn) btn.hidden = !on;
+    syncFullscreenAutoHide();
   }
-  ["pointerdown", "pointermove", "touchstart", "wheel", "keydown", "click"].forEach(function (type) {
-    document.addEventListener(type, function () { if (roomExitActive) wakeRoomExit(); }, { capture: true, passive: true });
+
+  ["pointerdown", "pointermove", "touchstart", "wheel", "keydown", "click", "focusin"].forEach(function (type) {
+    document.addEventListener(type, function (e) {
+      if (!fsMode) return;
+      if (type === "pointerdown" || type === "pointermove") {
+        if (e.pointerType) fsPointer = e.pointerType === "mouse" ? "mouse" : "touch";
+      } else if (type === "touchstart") {
+        fsPointer = "touch";
+      } else if (type === "keydown") {
+        if (e.key === "Tab") fsPointer = "keyboard";
+      }
+      if (type === "pointerdown") {
+        fsReleaseGesture();
+        var waking = false;
+        fsAutoIds.forEach(function (id) {
+          var el = $(id);
+          if (el && el.classList.contains("is-idle")) {
+            el.classList.add("fs-wake-through");
+            waking = true;
+          }
+        });
+        if (!fsWake.hidden && fsWake.contains(e.target)) waking = true;
+        fsGesture = waking;
+      }
+      wakeRoomExit();
+    }, { capture: true, passive: true });
   });
-  window.addEventListener("resize", function () { if (roomExitActive) wakeRoomExit(); });
+  document.addEventListener("pointerup", function () { fsScheduleRelease(350); }, true);
+  document.addEventListener("pointercancel", function () { fsScheduleRelease(100); }, true);
+  document.addEventListener("click", function () { fsScheduleRelease(0); }, true);
+  // A first tap or click inside a cross-origin video frame moves focus into that frame.
+  window.addEventListener("blur", function () {
+    if (!fsMode) return;
+    setTimeout(function () {
+      if (fsMode && document.activeElement && document.activeElement.tagName === "IFRAME" &&
+          $("screenBox").contains(document.activeElement)) {
+        wakeRoomExit();
+      }
+    }, 0);
+  });
+  window.addEventListener("resize", wakeRoomExit);
+
+  fsWake.addEventListener("click", function (e) {
+    e.stopPropagation();
+    if (!fsMode) return;
+    fsWake.style.display = "none";
+    var hit = document.elementFromPoint(e.clientX, e.clientY);
+    fsWake.style.display = "";
+    if (hit && hit !== document.documentElement && hit !== document.body && hit.tagName !== "IFRAME" &&
+        !fsAutoIds.some(function (id) { var el = $(id); return el && el.contains(hit); })) {
+      hit.dispatchEvent(new MouseEvent("click", {
+        bubbles: true, cancelable: true, view: window,
+        clientX: e.clientX, clientY: e.clientY, detail: e.detail || 1
+      }));
+    }
+    fsScheduleRelease(0);
+  });
+
+  fsAutoIds.forEach(function (id) {
+    var el = $(id);
+    if (!el) return;
+    el.addEventListener("pointerleave", function (e) {
+      if (e.pointerType === "mouse" && fsMode) wakeRoomExit();
+    });
+    el.addEventListener("focusout", function () {
+      setTimeout(function () { if (fsMode) wakeRoomExit(); }, 0);
+    });
+  });
   if ($("btnRoomExitFull")) {
     $("btnRoomExitFull").addEventListener("click", function (e) {
       e.stopPropagation();
       if (isRoomFull()) exitRoomFull();
     });
-    $("btnRoomExitFull").addEventListener("pointerleave", wakeRoomExit);
-    $("btnRoomExitFull").addEventListener("blur", wakeRoomExit);
   }
 
   function enterFakeRoomFull() {
@@ -1235,6 +1368,7 @@
       else if (!on && ft.parentNode !== stage) stage.appendChild(ft);
     }
     if (typeof syncTransport === "function") syncTransport();
+    syncFullscreenAutoHide();
   }
   function enterFakeFull() {
     fakeFull = true;
@@ -2948,16 +3082,16 @@
       var lk = document.createElement("link");
       lk.id = "evArcadeCss";
       lk.rel = "stylesheet";
-      lk.href = "arcade/arcade.css?v=33";
+      lk.href = "arcade/arcade.css?v=34";
       document.head.appendChild(lk);
     }
     var chain = Promise.resolve();
     ["arcade/arcade-art.js", "arcade/arcade-games.js", "arcade/arcade-more-games.js", "arcade/arcade.js", "arcade/room-console.js"].forEach(function (src) {
       chain = chain.then(function () {
         return new Promise(function (resolve, reject) {
-          if (document.querySelector('script[src="' + src + '?v=33"]')) return resolve();
+          if (document.querySelector('script[src="' + src + '?v=34"]')) return resolve();
           var sc = document.createElement("script");
-          sc.src = src + "?v=33"; sc.onload = resolve; sc.onerror = reject;
+          sc.src = src + "?v=34"; sc.onload = resolve; sc.onerror = reject;
           document.body.appendChild(sc);
         });
       });
@@ -3075,7 +3209,7 @@ $("btnGames").addEventListener("click", function () {
     function loadScript(src) {
       return new Promise(function (resolve, reject) {
         var s = document.createElement("script");
-        s.src = src + "?v=33";
+        s.src = src + "?v=34";
         s.onload = resolve;
         s.onerror = reject;
         document.body.appendChild(s);
@@ -3088,11 +3222,11 @@ $("btnGames").addEventListener("click", function () {
           var lk = document.createElement("link");
           lk.id = "evArcadeCss";
           lk.rel = "stylesheet";
-          lk.href = "arcade/arcade.css?v=33";
+          lk.href = "arcade/arcade.css?v=34";
           document.head.appendChild(lk);
         }
         var loadOnce = function (src) {
-          if (document.querySelector('script[src="' + src + '?v=33"]')) return Promise.resolve();
+          if (document.querySelector('script[src="' + src + '?v=34"]')) return Promise.resolve();
           return loadScript(src);
         };
         arcadeLoading = loadOnce("arcade/arcade-art.js")
@@ -3127,7 +3261,7 @@ $("btnGames").addEventListener("click", function () {
   function setRealImg(btn, kind, era, roomId) {
     if (!btn) return;
     var blended = !!(roomId && (window.EDGEVISION_OBJECT_SPOTS || {})[roomId] && window.EDGEVISION_OBJECT_SPOTS[roomId][kind]);
-    var src = blended ? "assets/objects/rooms/" + roomId + "-" + kind + ".webp?v=33" : realObjSrc(kind, era);
+    var src = blended ? "assets/objects/rooms/" + roomId + "-" + kind + ".webp?v=34" : realObjSrc(kind, era);
     if (blended) btn.setAttribute("data-blended", "1"); else btn.removeAttribute("data-blended");
     var img = btn.querySelector("img.real-obj-img");
     if (!img) {

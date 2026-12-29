@@ -1088,3 +1088,86 @@ body.streamer #btnRoomExitFull {
 @media (prefers-reduced-motion: reduce) {
   #btnRoomExitFull { transition: none; }
 }
+
+/* v34: compact fullscreen playback controls that hide while idle */
+#fullTransport.full-transport {
+  bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  gap: 3px; padding: 3px; width: max-content; max-width: calc(100vw - 12px);
+  background: rgba(10,7,16,.68);
+}
+#fullTransport .rb.transport {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 26px; min-height: 26px; min-width: 0;
+  padding: 1px 7px; font-size: 11px; line-height: 1;
+  white-space: nowrap; box-shadow: none; border-radius: 999px;
+}
+@media (pointer: coarse) {
+  #fullTransport .rb.transport {
+    height: 30px; min-height: 30px; padding: 1px 7px; font-size: 11px;
+  }
+}
+body.fullscreen-ui:not(.room-fullscreen) #btnExitFull {
+  position: fixed;
+  top: env(safe-area-inset-top, 0px);
+  right: env(safe-area-inset-right, 0px);
+  z-index: 77;
+  width: 48px; height: 48px; min-width: 48px; min-height: 48px;
+  margin: 0; padding: 6px 6px 0 0;
+  display: flex; align-items: flex-start; justify-content: flex-end;
+  border: 0; border-radius: 12px; background: transparent; box-shadow: none;
+  opacity: .9; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+#btnExitFull .room-exit-icon {
+  display: flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: rgba(12,10,14,.55); border: 1px solid rgba(255,255,255,.28);
+  color: rgba(255,248,235,.9); pointer-events: none;
+}
+#btnExitFull svg { display: block; width: 16px; height: 16px; }
+#btnExitFull:focus-visible { opacity: 1; outline: 2px solid #ffe2a8; outline-offset: -3px; }
+
+body.fullscreen-ui #fullTransport,
+body.fullscreen-ui #roomControlsToggle,
+body.fullscreen-ui #btnExitFull,
+body.fullscreen-ui #btnRoomExitFull {
+  transition: opacity .3s ease;
+}
+body.fullscreen-ui #fullTransport.is-idle,
+body.fullscreen-ui #roomControlsToggle.is-idle,
+body.fullscreen-ui #btnExitFull.is-idle,
+body.fullscreen-ui #btnRoomExitFull.is-idle {
+  opacity: 0; pointer-events: none;
+}
+body.fullscreen-ui .fs-wake-through,
+body.fullscreen-ui #fullTransport.is-idle *,
+body.fullscreen-ui #roomControlsToggle.is-idle *,
+body.fullscreen-ui #btnExitFull.is-idle *,
+body.fullscreen-ui #btnRoomExitFull.is-idle *,
+body.fullscreen-ui .fs-wake-through *,
+body.fullscreen-ui :where(#fullTransport, #roomControlsToggle, #btnExitFull, #btnRoomExitFull).is-idle {
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  body.fullscreen-ui #btnExitFull:hover,
+  body.fullscreen-ui #fullTransport:hover,
+  body.fullscreen-ui #roomControlsToggle:hover { opacity: 1; }
+}
+
+/* Invisible edge strips restore controls even when the video is an iframe. */
+#fullscreenWake { position: fixed; inset: 0; z-index: 7; pointer-events: none; }
+#fullscreenWake[hidden] { display: none !important; }
+#fullscreenWake > div { position: absolute; pointer-events: auto; touch-action: manipulation; }
+#fullscreenWake .fullscreen-wake-top { top: 0; left: 0; right: 0; height: calc(12px + env(safe-area-inset-top, 0px)); }
+#fullscreenWake .fullscreen-wake-bottom { bottom: 0; left: 0; right: 0; height: calc(28px + env(safe-area-inset-bottom, 0px)); }
+#fullscreenWake .fullscreen-wake-left { top: 12px; bottom: 28px; left: 0; width: 10px; }
+#fullscreenWake .fullscreen-wake-right { top: 12px; bottom: 28px; right: 0; width: 10px; }
+@media (pointer: coarse) {
+  #fullscreenWake .fullscreen-wake-bottom { height: calc(44px + env(safe-area-inset-bottom, 0px)); }
+  #fullscreenWake .fullscreen-wake-left, #fullscreenWake .fullscreen-wake-right { bottom: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.fullscreen-ui #fullTransport,
+  body.fullscreen-ui #roomControlsToggle,
+  body.fullscreen-ui #btnExitFull,
+  body.fullscreen-ui #btnRoomExitFull { transition: none; }
+}
