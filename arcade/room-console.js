@@ -7,7 +7,7 @@
 
   var CONSOLES = {
     "60s":   { name: "Beam-O-Matic", desc: "1960s TV game box with two paddle knobs", era: ["brick-breaker", "pinball-flux", "skee-ball"] },
-    "70s":   { name: "Woodgrain Pongster", desc: "1970s wood-grain paddle console", era: ["brick-breaker", "air-hockey", "pinball-flux", "basketball"] },
+    "70s":   { name: "Walnut Rally Duo", desc: "1970s wood-grain paddle console", era: ["brick-breaker", "air-hockey", "pinball-flux", "basketball"] },
     "80s":   { name: "Cartridge Cruiser", desc: "1980s cartridge console with a wired joystick", era: ["star-viper", "meteor-drift", "neon-chomp", "brick-breaker"] },
     "90s":   { name: "TurboDeck 16", desc: "1990s 16-bit console with a wired pad", era: ["turbo-brawl", "highway-rush", "pixel-hopper", "block-drop"] },
     "00s":   { name: "DiscWave", desc: "2000s disc console with a wireless pad", era: ["beat-pulse", "hyper-kart", "laser-range", "air-hockey"] },
@@ -80,51 +80,83 @@
     $("stage").appendChild(objBtn);
     return objBtn;
   }
+  var CONSOLE_ART = {
+  "60s": "<svg viewBox=\"0 0 200 120\" focusable=\"false\" aria-hidden=\"true\"><ellipse cx=\"99\" cy=\"109\" rx=\"94\" ry=\"7\" fill=\"#100a18\" opacity=\".35\"/><path d=\"M45 36L30 9M76 36L94 8\" stroke=\"#fff1c9\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"29\" cy=\"8\" r=\"5\" fill=\"#ffbf38\"/><circle cx=\"95\" cy=\"8\" r=\"5\" fill=\"#ffbf38\"/><path d=\"M26 37H119L139 68H7Z\" fill=\"#ffd17c\" stroke=\"#693b30\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M7 68H139V99Q139 104 132 104H14Q7 104 7 99Z\" fill=\"#f58d35\" stroke=\"#693b30\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M16 93H130\" stroke=\"#fff0bd\" stroke-width=\"5\"/><circle cx=\"22\" cy=\"79\" r=\"5\" fill=\"#8dff75\" stroke=\"#693b30\" stroke-width=\"2\"/><rect x=\"37\" y=\"72\" width=\"86\" height=\"15\" rx=\"4\" fill=\"#fff4d6\"/><circle cx=\"49\" cy=\"50\" r=\"6\" fill=\"#e94e57\"/><circle cx=\"70\" cy=\"50\" r=\"6\" fill=\"#35c9b5\"/><circle cx=\"91\" cy=\"50\" r=\"6\" fill=\"#fff4d6\"/><path d=\"M116 86 C137 116 130 116 148 92\" fill=\"none\" stroke=\"#fff0c5\" stroke-width=\"4\" stroke-linecap=\"round\"/><g transform=\"translate(140 10)\"><rect width=\"55\" height=\"43\" rx=\"8\" fill=\"#39c8bb\" stroke=\"#442b36\" stroke-width=\"3\"/><circle cx=\"27\" cy=\"22\" r=\"15\" fill=\"#fff4d6\" stroke=\"#442b36\" stroke-width=\"3\"/><path d=\"M27 22l7-9\" stroke=\"#442b36\" stroke-width=\"4\" stroke-linecap=\"round\"/></g><g transform=\"translate(140 61)\"><rect width=\"55\" height=\"43\" rx=\"8\" fill=\"#39c8bb\" stroke=\"#442b36\" stroke-width=\"3\"/><circle cx=\"27\" cy=\"22\" r=\"15\" fill=\"#fff4d6\" stroke=\"#442b36\" stroke-width=\"3\"/><path d=\"M27 22l7-9\" stroke=\"#442b36\" stroke-width=\"4\" stroke-linecap=\"round\"/></g></svg>",
+  "70s": "<svg viewBox=\"0 0 200 120\" focusable=\"false\" aria-hidden=\"true\"><ellipse cx=\"99\" cy=\"109\" rx=\"94\" ry=\"7\" fill=\"#100a18\" opacity=\".35\"/><path d=\"M26 37H119L139 68H7Z\" fill=\"#ffc95c\" stroke=\"#62351f\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M7 68H139V99Q139 104 132 104H14Q7 104 7 99Z\" fill=\"#e78d35\" stroke=\"#62351f\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M16 93H130\" stroke=\"#ffe89c\" stroke-width=\"5\"/><circle cx=\"22\" cy=\"79\" r=\"5\" fill=\"#8dff75\" stroke=\"#62351f\" stroke-width=\"2\"/><path d=\"M32 75H132M12 84H132M12 100H132\" stroke=\"#a65322\" stroke-width=\"2.5\"/><path d=\"M44 45h18v14H44zM78 45h18v14H78z\" fill=\"#fff4d6\"/><path d=\"M111 43v18\" stroke=\"#ff553d\" stroke-width=\"7\"/><path d=\"M116 86 C137 116 130 116 148 92\" fill=\"none\" stroke=\"#fff0c5\" stroke-width=\"4\" stroke-linecap=\"round\"/><g transform=\"translate(140 10)\"><rect width=\"55\" height=\"43\" rx=\"8\" fill=\"#ff9b61\" stroke=\"#442b36\" stroke-width=\"3\"/><circle cx=\"27\" cy=\"22\" r=\"15\" fill=\"#fff4d6\" stroke=\"#442b36\" stroke-width=\"3\"/><path d=\"M27 22l7-9\" stroke=\"#442b36\" stroke-width=\"4\" stroke-linecap=\"round\"/></g><g transform=\"translate(140 61)\"><rect width=\"55\" height=\"43\" rx=\"8\" fill=\"#ff9b61\" stroke=\"#442b36\" stroke-width=\"3\"/><circle cx=\"27\" cy=\"22\" r=\"15\" fill=\"#fff4d6\" stroke=\"#442b36\" stroke-width=\"3\"/><path d=\"M27 22l7-9\" stroke=\"#442b36\" stroke-width=\"4\" stroke-linecap=\"round\"/></g></svg>",
+  "80s": "<svg viewBox=\"0 0 200 120\" focusable=\"false\" aria-hidden=\"true\"><ellipse cx=\"99\" cy=\"109\" rx=\"94\" ry=\"7\" fill=\"#100a18\" opacity=\".35\"/><path d=\"M26 37H119L139 68H7Z\" fill=\"#ffe0a1\" stroke=\"#572d40\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M7 68H139V99Q139 104 132 104H14Q7 104 7 99Z\" fill=\"#f16a45\" stroke=\"#572d40\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M16 93H130\" stroke=\"#ffe5a5\" stroke-width=\"5\"/><circle cx=\"22\" cy=\"79\" r=\"5\" fill=\"#8dff75\" stroke=\"#572d40\" stroke-width=\"2\"/><path d=\"M12 71h32v17H12zM96 71h38v17H96z\" fill=\"#b94a36\"/><path d=\"M48 9H94V56H42V15Z\" fill=\"#fff3ce\" stroke=\"#3e2b42\" stroke-width=\"3\" stroke-linejoin=\"round\"/><rect x=\"51\" y=\"17\" width=\"35\" height=\"27\" rx=\"3\" fill=\"#4d8ff0\"/><path d=\"M68 21l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z\" fill=\"#fff9df\"/><path d=\"M36 52H103L108 59H31Z\" fill=\"#3e2b42\"/><path d=\"M116 86 C137 116 130 116 148 92\" fill=\"none\" stroke=\"#fff0c5\" stroke-width=\"4\" stroke-linecap=\"round\"/><g><path d=\"M166 76V40\" stroke=\"#fff2d2\" stroke-width=\"9\" stroke-linecap=\"round\"/><circle cx=\"166\" cy=\"32\" r=\"15\" fill=\"#ff405c\" stroke=\"#572d40\" stroke-width=\"3\"/><circle cx=\"161\" cy=\"27\" r=\"4\" fill=\"#ffd0d5\"/><path d=\"M137 77h45l14 23H130z\" fill=\"#28b8c4\" stroke=\"#263d50\" stroke-width=\"3\" stroke-linejoin=\"round\"/><circle cx=\"184\" cy=\"88\" r=\"6\" fill=\"#ffe04d\" stroke=\"#572d40\" stroke-width=\"2\"/></g></svg>",
+  "90s": "<svg viewBox=\"0 0 200 120\" focusable=\"false\" aria-hidden=\"true\"><ellipse cx=\"99\" cy=\"109\" rx=\"94\" ry=\"7\" fill=\"#100a18\" opacity=\".35\"/><path d=\"M26 37H119L139 68H7Z\" fill=\"#eee4fa\" stroke=\"#443463\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M7 68H139V99Q139 104 132 104H14Q7 104 7 99Z\" fill=\"#a58be5\" stroke=\"#443463\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M16 93H130\" stroke=\"#fff4c9\" stroke-width=\"5\"/><circle cx=\"22\" cy=\"79\" r=\"5\" fill=\"#8dff75\" stroke=\"#443463\" stroke-width=\"2\"/><circle cx=\"55\" cy=\"79\" r=\"6\" fill=\"#e83d9c\"/><rect x=\"72\" y=\"74\" width=\"48\" height=\"10\" rx=\"3\" fill=\"#554478\"/><path d=\"M48 9H94V56H42V15Z\" fill=\"#fff4d8\" stroke=\"#3e2b42\" stroke-width=\"3\" stroke-linejoin=\"round\"/><rect x=\"51\" y=\"17\" width=\"35\" height=\"27\" rx=\"3\" fill=\"#ed5ca8\"/><path d=\"M68 21l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z\" fill=\"#fff9df\"/><path d=\"M36 52H103L108 59H31Z\" fill=\"#3e2b42\"/><path d=\"M116 86 C137 116 130 116 148 92\" fill=\"none\" stroke=\"#fff0c5\" stroke-width=\"4\" stroke-linecap=\"round\"/><g transform=\"translate(126 46)\"><path d=\"M16 8 Q36 0 55 8 Q66 12 71 34 Q76 53 64 55 Q56 55 49 43 L23 43 Q15 56 7 55 Q-4 52 2 32 Q6 13 16 8Z\" fill=\"#fff1cf\" stroke=\"#382747\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M17 12h8v9h9v8h-9v9h-8v-9H8v-8h9z\" fill=\"#382747\"/><circle cx=\"54\" cy=\"19\" r=\"5\" fill=\"#ffdf43\" stroke=\"#80501c\" stroke-width=\"1.5\"/><circle cx=\"46\" cy=\"28\" r=\"5\" fill=\"#ff568d\" stroke=\"#71304d\" stroke-width=\"1.5\"/><circle cx=\"60\" cy=\"32\" r=\"5\" fill=\"#35c9e8\" stroke=\"#245b79\" stroke-width=\"1.5\"/></g></svg>",
+  "00s": "<svg viewBox=\"0 0 200 120\" focusable=\"false\" aria-hidden=\"true\"><ellipse cx=\"99\" cy=\"109\" rx=\"94\" ry=\"7\" fill=\"#100a18\" opacity=\".35\"/><path d=\"M26 37H119L139 68H7Z\" fill=\"#70c9ff\" stroke=\"#263e78\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M7 68H139V99Q139 104 132 104H14Q7 104 7 99Z\" fill=\"#377ee8\" stroke=\"#263e78\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M16 93H130\" stroke=\"#d9f6ff\" stroke-width=\"5\"/><circle cx=\"22\" cy=\"79\" r=\"5\" fill=\"#8dff75\" stroke=\"#263e78\" stroke-width=\"2\"/><ellipse cx=\"72\" cy=\"51\" rx=\"38\" ry=\"12\" fill=\"#d9f3ff\" stroke=\"#263e78\" stroke-width=\"3\"/><ellipse cx=\"72\" cy=\"51\" rx=\"10\" ry=\"4\" fill=\"#377ee8\"/><path d=\"M38 78h80\" stroke=\"#e9faff\" stroke-width=\"5\" stroke-linecap=\"round\"/><g transform=\"translate(126 46)\"><path d=\"M16 8 Q36 0 55 8 Q66 12 71 34 Q76 53 64 55 Q56 55 49 43 L23 43 Q15 56 7 55 Q-4 52 2 32 Q6 13 16 8Z\" fill=\"#70d4ff\" stroke=\"#382747\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M17 12h8v9h9v8h-9v9h-8v-9H8v-8h9z\" fill=\"#382747\"/><circle cx=\"54\" cy=\"19\" r=\"5\" fill=\"#ffdf43\" stroke=\"#80501c\" stroke-width=\"1.5\"/><circle cx=\"46\" cy=\"28\" r=\"5\" fill=\"#ff568d\" stroke=\"#71304d\" stroke-width=\"1.5\"/><circle cx=\"60\" cy=\"32\" r=\"5\" fill=\"#35c9e8\" stroke=\"#245b79\" stroke-width=\"1.5\"/></g></svg>",
+  "10s": "<svg viewBox=\"0 0 200 120\" focusable=\"false\" aria-hidden=\"true\"><ellipse cx=\"99\" cy=\"109\" rx=\"94\" ry=\"7\" fill=\"#100a18\" opacity=\".35\"/><path d=\"M26 37H119L139 68H7Z\" fill=\"#75e5d5\" stroke=\"#205b68\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M7 68H139V99Q139 104 132 104H14Q7 104 7 99Z\" fill=\"#26b6b0\" stroke=\"#205b68\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M16 93H130\" stroke=\"#fff5d2\" stroke-width=\"5\"/><circle cx=\"22\" cy=\"79\" r=\"5\" fill=\"#8dff75\" stroke=\"#205b68\" stroke-width=\"2\"/><path d=\"M37 78h83\" stroke=\"#f4fffb\" stroke-width=\"5\" stroke-linecap=\"round\"/><g transform=\"rotate(17 165 55)\"><rect x=\"149\" y=\"8\" width=\"34\" height=\"96\" rx=\"14\" fill=\"#fff8e8\" stroke=\"#35465a\" stroke-width=\"3\"/><path d=\"M162 23h9v9h9v9h-9v9h-9v-9h-9v-9h9z\" fill=\"#35465a\"/><circle cx=\"166\" cy=\"65\" r=\"8\" fill=\"#ff8b63\" stroke=\"#35465a\" stroke-width=\"2\"/><path d=\"M160 88h12\" stroke=\"#26b6b0\" stroke-width=\"4\"/></g></svg>",
+  "20s": "<svg viewBox=\"0 0 200 120\" focusable=\"false\" aria-hidden=\"true\"><ellipse cx=\"99\" cy=\"109\" rx=\"94\" ry=\"7\" fill=\"#100a18\" opacity=\".35\"/><path d=\"M26 37H119L139 68H7Z\" fill=\"#ff9bc4\" stroke=\"#602c61\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M7 68H139V99Q139 104 132 104H14Q7 104 7 99Z\" fill=\"#df4c95\" stroke=\"#602c61\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M16 93H130\" stroke=\"#fff0cc\" stroke-width=\"5\"/><circle cx=\"22\" cy=\"79\" r=\"5\" fill=\"#8dff75\" stroke=\"#602c61\" stroke-width=\"2\"/><path d=\"M35 72v29M119 72v29\" stroke=\"#fff3d5\" stroke-width=\"6\"/><path d=\"M53 79h47\" stroke=\"#49244f\" stroke-width=\"5\" stroke-linecap=\"round\"/><g transform=\"translate(126 43)\"><path d=\"M16 8 Q36 0 55 8 Q66 12 71 34 Q76 53 64 55 Q56 55 49 43 L23 43 Q15 56 7 55 Q-4 52 2 32 Q6 13 16 8Z\" fill=\"#fff6df\" stroke=\"#382747\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M17 12h8v9h9v8h-9v9h-8v-9H8v-8h9z\" fill=\"#382747\"/><circle cx=\"54\" cy=\"19\" r=\"5\" fill=\"#ffdf43\" stroke=\"#80501c\" stroke-width=\"1.5\"/><circle cx=\"46\" cy=\"28\" r=\"5\" fill=\"#ff568d\" stroke=\"#71304d\" stroke-width=\"1.5\"/><circle cx=\"60\" cy=\"32\" r=\"5\" fill=\"#35c9e8\" stroke=\"#245b79\" stroke-width=\"1.5\"/></g></svg>",
+  "50s": "<svg viewBox=\"0 0 200 120\" focusable=\"false\" aria-hidden=\"true\"><ellipse cx=\"99\" cy=\"109\" rx=\"94\" ry=\"7\" fill=\"#100a18\" opacity=\".35\"/><path d=\"M35 89L94 15L163 89Z\" fill=\"#5de8ff\" opacity=\".32\"/><ellipse cx=\"99\" cy=\"94\" rx=\"61\" ry=\"15\" fill=\"#39d5ef\" stroke=\"#24577d\" stroke-width=\"3\"/><path d=\"M38 94v8q61 25 122 0v-8\" fill=\"#2589c5\" stroke=\"#24577d\" stroke-width=\"3\"/><g transform=\"translate(39 13) scale(1.65)\"><g transform=\"translate(0 0)\"><path d=\"M16 8 Q36 0 55 8 Q66 12 71 34 Q76 53 64 55 Q56 55 49 43 L23 43 Q15 56 7 55 Q-4 52 2 32 Q6 13 16 8Z\" fill=\"#9ff7ff\" stroke=\"#382747\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M17 12h8v9h9v8h-9v9h-8v-9H8v-8h9z\" fill=\"#382747\"/><circle cx=\"54\" cy=\"19\" r=\"5\" fill=\"#ffdf43\" stroke=\"#80501c\" stroke-width=\"1.5\"/><circle cx=\"46\" cy=\"28\" r=\"5\" fill=\"#ff568d\" stroke=\"#71304d\" stroke-width=\"1.5\"/><circle cx=\"60\" cy=\"32\" r=\"5\" fill=\"#35c9e8\" stroke=\"#245b79\" stroke-width=\"1.5\"/></g></g><path d=\"M22 37v18M13 46h18M177 20v18M168 29h18\" stroke=\"#fff0a0\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>",
+  "2070s": "<svg viewBox=\"0 0 200 120\" focusable=\"false\" aria-hidden=\"true\"><ellipse cx=\"99\" cy=\"109\" rx=\"94\" ry=\"7\" fill=\"#100a18\" opacity=\".35\"/><ellipse cx=\"99\" cy=\"61\" rx=\"91\" ry=\"29\" transform=\"rotate(-15 99 61)\" fill=\"none\" stroke=\"#8cf4ff\" stroke-width=\"5\"/><circle cx=\"99\" cy=\"59\" r=\"52\" fill=\"#e77bf0\" stroke=\"#692e8e\" stroke-width=\"3\"/><path d=\"M62 40q12-24 37-25\" fill=\"none\" stroke=\"#ffd6ff\" stroke-width=\"7\" stroke-linecap=\"round\"/><g transform=\"translate(63 32)\"><path d=\"M16 8 Q36 0 55 8 Q66 12 71 34 Q76 53 64 55 Q56 55 49 43 L23 43 Q15 56 7 55 Q-4 52 2 32 Q6 13 16 8Z\" fill=\"#fff0d8\" stroke=\"#382747\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M17 12h8v9h9v8h-9v9h-8v-9H8v-8h9z\" fill=\"#382747\"/><circle cx=\"54\" cy=\"19\" r=\"5\" fill=\"#ffdf43\" stroke=\"#80501c\" stroke-width=\"1.5\"/><circle cx=\"46\" cy=\"28\" r=\"5\" fill=\"#ff568d\" stroke=\"#71304d\" stroke-width=\"1.5\"/><circle cx=\"60\" cy=\"32\" r=\"5\" fill=\"#35c9e8\" stroke=\"#245b79\" stroke-width=\"1.5\"/></g><path d=\"M12 79q47 20 100 1t78-42\" fill=\"none\" stroke=\"#ffe47b\" stroke-width=\"4\"/><circle cx=\"184\" cy=\"40\" r=\"7\" fill=\"#ffe47b\"/></svg>"
+};
   function setEra(e) {
     era = CONSOLES[e] ? e : "90s";
     var b = ensureObject();
     b.className = "room-console rc-" + era + (active ? " on" : "");
     b.setAttribute("aria-label", con().name + ", " + con().desc + ". Play games on this TV");
+    if (b.dataset.art !== era) {
+      b.querySelector(".rc-obj-art").innerHTML = CONSOLE_ART[era];
+      b.dataset.art = era;
+    }
     if (pad) pad.className = "rc-pad rc-" + era + (expanded ? " is-expanded" : "");
     if (layer) layer.className = "rc-layer rc-" + era;
   }
-  // Place near the TV: prefer just below the screen, else beside it, else above; avoid the radio corner.
+  // Fixed position in the room, near but never over the TV.
   function place(info) {
     var b = ensureObject();
     if (!info) return;
     var W = info.imgW, H = info.imgH, s = info.screen;
-    var cw = 150, ch = 92;
-    var cands = [
-      { x: s.x + s.w / 2 - cw / 2 + s.w * 0.25, y: s.y + s.h + 14 },
-      { x: s.x + s.w / 2 - cw / 2 - s.w * 0.25, y: s.y + s.h + 14 },
-      { x: s.x + s.w + 18, y: s.y + s.h - ch },
-      { x: s.x - cw - 18, y: s.y + s.h - ch },
-      { x: s.x + s.w + 18, y: s.y + 10 },
-      { x: s.x - cw - 18, y: s.y + 10 },
-      { x: s.x + s.w / 2 - cw / 2, y: s.y - ch - 14 },
-      { x: s.x + s.w - cw, y: s.y + s.h + 14 }
-    ];
-    var radio = $("roomRadio");
-    var radioBox = null;
-    if (radio && info.stageW) {
-      // radio sits at the bottom-left of the stage, not zoomed; convert to image coords
-      var rr = radio.getBoundingClientRect(), st = $("stage").getBoundingClientRect();
-      var z = info.z || 1;
-      radioBox = { x: ((rr.left - st.left) - info.tx) / z / info.stageW * W, y: ((rr.top - st.top) - info.ty) / z / info.stageH * H,
-        w: rr.width / z / info.stageW * W, h: rr.height / z / info.stageH * H };
+    if (info.quad && info.quad.length) {
+      var xs = info.quad.map(function (q) { return q[0]; }).concat([s.x, s.x + s.w]);
+      var ys = info.quad.map(function (q) { return q[1]; }).concat([s.y, s.y + s.h]);
+      var x0 = Math.min.apply(null, xs), y0 = Math.min.apply(null, ys);
+      s = { x: x0, y: y0, w: Math.max.apply(null, xs) - x0, h: Math.max.apply(null, ys) - y0 };
     }
-    function hits(a, c) { return !(a.x + a.w < c.x || c.x + c.w < a.x || a.y + a.h < c.y || c.y + c.h < a.y); }
+    var cw = Math.max(W * 0.125, Math.min(s.w * 0.70, W * 0.18));
+    var ch = cw * 0.6;
+    var gap = Math.max(12, W * 0.018);
+    function hits(a, c) { return a.x < c.x + c.w && c.x < a.x + a.w && a.y < c.y + c.h && c.y < a.y + a.h; }
+    var screen = { x: s.x - 4, y: s.y - 4, w: s.w + 8, h: s.h + 8 };
     var objs = info.objects || [];
+    var cands = [
+      { x: s.x + s.w / 2 - cw / 2, y: s.y + s.h + gap * 1.7 },
+      { x: s.x + s.w - cw, y: s.y + s.h + gap * 1.7 },
+      { x: s.x, y: s.y + s.h + gap * 1.7 },
+      { x: s.x + s.w / 2 - cw / 2, y: s.y + s.h + gap },
+      { x: s.x + s.w + gap * 1.5, y: s.y + s.h - ch },
+      { x: s.x - cw - gap * 1.5, y: s.y + s.h - ch },
+      { x: s.x + s.w + gap * 1.5, y: s.y + 10 },
+      { x: s.x - cw - gap * 1.5, y: s.y + 10 },
+      { x: s.x + s.w / 2 - cw / 2, y: s.y - ch - gap },
+      { x: s.x + s.w + gap, y: s.y + s.h + gap },
+      { x: s.x - cw - gap, y: s.y + s.h + gap }
+    ];
+    // The radio normally rests in the bottom-left corner of the whole room.
+    var radioArea = { x: 0, y: H * 0.68, w: W * 0.18, h: H * 0.32 };
     var best = null, bestScore = -1e9;
-    cands.forEach(function (c, i) {
+    function consider(c, i) {
       var box = { x: c.x, y: c.y, w: cw, h: ch };
+      if (c.x < 6 || c.y < 6 || c.x + cw > W - 6 || c.y + ch > H - 6 || hits(box, screen)) return;
       var score = -i * 3;
-      if (c.x < 8 || c.y < 8 || c.x + cw > W - 8 || c.y + ch > H - 8) score -= 1000;
-      if (hits(box, { x: s.x, y: s.y, w: s.w, h: s.h })) score -= 500;
-      if (radioBox && hits(box, radioBox)) score -= 300;
-      objs.forEach(function (o) { if (hits(box, o)) score -= 40; });
+      if (hits(box, radioArea)) score -= 300;
+      objs.forEach(function (o) { if (hits(box, o)) score -= 18; });
       if (score > bestScore) { bestScore = score; best = box; }
-    });
+    }
+    cands.forEach(consider);
+    if (!best) {
+      var fallback = [];
+      for (var fx = 0; fx <= 10; fx++) for (var fy = 0; fy <= 10; fy++) {
+        var c = { x: 6 + (W - cw - 12) * fx / 10, y: 6 + (H - ch - 12) * fy / 10 };
+        c.d = Math.hypot(c.x + cw / 2 - (s.x + s.w / 2), c.y + ch / 2 - (s.y + s.h / 2));
+        fallback.push(c);
+      }
+      fallback.sort(function (a, c) { return a.d - c.d; });
+      fallback.slice(0, 121).forEach(function (c, i) { consider(c, i / 3); });
+    }
+    b.dataset.none = best ? "" : "1";
+    if (!best) { layoutObject(info); return; }
     b.dataset.x = best.x; b.dataset.y = best.y; b.dataset.w = cw; b.dataset.h = ch;
     layoutObject(info);
   }
@@ -133,24 +165,27 @@
     var stage = $("stage");
     var sw = stage.clientWidth, sh = stage.clientHeight;
     var W = (info && info.imgW) || 1280, H = (info && info.imgH) || 720;
-    var x = Number(b.dataset.x || 40), y = Number(b.dataset.y || 560), w = Number(b.dataset.w || 150), h = Number(b.dataset.h || 92);
+    var x = Number(b.dataset.x || 40), y = Number(b.dataset.y || 560), w = Number(b.dataset.w || 150), h = Number(b.dataset.h || 90);
     var z = (info && info.z) || 1, tx = (info && info.tx) || 0, ty = (info && info.ty) || 0;
-    var left = x / W * sw * z + tx, top = y / H * sh * z + ty;
+    var left = x / W * sw * z, top = y / H * sh * z;
     var bw = w / W * sw * z, bh = h / H * sh * z;
-    b.classList.remove("is-pinned");
-    // When the phone view is zoomed into the TV, keep the console in sight at the lower right of the view.
-    var clipped = left < -2 || top < -2 || left + bw > sw + 2 || top + bh > sh + 2;
-    if (clipped && z > 1.01) {
-      bw = Math.max(bw, Math.min(84, sw * 0.22)); bh = bw * 0.62;
-      left = sw - bw - 14; top = sh - bh - 8;
-      b.classList.add("is-pinned");
-    }
     b.style.left = left + "px";
     b.style.top = top + "px";
     b.style.width = bw + "px";
     b.style.height = bh + "px";
+    var clipped = left < -2 || top < -2 || left + bw > sw + 2 || top + bh > sh + 2;
+    var hide = b.dataset.none === "1" || (clipped && z > 1.01);
+    var sb = $("screenBox");
+    if (!hide && sb && !document.body.classList.contains("room-game-expanded")) {
+      var a = b.getBoundingClientRect(), t = sb.getBoundingClientRect();
+      if (a.width && t.width && a.left < t.right - 1 && a.right > t.left + 1 && a.top < t.bottom - 1 && a.bottom > t.top + 1) hide = true;
+    }
+    b.style.visibility = hide ? "hidden" : "";
+    b.tabIndex = hide ? -1 : 0;
+    if (hide) b.setAttribute("aria-hidden", "true"); else b.removeAttribute("aria-hidden");
   }
 
+  // ---------- picker ----------
   // ---------- picker ----------
   function gameList() {
     var REG = A.registry();
@@ -188,6 +223,7 @@
         active = true;
         if (host().pauseTv) host().pauseTv();
         document.body.classList.add("room-console-on");
+        if ($("radioPanel")) $("radioPanel").hidden = true;
       }
       stopGame();
       phase = "pick";

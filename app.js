@@ -1373,6 +1373,7 @@
     movieButton();
     if (typeof layoutRoomObjects === "function") layoutRoomObjects();
     if (typeof placeRoomConsole === "function") placeRoomConsole();
+    if (typeof layoutRadio === "function") layoutRadio();
   }
 
   // ---------- channel changes ----------
@@ -2432,7 +2433,7 @@
     ],
     basement: [
       { name: "Lava lamp", action: "lamp", x: 900, y: 20, w: 120, h: 180 },
-      { name: "Game console", action: "guide", x: 760, y: 500, w: 280, h: 160 },
+      { name: "Game console", action: "console", x: 760, y: 500, w: 280, h: 160 },
       { name: "Tape stack", action: "movies", x: 860, y: 280, w: 120, h: 200 }
     ],
     living80s: [
@@ -2515,6 +2516,7 @@
     if (!obj) return;
     if (obj.action === "movies") openMovies();
     else if (obj.action === "guide") openSheet("guideSheet");
+    else if (obj.action === "console") loadRoomConsole(true);
     else if (obj.action === "radio") {
       var panel = $("radioPanel");
       if (panel) { panel.hidden = false; renderRadioPanel(); }
@@ -2707,6 +2709,61 @@
     renderRoomsGallery();
   }
 
+
+  function layoutRadio() {
+    var radio = $("roomRadio"), stage = $("stage"), sb = $("screenBox");
+    if (!radio || !stage || !sb) return;
+    radio.style.left = ""; radio.style.top = ""; radio.style.bottom = ""; radio.style.right = "";
+    radio.style.transform = ""; radio.style.transformOrigin = "";
+    radio.style.visibility = "";
+    radio.removeAttribute("data-tv-hidden");
+    if (document.body.classList.contains("room-console-on")) return;
+    var st = stage.getBoundingClientRect();
+    var rr = radio.getBoundingClientRect(), tv = sb.getBoundingClientRect();
+    var screen = { x: tv.left - st.left - 3, y: tv.top - st.top - 3, w: tv.width + 6, h: tv.height + 6 };
+    function hit(a, c) {
+      var w = Math.min(a.x + a.w, c.x + c.w) - Math.max(a.x, c.x);
+      var h = Math.min(a.y + a.h, c.y + c.h) - Math.max(a.y, c.y);
+      return w > 0 && h > 0 ? w * h : 0;
+    }
+    var con = $("roomConsole"), cb = null;
+    if (con && con.style.visibility !== "hidden" && con.offsetWidth) {
+      var cr = con.getBoundingClientRect();
+      cb = { x: cr.left - st.left, y: cr.top - st.top, w: cr.width, h: cr.height };
+    }
+    var initial = { x: rr.left - st.left, y: rr.top - st.top, w: rr.width, h: rr.height };
+    if (!hit(initial, screen) && (!cb || !hit(initial, cb))) return;
+
+    var W = st.width, H = st.height;
+    var scales = [1, .72, .55];
+    for (var si = 0; si < scales.length; si++) {
+      var f = scales[si], w = rr.width * f, h = rr.height * f;
+      var spots = [
+        [10, H - h - 8], [W - w - 10, H - h - 8],
+        [10, 8], [W - w - 10, 8],
+        [10, (H - h) / 2], [W - w - 10, (H - h) / 2],
+        [(W - w) / 2, H - h - 8], [(W - w) / 2, 8]
+      ];
+      for (var j = 0; j < spots.length; j++) {
+        var box = { x: spots[j][0], y: spots[j][1], w: w, h: h };
+        if (box.x < 0 || box.y < 0 || box.x + w > W + 1 || box.y + h > H + 1) continue;
+        if (hit(box, screen) || (cb && hit(box, cb))) continue;
+        // Use layout offsets: existing phone CSS scales the radio from its bottom-left corner.
+        var ow = radio.offsetWidth, oh = radio.offsetHeight;
+        var sx = w / ow, sy = h / oh;
+        radio.style.transformOrigin = "left top";
+        radio.style.transform = "scale(" + sx + "," + sy + ")";
+        radio.style.left = box.x + "px";
+        radio.style.top = box.y + "px";
+        radio.style.bottom = "auto";
+        radio.dataset.moved = String(f);
+        return;
+      }
+    }
+    radio.style.visibility = "hidden";
+    radio.setAttribute("data-tv-hidden", "1");
+  }
+
     // ---------- room game systems (lazy-loaded with the arcade code) ----------
   var consoleEraWanted = null;
   function radioEraSafe() {
@@ -2724,7 +2781,7 @@
     var rr = roomById(state.room);
     window.EV_ROOM_CONSOLE.setEra(radioEraSafe());
     window.EV_ROOM_CONSOLE.place({
-      imgW: lastView.imgW, imgH: lastView.imgH, screen: rr.screen,
+      imgW: lastView.imgW, imgH: lastView.imgH, screen: rr.screen, quad: rr.quad,
       z: lastView.z, tx: lastView.tx, ty: lastView.ty, stageW: lastView.stageW, stageH: lastView.stageH,
       objects: consoleObjects()
     });
@@ -2780,6 +2837,11 @@
     });
     consoleLoading = chain.catch(function () { consoleLoading = null; });
   }
+$("btnGames").addEventListener("click", function () {
+    var panel = $("thingsPanel");
+    if (panel) panel.hidden = true;
+    loadRoomConsole(true);
+  });
   function addConsoleToThings() {
     var things = $("thingsList");
     if (!things || $("thingsConsole")) return;
