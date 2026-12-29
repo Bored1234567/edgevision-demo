@@ -669,26 +669,28 @@
         var pc = previewBuf.getContext("2d");
         pc.setTransform(1, 0, 0, 1, 0, 0);
         art.drawPreview(pc, id, (now - t0) / 1000 + (id.length * 0.7), 480, 360);
-        // cover-fit the 4:3 preview into the tall cabinet screen, centered
-        var sc = Math.max(w / 480, Math.min(h / 360, w / 330));
-        // fill the tall screen with the preview's edge colors, then fit the whole scene
-        var edgeTop = "#0a0618", edgeBot = "#0a0618";
+        // Fit the whole 4:3 scene to the cabinet width (nothing important gets cropped off the sides),
+        // then fill any spare space above and below by stretching the scene's own top and bottom strips,
+        // so tall phone cabinets look filled instead of showing a small band in the middle.
+        var sc = Math.min(w / 480, h / 360);
+        if (h > w) sc = Math.min(h / 360, Math.max(w / 480, Math.min(w / 400, h / 360)));
         var dw = 480 * sc, dh = 360 * sc;
+        var dx = (w - dw) / 2, oy = (h - dh) / 2;
         c.setTransform(1, 0, 0, 1, 0, 0);
         c.imageSmoothingEnabled = false;
         c.fillStyle = "#020106"; c.fillRect(0, 0, w, h);
-        var oy = (h - dh) / 2;
-        if (h > dh + 2) {
-          var eg = pc.getImageData ? null : null;
-          try {
-            var topPx = pc.getImageData(0, 0, 480, 4).data, botPx = pc.getImageData(0, 356, 480, 4).data;
-            function avgc(d) { var r = 0, g = 0, b = 0, n = 0; for (var i = 0; i < d.length; i += 16) { r += d[i]; g += d[i+1]; b += d[i+2]; n++; } return "rgb(" + Math.round(r/n) + "," + Math.round(g/n) + "," + Math.round(b/n) + ")"; }
-            edgeTop = avgc(topPx); edgeBot = avgc(botPx);
-          } catch (e) {}
-          c.fillStyle = edgeTop; c.fillRect(0, 0, w, Math.ceil(oy) + 1);
-          c.fillStyle = edgeBot; c.fillRect(0, Math.floor(oy + dh) - 1, w, h - oy - dh + 1);
+        if (oy > 1) {
+          c.drawImage(previewBuf, 0, 0, 480, 28, dx, 0, dw, Math.ceil(oy) + 1);
         }
-        c.drawImage(previewBuf, (w - dw) / 2, oy, dw, dh);
+        var below = h - (oy + dh);
+        if (below > 1) {
+          c.drawImage(previewBuf, 0, 332, 480, 28, dx, Math.floor(oy + dh) - 1, dw, Math.ceil(below) + 2);
+        }
+        if (dx > 1) {
+          c.drawImage(previewBuf, 0, 0, 12, 360, 0, oy, Math.ceil(dx) + 1, dh);
+          c.drawImage(previewBuf, 468, 0, 12, 360, Math.floor(dx + dw) - 1, oy, Math.ceil(dx) + 2, dh);
+        }
+        c.drawImage(previewBuf, dx, oy, dw, dh);
       });
     }
     previewRaf = requestAnimationFrame(step);

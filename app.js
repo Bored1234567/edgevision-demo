@@ -49,7 +49,7 @@
     if (!DECADES.some(function (d) { return d.id === s.decade; })) s.decade = decadeOfRoom(s.room);
     if (decadeOfRoom(s.room) !== s.decade) s.room = decadeById(s.decade).defaultRoom;
     var cur = BUILTIN.filter(function (c) { return c.id === s.channel; })[0];
-    if (cur && decadeOfChannel(cur) !== s.decade) s.channel = decadeById(s.decade).defaultChannel;
+    // Channels from any decade can play in any room, so a saved channel from another decade is kept.
     if (!cur && !s.custom.some(function (c) { return c.id === s.channel; })) {
       var fallback = decadeById(s.decade).defaultChannel;
       if (!BUILTIN.some(function (c) { return c.id === s.channel; })) s.channel = fallback;
@@ -228,7 +228,19 @@
     return list.sort(function (a, b) { return a.num - b.num; });
   }
   function findChannel(id) { return everyChannels().filter(function (c) { return c.id === id; })[0] || null; }
-  function findByNum(n) { return allChannels().filter(function (c) { return c.num === n; })[0] || null; }
+  function findByNum(n) {
+    // Numbers repeat across decades: prefer this room's decade, then the decade being watched, then any.
+    var hits = guideChannels().filter(function (c) { return c.num === n; });
+    if (!hits.length) return null;
+    var here = hits.filter(function (c) { return !c.custom && decadeOfChannel(c) === state.decade; })[0];
+    if (here) return here;
+    var cur = findChannel(state.channel);
+    if (cur && !cur.custom) {
+      var same = hits.filter(function (c) { return !c.custom && decadeOfChannel(c) === decadeOfChannel(cur); })[0];
+      if (same) return same;
+    }
+    return hits.filter(function (c) { return c.custom; })[0] || hits[0];
+  }
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function itemDur(it) {
     if (it.list) return 0;
@@ -1075,6 +1087,11 @@
       roomFullZoomSaved = null;
     }
     document.body.classList.toggle("room-fullscreen", on || fakeRoomFull);
+    var rcT = $("roomControlsToggle");
+    if (rcT) {
+      rcT.hidden = !on;
+      if (!on) { document.body.classList.remove("room-controls-open"); rcT.setAttribute("aria-expanded", "false"); }
+    }
     var b = $("btnFullRoom");
     if (b) {
       b.textContent = on ? "Exit room full screen" : "Full screen room";
@@ -1353,13 +1370,7 @@
   function changeChannel(id, opts) {
     var ch = findChannel(id);
     if (!ch) return;
-    if (!ch.custom && decadeOfChannel(ch) !== state.decade) {
-      rememberDecade();
-      state.decade = decadeOfChannel(ch);
-      var mem = (state.decadeMemory && state.decadeMemory[state.decade]) || {};
-      var room = mem.room && decadeOfRoom(mem.room) === state.decade ? mem.room : decadeById(state.decade).defaultRoom;
-      setRoom(room);
-    }
+    // A channel from another decade plays right here; the room stays as it is.
     if (state.channel !== ch.id) { state.lastChannel = state.channel; }
     errorSkips = 0;
     state.channel = ch.id;
@@ -1368,8 +1379,26 @@
     save();
     renderNow();
   }
+  // Every channel from every decade, grouped by decade in decade order, then custom channels.
+  function guideChannels() {
+    var out = [];
+    var saved = state.decade;
+    DECADES.forEach(function (d) {
+      state.decade = d.id;
+      allChannels().forEach(function (c) {
+        if (!c.custom && !out.some(function (x) { return x.id === c.id; })) out.push(c);
+      });
+    });
+    state.decade = saved;
+    allChannels().forEach(function (c) { if (c.custom) out.push(c); });
+    return out;
+  }
+  function decadeShort(id) {
+    var d = decadeById(id);
+    return d && d.label ? d.label : id;
+  }
   function step(dir, favOnly) {
-    var list = allChannels();
+    var list = guideChannels();
     if (favOnly) list = list.filter(function (c) { return state.favorites.indexOf(c.id) >= 0; });
     if (!list.length) { toast(favOnly ? "No favorites yet. Tap the star to add one." : "No channels"); return; }
     var idx = list.findIndex(function (c) { return c.id === state.channel; });
@@ -1432,6 +1461,7 @@
   // ---------- guide ----------
 
   var guideCat = "all";
+  var guideDecade = "all";
   var CAT_LABELS = { sleep: "Sleep & Snoopy", kids: "Kids", cartoons: "Cartoons", movies: "Movies", live: "Live streams", shows: "Shows", music: "Music", nature: "Nature & science", sports: "Sports", comedy: "Comedy", games: "Games", other: "More" };
   var CAT_BY_ID = {
     b02:"cartoons", b03:"cartoons", b04:"comedy", b05:"nature", b06:"nature", b07:"games", b08:"kids", b09:"comedy",
@@ -1450,7 +1480,7 @@
     var box = $("guideCats");
     if (!box) return;
     var present = {};
-    allChannels().forEach(function (ch) { present[channelCat(ch)] = true; });
+    guideChannels().forEach(function (ch) { present[channelCat(ch)] = true; });
     var order = ["all", "sleep", "kids", "cartoons", "live", "movies", "shows", "music", "nature", "sports", "comedy", "games", "other"];
     box.innerHTML = "";
     order.forEach(function (id) {
@@ -1465,17 +1495,56 @@
     });
   }
 
+  function renderGuideDecades() {
+    var box = $("guideDecades");
+    if (!box) return;
+    box.innerHTML = "";
+    var opts = [{ id: "all", label: "All decades" }].concat(DECADES.map(function (d) { return { id: d.id, label: d.label }; }));
+    if (guideChannels().some(function (c) { return c.custom; })) opts.push({ id: "mine", label: "My Channels" });
+    opts.forEach(function (o) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "guide-cat guide-decade" + (guideDecade === o.id ? " on" : "");
+      b.dataset.decade = o.id;
+      b.textContent = o.label + (o.id === state.decade ? " (this room)" : "");
+      b.setAttribute("aria-pressed", guideDecade === o.id ? "true" : "false");
+      box.appendChild(b);
+    });
+  }
+  function guideOrder() {
+    var list = guideChannels();
+    if (guideDecade !== "all") {
+      return list.filter(function (c) { return guideDecade === "mine" ? c.custom : (!c.custom && decadeOfChannel(c) === guideDecade); });
+    }
+    // All: this room's decade first, then the other decades in order, then custom channels.
+    var mine = list.filter(function (c) { return !c.custom && decadeOfChannel(c) === state.decade; });
+    var rest = list.filter(function (c) { return !c.custom && decadeOfChannel(c) !== state.decade; });
+    var custom = list.filter(function (c) { return c.custom; });
+    return mine.concat(rest, custom);
+  }
+  var guideHeadShown = "";
   function renderGuide() {
     var q = $("guideSearch").value.trim().toLowerCase();
     var favOnly = $("guideFavOnly").checked;
     var list = $("guideList");
     list.innerHTML = "";
     renderGuideCats();
-    allChannels().forEach(function (ch) {
+    renderGuideDecades();
+    guideHeadShown = "";
+    guideOrder().forEach(function (ch) {
       if (favOnly && state.favorites.indexOf(ch.id) < 0) return;
       if (guideCat !== "all" && channelCat(ch) !== guideCat) return;
       var titles = (ch.items || []).map(function (it) { return (it.title || "") + " " + (it.by || ""); }).join(" ");
-      if (q && (ch.name + " " + ch.call + " " + ch.num + " " + pad(ch.num) + " " + (ch.desc || "") + " " + channelCat(ch) + " " + titles).toLowerCase().indexOf(q) < 0) return;
+      var eraTxt = ch.custom ? "my channels" : decadeShort(decadeOfChannel(ch));
+      if (q && (ch.name + " " + ch.call + " " + ch.num + " " + pad(ch.num) + " " + eraTxt + " " + (ch.desc || "") + " " + channelCat(ch) + " " + titles).toLowerCase().indexOf(q) < 0) return;
+      var headKey = ch.custom ? "mine" : decadeOfChannel(ch);
+      if (guideDecade === "all" && headKey !== guideHeadShown) {
+        guideHeadShown = headKey;
+        var hd = document.createElement("div");
+        hd.className = "guide-era-head";
+        hd.textContent = ch.custom ? "My Channels" : (decadeShort(headKey) + (headKey === state.decade ? " · this room's decade" : ""));
+        list.appendChild(hd);
+      }
       var pos = scheduleAt(ch, Date.now());
       var gitems = playItems(ch);
       var nowTxt = "—", nextTxt = "";
@@ -1489,7 +1558,7 @@
       var row = document.createElement("div");
       row.className = "grow" + (ch.id === state.channel ? " on" : "");
       row.dataset.ch = ch.id;
-      row.innerHTML = '<div class="gnum">' + pad(ch.num) + '<br><small>' + escapeHtml(ch.call) + '</small></div>' +
+      row.innerHTML = '<div class="gnum">' + pad(ch.num) + '<br><small>' + escapeHtml(ch.call) + '</small>' + (ch.custom ? '' : '<span class="gera">' + escapeHtml(decadeShort(decadeOfChannel(ch))) + '</span>') + '</div>' +
         '<div class="gname">' + escapeHtml(ch.name) + (ch.custom ? ' <span class="paid-tag small" style="background:rgba(46,230,214,.12);color:#9ff7ee;border-color:rgba(46,230,214,.5)">MY CHANNEL</span>' : '') + '<small>' + escapeHtml(ch.desc || "") + '</small></div>' +
         '<div class="gnow">Now: ' + escapeHtml(nowTxt) + '<small>' + escapeHtml(nextTxt) + '</small></div>' +
         '<div class="gbtns"><button class="gstar' + (state.favorites.indexOf(ch.id) >= 0 ? " on" : "") + '" type="button" data-fav="' + ch.id + '" aria-label="Favorite ' + escapeHtml(ch.name) + '">' + (state.favorites.indexOf(ch.id) >= 0 ? "&#9733;" : "&#9734;") + '</button><button class="btn" type="button" data-tune="' + ch.id + '">Watch</button></div>';
@@ -2006,6 +2075,12 @@
     if ($("btnRooms")) $("btnRooms").addEventListener("click", openRoomsGallery);
     if ($("btnRoomsTop")) $("btnRoomsTop").addEventListener("click", openRoomsGallery);
     if ($("btnRoomsMore")) $("btnRoomsMore").addEventListener("click", function () { closeSheet("moreSheet"); openRoomsGallery(); });
+    if ($("guideDecades")) $("guideDecades").addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("[data-decade]") : null;
+      if (!b) return;
+      guideDecade = b.dataset.decade;
+      renderGuide();
+    });
     if ($("guideCats")) $("guideCats").addEventListener("click", function (e) {
       var b = e.target.closest ? e.target.closest("[data-cat]") : null;
       if (!b) return;
@@ -2059,6 +2134,18 @@
       });
     }
     $("btnZoom").addEventListener("click", function () { state.zoomOut = !state.zoomOut; layout(); save(); });
+    if ($("roomControlsToggle")) $("roomControlsToggle").addEventListener("click", function () {
+      var open = !document.body.classList.contains("room-controls-open");
+      document.body.classList.toggle("room-controls-open", open);
+      this.setAttribute("aria-expanded", open ? "true" : "false");
+      this.setAttribute("aria-label", open ? "Hide room controls" : "Show room controls");
+    });
+    if ($("roomControls")) $("roomControls").addEventListener("click", function (e) {
+      if (e.target.closest && e.target.closest("button") && document.body.classList.contains("room-fullscreen") && e.target.closest("button").id !== "btnZoom" && e.target.closest("button").id !== "btnFullRoom") {
+        document.body.classList.remove("room-controls-open");
+        if ($("roomControlsToggle")) $("roomControlsToggle").setAttribute("aria-expanded", "false");
+      }
+    });
     if ($("btnFull")) $("btnFull").addEventListener("click", enterTvFull);
     if ($("btnFullRoom")) $("btnFullRoom").addEventListener("click", enterRoomFull);
     if ($("btnExitFull")) $("btnExitFull").addEventListener("click", function () {

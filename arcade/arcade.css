@@ -1034,3 +1034,10 @@
   .arc-kb-hint { display: none; }
   .arc-act-btn { width: 58px; height: 58px; }
 }
+
+/* Play header: keep the full game title visible on phones */
+@media (max-width: 820px) {
+  .arc-play-head { flex-wrap: wrap; row-gap: 4px; }
+  .arc-play-title { white-space: normal; overflow: visible; text-overflow: clip; flex: 1 1 auto; min-width: 0; line-height: 1.15; }
+  .arc-play-stats { flex: 0 0 auto; white-space: nowrap; }
+}

@@ -1,7 +1,7 @@
 /* EdgeVision service worker: enables "Add to Home screen" / install on Android.
    Network first, falling back to the last cached copy of the app shell when offline.
    YouTube requests are never intercepted. */
-var CACHE = "edgevision-shell-v20";
+var CACHE = "edgevision-shell-v21";
 var SHELL = ["./", "./index.html", "./styles.css", "./app.js", "./channels.js", "./ads.js", "./ads/ads.json", "./manifest.webmanifest",
   "./assets/room-video-store.webp", "./assets/room-basement.webp",
   "./assets/room-1980s-living.webp", "./assets/room-2010s-living.webp",

@@ -572,3 +572,160 @@ body.tv-fullscreen .things-btn, body.tv-fullscreen .things-panel, body.tv-fullsc
   .top-actions .arcade-top { display: inline-block !important; }
 }
 body.streamer .arcade-btn, body.tv-fullscreen .arcade-btn { display: none !important; }
+
+/* Room control bar: every room button sits in one tidy bar under the picture */
+.stage-wrap { flex-direction: column; align-items: stretch; }
+.stage-wrap .stage { flex: 0 0 auto; }
+.room-controls {
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  margin-top: 8px; padding: 6px; border-radius: 14px;
+  background: rgba(18, 12, 24, .92); border: 1px solid var(--line);
+}
+.room-controls > button {
+  position: static !important; inset: auto !important;
+  flex: 0 0 auto; min-height: 40px; margin: 0;
+  border-radius: 999px; padding: 7px 13px; font-weight: 800; font-size: 14px;
+  box-shadow: none; white-space: nowrap;
+}
+.room-controls .rooms-btn { background: #ffb547; border: 1px solid #ffe2a8; color: #1a1006; }
+.room-controls .arcade-btn { background: linear-gradient(135deg, #ff3fa4, #6b21ff); border: 1px solid #9beeff; color: #fff; }
+.room-controls .movies-stage { display: inline-block; border: 1px solid #ffb547; background: rgba(58, 36, 18, .9); color: #ffe2a8; }
+.room-controls .movies-stage[hidden] { display: none !important; }
+.room-controls .things-btn { background: rgba(10,7,16,.82); border: 1px solid #c9a36a; color: #ffe7c2; }
+.room-controls .full-btn, .room-controls .full-room-btn { background: rgba(10,7,16,.86); border: 1px solid #ffb547; color: #ffe2a8; font-weight: 700; }
+.room-controls .zoom-btn { background: rgba(10,7,16,.8); border: 1px solid #6a5280; color: var(--text); font-weight: 700; }
+.room-controls .back-live { border: 1px solid #ffb547; background: rgba(60, 32, 12, .9); color: #ffe2a8; }
+.room-controls > button[hidden] { display: none !important; }
+.room-controls-toggle {
+  position: absolute; left: 10px; top: 10px; z-index: 75;
+  background: rgba(10,7,16,.82); border: 1px solid #ffb547; color: #ffe2a8;
+  border-radius: 999px; padding: 7px 12px; font-weight: 800; min-height: 40px;
+}
+.room-controls-toggle[hidden] { display: none !important; }
+body.streamer .room-controls, body.streamer .room-controls-toggle { display: none !important; }
+body.tv-fullscreen .room-controls { display: none !important; }
+/* Full screen room: hide the bar, show one small toggle */
+body.room-fullscreen .room-controls {
+  display: none; position: fixed; left: 10px; top: 58px; z-index: 76;
+  max-width: min(420px, calc(100vw - 20px)); margin: 0;
+  box-shadow: 0 10px 30px rgba(0,0,0,.6);
+}
+body.room-fullscreen.room-controls-open .room-controls { display: flex; }
+@media (max-width: 860px) {
+  .top-actions .rooms-top, .top-actions .arcade-top, .rooms-top, .arcade-top { display: none !important; }
+  .room-controls { gap: 5px; padding: 5px; }
+  .room-controls > button { padding: 6px 11px; font-size: 13px; min-height: 40px; }
+}
+@media (max-width: 400px) {
+  .room-controls > button { padding: 6px 9px; font-size: 12.5px; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .room-controls { margin-top: 4px; }
+  .room-controls > button { min-height: 36px; padding: 4px 10px; }
+}
+
+/* Guide: decade filter and decade tags */
+.guide-decades { margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px dashed var(--line); }
+.guide-decade { font-size: 12.5px; }
+.guide-era-head { grid-column: 1 / -1; margin: 8px 0 0; padding: 4px 8px; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #ffd48a; border-left: 3px solid #ffb547; background: rgba(255,181,71,.07); border-radius: 4px; }
+.grow .gera { display: block; margin-top: 2px; font-family: inherit; font-size: 10px; font-weight: 700; color: #ffd48a; letter-spacing: .02em; }
+
+/* Decade radios: each one looks like a radio of its era. No visible labels. */
+.room-radio { width: 104px; min-height: 70px; padding: 2px; gap: 0; }
+.room-radio .radio-antenna, .room-radio .radio-handle, .room-radio .radio-feet { display: none; }
+.room-radio .radio-face { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 4px; width: 92px; height: 50px; padding: 5px 6px; box-sizing: border-box; }
+.room-radio .radio-mid { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; flex: 1 1 auto; min-width: 0; }
+.room-radio .radio-speaker-r, .room-radio .radio-slot, .room-radio .radio-keys { display: none; }
+.room-radio .radio-speaker { flex: 0 0 auto; }
+.room-radio .radio-feet { width: 70%; height: 5px; }
+
+/* 1960s: cream-and-walnut transistor radio with a tuning dial and telescopic antenna */
+.room-radio.radio-60s .radio-antenna { display: block; width: 2px; height: 18px; margin-left: 62px; background: linear-gradient(#f2f2f2, #9a9a9a); transform: rotate(28deg); transform-origin: bottom; }
+.room-radio.radio-60s .radio-face { border-radius: 5px; border: 3px solid #5a3418; background: linear-gradient(90deg, #6e4322 0 8%, #efe3c4 8% 92%, #6e4322 92%); }
+.room-radio.radio-60s .radio-speaker { width: 36px; height: 32px; border-radius: 3px; background: repeating-linear-gradient(#b59a6a 0 2px, #efe3c4 2px 4px); border: 1px solid #8a6a3a; }
+.room-radio.radio-60s .radio-dial { width: 24px; height: 24px; border-radius: 50%; background: conic-gradient(#fff8e0, #d9b46a, #fff8e0, #d9b46a, #fff8e0); border: 2px solid #5a3418; }
+.room-radio.radio-60s .radio-keys { display: block; width: 22px; height: 4px; border-radius: 2px; background: #c0392b; }
+.room-radio.radio-60s .radio-feet { display: block; background: linear-gradient(90deg, #3a2414 0 14%, transparent 14% 86%, #3a2414 86%); }
+
+/* 1970s: wood-grain stereo receiver with an 8-track slot and twin knobs */
+.room-radio.radio-70s .radio-face { width: 100px; height: 46px; border-radius: 3px; border: 3px solid #3b220e; padding: 4px;
+  background: repeating-linear-gradient(0deg, rgba(60,30,10,.35) 0 2px, rgba(160,95,40,.15) 2px 5px), linear-gradient(#a8642c, #6e3b14); }
+.room-radio.radio-70s .radio-speaker { width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f4e2b8, #b98a3e 60%, #4a2c10); border: 2px solid #2a1808; }
+.room-radio.radio-70s .radio-speaker-r { display: block; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f4e2b8, #b98a3e 60%, #4a2c10); border: 2px solid #2a1808; }
+.room-radio.radio-70s .radio-dial { width: 40px; height: 12px; border-radius: 2px; background: linear-gradient(90deg, #2a1a08, #f2c14e 45%, #f2c14e 55%, #2a1a08); border: 1px solid #1a0e04; }
+.room-radio.radio-70s .radio-slot { display: block; width: 36px; height: 9px; border-radius: 1px; background: #120a04; border: 1px solid #c9a36a; box-shadow: inset 0 2px 0 #3a2a18; }
+
+/* 1980s: boom box with a carry handle, twin round speakers and a cassette deck */
+.room-radio.radio-80s { width: 124px; }
+.room-radio.radio-80s .radio-handle { display: block; width: 62px; height: 14px; border: 4px solid #2a2d33; border-bottom: 0; border-radius: 8px 8px 0 0; box-sizing: border-box; background: transparent; margin-bottom: -1px; }
+.room-radio.radio-80s .radio-face { width: 118px; height: 54px; border-radius: 6px; border: 3px solid #0e0f12; padding: 5px;
+  background: linear-gradient(#6b717a, #3a3e45 55%, #23262b); box-shadow: inset 0 2px 0 rgba(255,255,255,.25), 0 5px 12px rgba(0,0,0,.5); }
+.room-radio.radio-80s .radio-speaker, .room-radio.radio-80s .radio-speaker-r { display: block; width: 34px; height: 34px; border-radius: 50%; border: 2px solid #0b0c0e;
+  background: radial-gradient(circle, #9aa0a8 0 3px, #1a1c20 4px 6px, #3a3d44 7px 8px, #15171a 9px 11px, #3a3d44 12px 13px, #15171a 14px); }
+.room-radio.radio-80s .radio-dial { width: 32px; height: 8px; border-radius: 2px; background: linear-gradient(90deg, #0d3b1a, #7CFF6B); border: 1px solid #000; }
+.room-radio.radio-80s .radio-slot { display: block; width: 32px; height: 18px; border-radius: 2px; background: linear-gradient(#1b1d22, #0c0d10); border: 1px solid #8a9099;
+  box-shadow: inset 6px 5px 0 -2px #d8d8d8, inset -6px 5px 0 -2px #d8d8d8; }
+.room-radio.radio-80s .radio-keys { display: block; width: 32px; height: 4px; background: repeating-linear-gradient(90deg, #c9ced6 0 5px, transparent 5px 7px); }
+
+/* 1990s: silver portable CD/cassette player with a round CD lid */
+.room-radio.radio-90s .radio-face { width: 100px; height: 48px; border-radius: 10px; border: 2px solid #4a4d52; padding: 4px 5px;
+  background: linear-gradient(#f1f2f4, #b9bdc3 60%, #8b9097); box-shadow: inset 0 2px 0 #fff, 0 4px 10px rgba(0,0,0,.45); }
+.room-radio.radio-90s .radio-speaker { width: 18px; height: 32px; border-radius: 8px; background: repeating-radial-gradient(circle, #2a2c30 0 1.5px, #6d7178 1.5px 3px); }
+.room-radio.radio-90s .radio-speaker-r { display: block; width: 18px; height: 32px; border-radius: 8px; background: repeating-radial-gradient(circle, #2a2c30 0 1.5px, #6d7178 1.5px 3px); }
+.room-radio.radio-90s .radio-dial { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #5a5e64;
+  background: radial-gradient(circle, #2b2d31 0 3px, #cfd6de 4px 7px, #8fb6d8 8px 11px, #e6e9ee 12px); }
+.room-radio.radio-90s .radio-slot { display: block; width: 26px; height: 5px; border-radius: 1px; background: #1f6f8b; box-shadow: inset 0 0 0 1px #9fe6ff; }
+
+/* 2000s: white MP3 player standing in a speaker dock */
+.room-radio.radio-00s { width: 100px; }
+.room-radio.radio-00s .radio-face { width: 92px; height: 40px; margin-top: 22px; border-radius: 8px 8px 12px 12px; border: 2px solid #8a96a6; padding: 5px 8px;
+  background: linear-gradient(#f4f6f9, #c3ccd6); }
+.room-radio.radio-00s .radio-speaker, .room-radio.radio-00s .radio-speaker-r { display: block; width: 24px; height: 24px; border-radius: 50%; background: repeating-radial-gradient(circle, #3b414a 0 1.5px, #8d97a3 1.5px 3px); }
+.room-radio.radio-00s .radio-dial { display: none; }
+.room-radio.radio-00s .radio-mid::before { content: ""; position: absolute; left: 50%; top: -22px; width: 24px; height: 36px; margin-left: -12px; border-radius: 4px; background: linear-gradient(#ffffff, #dfe4ea); border: 1px solid #9aa4b0; box-shadow: 0 2px 4px rgba(0,0,0,.3); }
+.room-radio.radio-00s .radio-mid::after { content: ""; position: absolute; left: 50%; top: -18px; width: 16px; height: 12px; margin-left: -8px; border-radius: 1px; background: #9fd3ff; }
+.room-radio.radio-00s .radio-slot { display: block; width: 18px; height: 3px; margin-top: 14px; border-radius: 2px; background: #6b7684; }
+
+/* 2010s: pill-shaped Bluetooth speaker with a fabric grille */
+.room-radio.radio-10s .radio-face { width: 96px; height: 40px; border-radius: 20px; border: 2px solid #1d1f24; padding: 4px 12px;
+  background: repeating-linear-gradient(90deg, #2c2f36 0 2px, #3a3e47 2px 4px), #2c2f36; box-shadow: inset 0 2px 0 rgba(255,255,255,.12), 0 4px 10px rgba(0,0,0,.5); }
+.room-radio.radio-10s .radio-speaker, .room-radio.radio-10s .radio-speaker-r { display: none; }
+.room-radio.radio-10s .radio-dial { width: 8px; height: 8px; border-radius: 50%; background: #3d7bff; border: 0; box-shadow: 0 0 6px #3d7bff; }
+.room-radio.radio-10s .radio-keys { display: block; width: 30px; height: 3px; border-radius: 2px; background: repeating-linear-gradient(90deg, #8a909c 0 6px, transparent 6px 10px); }
+
+/* 2020s: fabric smart speaker cylinder with a glowing light ring on top */
+.room-radio.radio-20s { width: 76px; }
+.room-radio.radio-20s .radio-face { width: 58px; height: 66px; border-radius: 26px / 12px; border: 0; padding: 8px 6px 6px; flex-direction: column;
+  background: repeating-linear-gradient(45deg, #4a4f57 0 2px, #565c66 2px 4px), #4a4f57; box-shadow: inset 0 8px 0 -4px #2b2e34, 0 5px 12px rgba(0,0,0,.5); }
+.room-radio.radio-20s .radio-speaker { display: none; }
+.room-radio.radio-20s .radio-mid { width: 100%; }
+.room-radio.radio-20s .radio-dial { width: 40px; height: 10px; border-radius: 50%; background: transparent; border: 3px solid #2ee6d6; box-shadow: 0 0 10px #2ee6d6; }
+.room-radio.radio-20s .radio-slot { display: block; width: 26px; height: 18px; border-radius: 4px; background: repeating-linear-gradient(90deg, rgba(255,255,255,.12) 0 1px, transparent 1px 3px); }
+
+/* 2050s: hovering holo-disc radio with a floating ring of light */
+.room-radio.radio-50s .radio-face { width: 84px; height: 30px; margin-top: 18px; border-radius: 50%; border: 1px solid #6ef0ff; padding: 4px 14px;
+  background: radial-gradient(ellipse at 50% 30%, #1d4a6e, #0a1628 70%); box-shadow: 0 0 16px rgba(80, 220, 255, .7), 0 12px 10px -6px rgba(80,220,255,.45); }
+.room-radio.radio-50s .radio-speaker, .room-radio.radio-50s .radio-speaker-r { display: none; }
+.room-radio.radio-50s .radio-mid::before { content: ""; position: absolute; left: 50%; top: -14px; width: 54px; height: 26px; margin-left: -27px; border-radius: 50%; border: 2px solid rgba(122,247,255,.85); box-shadow: 0 0 12px rgba(122,247,255,.8), inset 0 0 10px rgba(122,247,255,.5); background: radial-gradient(ellipse, rgba(122,247,255,.25), transparent 70%); }
+.room-radio.radio-50s .radio-dial { width: 10px; height: 10px; border-radius: 50%; background: #e8ffff; border: 0; box-shadow: 0 0 10px #7af7ff; }
+.room-radio.radio-50s .radio-keys { display: block; width: 36px; height: 3px; background: repeating-linear-gradient(90deg, #7af7ff 0 3px, transparent 3px 6px); opacity: .8; }
+
+/* 2070s: crystal orb radio on a slim base, with orbiting light rings */
+.room-radio.radio-2070s { width: 84px; }
+.room-radio.radio-2070s .radio-face { width: 62px; height: 62px; border-radius: 50%; border: 1px solid rgba(230,200,255,.8); padding: 0;
+  background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.85), rgba(210,123,255,.55) 30%, rgba(70,20,120,.85) 70%, rgba(20,6,40,.95));
+  box-shadow: 0 0 18px rgba(210, 123, 255, .75), inset 0 0 14px rgba(255,255,255,.35); justify-content: center; }
+.room-radio.radio-2070s .radio-speaker, .room-radio.radio-2070s .radio-speaker-r { display: none; }
+.room-radio.radio-2070s .radio-face::before, .room-radio.radio-2070s .radio-face::after { content: ""; position: absolute; left: 50%; top: 50%; width: 82px; height: 24px; margin: -12px 0 0 -41px; border-radius: 50%; border: 2px solid rgba(255, 190, 255, .75); pointer-events: none; }
+.room-radio.radio-2070s .radio-face::before { transform: rotate(-18deg); }
+.room-radio.radio-2070s .radio-face::after { transform: rotate(22deg); border-color: rgba(122, 247, 255, .7); }
+.room-radio.radio-2070s .radio-dial { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 0; box-shadow: 0 0 12px #fff, 0 0 22px #d27bff; }
+.room-radio.radio-2070s .radio-feet { display: block; width: 40px; height: 6px; border-radius: 0 0 6px 6px; background: linear-gradient(#3a2a55, #15101f); }
+
+.room-radio.on .radio-dial { box-shadow: 0 0 10px #ffe08a, 0 0 18px #ffe08a; }
+.room-radio.on .radio-face { outline: 2px solid rgba(255, 224, 138, .55); outline-offset: 1px; }
+@media (max-width: 520px) {
+  .room-radio { width: 86px; transform: scale(.86); transform-origin: left bottom; }
+  .room-radio.radio-80s { width: 104px; }
+  .room-radio .radio-face { }
+}

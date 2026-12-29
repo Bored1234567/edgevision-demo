@@ -1,7 +1,7 @@
 {
   "name": "EdgeVision Retro TV",
   "short_name": "EdgeVision",
-  "description": "An original retro TV demo set in a 90s video rental store, with live-style channels.",
+  "description": "An original retro TV beta set in a 90s video rental store, with live-style channels.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

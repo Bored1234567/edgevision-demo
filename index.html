@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>EdgeVision · Retro TV Demo</title>
-<meta name="description" content="EdgeVision: an original TV demo with 1980s, 1990s, and 2014–2019 rooms.">
+<title>EdgeVision · Retro TV Beta</title>
+<meta name="description" content="EdgeVision: an original retro TV beta with rooms from the 1960s to the 2070s and an arcade.">
 <link rel="stylesheet" href="styles.css">
 <meta name="theme-color" content="#0d0a12">
 <link rel="manifest" href="manifest.webmanifest">
@@ -18,7 +18,7 @@
 </head>
 <body class="room-store">
 <div id="demoBar" class="demo-bar">
-  <span class="demo-pill">DEMO PREVIEW</span>
+  <span class="demo-pill">BETA PREVIEW</span>
   <span class="demo-text">Every room and Streamer Mode are free.</span>
   <span id="saveStatus" class="save-status" role="status" aria-live="polite"></span>
 </div>
@@ -66,12 +66,6 @@
         <iframe id="dmPlayer" class="dm-player" title="Dailymotion player" hidden allow="autoplay; fullscreen" allowfullscreen></iframe>
         <button id="btnExitFull" class="exit-full" type="button" hidden>Exit full screen</button>
       </div>
-      <button id="btnFull" class="full-btn" type="button">Full screen TV</button>
-      <button id="btnFullRoom" class="full-room-btn" type="button">Full screen room</button>
-      <button id="btnRooms" class="rooms-btn" type="button">Rooms</button>
-      <button id="btnArcade" class="arcade-btn" type="button">Arcade</button>
-      <button id="btnMoviesStage" class="movies-stage" type="button" hidden>Movies</button>
-      <button id="btnBackLive" class="back-live" type="button" hidden>Back to live TV</button>
       <div id="fullTransport" class="full-transport" hidden>
         <button class="rb transport" id="fsRew" type="button" aria-label="Rewind 30 seconds">&#8634; 30s</button>
         <button class="rb transport" id="fsPause" type="button" aria-label="Pause">Pause</button>
@@ -81,12 +75,13 @@
 
       <button id="roomRadio" class="room-radio radio-90s" type="button" aria-label="Radio" aria-expanded="false">
         <span class="radio-antenna" aria-hidden="true"></span>
-        <span class="radio-face" aria-hidden="true"><span class="radio-speaker"></span><span class="radio-dial"></span></span>
+        <span class="radio-handle" aria-hidden="true"></span>
+        <span class="radio-face" aria-hidden="true"><span class="radio-speaker"></span><span class="radio-mid"><span class="radio-dial"></span><span class="radio-slot"></span><span class="radio-keys"></span></span><span class="radio-speaker radio-speaker-r"></span></span>
+        <span class="radio-feet" aria-hidden="true"></span>
       </button>
       <audio id="radioAudio" preload="none"></audio>
       <div id="objectLayer" class="object-layer" aria-label="Room objects"></div>
       <div id="lightsDim" class="lights-dim" hidden></div>
-      <button id="btnThings" class="things-btn" type="button" aria-expanded="false">Things</button>
       <div id="screenOff" class="screen-off" hidden></div>
       <div id="tuneOverlay" class="tune" hidden>
         <button id="btnTune" class="tune-btn" type="button"><span class="tune-power">&#9211;</span> Turn on the TV</button>
@@ -98,7 +93,17 @@
         <div class="webcam-label" id="webcamLabel">WEBCAM AREA</div>
       </div>
     </div>
-    <button id="btnZoom" class="zoom-btn" type="button" hidden>See whole room</button>
+    <div class="room-controls" id="roomControls" role="toolbar" aria-label="Room controls">
+      <button id="btnRooms" class="rooms-btn" type="button">Rooms</button>
+      <button id="btnArcade" class="arcade-btn" type="button">Arcade</button>
+      <button id="btnMoviesStage" class="movies-stage" type="button" hidden>Movies</button>
+      <button id="btnThings" class="things-btn" type="button" aria-expanded="false">Things</button>
+      <button id="btnFull" class="full-btn" type="button">Full screen TV</button>
+      <button id="btnFullRoom" class="full-room-btn" type="button">Full screen room</button>
+      <button id="btnZoom" class="zoom-btn" type="button" hidden>See whole room</button>
+      <button id="btnBackLive" class="back-live" type="button" hidden>Back to live TV</button>
+    </div>
+    <button id="roomControlsToggle" class="room-controls-toggle" type="button" aria-expanded="false" aria-controls="roomControls" aria-label="Show room controls" hidden>&#9776; Controls</button>
   </section>
 
   <aside class="deck" id="deck">
@@ -161,7 +166,7 @@
 </main>
 
 <footer class="foot" id="foot">
-  <span>EdgeVision demo. Channels play videos from YouTube, Internet Archive, Wikimedia Commons, Dailymotion, and other public sources.</span>
+  <span>EdgeVision beta. Channels play videos from YouTube, Internet Archive, Wikimedia Commons, Dailymotion, and other public sources.</span>
   <span>Keyboard: &uarr;/&darr; channel, digits to jump, M sound, F favorite, G guide, P power.</span>
 </footer>
 
@@ -173,6 +178,7 @@
       <input type="search" id="guideSearch" placeholder="Search channels" aria-label="Search channels">
       <label class="chk"><input type="checkbox" id="guideFavOnly"> Favorites only</label>
     </div>
+    <div id="guideDecades" class="guide-cats guide-decades" role="group" aria-label="Filter by decade"></div>
     <div id="guideCats" class="guide-cats" role="group" aria-label="Channel categories"></div>
     <div id="guideSponsor" class="guide-sponsor" hidden></div>
     <div class="guide-list" id="guideList"></div>

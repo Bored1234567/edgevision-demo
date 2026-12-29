@@ -948,6 +948,17 @@
             stepFighter(p2, p1, aiL, aiR, aiJ, aiP, aiB);
           }
 
+          // Body collision: fighters can't walk through each other or stack on top of each other.
+          var gap = p2.x - p1.x;
+          if (Math.abs(gap) < 40 && Math.abs(p1.y - p2.y) < 60) {
+            var dir = gap >= 0 ? 1 : -1;
+            var left = dir > 0 ? p1 : p2, right = dir > 0 ? p2 : p1;
+            var push = (40 - Math.abs(gap)) / 2;
+            left.x -= push; right.x += push;
+            if (left.x < 36) { left.x = 36; right.x = 76; }
+            if (right.x > W - 36) { right.x = W - 36; left.x = W - 76; }
+          }
+
           for (var i = blasts.length - 1; i >= 0; i--) {
             var b = blasts[i]; b.x += b.vx;
             var tgt = b.owner === p1 ? p2 : p1;
