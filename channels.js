@@ -8,7 +8,7 @@ window.EDGEVISION_CHANNELS = [
     "type": "kids",
     "call": "TOON",
     "name": "Saturday Morning",
-    "desc": "Classic cartoons from Warner Bros. and WB Kids",
+    "desc": "Saturday morning cartoons: Looney Tunes, Tom and Jerry, Transformers, G.I. Joe and 1987 TMNT",
     "items": [
       {
         "yt": "Fg_KxhW8-PY",
@@ -110,12 +110,6 @@ window.EDGEVISION_CHANNELS = [
         "dur": 33558,
         "title": "DuckTales Season 1 FULL Episodes Compilation! 🦆✨ | 9 Hours |  Disney Channel",
         "by": "Disney Channel Animation"
-      },
-      {
-        "yt": "G2GhANSw9QY",
-        "dur": 8202,
-        "title": "Classic Cartoon MARATHON 📺 | Tom & Jerry, Looney Tunes, and Scooby-Doo! MEGA COMP ⭐️ | @wbkids",
-        "by": "WB Kids"
       }
     ],
     "decades": [
@@ -189,6 +183,7 @@ window.EDGEVISION_CHANNELS = [
       }
     ],
     "decades": [
+      "1950s",
       "60s",
       "70s",
       "90s"
@@ -202,7 +197,7 @@ window.EDGEVISION_CHANNELS = [
     "type": "kids",
     "call": "CARE",
     "name": "Care Bears & Friends",
-    "desc": "Long Care Bears and 1987 TMNT compilations",
+    "desc": "A one-hour compilation of classic Care Bears moments from the official Care Bears channel",
     "decade": "80s",
     "items": [
       {
@@ -210,18 +205,6 @@ window.EDGEVISION_CHANNELS = [
         "dur": 3654,
         "title": "​@carebears - 1 Hour of Classic Moments! 🐻❤️ | Classic Care Bears | Compilation | TV Shows for Kids",
         "by": "Care Bears"
-      },
-      {
-        "yt": "cA5yaZ4f8jI",
-        "dur": 6384,
-        "title": "Season 1 - FULL EPISODE MARATHON 🐢 | TMNT (1987) | Teenage Mutant Ninja Turtles",
-        "by": "Teenage Mutant Ninja Turtles"
-      },
-      {
-        "yt": "dY-wyqewJJE",
-        "dur": 3799,
-        "title": "Season 3 - FULL EPISODE MARATHON 🐢 | TMNT (1987) | Teenage Mutant Ninja Turtles",
-        "by": "Teenage Mutant Ninja Turtles"
       }
     ],
     "decades": [
@@ -573,12 +556,6 @@ window.EDGEVISION_CHANNELS = [
         "title": "Superman: The Animated Series MARATHON | 24/7 Stream",
         "by": "DC Kids",
         "live": true
-      },
-      {
-        "yt": "KUwZP4dA6MU",
-        "dur": 43199,
-        "title": "Looney Tunes MEGA Compilation, 118 FULL Episodes",
-        "by": "Public Domain Remastered"
       }
     ],
     "decades": [
@@ -616,6 +593,7 @@ window.EDGEVISION_CHANNELS = [
       }
     ],
     "decades": [
+      "1950s",
       "60s",
       "70s",
       "80s",
@@ -649,10 +627,22 @@ window.EDGEVISION_CHANNELS = [
         "live": true
       },
       {
-        "yt": "K8t5Uwtyau8",
-        "dur": 11401,
-        "title": "He-Man 3 HOUR COMPILATION | Full Episodes",
-        "by": "Masters of the Universe: He-Man & She-Ra"
+        "yt": "MBaZHONIWOM",
+        "dur": 1366,
+        "title": "The Cobra Strikes | G.I. Joe: A Real American Hero | Mini Series | S01 | E01 | Full Episode",
+        "by": "Hasbro"
+      },
+      {
+        "yt": "_B8_J6ldl0Q",
+        "dur": 1339,
+        "title": "Excalibur | G.I. Joe: A Real American Hero | S01 | E35 | Full Episode",
+        "by": "Hasbro"
+      },
+      {
+        "yt": "7zTXTYMLsE8",
+        "dur": 1338,
+        "title": "Satellite Down | G.I. Joe: A Real American Hero | S01 | E08 | Full Episode",
+        "by": "Hasbro"
       }
     ],
     "decades": [
@@ -677,12 +667,6 @@ window.EDGEVISION_CHANNELS = [
         "title": "My Little Pony: The Original Series Full Episodes Live 24/7",
         "by": "Hasbro",
         "live": true
-      },
-      {
-        "yt": "ag_JIiTgcNA",
-        "dur": 10853,
-        "title": "The Inspector All Episodes | 3-Hour MEGA Compilation",
-        "by": "Official Pink Panther"
       }
     ],
     "decades": [
@@ -858,9 +842,9 @@ window.EDGEVISION_CHANNELS = [
         "live": true
       },
       {
-        "yt": "QKPpxedRbN8",
-        "dur": 31210,
-        "title": "Tangled The Series Season 1 Full Episodes Compilation",
+        "yt": "PNWu3Gct3Ps",
+        "dur": 26525,
+        "title": "Every Gravity Falls Season 1 FULL Episode! 🏕️ | Marathon | Gravity Falls | Disney Channel",
         "by": "Disney Channel Animation"
       }
     ],
@@ -916,12 +900,6 @@ window.EDGEVISION_CHANNELS = [
         "title": "LIVE! 24/7 Mickey Mouse Full Episodes & Shorts",
         "by": "Disney Jr.",
         "live": true
-      },
-      {
-        "yt": "egNy4o-Mc4g",
-        "dur": 11502,
-        "title": "Elmo & Friends Learn Emotions! | 3 HOURS | Sesame Street Full Episodes",
-        "by": "Sesame Street"
       }
     ],
     "decades": [
@@ -1047,12 +1025,6 @@ window.EDGEVISION_CHANNELS = [
         "dur": 7651,
         "title": "ULTIMATE Bluey Full Episode Compilation! | 18 FULL EPISODE COLLECTION",
         "by": "Bluey - Official Channel"
-      },
-      {
-        "yt": "YV_QOk5f_2c",
-        "dur": 11553,
-        "title": "Best of Yo Gabba Gabba! | 3 Hour Compilation",
-        "by": "Yo Gabba Gabba! - WildBrain"
       }
     ],
     "decades": [
@@ -1077,12 +1049,6 @@ window.EDGEVISION_CHANNELS = [
         "title": "LIVE! Lilo & Stitch: The Series | 24/7 Full Episodes",
         "by": "Disney Kids",
         "live": true
-      },
-      {
-        "yt": "Zr4c34VAKbk",
-        "dur": 7651,
-        "title": "ULTIMATE Bluey Full Episode Compilation!",
-        "by": "Bluey - Official Channel"
       }
     ],
     "decades": [
@@ -1107,12 +1073,6 @@ window.EDGEVISION_CHANNELS = [
         "title": "LIVE! 24 HOURS SuperKitties Livestream! Full Episodes",
         "by": "Disney Jr.",
         "live": true
-      },
-      {
-        "yt": "effKiMKHFBk",
-        "dur": 12703,
-        "title": "3 Hours PAW Patrol To The Rescue",
-        "by": "Nick Jr."
       }
     ],
     "decades": [
@@ -1137,12 +1097,6 @@ window.EDGEVISION_CHANNELS = [
         "title": "Total Drama Island LIVE | 24/7 All Episodes | Full Season",
         "by": "Total Drama Official",
         "live": true
-      },
-      {
-        "yt": "TAZs98t47zA",
-        "dur": 22243,
-        "title": "Every Monster High Episode EVER! | 6 Hour Compilation",
-        "by": "Mattel Imagine"
       }
     ],
     "decades": [
@@ -1254,6 +1208,7 @@ window.EDGEVISION_CHANNELS = [
       }
     ],
     "decades": [
+      "1950s",
       "60s"
     ],
     "kids": true
@@ -1588,6 +1543,7 @@ window.EDGEVISION_CHANNELS = [
       }
     ],
     "decades": [
+      "1950s",
       "60s"
     ],
     "kids": true
@@ -2736,6 +2692,7 @@ window.EDGEVISION_CHANNELS = [
       }
     ],
     "decades": [
+      "1950s",
       "60s",
       "70s",
       "90s"
@@ -3388,6 +3345,7 @@ window.EDGEVISION_CHANNELS = [
       }
     ],
     "decades": [
+      "1950s",
       "60s",
       "70s",
       "90s"
@@ -5324,6 +5282,7 @@ window.EDGEVISION_CHANNELS = [
       }
     ],
     "decades": [
+      "1950s",
       "60s",
       "70s",
       "90s"
@@ -5425,6 +5384,7 @@ window.EDGEVISION_CHANNELS = [
     ],
     "streamSafe": true,
     "decades": [
+      "1950s",
       "60s",
       "70s",
       "80s"
@@ -5635,6 +5595,7 @@ window.EDGEVISION_CHANNELS = [
       }
     ],
     "decades": [
+      "1950s",
       "60s"
     ],
     "kids": false
@@ -5693,6 +5654,7 @@ window.EDGEVISION_CHANNELS = [
       }
     ],
     "decades": [
+      "1950s",
       "60s"
     ],
     "kids": false
@@ -12959,6 +12921,7 @@ window.EDGEVISION_CHANNELS = [
       }
     ],
     "decades": [
+      "1950s",
       "60s",
       "70s",
       "90s"
@@ -13040,12 +13003,6 @@ window.EDGEVISION_CHANNELS = [
         "dur": 5914,
         "title": "Robbie Williams - Full Concert [HD] | Live at Pinkpop 2015",
         "by": "Pinkpop Archive"
-      },
-      {
-        "yt": "-FlxM_0S2lA",
-        "dur": 6817,
-        "title": "Best of lofi 2018 🎶 beats to chill/study to",
-        "by": "Lofi Girl"
       }
     ],
     "decades": [
@@ -13540,6 +13497,7 @@ window.EDGEVISION_CHANNELS = [
       }
     ],
     "decades": [
+      "1950s",
       "60s",
       "70s",
       "80s",
@@ -13594,6 +13552,7 @@ window.EDGEVISION_CHANNELS = [
       }
     ],
     "decades": [
+      "1950s",
       "60s",
       "70s",
       "80s",
@@ -14679,6 +14638,7 @@ window.EDGEVISION_CHANNELS = [
       }
     ],
     "decades": [
+      "1950s",
       "60s",
       "70s",
       "90s"
@@ -15294,10 +15254,330 @@ window.EDGEVISION_ROOMS = [
         438
       ]
     ]
+  },
+  {
+    "id": "oval-office",
+    "name": "Oval Office",
+    "img": "assets/room-oval-office.webp",
+    "paid": false,
+    "decade": "20s",
+    "objectEra": "20s",
+    "category": "general",
+    "imgW": 1280,
+    "imgH": 720,
+    "alt": "The White House Oval Office with curved cream walls, the Resolute Desk, flags, oval rug, and a flat-screen television",
+    "screen": {
+      "x": 518,
+      "y": 368,
+      "w": 246,
+      "h": 136
+    },
+    "radius": 0.008,
+    "themed": true,
+    "tuneChannel": "b51"
+  },
+  {
+    "id": "detective-office",
+    "name": "Detective Office",
+    "img": "assets/room-detective-office.webp",
+    "paid": false,
+    "decade": "80s",
+    "objectEra": "80s",
+    "category": "crime",
+    "imgW": 1280,
+    "imgH": 720,
+    "alt": "A moody 1980s noir private detective office with rain-streaked blinds, a case corkboard, and a CRT television",
+    "screen": {
+      "x": 524,
+      "y": 214,
+      "w": 262,
+      "h": 182
+    },
+    "radius": 0.035,
+    "themed": true,
+    "tuneChannel": "w31"
+  },
+  {
+    "id": "area51-hangar",
+    "name": "Area 51 Hangar",
+    "img": "assets/room-area51-hangar.webp",
+    "paid": false,
+    "decade": "1950s",
+    "objectEra": "1950s",
+    "category": "ufo",
+    "imgW": 1280,
+    "imgH": 720,
+    "alt": "A secret desert aerospace research hangar observation room with a saucer craft beyond the glass and a monitor",
+    "screen": {
+      "x": 568,
+      "y": 279,
+      "w": 264,
+      "h": 160
+    },
+    "radius": 0.012,
+    "themed": true,
+    "tuneChannel": "w35"
+  },
+  {
+    "id": "haunted-house",
+    "name": "Haunted House",
+    "img": "assets/room-haunted-house.webp",
+    "paid": false,
+    "decade": "70s",
+    "objectEra": "70s",
+    "category": "horror",
+    "imgW": 1280,
+    "imgH": 720,
+    "alt": "A moonlit Victorian gothic parlor with candelabras, dark wood paneling, and a television on a wood console",
+    "screen": {
+      "x": 586,
+      "y": 250,
+      "w": 262,
+      "h": 154
+    },
+    "radius": 0.015,
+    "themed": true,
+    "tuneChannel": "b61"
+  },
+  {
+    "id": "reptile-room",
+    "name": "Reptile Room",
+    "img": "assets/room-reptile-room.webp",
+    "paid": false,
+    "decade": "20s",
+    "objectEra": "20s",
+    "category": "kids",
+    "imgW": 1280,
+    "imgH": 720,
+    "alt": "A bright reptile hobby lounge with glass terrariums holding a chameleon and bearded dragon, a floor tortoise enclosure, and a flat-screen television",
+    "screen": {
+      "x": 640,
+      "y": 86,
+      "w": 340,
+      "h": 204
+    },
+    "radius": 0.008,
+    "themed": true,
+    "tuneChannel": "w43"
+  },
+  {
+    "id": "sports-bar",
+    "name": "Sports Bar",
+    "img": "assets/room-sports-bar.webp",
+    "paid": false,
+    "decade": "10s",
+    "objectEra": "10s",
+    "category": "sports",
+    "imgW": 1280,
+    "imgH": 720,
+    "alt": "A warm brick-and-wood neighborhood sports bar with pendant lights, barstools, and a flat-screen television",
+    "screen": {
+      "x": 458,
+      "y": 152,
+      "w": 364,
+      "h": 231
+    },
+    "radius": 0.008,
+    "themed": true,
+    "tuneChannel": "b15"
+  },
+  {
+    "id": "movie-theater",
+    "name": "Movie Theater",
+    "img": "assets/room-movie-theater.webp",
+    "paid": false,
+    "decade": "20s",
+    "objectEra": "20s",
+    "category": "movies",
+    "imgW": 1280,
+    "imgH": 720,
+    "alt": "A private home cinema room with deep burgundy velvet theater seats, acoustic walls, and a widescreen projection screen",
+    "screen": {
+      "x": 323,
+      "y": 93,
+      "w": 634,
+      "h": 374
+    },
+    "radius": 0.006,
+    "themed": true,
+    "tuneChannel": "b44"
+  },
+  {
+    "id": "cozy-cabin",
+    "name": "Cozy Cabin",
+    "img": "assets/room-cozy-cabin.webp",
+    "paid": false,
+    "decade": "90s",
+    "objectEra": "90s",
+    "category": "sleep",
+    "imgW": 1280,
+    "imgH": 720,
+    "alt": "A snowy winter timber log cabin living room with a glowing stone fireplace and a flat-screen television",
+    "screen": {
+      "x": 462,
+      "y": 141,
+      "w": 348,
+      "h": 219
+    },
+    "radius": 0.008,
+    "themed": true,
+    "tuneChannel": "b43"
+  },
+  {
+    "id": "treehouse",
+    "name": "Treehouse",
+    "img": "assets/room-treehouse.webp",
+    "paid": false,
+    "decade": "90s",
+    "objectEra": "90s",
+    "category": "cartoons",
+    "imgW": 1280,
+    "imgH": 720,
+    "alt": "A sunlit wooden backyard treehouse wrapped around oak trunks with string lights, beanbags, and a retro CRT television",
+    "screen": {
+      "x": 557,
+      "y": 261,
+      "w": 172,
+      "h": 133
+    },
+    "radius": 0.04,
+    "themed": true,
+    "tuneChannel": "b02"
+  },
+  {
+    "id": "space-station",
+    "name": "Space Station",
+    "img": "assets/room-space-station.webp",
+    "paid": false,
+    "decade": "2070s",
+    "objectEra": "2070s",
+    "category": "science",
+    "imgW": 1280,
+    "imgH": 720,
+    "alt": "An orbital space station observation lounge with twin Earth viewports and a central widescreen display",
+    "screen": {
+      "x": 447,
+      "y": 173,
+      "w": 388,
+      "h": 219
+    },
+    "radius": 0.012,
+    "themed": true,
+    "tuneChannel": "b05"
+  },
+  {
+    "id": "concert-backstage",
+    "name": "Concert Backstage",
+    "img": "assets/room-concert-backstage.webp",
+    "paid": false,
+    "decade": "90s",
+    "objectEra": "90s",
+    "category": "music",
+    "imgW": 1280,
+    "imgH": 720,
+    "alt": "A rock concert backstage green room with guitars, amps, vanity lights, flight cases, and a flat-screen television",
+    "screen": {
+      "x": 652,
+      "y": 61,
+      "w": 440,
+      "h": 296
+    },
+    "radius": 0.008,
+    "themed": true,
+    "tuneChannel": "b10"
+  },
+  {
+    "id": "safari-lodge",
+    "name": "Safari Lodge",
+    "img": "assets/room-safari-lodge.webp",
+    "paid": false,
+    "decade": "10s",
+    "objectEra": "10s",
+    "category": "nature",
+    "imgW": 1280,
+    "imgH": 720,
+    "alt": "A luxury African safari tented lodge lounge overlooking golden acacia savanna at sunset with a flat-screen television",
+    "screen": {
+      "x": 508,
+      "y": 189,
+      "w": 270,
+      "h": 154
+    },
+    "radius": 0.008,
+    "themed": true,
+    "tuneChannel": "z35"
+  },
+  {
+    "id": "nft-2020s",
+    "name": "2020s Collector Lounge",
+    "img": "assets/room-2020s-nft.webp",
+    "paid": false,
+    "decade": "20s",
+    "objectEra": "20s",
+    "category": "2020s",
+    "imgW": 1280,
+    "imgH": 720,
+    "alt": "A minimalist 2020s living room with a wall-mounted OLED television flanked by four framed NFT artworks",
+    "screen": {
+      "x": 446,
+      "y": 200,
+      "w": 389,
+      "h": 229
+    },
+    "radius": 0.008,
+    "themed": true
+  },
+  {
+    "id": "living-1950s",
+    "name": "1950s Living Room",
+    "img": "assets/room-1950s-living.webp",
+    "paid": false,
+    "decade": "1950s",
+    "objectEra": "1950s",
+    "category": "50s",
+    "imgW": 1280,
+    "imgH": 720,
+    "alt": "A period-accurate 1950s mid-century living room with a blond-wood console CRT television, starburst clock, and boomerang coffee table",
+    "screen": {
+      "x": 549,
+      "y": 265,
+      "w": 172,
+      "h": 110
+    },
+    "radius": 0.08,
+    "themed": true,
+    "tuneChannel": "s25"
+  },
+  {
+    "id": "cyberpunk",
+    "name": "Cyberpunk Apartment",
+    "img": "assets/room-cyberpunk.webp",
+    "paid": false,
+    "decade": "2070s",
+    "objectEra": "2070s",
+    "category": "scifi",
+    "imgW": 1280,
+    "imgH": 720,
+    "alt": "A neon-lit futuristic cyberpunk high-rise apartment overlooking a rain-streaked skyline with a flat-screen OLED television",
+    "screen": {
+      "x": 302,
+      "y": 159,
+      "w": 408,
+      "h": 254
+    },
+    "radius": 0.008,
+    "themed": true,
+    "tuneChannel": "e40"
   }
 ];
 
 window.EDGEVISION_DECADES = [
+  {
+    "id": "1950s",
+    "label": "1950s",
+    "defaultRoom": "living-1950s",
+    "defaultChannel": "s25"
+  },
   {
     "id": "60s",
     "label": "1960s",
@@ -15788,5 +16068,4 @@ window.EDGEVISION_MOVIES = [
   }
 ];
 
-/* Realistic room objects: per built-in room, [center x, base y, width] in room-image pixels. */
-window.EDGEVISION_OBJECT_SPOTS = {"store":{"chess":[375,555.0,152.0],"console":[940,550.5,133.0],"radio":[273,551.0,90.0]},"basement":{"chess":[515,410.5,147.0],"console":[610,671.5,163.0],"radio":[1092,163.0,88.0]},"living80s":{"chess":[526,418.0,143.0],"console":[722,494.0,112.0],"radio":[1080,419.0,93.0]},"living10s":{"chess":[443,414.0,112.0],"console":[866,411.0,98.0],"radio":[620,514.5,117.0]},"living60s":{"chess":[445,610.0,204.0],"console":[600,595.5,117.0],"radio":[1063,358.0,102.0]},"living70a":{"chess":[410,578.5,177.0],"console":[592,524.5,109.0],"radio":[625,336.0,100.0]},"living70b":{"chess":[285,627.0,152.0],"console":[487,558.5,109.0],"radio":[485,367.0,98.0]},"living80pink":{"chess":[535,627.0,204.0],"console":[692,459.0,104.0],"radio":[190,433.0,90.0]},"living90a":{"chess":[435,669.0,204.0],"console":[680,482.0,84.0],"radio":[365,430.0,86.0]},"living90b":{"chess":[610,622.0,204.0],"console":[628,501.0,90.0],"radio":[1068,491.0,100.0]},"living00s":{"chess":[550,594.0,204.0],"console":[475,415.0,102.0],"radio":[1090,504.0,120.0]},"living10flat":{"chess":[492,537.5,147.0],"console":[620,415.0,102.0],"radio":[1053,433.0,86.0]},"living20s":{"chess":[520,568.0,152.0],"console":[915,423.0,94.0],"radio":[610,388.0,58.0]},"living50s":{"chess":[565,597.0,152.0],"console":[675,592.0,112.0],"radio":[270,503.0,90.0]},"living70f":{"chess":[675,629.5,193.0],"console":[545,603.0,80.0],"radio":[285,497.0,92.0]}};
+window.EDGEVISION_OBJECT_SPOTS = {"store":{"chess":[375,555,152],"console":[940,550.5,133],"radio":[273,551,90]},"basement":{"chess":[515,410.5,147],"console":[610,671.5,163],"radio":[1092,163,88]},"living80s":{"chess":[526,418,143],"console":[722,494,112],"radio":[1080,419,93]},"living10s":{"chess":[443,414,112],"console":[866,411,98],"radio":[620,514.5,117]},"living60s":{"chess":[445,610,204],"console":[600,595.5,117],"radio":[1063,358,102]},"living70a":{"chess":[410,578.5,177],"console":[592,524.5,109],"radio":[625,336,100]},"living70b":{"chess":[285,627,152],"console":[487,558.5,109],"radio":[485,367,98]},"living80pink":{"chess":[535,627,204],"console":[692,459,104],"radio":[190,433,90]},"living90a":{"chess":[435,669,204],"console":[680,482,84],"radio":[365,430,86]},"living90b":{"chess":[610,622,204],"console":[628,501,90],"radio":[1068,491,100]},"living00s":{"chess":[550,594,204],"console":[475,415,102],"radio":[1090,504,120]},"living10flat":{"chess":[492,537.5,147],"console":[620,415,102],"radio":[1053,433,86]},"living20s":{"chess":[520,568,152],"console":[915,423,94],"radio":[610,388,58]},"living50s":{"chess":[565,597,152],"console":[675,592,112],"radio":[270,503,90]},"living70f":{"chess":[675,629.5,193],"console":[545,603,80],"radio":[285,497,92]},"oval-office":{"chess":[252,538.5,157],"console":[475,543,92],"radio":[796,542,58]},"detective-office":{"chess":[445,670.5,227],"console":[695,649.5,151],"radio":[445,455.5,95]},"area51-hangar":{"chess":[285,515.5,207],"console":[475,491,132],"radio":[1165,486.5,101]},"haunted-house":{"chess":[742,635,216],"console":[560,616.5,129],"radio":[918,607,104]},"reptile-room":{"chess":[578,611,202],"console":[955,357,104],"radio":[618,354,58]},"sports-bar":{"chess":[425,600,210],"console":[785,589,146],"radio":[535,452.5,101]},"movie-theater":{"chess":[640,680.5,199],"console":[430,668.5,129],"radio":[850,662,62]},"cozy-cabin":{"chess":[402,660.5,213],"console":[795,644.5,143],"radio":[518,421.5,95]},"treehouse":{"chess":[725,671,204],"console":[882,655.5,123],"radio":[1108,441.5,95]},"space-station":{"chess":[640,643.5,207],"console":[450,500,126],"radio":[830,496,98]},"concert-backstage":{"chess":[648,610,210],"console":[835,614,140],"radio":[740,432.5,101]},"safari-lodge":{"chess":[500,619,202],"console":[780,609,132],"radio":[555,418.5,95]},"nft-2020s":{"chess":[640,537,176],"console":[455,527.5,109],"radio":[858,524,60]},"living-1950s":{"chess":[445,597,204],"console":[695,617,148],"radio":[282,355,106]},"cyberpunk":{"chess":[585,651,202],"console":[790,640.5,129],"radio":[748,474,78]}};

@@ -999,19 +999,31 @@
   }
 
 
+  var THEME_LABELS = { general: "Shows", crime: "True crime", ufo: "UFO & sci-fi", horror: "Horror", kids: "Kids", sports: "Sports", movies: "Movies", sleep: "Sleep", cartoons: "Cartoons", science: "Science", music: "Music", nature: "Nature", scifi: "Sci-fi", "2020s": "2020s", "50s": "1950s" };
+  function tuneThemedRoom(r) {
+    if (!r || !r.themed || !r.tuneChannel) return;
+    var ch = findChannel(r.tuneChannel);
+    if (!ch || !allowedByKids(ch)) return; // Kids mode never gets tuned to a mature channel
+    if (state.channel !== ch.id) changeChannel(ch.id, { auto: true });
+  }
   function renderRoomsGallery() {
     var wrap = $("roomsGallery");
     if (!wrap) return;
     wrap.innerHTML = "";
-    DECADES.forEach(function (d) {
-      ROOMS.filter(function (r) { return (r.decade || "90s") === d.id; }).forEach(function (r) {
+    function galleryHead(text) {
+      var h = document.createElement("div");
+      h.className = "rooms-group-head";
+      h.textContent = text;
+      wrap.appendChild(h);
+    }
+    function galleryCard(r, sub) {
         var b = document.createElement("button");
         b.type = "button";
         b.className = "room-card" + (state.room === r.id ? " on" : "");
         b.dataset.room = r.id;
         var flag = '';
         b.innerHTML = '<img alt="" src="' + escapeHtml(r.img) + '" loading="lazy">' +
-          '<span class="room-card-meta"><b>' + escapeHtml(r.name) + '</b><small>' + escapeHtml(d.label) + (r.custom ? " · yours" : "") + '</small>' + flag + '</span>';
+          '<span class="room-card-meta"><b>' + escapeHtml(r.name) + '</b><small>' + escapeHtml(sub) + (r.custom ? " · yours" : "") + '</small>' + flag + '</span>';
         b.addEventListener("click", function () { chooseRoomFromGallery(r.id); });
         wrap.appendChild(b);
         if (r.custom) {
@@ -1022,18 +1034,39 @@
           del.addEventListener("click", function (e) { e.stopPropagation(); deleteCustomRoom(r.id); });
           b.appendChild(del);
         }
+    }
+    var themed = ROOMS.filter(function (r) { return r.themed && !r.custom; });
+    if (themed.length) {
+      galleryHead("Themed rooms");
+      themed.forEach(function (r) {
+        var d = decadeById(r.decade || "90s");
+        galleryCard(r, (THEME_LABELS[r.category] || "Themed") + " · " + d.label);
       });
+    }
+    DECADES.forEach(function (d) {
+      var list = ROOMS.filter(function (r) { return (r.decade || "90s") === d.id && !r.themed; });
+      if (!list.length) return;
+      galleryHead(d.label + " rooms");
+      list.forEach(function (r) { galleryCard(r, d.label); });
     });
+    var customRooms = ROOMS.filter(function (r) { return r.custom; });
+    if (customRooms.length) {
+      galleryHead("Your rooms");
+      customRooms.forEach(function (r) { galleryCard(r, decadeById(r.decade || "90s").label); });
+    }
   }
   function chooseRoomFromGallery(id) {
     var r = roomById(id);
     var dec = r.decade || "90s";
     closeSheet("roomsSheet");
+    var changed = state.room !== r.id;
     if (state.decade !== dec || decadeOfRoom(state.room) !== dec) {
       setDecade(dec, { room: r.id, force: true });
-    } else if (state.room !== r.id) {
+    } else if (changed) {
       setRoom(r.id);
     }
+    // Opening a themed room tunes a matching channel once; the viewer can change channels freely afterwards.
+    if (changed) tuneThemedRoom(roomById(r.id));
   }
   function openRoomsGallery() {
     renderRoomsGallery();
@@ -2529,6 +2562,9 @@
     return "https://archive.org/download/" + encodeURIComponent(id) + "/" + encodeURIComponent(file);
   }
   var RADIO_STATIONS = {
+    "1950s": [
+      { name: "50s on Radio", credit: "0 N 50s on Radio: 1950s rock and roll, pop and doo-wop", tracks: ["https://0n-50s.radionetz.de/0n-50s.mp3"] }
+    ],
     "60s": [
       { name: "60s on Radio", credit: "0 N 60s on Radio: 1960s rock, pop and soul", tracks: ["https://0n-60s.radionetz.de/0n-60s.mp3"] },
       { name: "Greatest Hits Radio 60s", credit: "Greatest Hits Radio 60s", tracks: ["https://stream-al.hellorayo.co.uk/ghr60s.aac?aw_0_1st.skey=1602676850&direct=true&rp_source=1"] },
@@ -2593,7 +2629,7 @@
     var era = radioEra();
     var changed = !btn.classList.contains("radio-" + era);
     btn.className = "room-radio radio-" + era + (radioOn ? " on" : "");
-    var names = { "60s": "1960s radio", "70s": "1970s radio", "80s": "1980s boombox", "90s": "1990s radio", "00s": "2000s digital radio", "10s": "2010s radio", "20s": "2020s speaker", "50s": "2050s radio", "2070s": "2070s radio" };
+    var names = { "1950s": "1950s radio", "60s": "1960s radio", "70s": "1970s radio", "80s": "1980s boombox", "90s": "1990s radio", "00s": "2000s digital radio", "10s": "2010s radio", "20s": "2020s speaker", "50s": "2050s radio", "2070s": "2070s radio" };
     btn.setAttribute("aria-label", (names[era] || "Radio") + (radioOn ? ", on" : ", off"));
     btn.setAttribute("aria-expanded", $("radioPanel") && !$("radioPanel").hidden ? "true" : "false");
     if (changed && typeof layout === "function" && typeof lastView !== "undefined" && lastView && btn.offsetParent !== null) layout();
@@ -2602,7 +2638,7 @@
     var list = radioList();
     if (radioStation >= list.length) radioStation = 0;
     var era = radioEra();
-    var labels = { "60s": "1960s radio", "70s": "1970s radio", "80s": "1980s boombox", "90s": "1990s radio", "00s": "2000s digital radio", "10s": "2010s radio", "20s": "2020s speaker", "50s": "2050s future radio", "2070s": "2070s future radio" };
+    var labels = { "1950s": "1950s radio", "60s": "1960s radio", "70s": "1970s radio", "80s": "1980s boombox", "90s": "1990s radio", "00s": "2000s digital radio", "10s": "2010s radio", "20s": "2020s speaker", "50s": "2050s future radio", "2070s": "2070s future radio" };
     if ($("radioEra")) $("radioEra").textContent = labels[era] || "Radio";
     var st = list[radioStation];
     if ($("radioNow")) $("radioNow").textContent = radioOn ? ("Playing " + st.name) : ("Off · " + st.name);
@@ -3173,16 +3209,16 @@
       var lk = document.createElement("link");
       lk.id = "evArcadeCss";
       lk.rel = "stylesheet";
-      lk.href = "arcade/arcade.css?v=35";
+      lk.href = "arcade/arcade.css?v=36";
       document.head.appendChild(lk);
     }
     var chain = Promise.resolve();
     ["arcade/arcade-art.js", "arcade/arcade-games.js", "arcade/arcade-more-games.js", "arcade/arcade.js", "arcade/room-console.js"].forEach(function (src) {
       chain = chain.then(function () {
         return new Promise(function (resolve, reject) {
-          if (document.querySelector('script[src="' + src + '?v=35"]')) return resolve();
+          if (document.querySelector('script[src="' + src + '?v=36"]')) return resolve();
           var sc = document.createElement("script");
-          sc.src = src + "?v=35"; sc.onload = resolve; sc.onerror = reject;
+          sc.src = src + "?v=36"; sc.onload = resolve; sc.onerror = reject;
           document.body.appendChild(sc);
         });
       });
@@ -3354,7 +3390,7 @@ $("btnGames").addEventListener("click", function () {
     function loadScript(src) {
       return new Promise(function (resolve, reject) {
         var s = document.createElement("script");
-        s.src = src + "?v=35";
+        s.src = src + "?v=36";
         s.onload = resolve;
         s.onerror = reject;
         document.body.appendChild(s);
@@ -3367,11 +3403,11 @@ $("btnGames").addEventListener("click", function () {
           var lk = document.createElement("link");
           lk.id = "evArcadeCss";
           lk.rel = "stylesheet";
-          lk.href = "arcade/arcade.css?v=35";
+          lk.href = "arcade/arcade.css?v=36";
           document.head.appendChild(lk);
         }
         var loadOnce = function (src) {
-          if (document.querySelector('script[src="' + src + '?v=35"]')) return Promise.resolve();
+          if (document.querySelector('script[src="' + src + '?v=36"]')) return Promise.resolve();
           return loadScript(src);
         };
         arcadeLoading = loadOnce("arcade/arcade-art.js")
@@ -3406,7 +3442,7 @@ $("btnGames").addEventListener("click", function () {
   function setRealImg(btn, kind, era, roomId) {
     if (!btn) return;
     var blended = !!(roomId && (window.EDGEVISION_OBJECT_SPOTS || {})[roomId] && window.EDGEVISION_OBJECT_SPOTS[roomId][kind]);
-    var src = blended ? "assets/objects/rooms/" + roomId + "-" + kind + ".webp?v=35" : realObjSrc(kind, era);
+    var src = blended ? "assets/objects/rooms/" + roomId + "-" + kind + ".webp?v=36" : realObjSrc(kind, era);
     if (blended) btn.setAttribute("data-blended", "1"); else btn.removeAttribute("data-blended");
     var img = btn.querySelector("img.real-obj-img");
     if (!img) {

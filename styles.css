@@ -1259,3 +1259,7 @@ body.mini-pip #screenBox {
   border-radius: 10px; background: #1d1528; border: 1px solid var(--line); color: #f6f0ff; cursor: pointer;
 }
 .phone-guide-item b { color: #ffd48a; min-width: 42px; }
+
+/* v36: Rooms picker groups */
+.rooms-group-head { grid-column: 1 / -1; margin: 10px 0 2px; font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #ffb547; }
+.rooms-group-head:first-child { margin-top: 0; }
