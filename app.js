@@ -229,7 +229,7 @@
   }
   function findChannel(id) { return everyChannels().filter(function (c) { return c.id === id; })[0] || null; }
   function findByNum(n) {
-    // Numbers repeat across decades: prefer this room's decade, then the decade being watched, then any.
+    // Channel numbers are unique across the guide.
     var hits = guideChannels().filter(function (c) { return c.num === n; });
     if (!hits.length) return null;
     var here = hits.filter(function (c) { return !c.custom && decadeOfChannel(c) === state.decade; })[0];
@@ -1433,7 +1433,23 @@
     save();
     renderNow();
   }
-  // Every channel from every decade, grouped by decade in decade order, then custom channels.
+  var TYPE_ORDER = ["kids", "creators", "comedy", "shows", "truecrime", "movies", "horror", "scifi", "docs", "nature", "news", "sports", "music", "sleep", "cams", "games", "more"];
+  var TYPE_LABELS = { kids: "Kids & Cartoons", creators: "YouTube Creators", comedy: "Comedy", shows: "Shows", truecrime: "True Crime", movies: "Movies", horror: "Horror", scifi: "Sci-Fi & Paranormal", docs: "Documentary & Science", nature: "Nature", news: "News & Weather", sports: "Sports", music: "Music", sleep: "Sleep", cams: "Live Cams", games: "Games", more: "More", mine: "My Channels" };
+  function channelType(ch) {
+    if (!ch || ch.custom) return "mine";
+    return ch.type || "more";
+  }
+  function typeRank(ch) {
+    if (!ch || ch.custom) return TYPE_ORDER.length + 1;
+    var i = TYPE_ORDER.indexOf(channelType(ch));
+    return i < 0 ? TYPE_ORDER.length : i;
+  }
+  function byTypeThenNum(a, b) {
+    var d = typeRank(a) - typeRank(b);
+    if (d) return d;
+    return a.num - b.num;
+  }
+  // Every channel from every decade, grouped by type, then custom channels.
   function guideChannels() {
     var out = [];
     var saved = state.decade;
@@ -1445,14 +1461,14 @@
     });
     state.decade = saved;
     allChannels().forEach(function (c) { if (c.custom) out.push(c); });
-    return out;
+    return out.sort(byTypeThenNum);
   }
   function decadeShort(id) {
     var d = decadeById(id);
     return d && d.label ? d.label : id;
   }
   function step(dir, favOnly) {
-    var list = guideChannels();
+    var list = guideChannels().slice().sort(byTypeThenNum);
     if (favOnly) list = list.filter(function (c) { return state.favorites.indexOf(c.id) >= 0; });
     if (!list.length) { toast(favOnly ? "No favorites yet. Tap the star to add one." : "No channels"); return; }
     var idx = list.findIndex(function (c) { return c.id === state.channel; });
@@ -1496,10 +1512,10 @@
   var entryTimer = null;
   function digit(d) {
     entry += d;
-    if (entry.length > 2) entry = entry.slice(-2);
-    $("remoteEntry").textContent = "CH " + entry + (entry.length < 2 ? "_" : "");
+    if (entry.length > 4) entry = entry.slice(-4);
+    $("remoteEntry").textContent = "CH " + entry + (entry.length < 4 ? "_" : "");
     clearTimeout(entryTimer);
-    if (entry.length === 2) commitEntry();
+    if (entry.length === 4) commitEntry();
     else entryTimer = setTimeout(commitEntry, 1800);
   }
   function commitEntry() {
@@ -1568,13 +1584,9 @@
   function guideOrder() {
     var list = guideChannels();
     if (guideDecade !== "all") {
-      return list.filter(function (c) { return guideDecade === "mine" ? c.custom : (!c.custom && decadeOfChannel(c) === guideDecade); });
+      list = list.filter(function (c) { return guideDecade === "mine" ? c.custom : (!c.custom && decadeOfChannel(c) === guideDecade); });
     }
-    // All: this room's decade first, then the other decades in order, then custom channels.
-    var mine = list.filter(function (c) { return !c.custom && decadeOfChannel(c) === state.decade; });
-    var rest = list.filter(function (c) { return !c.custom && decadeOfChannel(c) !== state.decade; });
-    var custom = list.filter(function (c) { return c.custom; });
-    return mine.concat(rest, custom);
+    return list.slice().sort(byTypeThenNum);
   }
   var guideHeadShown = "";
   function renderGuide() {
@@ -1591,12 +1603,12 @@
       var titles = (ch.items || []).map(function (it) { return (it.title || "") + " " + (it.by || ""); }).join(" ");
       var eraTxt = ch.custom ? "my channels" : decadeShort(decadeOfChannel(ch));
       if (q && (ch.name + " " + ch.call + " " + ch.num + " " + pad(ch.num) + " " + eraTxt + " " + (ch.desc || "") + " " + channelCat(ch) + " " + titles).toLowerCase().indexOf(q) < 0) return;
-      var headKey = ch.custom ? "mine" : decadeOfChannel(ch);
-      if (guideDecade === "all" && headKey !== guideHeadShown) {
+      var headKey = channelType(ch);
+      if (headKey !== guideHeadShown) {
         guideHeadShown = headKey;
         var hd = document.createElement("div");
         hd.className = "guide-era-head";
-        hd.textContent = ch.custom ? "My Channels" : (decadeShort(headKey) + (headKey === state.decade ? " · this room's decade" : ""));
+        hd.textContent = TYPE_LABELS[headKey] || headKey;
         list.appendChild(hd);
       }
       var pos = scheduleAt(ch, Date.now());
@@ -2936,16 +2948,16 @@
       var lk = document.createElement("link");
       lk.id = "evArcadeCss";
       lk.rel = "stylesheet";
-      lk.href = "arcade/arcade.css?v=32";
+      lk.href = "arcade/arcade.css?v=33";
       document.head.appendChild(lk);
     }
     var chain = Promise.resolve();
     ["arcade/arcade-art.js", "arcade/arcade-games.js", "arcade/arcade-more-games.js", "arcade/arcade.js", "arcade/room-console.js"].forEach(function (src) {
       chain = chain.then(function () {
         return new Promise(function (resolve, reject) {
-          if (document.querySelector('script[src="' + src + '?v=32"]')) return resolve();
+          if (document.querySelector('script[src="' + src + '?v=33"]')) return resolve();
           var sc = document.createElement("script");
-          sc.src = src + "?v=32"; sc.onload = resolve; sc.onerror = reject;
+          sc.src = src + "?v=33"; sc.onload = resolve; sc.onerror = reject;
           document.body.appendChild(sc);
         });
       });
@@ -3063,7 +3075,7 @@ $("btnGames").addEventListener("click", function () {
     function loadScript(src) {
       return new Promise(function (resolve, reject) {
         var s = document.createElement("script");
-        s.src = src + "?v=32";
+        s.src = src + "?v=33";
         s.onload = resolve;
         s.onerror = reject;
         document.body.appendChild(s);
@@ -3076,11 +3088,11 @@ $("btnGames").addEventListener("click", function () {
           var lk = document.createElement("link");
           lk.id = "evArcadeCss";
           lk.rel = "stylesheet";
-          lk.href = "arcade/arcade.css?v=32";
+          lk.href = "arcade/arcade.css?v=33";
           document.head.appendChild(lk);
         }
         var loadOnce = function (src) {
-          if (document.querySelector('script[src="' + src + '?v=32"]')) return Promise.resolve();
+          if (document.querySelector('script[src="' + src + '?v=33"]')) return Promise.resolve();
           return loadScript(src);
         };
         arcadeLoading = loadOnce("arcade/arcade-art.js")
@@ -3115,7 +3127,7 @@ $("btnGames").addEventListener("click", function () {
   function setRealImg(btn, kind, era, roomId) {
     if (!btn) return;
     var blended = !!(roomId && (window.EDGEVISION_OBJECT_SPOTS || {})[roomId] && window.EDGEVISION_OBJECT_SPOTS[roomId][kind]);
-    var src = blended ? "assets/objects/rooms/" + roomId + "-" + kind + ".webp?v=32" : realObjSrc(kind, era);
+    var src = blended ? "assets/objects/rooms/" + roomId + "-" + kind + ".webp?v=33" : realObjSrc(kind, era);
     if (blended) btn.setAttribute("data-blended", "1"); else btn.removeAttribute("data-blended");
     var img = btn.querySelector("img.real-obj-img");
     if (!img) {

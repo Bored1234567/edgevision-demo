@@ -4,7 +4,8 @@
 window.EDGEVISION_CHANNELS = [
   {
     "id": "b02",
-    "num": 2,
+    "num": 100,
+    "type": "kids",
     "call": "TOON",
     "name": "Saturday Morning",
     "desc": "Classic cartoons from Warner Bros. and WB Kids",
@@ -37,7 +38,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b03",
-    "num": 3,
+    "num": 101,
+    "type": "kids",
     "call": "DISN",
     "name": "Disney Classics",
     "desc": "Full-episode compilations from Disney Channel Animation",
@@ -64,7 +66,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b04",
-    "num": 4,
+    "num": 300,
+    "type": "comedy",
     "call": "SITC",
     "name": "90s Comedy Nights",
     "desc": "Full episodes and long comedy compilations",
@@ -97,7 +100,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b05",
-    "num": 5,
+    "num": 900,
+    "type": "docs",
     "call": "NASA",
     "name": "Space Station",
     "desc": "Full NASA documentaries",
@@ -131,7 +135,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b06",
-    "num": 6,
+    "num": 1000,
+    "type": "nature",
     "call": "WILD",
     "name": "Wild Earth",
     "desc": "Long nature films from BBC Earth",
@@ -158,7 +163,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b07",
-    "num": 7,
+    "num": 1600,
+    "type": "games",
     "call": "PLAY",
     "name": "PlayStation Longplays",
     "desc": "Full-game PlayStation longplays",
@@ -179,7 +185,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b08",
-    "num": 8,
+    "num": 102,
+    "type": "kids",
     "call": "KIDS",
     "name": "Kids Club",
     "desc": "Full episodes from the official Sesame Street channel",
@@ -206,7 +213,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b09",
-    "num": 9,
+    "num": 301,
+    "type": "comedy",
     "call": "LOLZ",
     "name": "Comedy Hour",
     "desc": "Long sketch compilations from Saturday Night Live",
@@ -239,7 +247,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b10",
-    "num": 10,
+    "num": 1300,
+    "type": "music",
     "call": "HITS",
     "name": "90s Concerts",
     "desc": "Full concerts from the 1990s",
@@ -266,7 +275,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b11",
-    "num": 11,
+    "num": 1301,
+    "type": "music",
     "call": "RTRX",
     "name": "80s Rewind",
     "desc": "Full concerts from the 1980s",
@@ -293,7 +303,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b12",
-    "num": 12,
+    "num": 1302,
+    "type": "music",
     "call": "GRNG",
     "name": "Alt & Rock Concerts",
     "desc": "Full rock concerts",
@@ -320,7 +331,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b13",
-    "num": 13,
+    "num": 1303,
+    "type": "music",
     "call": "SOUL",
     "name": "Soul & Pop Concerts",
     "desc": "Full concerts from Simply Red, Santana, and Tony Bennett",
@@ -353,7 +365,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b14",
-    "num": 14,
+    "num": 1304,
+    "type": "music",
     "call": "JAZZ",
     "name": "Jazz Club",
     "desc": "Full jazz concerts",
@@ -386,7 +399,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b15",
-    "num": 15,
+    "num": 1200,
+    "type": "sports",
     "call": "HOOP",
     "name": "Hardwood Classics",
     "desc": "Full games and long classics from the official NBA channel",
@@ -401,7 +415,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b16",
-    "num": 16,
+    "num": 1201,
+    "type": "sports",
     "call": "GRID",
     "name": "Football Classics",
     "desc": "Official NFL Throwback highlights",
@@ -434,7 +449,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b17",
-    "num": 17,
+    "num": 1202,
+    "type": "sports",
     "call": "ICE",
     "name": "Hockey Night",
     "desc": "Official NHL highlights",
@@ -455,7 +471,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b18",
-    "num": 18,
+    "num": 1203,
+    "type": "sports",
     "call": "DIAM",
     "name": "Baseball Vault",
     "desc": "Official MLB and MLB Vault highlights",
@@ -470,7 +487,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b19",
-    "num": 19,
+    "num": 1204,
+    "type": "sports",
     "call": "OLYM",
     "name": "Olympic Classics",
     "desc": "Full-event replays from the official Olympic Games channel",
@@ -497,7 +515,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b20",
-    "num": 20,
+    "num": 1205,
+    "type": "sports",
     "call": "XTRM",
     "name": "Extreme Sports",
     "desc": "Full competitions from X Games and Thrasher",
@@ -524,7 +543,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b21",
-    "num": 21,
+    "num": 1700,
+    "type": "more",
     "call": "ROSS",
     "name": "The Joy of Painting",
     "desc": "Full episodes from the official Bob Ross channel",
@@ -563,7 +583,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b22",
-    "num": 22,
+    "num": 901,
+    "type": "docs",
     "call": "NOVA",
     "name": "Science Hour",
     "desc": "Full documentaries from NOVA PBS Official",
@@ -591,7 +612,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b23",
-    "num": 23,
+    "num": 1001,
+    "type": "nature",
     "call": "DEEP",
     "name": "Deep Ocean",
     "desc": "Long deep-sea expedition highlights",
@@ -613,7 +635,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b24",
-    "num": 24,
+    "num": 902,
+    "type": "docs",
     "call": "MARS",
     "name": "Red Planet",
     "desc": "Full NASA space documentaries",
@@ -641,7 +664,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b25",
-    "num": 25,
+    "num": 903,
+    "type": "docs",
     "call": "ORB",
     "name": "Earth from Orbit",
     "desc": "Full ESA documentaries",
@@ -663,7 +687,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b26",
-    "num": 26,
+    "num": 904,
+    "type": "docs",
     "call": "WEBB",
     "name": "Telescope TV",
     "desc": "Full Hubble documentaries from NASA",
@@ -691,7 +716,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b27",
-    "num": 27,
+    "num": 1701,
+    "type": "more",
     "call": "ARCH",
     "name": "Archive Reel",
     "desc": "Public domain and archival films from Prelinger Archives Official and the US National Archives",
@@ -719,7 +745,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b28",
-    "num": 28,
+    "num": 103,
+    "type": "kids",
     "call": "VINT",
     "name": "Vintage Toons",
     "desc": "Public domain cartoons from the 1930s",
@@ -747,7 +774,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b29",
-    "num": 29,
+    "num": 302,
+    "type": "comedy",
     "call": "HAHA",
     "name": "Sitcom Hour",
     "desc": "Full Friends episodes from the official Friends channel",
@@ -774,7 +802,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b30",
-    "num": 30,
+    "num": 303,
+    "type": "comedy",
     "call": "SCFI",
     "name": "Sci-Fi Comedy",
     "desc": "Full Mystery Science Theater 3000 episodes",
@@ -801,7 +830,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b31",
-    "num": 31,
+    "num": 1601,
+    "type": "games",
     "call": "ACTN",
     "name": "Action Longplays",
     "desc": "Full-game action longplays",
@@ -828,7 +858,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b32",
-    "num": 32,
+    "num": 400,
+    "type": "shows",
     "call": "COOK",
     "name": "The Cooking Channel",
     "desc": "Full episodes from America's Test Kitchen and Gordon Ramsay",
@@ -867,7 +898,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b33",
-    "num": 33,
+    "num": 1702,
+    "type": "more",
     "call": "RIDE",
     "name": "Theme Park Rides",
     "desc": "Long ride POV compilations",
@@ -894,7 +926,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b34",
-    "num": 34,
+    "num": 1400,
+    "type": "sleep",
     "call": "CHIL",
     "name": "Chill Beats",
     "desc": "Long lofi mixes from Lofi Girl and Chillhop Music",
@@ -921,7 +954,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "e02",
-    "num": 2,
+    "num": 104,
+    "type": "kids",
     "call": "TOON",
     "name": "Saturday Morning",
     "desc": "Official 1980s cartoon episodes",
@@ -979,7 +1013,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "e03",
-    "num": 3,
+    "num": 105,
+    "type": "kids",
     "call": "CARE",
     "name": "Care Bears & Friends",
     "desc": "Long Care Bears and 1987 TMNT compilations",
@@ -1007,7 +1042,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "e04",
-    "num": 4,
+    "num": 1305,
+    "type": "music",
     "call": "POP8",
     "name": "80s Pop Concerts",
     "desc": "Full concerts from the 1980s",
@@ -1029,7 +1065,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "e05",
-    "num": 5,
+    "num": 1306,
+    "type": "music",
     "call": "WAVE",
     "name": "New Wave & Synth",
     "desc": "Full 1980s concert: Talking Heads, Stop Making Sense",
@@ -1051,7 +1088,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "e06",
-    "num": 6,
+    "num": 1307,
+    "type": "music",
     "call": "ROCK",
     "name": "Arena Rock",
     "desc": "Full 1980s rock concerts",
@@ -1079,7 +1117,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "e07",
-    "num": 7,
+    "num": 106,
+    "type": "kids",
     "call": "FLIX",
     "name": "80s Cartoon Marathon",
     "desc": "Long official 1980s cartoon seasons and compilations",
@@ -1107,7 +1146,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "e08",
-    "num": 8,
+    "num": 304,
+    "type": "comedy",
     "call": "LOL8",
     "name": "80s Comedy",
     "desc": "Full episodes and long comedy, including Mystery Science Theater 3000",
@@ -1135,7 +1175,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "e09",
-    "num": 9,
+    "num": 1703,
+    "type": "more",
     "call": "ADS8",
     "name": "80s Commercials",
     "desc": "Hour-long compilations of 1980s television commercials",
@@ -1163,7 +1204,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "e10",
-    "num": 10,
+    "num": 1602,
+    "type": "games",
     "call": "ARCD",
     "name": "Arcade Classics",
     "desc": "1980s arcade gameplay",
@@ -1191,7 +1233,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "e11",
-    "num": 11,
+    "num": 107,
+    "type": "kids",
     "call": "KIDS",
     "name": "Kids TV",
     "desc": "Mister Rogers Neighborhood full episodes",
@@ -1219,7 +1262,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "e12",
-    "num": 12,
+    "num": 108,
+    "type": "kids",
     "call": "MUPT",
     "name": "Muppet Music",
     "desc": "Official Muppet music videos",
@@ -1247,7 +1291,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "e13",
-    "num": 13,
+    "num": 1206,
+    "type": "sports",
     "call": "SPRT",
     "name": "80s Sports",
     "desc": "Official NBA, NFL and wrestling from the 1980s",
@@ -1281,7 +1326,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "e14",
-    "num": 14,
+    "num": 1207,
+    "type": "sports",
     "call": "OLYM",
     "name": "Olympic Replays",
     "desc": "Full Olympic event replays",
@@ -1309,7 +1355,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "e15",
-    "num": 15,
+    "num": 905,
+    "type": "docs",
     "call": "NASA",
     "name": "Space Shuttle",
     "desc": "Full NASA documentary about the Space Shuttle",
@@ -1331,7 +1378,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t02",
-    "num": 2,
+    "num": 1308,
+    "type": "music",
     "call": "POP1",
     "name": "Late 2010s Concerts",
     "desc": "Full concerts and long mixes from the late 2010s",
@@ -1359,7 +1407,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t03",
-    "num": 3,
+    "num": 1309,
+    "type": "music",
     "call": "CHRT",
     "name": "Chart Concerts",
     "desc": "Full concerts from 2015-2016",
@@ -1387,7 +1436,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t04",
-    "num": 4,
+    "num": 1310,
+    "type": "music",
     "call": "HITS",
     "name": "2010s Live Music",
     "desc": "Full concerts and jazz sets from the 2010s",
@@ -1415,7 +1465,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t05",
-    "num": 5,
+    "num": 1311,
+    "type": "music",
     "call": "NEON",
     "name": "Pop & Dance Mixes",
     "desc": "Long chill and lofi mixes from 2016-2019",
@@ -1449,7 +1500,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t06",
-    "num": 6,
+    "num": 1603,
+    "type": "games",
     "call": "GAME",
     "name": "Gameplay",
     "desc": "Long gameplay sessions and full matches",
@@ -1471,7 +1523,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t07",
-    "num": 7,
+    "num": 401,
+    "type": "shows",
     "call": "FLIX",
     "name": "Full Episodes",
     "desc": "Full episodes and season marathons",
@@ -1499,7 +1552,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t08",
-    "num": 8,
+    "num": 109,
+    "type": "kids",
     "call": "ANIM",
     "name": "Animation",
     "desc": "Full animated episodes and season marathons",
@@ -1533,7 +1587,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t09",
-    "num": 9,
+    "num": 402,
+    "type": "shows",
     "call": "TV10",
     "name": "TV Marathons",
     "desc": "Full episodes and long comedy",
@@ -1561,7 +1616,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t10",
-    "num": 10,
+    "num": 906,
+    "type": "docs",
     "call": "NET",
     "name": "Internet Videos",
     "desc": "Long Internet Historian documentaries",
@@ -1589,7 +1645,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t11",
-    "num": 11,
+    "num": 110,
+    "type": "kids",
     "call": "TOON",
     "name": "Animated Stories",
     "desc": "Storytime animation published in 2017",
@@ -1617,7 +1674,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t12",
-    "num": 12,
+    "num": 907,
+    "type": "docs",
     "call": "SCI",
     "name": "Science & Space",
     "desc": "Hour-long science films from Kurzgesagt and NASA",
@@ -1645,7 +1703,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t13",
-    "num": 13,
+    "num": 200,
+    "type": "creators",
     "call": "TRIK",
     "name": "Trick Shots",
     "desc": "Long Dude Perfect compilations",
@@ -1661,7 +1720,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b35",
-    "num": 35,
+    "num": 1401,
+    "type": "sleep",
     "call": "SNPY",
     "name": "Snoopy & Soft Jazz",
     "desc": "Calm seasonal Snoopy scenes with soft jazz, for quiet evenings and sleep",
@@ -1749,7 +1809,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b36",
-    "num": 36,
+    "num": 1402,
+    "type": "sleep",
     "call": "SLPJ",
     "name": "Sleep Jazz",
     "desc": "Slow jazz for sleep, mostly 3 to 12 hours",
@@ -1789,7 +1850,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b37",
-    "num": 37,
+    "num": 1403,
+    "type": "sleep",
     "call": "RAIN",
     "name": "Rainy Night",
     "desc": "Ten-hour rain sounds",
@@ -1817,7 +1879,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b38",
-    "num": 38,
+    "num": 1404,
+    "type": "sleep",
     "call": "FIRE",
     "name": "Fireplace",
     "desc": "Ten-hour fireplace ambience",
@@ -1845,7 +1908,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b39",
-    "num": 39,
+    "num": 1405,
+    "type": "sleep",
     "call": "AQUA",
     "name": "Aquarium",
     "desc": "Ten-hour aquarium films",
@@ -1879,7 +1943,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b40",
-    "num": 40,
+    "num": 1406,
+    "type": "sleep",
     "call": "FRST",
     "name": "Forest Sounds",
     "desc": "Eight-hour forest and birdsong",
@@ -1913,7 +1978,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b41",
-    "num": 41,
+    "num": 1407,
+    "type": "sleep",
     "call": "WAVE",
     "name": "Ocean Sleep",
     "desc": "Ten-hour ocean waves",
@@ -1935,7 +2001,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b42",
-    "num": 42,
+    "num": 1408,
+    "type": "sleep",
     "call": "BEDT",
     "name": "Bedtime Stories",
     "desc": "Calm bedtime stories for kids, about 4 hours each",
@@ -1975,7 +2042,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b43",
-    "num": 43,
+    "num": 1409,
+    "type": "sleep",
     "call": "SNOW",
     "name": "Snowy Cabin",
     "desc": "Long snowy cabin ambience",
@@ -2003,7 +2071,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b44",
-    "num": 44,
+    "num": 600,
+    "type": "movies",
     "call": "FMOV",
     "name": "Family Movie Night",
     "desc": "Full family movies from official studio channels",
@@ -2049,7 +2118,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b45",
-    "num": 45,
+    "num": 111,
+    "type": "kids",
     "call": "KMOV",
     "name": "Kids Movies",
     "desc": "Full movies for kids from official and studio channels",
@@ -2137,7 +2207,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b46",
-    "num": 46,
+    "num": 305,
+    "type": "comedy",
     "call": "CMOV",
     "name": "Comedy Movies",
     "desc": "Full comedy movies from studio channels",
@@ -2183,7 +2254,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b47",
-    "num": 47,
+    "num": 601,
+    "type": "movies",
     "call": "AMOV",
     "name": "Adventure Movies",
     "desc": "Full adventure movies",
@@ -2217,7 +2289,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b48",
-    "num": 48,
+    "num": 602,
+    "type": "movies",
     "call": "ARCH",
     "name": "Archive Cinema",
     "desc": "Public-domain movies from the Internet Archive. These files have no ads.",
@@ -2260,7 +2333,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b49",
-    "num": 49,
+    "num": 112,
+    "type": "kids",
     "call": "GIJO",
     "name": "G.I. Joe Renegades",
     "desc": "Official G.I. Joe 24/7 stream of Renegades, with recorded official full episodes if the stream cannot play",
@@ -2313,7 +2387,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b50",
-    "num": 50,
+    "num": 113,
+    "type": "kids",
     "call": "SUPR",
     "name": "Superman Animated",
     "desc": "DC Kids 24/7 Superman: The Animated Series marathon",
@@ -2336,7 +2411,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b51",
-    "num": 51,
+    "num": 403,
+    "type": "shows",
     "call": "BNZA",
     "name": "Bonanza Classics",
     "desc": "Full-episode Bonanza marathons",
@@ -2358,7 +2434,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b52",
-    "num": 52,
+    "num": 1410,
+    "type": "sleep",
     "call": "TRN",
     "name": "Train Journeys",
     "desc": "Long scenic train rides",
@@ -2386,7 +2463,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b53",
-    "num": 53,
+    "num": 1002,
+    "type": "nature",
     "call": "NATR",
     "name": "Nature Hours",
     "desc": "Multi-hour BBC Earth nature films",
@@ -2420,7 +2498,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b54",
-    "num": 54,
+    "num": 306,
+    "type": "comedy",
     "call": "HONY",
     "name": "The Honeymooners",
     "desc": "Nine hours of The Honeymooners full episodes",
@@ -2436,7 +2515,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b55",
-    "num": 55,
+    "num": 114,
+    "type": "kids",
     "call": "PDTO",
     "name": "Public Domain Toons",
     "desc": "Public-domain cartoons from the Internet Archive. These files have no ads.",
@@ -2463,7 +2543,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "e16",
-    "num": 16,
+    "num": 1411,
+    "type": "sleep",
     "call": "SNPY",
     "name": "Snoopy & Soft Jazz",
     "desc": "Calm seasonal Snoopy scenes with soft jazz, for quiet evenings and sleep",
@@ -2552,7 +2633,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "e17",
-    "num": 17,
+    "num": 1412,
+    "type": "sleep",
     "call": "SLPJ",
     "name": "Sleep Jazz",
     "desc": "Slow jazz for sleep",
@@ -2593,7 +2675,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "e18",
-    "num": 18,
+    "num": 1413,
+    "type": "sleep",
     "call": "RAIN",
     "name": "Rainy Night",
     "desc": "Ten-hour rain sounds",
@@ -2622,7 +2705,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "e19",
-    "num": 19,
+    "num": 1414,
+    "type": "sleep",
     "call": "FIRE",
     "name": "Fireplace",
     "desc": "Ten-hour fireplace ambience",
@@ -2651,7 +2735,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "e20",
-    "num": 20,
+    "num": 1415,
+    "type": "sleep",
     "call": "AQUA",
     "name": "Aquarium",
     "desc": "Ten-hour aquarium films",
@@ -2686,7 +2771,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "e21",
-    "num": 21,
+    "num": 1416,
+    "type": "sleep",
     "call": "BEDT",
     "name": "Bedtime Stories",
     "desc": "Calm bedtime stories for kids",
@@ -2727,7 +2813,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "e22",
-    "num": 22,
+    "num": 115,
+    "type": "kids",
     "call": "GIJO",
     "name": "G.I. Joe",
     "desc": "Official Hasbro 24/7 stream of G.I. Joe: A Real American Hero",
@@ -2758,7 +2845,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "e23",
-    "num": 23,
+    "num": 116,
+    "type": "kids",
     "call": "PONY",
     "name": "My Little Pony",
     "desc": "Hasbro 24/7 stream of the original My Little Pony series",
@@ -2782,7 +2870,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "e24",
-    "num": 24,
+    "num": 117,
+    "type": "kids",
     "call": "RNGR",
     "name": "Power Rangers",
     "desc": "Hasbro 24/7 stream of Mighty Morphin Power Rangers",
@@ -2806,7 +2895,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "e25",
-    "num": 25,
+    "num": 118,
+    "type": "kids",
     "call": "HEMN",
     "name": "He-Man",
     "desc": "Official 3-hour He-Man full-episode compilation",
@@ -2823,7 +2913,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "e26",
-    "num": 26,
+    "num": 119,
+    "type": "kids",
     "call": "SHRA",
     "name": "She-Ra",
     "desc": "Official 3-hour She-Ra full-episode compilation",
@@ -2840,7 +2931,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "e27",
-    "num": 27,
+    "num": 120,
+    "type": "kids",
     "call": "PNKP",
     "name": "Pink Panther",
     "desc": "Official 3-hour Pink Panther compilation",
@@ -2857,7 +2949,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "e28",
-    "num": 28,
+    "num": 121,
+    "type": "kids",
     "call": "WODY",
     "name": "Woody Woodpecker",
     "desc": "Official Woody Woodpecker episode compilation",
@@ -2874,7 +2967,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "e29",
-    "num": 29,
+    "num": 603,
+    "type": "movies",
     "call": "FMOV",
     "name": "Family Movie Night",
     "desc": "Full family movies",
@@ -2921,7 +3015,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "e30",
-    "num": 30,
+    "num": 604,
+    "type": "movies",
     "call": "HLDY",
     "name": "Holiday Movies",
     "desc": "Full holiday movies, including an 80s holiday classic",
@@ -2956,7 +3051,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "e31",
-    "num": 31,
+    "num": 1417,
+    "type": "sleep",
     "call": "LOFI",
     "name": "Lofi Sleep",
     "desc": "Lofi Girl sleep mixes, about 8 hours each",
@@ -2991,7 +3087,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "e32",
-    "num": 32,
+    "num": 122,
+    "type": "kids",
     "call": "PDTO",
     "name": "Public Domain Toons",
     "desc": "Public-domain cartoons from the Internet Archive. These files have no ads.",
@@ -3019,7 +3116,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "e33",
-    "num": 33,
+    "num": 1418,
+    "type": "sleep",
     "call": "WAVE",
     "name": "Ocean Sleep",
     "desc": "Ten-hour ocean waves",
@@ -3042,7 +3140,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t14",
-    "num": 14,
+    "num": 1419,
+    "type": "sleep",
     "call": "SNPY",
     "name": "Snoopy & Soft Jazz",
     "desc": "Calm seasonal Snoopy scenes with soft jazz, for quiet evenings and sleep",
@@ -3131,7 +3230,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t15",
-    "num": 15,
+    "num": 1420,
+    "type": "sleep",
     "call": "SLPJ",
     "name": "Sleep Jazz",
     "desc": "Slow jazz for sleep",
@@ -3172,7 +3272,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t16",
-    "num": 16,
+    "num": 1421,
+    "type": "sleep",
     "call": "RAIN",
     "name": "Rainy Night",
     "desc": "Ten-hour rain sounds",
@@ -3201,7 +3302,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t17",
-    "num": 17,
+    "num": 1422,
+    "type": "sleep",
     "call": "BEDT",
     "name": "Bedtime Stories",
     "desc": "Calm bedtime stories for kids",
@@ -3242,7 +3344,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t18",
-    "num": 18,
+    "num": 1423,
+    "type": "sleep",
     "call": "LOFI",
     "name": "Lofi Sleep",
     "desc": "Lofi Girl sleep mixes, about 8 hours each",
@@ -3277,7 +3380,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t19",
-    "num": 19,
+    "num": 1424,
+    "type": "sleep",
     "call": "AQUA",
     "name": "Aquarium",
     "desc": "Ten-hour aquarium films",
@@ -3312,7 +3416,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t20",
-    "num": 20,
+    "num": 123,
+    "type": "kids",
     "call": "BLUE",
     "name": "Bluey Live",
     "desc": "Official Bluey 24/7 episode stream, with a full-episode compilation fallback",
@@ -3336,7 +3441,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t21",
-    "num": 21,
+    "num": 124,
+    "type": "kids",
     "call": "GRAV",
     "name": "Gravity Falls Live",
     "desc": "Disney Channel Animation 24/7 Gravity Falls season stream",
@@ -3360,7 +3466,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t22",
-    "num": 22,
+    "num": 125,
+    "type": "kids",
     "call": "PHIN",
     "name": "Phineas and Ferb Live",
     "desc": "Disney Channel Animation live stream of Phineas and Ferb season 1",
@@ -3384,7 +3491,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t23",
-    "num": 23,
+    "num": 126,
+    "type": "kids",
     "call": "MICK",
     "name": "Mickey Mouse Live",
     "desc": "Disney Jr. 24/7 Mickey Mouse full episodes and shorts",
@@ -3408,7 +3516,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t24",
-    "num": 24,
+    "num": 127,
+    "type": "kids",
     "call": "PAW",
     "name": "PAW Patrol Live",
     "desc": "Official PAW Patrol non-stop full episodes",
@@ -3432,7 +3541,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t25",
-    "num": 25,
+    "num": 128,
+    "type": "kids",
     "call": "SPNG",
     "name": "SpongeBob Marathon",
     "desc": "Official SpongeBob episode marathons",
@@ -3461,7 +3571,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t26",
-    "num": 26,
+    "num": 129,
+    "type": "kids",
     "call": "DISN",
     "name": "Disney Channel Seasons",
     "desc": "Full-season Disney Channel compilations",
@@ -3490,7 +3601,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t27",
-    "num": 27,
+    "num": 130,
+    "type": "kids",
     "call": "KMOV",
     "name": "Kids Movies",
     "desc": "Full movies for kids",
@@ -3579,7 +3691,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t28",
-    "num": 28,
+    "num": 131,
+    "type": "kids",
     "call": "BLUY",
     "name": "Bluey Episodes",
     "desc": "Official Bluey full-episode compilation",
@@ -3602,7 +3715,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t29",
-    "num": 29,
+    "num": 132,
+    "type": "kids",
     "call": "LILS",
     "name": "Lilo & Stitch Live",
     "desc": "Disney Kids 24/7 Lilo & Stitch: The Series",
@@ -3626,7 +3740,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t30",
-    "num": 30,
+    "num": 133,
+    "type": "kids",
     "call": "SKIT",
     "name": "SuperKitties Live",
     "desc": "Disney Jr. SuperKitties livestream",
@@ -3650,7 +3765,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t31",
-    "num": 31,
+    "num": 134,
+    "type": "kids",
     "call": "TOTD",
     "name": "Total Drama Live",
     "desc": "Official Total Drama Island 24/7 full-season stream",
@@ -3674,7 +3790,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t32",
-    "num": 32,
+    "num": 605,
+    "type": "movies",
     "call": "FMOV",
     "name": "Family Movie Night",
     "desc": "Full family movies",
@@ -3721,7 +3838,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "s02",
-    "num": 2,
+    "num": 135,
+    "type": "kids",
     "call": "VINT",
     "name": "Classic Cartoons",
     "desc": "Public domain cartoons from the 1930s",
@@ -3750,7 +3868,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "s03",
-    "num": 3,
+    "num": 136,
+    "type": "kids",
     "call": "PDTO",
     "name": "Public Domain Toons",
     "desc": "Public-domain cartoons from the Internet Archive. These files have no ads.",
@@ -3778,7 +3897,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "s04",
-    "num": 4,
+    "num": 307,
+    "type": "comedy",
     "call": "HONY",
     "name": "The Honeymooners",
     "desc": "Nine hours of The Honeymooners full episodes",
@@ -3795,7 +3915,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "s05",
-    "num": 5,
+    "num": 404,
+    "type": "shows",
     "call": "BNZA",
     "name": "Bonanza Classics",
     "desc": "Full-episode Bonanza marathons",
@@ -3818,7 +3939,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "s06",
-    "num": 6,
+    "num": 1704,
+    "type": "more",
     "call": "ARCH",
     "name": "Archive Reel",
     "desc": "Public domain and archival films from Prelinger Archives Official and the US National Archives",
@@ -3847,7 +3969,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "s07",
-    "num": 7,
+    "num": 606,
+    "type": "movies",
     "call": "ARCH",
     "name": "Archive Cinema",
     "desc": "Public-domain movies from the Internet Archive. These files have no ads.",
@@ -3891,7 +4014,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "s08",
-    "num": 8,
+    "num": 1312,
+    "type": "music",
     "call": "JAZZ",
     "name": "Jazz Club",
     "desc": "Full jazz concerts",
@@ -3925,7 +4049,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "s09",
-    "num": 9,
+    "num": 137,
+    "type": "kids",
     "call": "KIDS",
     "name": "Kids Club",
     "desc": "Full episodes from the official Sesame Street channel",
@@ -3953,7 +4078,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "s10",
-    "num": 10,
+    "num": 138,
+    "type": "kids",
     "call": "KIDS",
     "name": "Mister Rogers",
     "desc": "Mister Rogers Neighborhood full episodes",
@@ -3981,7 +4107,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "s11",
-    "num": 11,
+    "num": 1425,
+    "type": "sleep",
     "call": "SNPY",
     "name": "Snoopy & Soft Jazz",
     "desc": "Calm seasonal Snoopy scenes with soft jazz, for quiet evenings and sleep",
@@ -4070,7 +4197,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "s12",
-    "num": 12,
+    "num": 1426,
+    "type": "sleep",
     "call": "SLPJ",
     "name": "Sleep Jazz",
     "desc": "Slow jazz for sleep, mostly 3 to 12 hours",
@@ -4111,7 +4239,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "s13",
-    "num": 13,
+    "num": 1427,
+    "type": "sleep",
     "call": "RAIN",
     "name": "Rainy Night",
     "desc": "Ten-hour rain sounds",
@@ -4140,7 +4269,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "s14",
-    "num": 14,
+    "num": 1428,
+    "type": "sleep",
     "call": "FIRE",
     "name": "Fireplace",
     "desc": "Ten-hour fireplace ambience",
@@ -4169,7 +4299,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "s15",
-    "num": 15,
+    "num": 1429,
+    "type": "sleep",
     "call": "BEDT",
     "name": "Bedtime Stories",
     "desc": "Calm bedtime stories for kids, about 4 hours each",
@@ -4210,7 +4341,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "v02",
-    "num": 2,
+    "num": 139,
+    "type": "kids",
     "call": "TOON",
     "name": "Saturday Morning",
     "desc": "Classic cartoons from Warner Bros. and WB Kids",
@@ -4244,7 +4376,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "v03",
-    "num": 3,
+    "num": 140,
+    "type": "kids",
     "call": "VINT",
     "name": "Vintage Toons",
     "desc": "Public domain cartoons from the 1930s",
@@ -4273,7 +4406,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "v04",
-    "num": 4,
+    "num": 141,
+    "type": "kids",
     "call": "PDTO",
     "name": "Public Domain Toons",
     "desc": "Public-domain cartoons from the Internet Archive. These files have no ads.",
@@ -4301,7 +4435,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "v05",
-    "num": 5,
+    "num": 405,
+    "type": "shows",
     "call": "BNZA",
     "name": "Bonanza Classics",
     "desc": "Full-episode Bonanza marathons",
@@ -4324,7 +4459,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "v06",
-    "num": 6,
+    "num": 308,
+    "type": "comedy",
     "call": "HONY",
     "name": "The Honeymooners",
     "desc": "Nine hours of The Honeymooners full episodes",
@@ -4341,7 +4477,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "v07",
-    "num": 7,
+    "num": 1705,
+    "type": "more",
     "call": "ARCH",
     "name": "Archive Reel",
     "desc": "Public domain and archival films from Prelinger Archives Official and the US National Archives",
@@ -4370,7 +4507,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "v08",
-    "num": 8,
+    "num": 1313,
+    "type": "music",
     "call": "JAZZ",
     "name": "Jazz Club",
     "desc": "Full jazz concerts",
@@ -4404,7 +4542,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "v09",
-    "num": 9,
+    "num": 142,
+    "type": "kids",
     "call": "KIDS",
     "name": "Kids Club",
     "desc": "Full episodes from the official Sesame Street channel",
@@ -4432,7 +4571,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "v10",
-    "num": 10,
+    "num": 607,
+    "type": "movies",
     "call": "ARCH",
     "name": "Archive Cinema",
     "desc": "Public-domain movies from the Internet Archive. These files have no ads.",
@@ -4476,7 +4616,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "v11",
-    "num": 11,
+    "num": 1430,
+    "type": "sleep",
     "call": "SNPY",
     "name": "Snoopy & Soft Jazz",
     "desc": "Calm seasonal Snoopy scenes with soft jazz, for quiet evenings and sleep",
@@ -4565,7 +4706,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "v12",
-    "num": 12,
+    "num": 1431,
+    "type": "sleep",
     "call": "SLPJ",
     "name": "Sleep Jazz",
     "desc": "Slow jazz for sleep, mostly 3 to 12 hours",
@@ -4606,7 +4748,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "v13",
-    "num": 13,
+    "num": 1432,
+    "type": "sleep",
     "call": "AQUA",
     "name": "Aquarium",
     "desc": "Ten-hour aquarium films",
@@ -4641,7 +4784,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "v14",
-    "num": 14,
+    "num": 1433,
+    "type": "sleep",
     "call": "WAVE",
     "name": "Ocean Sleep",
     "desc": "Ten-hour ocean waves",
@@ -4664,7 +4808,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "v15",
-    "num": 15,
+    "num": 1434,
+    "type": "sleep",
     "call": "BEDT",
     "name": "Bedtime Stories",
     "desc": "Calm bedtime stories for kids, about 4 hours each",
@@ -4705,7 +4850,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "z02",
-    "num": 2,
+    "num": 143,
+    "type": "kids",
     "call": "DISN",
     "name": "Disney Classics",
     "desc": "Full-episode compilations from Disney Channel Animation",
@@ -4733,7 +4879,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "z03",
-    "num": 3,
+    "num": 309,
+    "type": "comedy",
     "call": "SITC",
     "name": "Comedy Nights",
     "desc": "Full episodes and long comedy compilations",
@@ -4767,7 +4914,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "z04",
-    "num": 4,
+    "num": 1314,
+    "type": "music",
     "call": "HITS",
     "name": "Concerts",
     "desc": "Full concerts from the 1990s",
@@ -4795,7 +4943,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "z05",
-    "num": 5,
+    "num": 1003,
+    "type": "nature",
     "call": "WILD",
     "name": "Wild Earth",
     "desc": "Long nature films from BBC Earth",
@@ -4823,7 +4972,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "z06",
-    "num": 6,
+    "num": 1706,
+    "type": "more",
     "call": "ROSS",
     "name": "The Joy of Painting",
     "desc": "Full episodes from the official Bob Ross channel",
@@ -4863,7 +5013,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "z07",
-    "num": 7,
+    "num": 406,
+    "type": "shows",
     "call": "COOK",
     "name": "The Cooking Channel",
     "desc": "Full episodes from America's Test Kitchen and Gordon Ramsay",
@@ -4903,7 +5054,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "z08",
-    "num": 8,
+    "num": 608,
+    "type": "movies",
     "call": "FMOV",
     "name": "Family Movie Night",
     "desc": "Full family movies from official studio channels",
@@ -4950,7 +5102,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "z09",
-    "num": 9,
+    "num": 144,
+    "type": "kids",
     "call": "KMOV",
     "name": "Kids Movies",
     "desc": "Full movies for kids from official and studio channels",
@@ -5039,7 +5192,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "z10",
-    "num": 10,
+    "num": 145,
+    "type": "kids",
     "call": "SPNG",
     "name": "SpongeBob Marathon",
     "desc": "Official SpongeBob episode marathons",
@@ -5068,7 +5222,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "z11",
-    "num": 11,
+    "num": 1435,
+    "type": "sleep",
     "call": "SNPY",
     "name": "Snoopy & Soft Jazz",
     "desc": "Calm seasonal Snoopy scenes with soft jazz, for quiet evenings and sleep",
@@ -5157,7 +5312,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "z12",
-    "num": 12,
+    "num": 1436,
+    "type": "sleep",
     "call": "SLPJ",
     "name": "Sleep Jazz",
     "desc": "Slow jazz for sleep, mostly 3 to 12 hours",
@@ -5198,7 +5354,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "z13",
-    "num": 13,
+    "num": 1437,
+    "type": "sleep",
     "call": "RAIN",
     "name": "Rainy Night",
     "desc": "Ten-hour rain sounds",
@@ -5227,7 +5384,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "z14",
-    "num": 14,
+    "num": 1438,
+    "type": "sleep",
     "call": "SNOW",
     "name": "Snowy Cabin",
     "desc": "Long snowy cabin ambience",
@@ -5256,7 +5414,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "z15",
-    "num": 15,
+    "num": 1439,
+    "type": "sleep",
     "call": "BEDT",
     "name": "Bedtime Stories",
     "desc": "Calm bedtime stories for kids, about 4 hours each",
@@ -5297,7 +5456,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "w02",
-    "num": 2,
+    "num": 146,
+    "type": "kids",
     "call": "BLUE",
     "name": "Bluey Live",
     "desc": "Official Bluey 24/7 episode stream, with a full-episode compilation fallback",
@@ -5321,7 +5481,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "w03",
-    "num": 3,
+    "num": 147,
+    "type": "kids",
     "call": "BLUY",
     "name": "Bluey Episodes",
     "desc": "Official Bluey full-episode compilation",
@@ -5344,7 +5505,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "w04",
-    "num": 4,
+    "num": 148,
+    "type": "kids",
     "call": "SPNG",
     "name": "SpongeBob Marathon",
     "desc": "Official SpongeBob episode marathons",
@@ -5373,7 +5535,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "w05",
-    "num": 5,
+    "num": 149,
+    "type": "kids",
     "call": "DISN",
     "name": "Disney Channel Seasons",
     "desc": "Full-season Disney Channel compilations",
@@ -5402,7 +5565,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "w06",
-    "num": 6,
+    "num": 150,
+    "type": "kids",
     "call": "PAW",
     "name": "PAW Patrol Live",
     "desc": "Official PAW Patrol non-stop full episodes",
@@ -5426,7 +5590,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "w07",
-    "num": 7,
+    "num": 407,
+    "type": "shows",
     "call": "FLIX",
     "name": "Full Episodes",
     "desc": "Full episodes and season marathons",
@@ -5454,7 +5619,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "w08",
-    "num": 8,
+    "num": 151,
+    "type": "kids",
     "call": "KMOV",
     "name": "Kids Movies",
     "desc": "Full movies for kids",
@@ -5543,7 +5709,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "w09",
-    "num": 9,
+    "num": 609,
+    "type": "movies",
     "call": "FMOV",
     "name": "Family Movie Night",
     "desc": "Full family movies",
@@ -5590,7 +5757,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "w10",
-    "num": 10,
+    "num": 908,
+    "type": "docs",
     "call": "SCI",
     "name": "Science & Space",
     "desc": "Hour-long science films from Kurzgesagt and NASA",
@@ -5618,7 +5786,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "w11",
-    "num": 11,
+    "num": 1440,
+    "type": "sleep",
     "call": "SNPY",
     "name": "Snoopy & Soft Jazz",
     "desc": "Calm seasonal Snoopy scenes with soft jazz, for quiet evenings and sleep",
@@ -5707,7 +5876,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "w12",
-    "num": 12,
+    "num": 1441,
+    "type": "sleep",
     "call": "SLPJ",
     "name": "Sleep Jazz",
     "desc": "Slow jazz for sleep",
@@ -5748,7 +5918,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "w13",
-    "num": 13,
+    "num": 1442,
+    "type": "sleep",
     "call": "RAIN",
     "name": "Rainy Night",
     "desc": "Ten-hour rain sounds",
@@ -5777,7 +5948,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "w14",
-    "num": 14,
+    "num": 1443,
+    "type": "sleep",
     "call": "LOFI",
     "name": "Lofi Sleep",
     "desc": "Lofi Girl sleep mixes, about 8 hours each",
@@ -5812,7 +5984,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "w15",
-    "num": 15,
+    "num": 1444,
+    "type": "sleep",
     "call": "BEDT",
     "name": "Bedtime Stories",
     "desc": "Calm bedtime stories for kids",
@@ -5853,7 +6026,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "f02",
-    "num": 2,
+    "num": 909,
+    "type": "docs",
     "call": "NASA",
     "name": "Space Station",
     "desc": "Full NASA documentaries",
@@ -5888,7 +6062,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "f03",
-    "num": 3,
+    "num": 910,
+    "type": "docs",
     "call": "MARS",
     "name": "Red Planet",
     "desc": "Full NASA space documentaries",
@@ -5917,7 +6092,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "f04",
-    "num": 4,
+    "num": 911,
+    "type": "docs",
     "call": "ORB",
     "name": "Earth from Orbit",
     "desc": "Full ESA documentaries",
@@ -5940,7 +6116,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "f05",
-    "num": 5,
+    "num": 912,
+    "type": "docs",
     "call": "WEBB",
     "name": "Telescope TV",
     "desc": "Full Hubble documentaries from NASA",
@@ -5969,7 +6146,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "f06",
-    "num": 6,
+    "num": 913,
+    "type": "docs",
     "call": "NOVA",
     "name": "Science Hour",
     "desc": "Full documentaries from NOVA PBS Official",
@@ -5998,7 +6176,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "f07",
-    "num": 7,
+    "num": 1004,
+    "type": "nature",
     "call": "DEEP",
     "name": "Deep Ocean",
     "desc": "Long deep-sea expedition highlights",
@@ -6021,7 +6200,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "f08",
-    "num": 8,
+    "num": 1005,
+    "type": "nature",
     "call": "WILD",
     "name": "Wild Earth",
     "desc": "Long nature films from BBC Earth",
@@ -6049,7 +6229,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "f09",
-    "num": 9,
+    "num": 1006,
+    "type": "nature",
     "call": "NATR",
     "name": "Nature Hours",
     "desc": "Multi-hour BBC Earth nature films",
@@ -6084,7 +6265,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "f10",
-    "num": 10,
+    "num": 914,
+    "type": "docs",
     "call": "SCI",
     "name": "Future Science",
     "desc": "Hour-long science films from Kurzgesagt and NASA",
@@ -6112,7 +6294,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "f11",
-    "num": 11,
+    "num": 1445,
+    "type": "sleep",
     "call": "SNPY",
     "name": "Snoopy & Soft Jazz",
     "desc": "Calm seasonal Snoopy scenes with soft jazz, for quiet evenings and sleep",
@@ -6201,7 +6384,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "f12",
-    "num": 12,
+    "num": 1446,
+    "type": "sleep",
     "call": "SLPJ",
     "name": "Sleep Jazz",
     "desc": "Slow jazz for sleep, mostly 3 to 12 hours",
@@ -6242,7 +6426,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "f13",
-    "num": 13,
+    "num": 1447,
+    "type": "sleep",
     "call": "FIRE",
     "name": "Fireplace",
     "desc": "Ten-hour fireplace ambience",
@@ -6271,7 +6456,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "f14",
-    "num": 14,
+    "num": 1448,
+    "type": "sleep",
     "call": "FRST",
     "name": "Forest Sounds",
     "desc": "Eight-hour forest and birdsong",
@@ -6306,7 +6492,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "f15",
-    "num": 15,
+    "num": 1449,
+    "type": "sleep",
     "call": "TRN",
     "name": "Train Journeys",
     "desc": "Long scenic train rides",
@@ -6335,7 +6522,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "u02",
-    "num": 2,
+    "num": 915,
+    "type": "docs",
     "call": "WEBB",
     "name": "Telescope TV",
     "desc": "Full Hubble documentaries from NASA",
@@ -6364,7 +6552,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "u03",
-    "num": 3,
+    "num": 916,
+    "type": "docs",
     "call": "NASA",
     "name": "Space Station",
     "desc": "Full NASA documentaries",
@@ -6399,7 +6588,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "u04",
-    "num": 4,
+    "num": 917,
+    "type": "docs",
     "call": "MARS",
     "name": "Red Planet",
     "desc": "Full NASA space documentaries",
@@ -6428,7 +6618,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "u05",
-    "num": 5,
+    "num": 918,
+    "type": "docs",
     "call": "ORB",
     "name": "Earth from Orbit",
     "desc": "Full ESA documentaries",
@@ -6451,7 +6642,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "u06",
-    "num": 6,
+    "num": 919,
+    "type": "docs",
     "call": "NOVA",
     "name": "Science Hour",
     "desc": "Full documentaries from NOVA PBS Official",
@@ -6480,7 +6672,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "u07",
-    "num": 7,
+    "num": 1007,
+    "type": "nature",
     "call": "DEEP",
     "name": "Deep Ocean",
     "desc": "Long deep-sea expedition highlights",
@@ -6503,7 +6696,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "u08",
-    "num": 8,
+    "num": 920,
+    "type": "docs",
     "call": "SCI",
     "name": "Science & Space",
     "desc": "Hour-long science films from Kurzgesagt and NASA",
@@ -6531,7 +6725,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "u09",
-    "num": 9,
+    "num": 1008,
+    "type": "nature",
     "call": "NATR",
     "name": "Nature Hours",
     "desc": "Multi-hour BBC Earth nature films",
@@ -6566,7 +6761,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "u10",
-    "num": 10,
+    "num": 1009,
+    "type": "nature",
     "call": "WILD",
     "name": "Wild Earth",
     "desc": "Long nature films from BBC Earth",
@@ -6594,7 +6790,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "u11",
-    "num": 11,
+    "num": 1450,
+    "type": "sleep",
     "call": "SNPY",
     "name": "Snoopy & Soft Jazz",
     "desc": "Calm seasonal Snoopy scenes with soft jazz, for quiet evenings and sleep",
@@ -6683,7 +6880,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "u12",
-    "num": 12,
+    "num": 1451,
+    "type": "sleep",
     "call": "SLPJ",
     "name": "Sleep Jazz",
     "desc": "Slow jazz for sleep, mostly 3 to 12 hours",
@@ -6724,7 +6922,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "u13",
-    "num": 13,
+    "num": 1452,
+    "type": "sleep",
     "call": "AQUA",
     "name": "Aquarium",
     "desc": "Ten-hour aquarium films",
@@ -6759,7 +6958,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "u14",
-    "num": 14,
+    "num": 1453,
+    "type": "sleep",
     "call": "WAVE",
     "name": "Ocean Sleep",
     "desc": "Ten-hour ocean waves",
@@ -6782,7 +6982,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "u15",
-    "num": 15,
+    "num": 1454,
+    "type": "sleep",
     "call": "BEDT",
     "name": "Bedtime Stories",
     "desc": "Calm bedtime stories for kids, about 4 hours each",
@@ -6823,7 +7024,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "s16",
-    "num": 16,
+    "num": 610,
+    "type": "movies",
     "call": "CINE",
     "name": "Classic Cinema",
     "desc": "Full movies from Shout! Studios and the Internet Archive: The 39 Steps, The Lodger, Charade, and Night of the Living Dead",
@@ -6860,7 +7062,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "s17",
-    "num": 17,
+    "num": 310,
+    "type": "comedy",
     "call": "DVD",
     "name": "The Dick Van Dyke Show",
     "desc": "Full episodes from FilmRise Television",
@@ -6895,7 +7098,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "s18",
-    "num": 18,
+    "num": 800,
+    "type": "scifi",
     "call": "PRSN",
     "name": "The Prisoner",
     "desc": "Full episodes from Shout! Studios",
@@ -6930,7 +7134,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "s19",
-    "num": 19,
+    "num": 152,
+    "type": "kids",
     "call": "SESM",
     "name": "Sesame Street",
     "desc": "Full episodes from the official Sesame Street channel",
@@ -6971,7 +7176,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "v16",
-    "num": 16,
+    "num": 153,
+    "type": "kids",
     "call": "SESM",
     "name": "Sesame Street",
     "desc": "Full episodes from the official Sesame Street channel",
@@ -7012,7 +7218,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "v17",
-    "num": 17,
+    "num": 408,
+    "type": "shows",
     "call": "BUZZ",
     "name": "Match Game",
     "desc": "Full episodes from the official BUZZR channel",
@@ -7035,7 +7242,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "v18",
-    "num": 18,
+    "num": 611,
+    "type": "movies",
     "call": "CINE",
     "name": "Classic Cinema",
     "desc": "Full movies from Shout! Studios and the Internet Archive",
@@ -7088,7 +7296,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b56",
-    "num": 56,
+    "num": 612,
+    "type": "movies",
     "call": "SLNT",
     "name": "Silent Classics",
     "desc": "Public-domain Nosferatu and Metropolis from the Internet Archive, plus The Lodger from Shout! Studios",
@@ -7121,7 +7330,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b57",
-    "num": 57,
+    "num": 613,
+    "type": "movies",
     "call": "CINE",
     "name": "Shout! Movie Night",
     "desc": "Full movies from Shout! Studios: The 39 Steps, The Lodger, and Charade",
@@ -7150,7 +7360,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "z16",
-    "num": 16,
+    "num": 801,
+    "type": "scifi",
     "call": "ANDR",
     "name": "Andromeda",
     "desc": "Full episodes from LionsgateTV",
@@ -7185,7 +7396,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "z17",
-    "num": 17,
+    "num": 409,
+    "type": "shows",
     "call": "HKIT",
     "name": "Hell's Kitchen",
     "desc": "Full episodes from the official Hell's Kitchen channel",
@@ -7220,7 +7432,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "z18",
-    "num": 18,
+    "num": 921,
+    "type": "docs",
     "call": "NOVA",
     "name": "NOVA",
     "desc": "Full documentaries from NOVA PBS Official",
@@ -7255,7 +7468,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t33",
-    "num": 33,
+    "num": 410,
+    "type": "shows",
     "call": "HRTL",
     "name": "Heartland",
     "desc": "Full episodes from the official Heartland & When Calls The Heart channel",
@@ -7290,7 +7504,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t34",
-    "num": 34,
+    "num": 411,
+    "type": "shows",
     "call": "HKIT",
     "name": "Hell's Kitchen",
     "desc": "Full episodes from the official Hell's Kitchen channel",
@@ -7325,7 +7540,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "w16",
-    "num": 16,
+    "num": 412,
+    "type": "shows",
     "call": "HRTL",
     "name": "Heartland",
     "desc": "Full episodes from the official Heartland & When Calls The Heart channel",
@@ -7360,7 +7576,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "w17",
-    "num": 17,
+    "num": 154,
+    "type": "kids",
     "call": "SESM",
     "name": "Sesame Street",
     "desc": "Full episodes from the official Sesame Street channel",
@@ -7401,7 +7618,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "f16",
-    "num": 16,
+    "num": 802,
+    "type": "scifi",
     "call": "ANDR",
     "name": "Andromeda",
     "desc": "Full episodes from LionsgateTV",
@@ -7436,7 +7654,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "f17",
-    "num": 17,
+    "num": 922,
+    "type": "docs",
     "call": "NOVA",
     "name": "NOVA",
     "desc": "Full documentaries from NOVA PBS Official",
@@ -7471,7 +7690,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "u16",
-    "num": 16,
+    "num": 803,
+    "type": "scifi",
     "call": "ANDR",
     "name": "Andromeda",
     "desc": "Full episodes from LionsgateTV",
@@ -7506,7 +7726,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "u17",
-    "num": 17,
+    "num": 923,
+    "type": "docs",
     "call": "NOVA",
     "name": "NOVA",
     "desc": "Full documentaries from NOVA PBS Official",
@@ -7541,7 +7762,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "e34",
-    "num": 34,
+    "num": 413,
+    "type": "shows",
     "call": "BUZZ",
     "name": "Match Game",
     "desc": "Full episodes from the official BUZZR channel",
@@ -7564,7 +7786,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "e35",
-    "num": 35,
+    "num": 614,
+    "type": "movies",
     "call": "CINE",
     "name": "Classic Cinema",
     "desc": "Full movies from Shout! Studios and the Internet Archive",
@@ -7601,7 +7824,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b58",
-    "num": 58,
+    "num": 1707,
+    "type": "more",
     "call": "ARCH",
     "name": "Internet Archive Features",
     "desc": "Public-domain feature films from the Internet Archive",
@@ -7644,7 +7868,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "s20",
-    "num": 20,
+    "num": 1708,
+    "type": "more",
     "call": "ARCH",
     "name": "Internet Archive Features",
     "desc": "Public-domain feature films from the Internet Archive",
@@ -7687,7 +7912,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "f18",
-    "num": 18,
+    "num": 924,
+    "type": "docs",
     "call": "NASA",
     "name": "NASA Documentaries",
     "desc": "Full documentaries from the official NASA channel",
@@ -7722,7 +7948,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "u18",
-    "num": 18,
+    "num": 925,
+    "type": "docs",
     "call": "NASA",
     "name": "NASA Documentaries",
     "desc": "Full documentaries from the official NASA channel",
@@ -7757,7 +7984,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "w18",
-    "num": 18,
+    "num": 926,
+    "type": "docs",
     "call": "NASA",
     "name": "NASA Documentaries",
     "desc": "Full documentaries from the official NASA channel",
@@ -7792,7 +8020,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "s21",
-    "num": 21,
+    "num": 615,
+    "type": "movies",
     "call": "LOC",
     "name": "Library of Congress Films",
     "desc": "Films from the official Library of Congress channel, including Within Our Gates",
@@ -7827,7 +8056,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "v19",
-    "num": 19,
+    "num": 616,
+    "type": "movies",
     "call": "LOC",
     "name": "Library of Congress Films",
     "desc": "Films from the official Library of Congress channel, including Within Our Gates",
@@ -7862,7 +8092,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b59",
-    "num": 59,
+    "num": 1709,
+    "type": "more",
     "call": "COMM",
     "name": "Wikimedia Commons",
     "desc": "Public-domain and Creative Commons videos from Wikimedia Commons, with attribution",
@@ -7901,7 +8132,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "f19",
-    "num": 19,
+    "num": 1710,
+    "type": "more",
     "call": "COMM",
     "name": "Wikimedia Commons",
     "desc": "Public-domain and Creative Commons videos from Wikimedia Commons, with attribution",
@@ -7940,7 +8172,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t35",
-    "num": 35,
+    "num": 617,
+    "type": "movies",
     "call": "BLND",
     "name": "Blender Open Movies",
     "desc": "Official Blender Foundation open movies, Creative Commons",
@@ -7993,7 +8226,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "w19",
-    "num": 19,
+    "num": 618,
+    "type": "movies",
     "call": "BLND",
     "name": "Blender Open Movies",
     "desc": "Official Blender Foundation open movies, Creative Commons",
@@ -8046,7 +8280,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "f20",
-    "num": 20,
+    "num": 619,
+    "type": "movies",
     "call": "BLND",
     "name": "Blender Open Movies",
     "desc": "Official Blender Foundation open movies, Creative Commons",
@@ -8099,7 +8334,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "u19",
-    "num": 19,
+    "num": 927,
+    "type": "docs",
     "call": "DM",
     "name": "NASA on Dailymotion",
     "desc": "Official NASA broadcasts from the NASA Dailymotion account",
@@ -8134,7 +8370,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "w20",
-    "num": 20,
+    "num": 928,
+    "type": "docs",
     "call": "DM",
     "name": "NASA on Dailymotion",
     "desc": "Official NASA broadcasts from the NASA Dailymotion account",
@@ -8169,7 +8406,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "s22",
-    "num": 22,
+    "num": 620,
+    "type": "movies",
     "call": "WEST",
     "name": "Classic Westerns",
     "desc": "AN EMPIRE WITH GUN IN ITS FIST! 🔥 Cimarron (1931) Western Classic, HE FAKED HIS OWN DEATH to Catch a Gold Thief 💰 Bar 20 Justice (1938), She's Hunting The FIVE SAVAGE MEN Who Left Her For Dead (1970 Western)",
@@ -8199,7 +8437,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "s23",
-    "num": 23,
+    "num": 621,
+    "type": "movies",
     "call": "NOIR",
     "name": "Film Noir",
     "desc": "D.O.A., Film-Noir",
@@ -8223,7 +8462,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "s24",
-    "num": 24,
+    "num": 622,
+    "type": "movies",
     "call": "SLNT",
     "name": "Silent Film Classics",
     "desc": "The Phantom Of The Opera, The General",
@@ -8247,7 +8487,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "s25",
-    "num": 25,
+    "num": 155,
+    "type": "kids",
     "call": "POP",
     "name": "Classic Popeye",
     "desc": "Childhood Daze, Jingle Jangle Jungle, Popeye the Popular Mechanic, Popeye in Haweye, Dog Catcher Popeye / Popeye the Piano Mover / Take It Easel / Popeye the Fireman, Foola-Foola Bird, Sweapea Thru the Looking Glass, Skyscraper Capers & More, Golden-Type Fleece / Dead-Eye Popeye / Coffee House / The Billionaire",
@@ -8301,7 +8542,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "v20",
-    "num": 20,
+    "num": 156,
+    "type": "kids",
     "call": "POP",
     "name": "Popeye Cartoon Matinee",
     "desc": "Irate Pirate / Muskels Shmuskels / Interrupted Lullaby / Goon With the Wind, Popeye and the Phantom, Mueller's Mad Monster, Popeye's Pet Store & Blinkin' Beacon, Sheepish Sheep-Herder / Sea Serpent / Little Olive Riding Hood / Invisible Popeye, Ski-Jump Chump / Popeye's Car Wash / Popeye and the Dragon / Mississippi Sissy",
@@ -8349,7 +8591,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "s26",
-    "num": 26,
+    "num": 623,
+    "type": "movies",
     "call": "WAR",
     "name": "Soviet War Cinema",
     "desc": "Stalingrad, Part One, The Ascent, The End of “Saturn” (1960s Soviet Spy Thriller), TRAPPED IN THE BATTLE OF MANILA! 🔥 The Walls of Hell (1964)",
@@ -8385,7 +8628,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "v21",
-    "num": 21,
+    "num": 311,
+    "type": "comedy",
     "call": "MOS",
     "name": "Soviet Romantic Comedy",
     "desc": "Office Romance, The Most Charming and Attractive, Kidnapping, Caucasian Style",
@@ -8415,7 +8659,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "v22",
-    "num": 22,
+    "num": 624,
+    "type": "movies",
     "call": "MOS",
     "name": "Soviet Drama",
     "desc": "A Cruel Romance, Moscow does not believe in tears, Anna Pavlova (4K) A Legend of World Ballet, Courier (with english subtitles)",
@@ -8451,7 +8696,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "s27",
-    "num": 27,
+    "num": 625,
+    "type": "movies",
     "call": "XMAS",
     "name": "Classic Christmas Films",
     "desc": "Scrooge, The Dancing Squirrel That Saved Christmas: The Great Rupert(1950), A Christmas Wish (1950)",
@@ -8481,7 +8727,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "s28",
-    "num": 28,
+    "num": 700,
+    "type": "horror",
     "call": "CULT",
     "name": "Vintage Cult Horror",
     "desc": "Trapped on a Mountain With Alien Monsters (1958), Roger Corman's Killer Plant Classic (1960), Reefer Madness (1936) Cult Classic, VIY",
@@ -8517,7 +8764,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "v23",
-    "num": 23,
+    "num": 626,
+    "type": "movies",
     "call": "CRIM",
     "name": "1970s Crime Cinema",
     "desc": "ESCAPED FROM PRISON, HUNTING EVERY WITNESS! 🚨 Ferocious (1977), ROGUE COPS BREAK EVERY RULE! 🚨 Stunt Squad (1977), EXILED COP EXPOSES A CARTEL! 🚨 Convoy Busters (1978), SWEETEST $80 Million Smuggled in Candy 💍 The New Godfathers (1979)",
@@ -8553,7 +8801,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "e36",
-    "num": 36,
+    "num": 312,
+    "type": "comedy",
     "call": "CULT",
     "name": "Cult Comedy Movies",
     "desc": "DAVID BOWIE PLOTS A HEIST! 💰 The Linguini Incident (1991), EHE VORGETÄUSCHT, UM DEN EIGENEN MANN AUSZURAUBEN! 💰 Skrupellos (1986)",
@@ -8577,7 +8826,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b60",
-    "num": 60,
+    "num": 627,
+    "type": "movies",
     "call": "CULT",
     "name": "1990s Cult Thrillers",
     "desc": "HACKED TO CRASH WALL STREET! 📉 High Risk (1993), NEVER CROSS DIRTY MAO! 🕶️ Crazy Six (1997), AVENGE HIS FATHER FOR $3 MILLION! 💰 Malicious Intent (2000)",
@@ -8607,7 +8857,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "s29",
-    "num": 29,
+    "num": 628,
+    "type": "movies",
     "call": "MYST",
     "name": "Classic Mystery Shorts",
     "desc": "PRISON BREAK BY CHRISTMAS PUDDING! 🗝️ Sherlock Holmes Cracks the Case (1955), Why Nobody Wanted to Leave This Diner on Christmas Eve",
@@ -8631,7 +8882,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "s30",
-    "num": 30,
+    "num": 313,
+    "type": "comedy",
     "call": "INTL",
     "name": "International and Classic Comedy",
     "desc": "Jorge Negrete: ¡DOBLE IDENTIDAD! 🎬 No basta ser charro (1945), Entraron por POR LA PUERTA FALSA... y lo perdieron todo ⚡ (1950), Meet John Doe (1941) Gary Cooper & Barbara Stanwyck",
@@ -8661,7 +8913,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "e37",
-    "num": 37,
+    "num": 701,
+    "type": "horror",
     "call": "ZOMB",
     "name": "Zombie Movies",
     "desc": "Day of the Dead (2008) - Full Zombie Movie, Wicked Little Things (Zombies), NO ONE ESCAPES HIS ZOMBIE CULT! 🐍 Isle of the Snake People (1971)",
@@ -8691,7 +8944,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "e38",
-    "num": 38,
+    "num": 702,
+    "type": "horror",
     "call": "HORR",
     "name": "Slasher and Cult Horror",
     "desc": "Prom Night, Puppet Master 4, The Stuff, Class Of 1984",
@@ -8733,7 +8987,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b61",
-    "num": 61,
+    "num": 703,
+    "type": "horror",
     "call": "HORR",
     "name": "Supernatural Horror",
     "desc": "Don't Open Your Eyes, Witches, Mortuary, Haunting Sarah",
@@ -8787,7 +9042,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b62",
-    "num": 62,
+    "num": 704,
+    "type": "horror",
     "call": "CREA",
     "name": "Creature Features",
     "desc": "Shark Attack 2 - Full Movie, Spiders 3D, Tourist Trap, Gargoyles",
@@ -8829,7 +9085,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t36",
-    "num": 36,
+    "num": 705,
+    "type": "horror",
     "call": "HORR",
     "name": "Modern Horror",
     "desc": "Preservation (2015), Lair (2021), DarkGame, Sound of Violence",
@@ -8865,7 +9122,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "z19",
-    "num": 19,
+    "num": 629,
+    "type": "movies",
     "call": "XMAS",
     "name": "Christmas Romance Movies",
     "desc": "Christmas On Holly Lane, A Merry Single Christmas, My Best Friend's Christmas, Christmas In The Highlands",
@@ -8919,7 +9177,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b63",
-    "num": 63,
+    "num": 630,
+    "type": "movies",
     "call": "XMAS",
     "name": "Christmas Family Movies",
     "desc": "A Great North Christmas, Elliot: The Littlest Reindeer, A Very Corgi Christmas, Santa and the Three Bears",
@@ -8973,7 +9232,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "z20",
-    "num": 20,
+    "num": 314,
+    "type": "comedy",
     "call": "XMAS",
     "name": "Holiday Comedy Movies",
     "desc": "Sappy Holiday, The Snowball Effect, A Christmas Song, Mistletoe Mixup",
@@ -9027,7 +9287,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t37",
-    "num": 37,
+    "num": 631,
+    "type": "movies",
     "call": "XMAS",
     "name": "Holiday Drama",
     "desc": "Hard Holiday, Thanksgiving Roast 2",
@@ -9051,7 +9312,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "e39",
-    "num": 39,
+    "num": 632,
+    "type": "movies",
     "call": "WEST",
     "name": "Western Movies",
     "desc": "Cowboys Don't Cry - Full Movie, Cowboys and Indians, Once Upon a Texas Train, Black Fox III: Good Men and Bad – Full Movie",
@@ -9087,7 +9349,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b64",
-    "num": 64,
+    "num": 633,
+    "type": "movies",
     "call": "CRIM",
     "name": "Crime Thrillers",
     "desc": "Point of Entry, Blood and Money, NICOLAS CAGE, The Contract - Full Movie",
@@ -9135,7 +9398,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b65",
-    "num": 65,
+    "num": 634,
+    "type": "movies",
     "call": "MYST",
     "name": "Murder Mysteries",
     "desc": "Murder Among Friends, Murder At The Mansion, Unsolved Mysteries: The Sleepwalker Killing, Shadow of Fear",
@@ -9177,7 +9441,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "z21",
-    "num": 21,
+    "num": 635,
+    "type": "movies",
     "call": "ACTN",
     "name": "Action Crime Movies",
     "desc": "Hard Time, Hard Time: The Premonition, Hijack (1998), Banger (2018)",
@@ -9231,7 +9496,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t38",
-    "num": 38,
+    "num": 636,
+    "type": "movies",
     "call": "ACTN",
     "name": "Modern Action Thrillers",
     "desc": "THRILLER! The Cleaner, The Scrapper, Free, Dead or Alive, 24 Seven",
@@ -9279,7 +9545,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "z22",
-    "num": 22,
+    "num": 637,
+    "type": "movies",
     "call": "SPY",
     "name": "Hitman and Spy Movies",
     "desc": "Drive, Safe House, Strategic Command, Transsiberian - Full Movie",
@@ -9321,7 +9588,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b66",
-    "num": 66,
+    "num": 638,
+    "type": "movies",
     "call": "COUR",
     "name": "Courtroom Dramas",
     "desc": "A Reasonable Man, Trial By Jury, In Her Defense (Full Movie) Thrilling Courtroom Drama, The Trials Of Darryl Hunt",
@@ -9357,7 +9625,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "z23",
-    "num": 23,
+    "num": 500,
+    "type": "truecrime",
     "call": "TRUE",
     "name": "True Crime Movies",
     "desc": "Victim of Love: The Shannon Mohr Story, A Friend's Betrayal, Betrayal of Trust",
@@ -9387,7 +9656,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "e40",
-    "num": 40,
+    "num": 804,
+    "type": "scifi",
     "call": "SCFI",
     "name": "Sci-Fi Movies",
     "desc": "Trancers, FARRAH BATTLES ROBOT! Saturn 3, Static (2008)",
@@ -9417,7 +9687,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t39",
-    "num": 39,
+    "num": 805,
+    "type": "scifi",
     "call": "SCFI",
     "name": "Alien and Future Movies",
     "desc": "The Host, Tomorrow Before After, The Coming, We've Forgotten More Than We Ever Knew",
@@ -9465,7 +9736,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "z24",
-    "num": 24,
+    "num": 157,
+    "type": "kids",
     "call": "KIDS",
     "name": "Family Animated Movies",
     "desc": "Khumba, A Monster In Paris, Albert: Up, Up And Away!, Deep Sea",
@@ -9525,7 +9797,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b67",
-    "num": 67,
+    "num": 158,
+    "type": "kids",
     "call": "KIDS",
     "name": "Kids Adventure Movies",
     "desc": "A Bear Named Winnie, Miracle Dogs, Call of the Wild (1994)",
@@ -9555,7 +9828,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "z25",
-    "num": 25,
+    "num": 159,
+    "type": "kids",
     "call": "GEO",
     "name": "Curious George",
     "desc": "Flying Trash!!! 🐵 Curious George 🐵 Kids Cartoon 🐵 Kids Movies, George Protects The Package📦🙉 🐵 Curious George 🐵 Kids Cartoon 🐵 Kids Movies, George the Digger!  🐵 Curious George 🐵 Kids Cartoon 🐵 Kids Movies, Monkey Can Fly?! 🐵 Curious George 🐵 Kids Cartoon 🐵 Kids Movies",
@@ -9597,7 +9871,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "z26",
-    "num": 26,
+    "num": 639,
+    "type": "movies",
     "call": "ROM",
     "name": "Romantic Dramas",
     "desc": "Lover’s Prayer, Stuck In Love, Another Country, The Swearing Jar",
@@ -9645,7 +9920,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t40",
-    "num": 40,
+    "num": 640,
+    "type": "movies",
     "call": "DRAM",
     "name": "Relationship Dramas",
     "desc": "The Perfect Challenge, The Wrong Someone, Through Sickness and Hell, ToxiCity",
@@ -9693,7 +9969,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t41",
-    "num": 41,
+    "num": 641,
+    "type": "movies",
     "call": "THR",
     "name": "Domestic Thrillers",
     "desc": "Bruised 2, He’ll Still Never Let Go, My Killer Ex-Girlfriend, Love Beat the Hell Out of Me",
@@ -9735,7 +10012,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t42",
-    "num": 42,
+    "num": 315,
+    "type": "comedy",
     "call": "COMD",
     "name": "Indie Comedies",
     "desc": "A Birder's Guide To Everything, Operator, The Sweet Life, Flower",
@@ -9801,7 +10079,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b68",
-    "num": 68,
+    "num": 316,
+    "type": "comedy",
     "call": "COMD",
     "name": "Dark Comedies",
     "desc": "Flower, Frauds (Full Movie) Thriller, Dark Comedy, Phil Collins, Hugo Weaving, Paper Man",
@@ -9831,7 +10110,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "z27",
-    "num": 27,
+    "num": 642,
+    "type": "movies",
     "call": "DRAM",
     "name": "Indie Dramas",
     "desc": "Northern Borders, The Humbling, Marvelous and The Black Hole, Upside Down",
@@ -9885,7 +10165,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "z28",
-    "num": 28,
+    "num": 643,
+    "type": "movies",
     "call": "BIO",
     "name": "Biography Dramas",
     "desc": "In A Class Of His Own, Last Call, Puncture - Full Movie, The Long Walk Home",
@@ -9921,7 +10202,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "e41",
-    "num": 41,
+    "num": 644,
+    "type": "movies",
     "call": "ADVN",
     "name": "Adventure Movies",
     "desc": "Robert the Bruce, Wilderness (2006) - Full Movie, The Ranger, The Cook and a Hole in the Sky, Knightriders",
@@ -9981,7 +10263,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t43",
-    "num": 43,
+    "num": 645,
+    "type": "movies",
     "call": "HERO",
     "name": "Superhero and Comic Action",
     "desc": "Rendel: Dark Vengeance, The Savant",
@@ -10005,7 +10288,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "z29",
-    "num": 29,
+    "num": 646,
+    "type": "movies",
     "call": "MYST",
     "name": "Mystery Dramas",
     "desc": "The Canterville Ghost (1996), Fever, The Daniel Connection (Full Movie) Thriller, Mystery, 2015, Stonehearst Asylum - Full Movie",
@@ -10065,7 +10349,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "w21",
-    "num": 21,
+    "num": 647,
+    "type": "movies",
     "call": "CRIM",
     "name": "Urban Crime Dramas",
     "desc": "Born Again Baddie, Hoodie Girls Gang, Just Caught a Body, A Masquerade Trapp",
@@ -10113,7 +10398,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b69",
-    "num": 69,
+    "num": 648,
+    "type": "movies",
     "call": "DRAM",
     "name": "Family Dramas",
     "desc": "Broken Buckets, Mama's Hands, His Masterpiece, The Hot Potato",
@@ -10155,7 +10441,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t44",
-    "num": 44,
+    "num": 649,
+    "type": "movies",
     "call": "ART",
     "name": "Music and Art Dramas",
     "desc": "The Company, My Best Fiend, The Great Ecstasy Of Woodcarver Steiner, When We Went MAD!",
@@ -10197,7 +10484,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t45",
-    "num": 45,
+    "num": 650,
+    "type": "movies",
     "call": "DRAM",
     "name": "Independent Dramedies",
     "desc": "Go Back to China with Anna Akana - FULL MOVIE - Comedy, Drama, Asian American, If I Were You (1080p) FULL MOVIE - Comedy, Drama, Dramedy, Promised (1080p) FULL MOVIE - Comedy, Drama, Romance, Doonby",
@@ -10233,7 +10521,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b70",
-    "num": 70,
+    "num": 651,
+    "type": "movies",
     "call": "THR",
     "name": "Stalker Thrillers",
     "desc": "The Very Edge, Freeway, The Return Of Hunter: Everyone Walks In L.A., The Patriot",
@@ -10269,7 +10558,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t46",
-    "num": 46,
+    "num": 806,
+    "type": "scifi",
     "call": "CONT",
     "name": "Continuum",
     "desc": "2-Minute Warning, 3 Minutes to Midnight, John Doe Reveals a Shocking Past to Kiera, Kiera Faces the Truth About Her Killer",
@@ -10347,7 +10637,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "w22",
-    "num": 22,
+    "num": 807,
+    "type": "scifi",
     "call": "GHST",
     "name": "Ghosting",
     "desc": "Auchmar Manor, Castle Kilbride, Ghost Encounter in a Haunted Mansion in Brockville, He Heard Something Inside the Haunted Caribou Hotel",
@@ -10431,7 +10722,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b71",
-    "num": 71,
+    "num": 808,
+    "type": "scifi",
     "call": "PSI",
     "name": "PSI Factor",
     "desc": "Death at Sunset/Collision, Fire Within/Fate, Perestroika",
@@ -10461,7 +10753,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "s31",
-    "num": 31,
+    "num": 317,
+    "type": "comedy",
     "call": "DVD",
     "name": "The Dick Van Dyke Show Encores",
     "desc": "The Dick Van Dyke Show - Season 1, Episode 6 - Harrison B. Harding of Camp Crowder... - Full Episode, The Dick Van Dyke Show - Season 4, Episode 2 - The Ghost of A. Chantz - Full Episode",
@@ -10485,10 +10778,11 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b72",
-    "num": 72,
+    "num": 501,
+    "type": "truecrime",
     "call": "FORN",
     "name": "Forensic Files",
-    "desc": "Forensic Files - Season 7, Episode 22 - Frozen in Time - Full Episode, Forensic Files Season 8, Episode 10 - Dinner and a Movie - Full Episode, Forensic Files, Forensic Files",
+    "desc": "Full episodes of Forensic Files from FilmRise True Crime, expanded from the original four episodes.",
     "decade": "90s",
     "cat": "shows",
     "streamSafe": true,
@@ -10516,12 +10810,157 @@ window.EDGEVISION_CHANNELS = [
         "dur": 1302,
         "title": "Forensic Files | Ultimate Betrayal | FULL EPISODE | HD | True Crime Procedure Investigation Drama",
         "by": "FilmRise True Crime"
-      }
+      },
+    {
+      "yt": "Hoidr7HgYP0",
+      "dur": 1275,
+      "title": "Touch of Evil | Forensic Files | S14 E8 | FULL EPISODE",
+      "by": "FilmRise True Crime"
+    },
+    {
+      "yt": "Ky_Zw7bQ7VE",
+      "dur": 1275,
+      "title": "Low Maintenance | Forensic Files | S14 E13 | FULL EPISODE",
+      "by": "FilmRise True Crime"
+    },
+    {
+      "yt": "zxQgyHlekFg",
+      "dur": 1276,
+      "title": "Skeleton Key | Forensic Files | S14 E19 | FULL EPISODE",
+      "by": "FilmRise True Crime"
+    },
+    {
+      "yt": "S5-U-yuvbb0",
+      "dur": 1275,
+      "title": "Forensic Files (HD) - Season 13, Episode 39 - Separation Anxiety - Full Episode",
+      "by": "FilmRise True Crime"
+    },
+    {
+      "yt": "VW2rrnhhCAs",
+      "dur": 1302,
+      "title": "Forensic Files - Season 10, Episode 5 - Soiled Plan - Full Episode",
+      "by": "FilmRise True Crime"
+    },
+    {
+      "yt": "152vCF3pmU0",
+      "dur": 1302,
+      "title": "Forensic Files - Season 10, Episode 15 - Tight-Fitting Genes - Full Episode",
+      "by": "FilmRise True Crime"
+    },
+    {
+      "yt": "kWAKRffS3Mc",
+      "dur": 1275,
+      "title": "Expert Witness | Forensic Files | S14 E21 | FULL EPISODE",
+      "by": "FilmRise True Crime"
+    },
+    {
+      "yt": "FDrgwaolChA",
+      "dur": 1301,
+      "title": "Forensic Files - Season 10, Episode 35 - Sole Searching - Full Episode",
+      "by": "FilmRise True Crime"
+    },
+    {
+      "yt": "GNpgyIr7duM",
+      "dur": 1275,
+      "title": "Forensic Files (HD) - Season 13, Episode 23 - Drowning Sorrows - Full Episode",
+      "by": "FilmRise True Crime"
+    },
+    {
+      "yt": "mdxDZeNQfpU",
+      "dur": 1328,
+      "title": "Forensic Files - Season 8, Episode 12 - Order Up - Full Episode",
+      "by": "FilmRise True Crime"
+    },
+    {
+      "yt": "Ehz2sqllhDo",
+      "dur": 1275,
+      "title": "Forensic Files (HD) - Season 13, Episode 21 - Smiley Face - Full Episode",
+      "by": "FilmRise True Crime"
+    },
+    {
+      "yt": "gUnoVr6mxes",
+      "dur": 1274,
+      "title": "Forensic Files (HD) - Season 13, Episode 38 - Cold Feet - Full Episode",
+      "by": "FilmRise True Crime"
+    },
+    {
+      "yt": "329AHODhmvk",
+      "dur": 1275,
+      "title": "Forensic Files (HD) - Season 13, Episode 22 - Dirty Laundry - Full Episode",
+      "by": "FilmRise True Crime"
+    },
+    {
+      "yt": "V71UlNRU2M4",
+      "dur": 1305,
+      "title": "Forensic Files - Season 12, Episode 15 - Good as Gold - Full Episode",
+      "by": "FilmRise True Crime"
+    },
+    {
+      "yt": "muPm136yF5I",
+      "dur": 1305,
+      "title": "Forensic Files - Season 10, Episode 41 - Wood-be Killer - Full Episode",
+      "by": "FilmRise True Crime"
+    },
+    {
+      "yt": "DUza_jDpP7o",
+      "dur": 1275,
+      "title": "Forensic Files (HD) - Season 13, Episode 26 - Trouble Brewing - Full Episode",
+      "by": "FilmRise True Crime"
+    },
+    {
+      "yt": "CEqWbiDRy94",
+      "dur": 1276,
+      "title": "Forensic Files (HD) - Season 13, Episode 41 - Palm Saturday - Full Episode",
+      "by": "FilmRise True Crime"
+    },
+    {
+      "yt": "2TWczfePQ_Y",
+      "dur": 1327,
+      "title": "Forensic Files - Season 8, Episode 4 - Sign Here - Full Episode",
+      "by": "FilmRise True Crime"
+    },
+    {
+      "yt": "Rn5i5E9CbEY",
+      "dur": 1327,
+      "title": "Forensic Files - Season 8, Episode 9 - Shot of Vengeance - Full Episode",
+      "by": "FilmRise True Crime"
+    },
+    {
+      "yt": "4FxascBirfQ",
+      "dur": 1369,
+      "title": "Forensic Files - Season 1, Episode 1 - The Disappearance of Helle Crafts - Full Episode",
+      "by": "FilmRise True Crime"
+    },
+    {
+      "yt": "1wOKDmhQ-cM",
+      "dur": 1323,
+      "title": "Forensic Files - Season 8, Episode 27 - True Lies - Full Episode",
+      "by": "FilmRise True Crime"
+    },
+    {
+      "yt": "mVw_wikUl48",
+      "dur": 1275,
+      "title": "Forensic Files (HD) - Season 13, Episode 4 - Political Thriller - Full Episode",
+      "by": "FilmRise True Crime"
+    },
+    {
+      "yt": "XX9uAI1ZoxE",
+      "dur": 1327,
+      "title": "Forensic Files - Season 8, Episode 24 - Nailed - Full Episode",
+      "by": "FilmRise True Crime"
+    },
+    {
+      "yt": "hjRS8g94BmE",
+      "dur": 1310,
+      "title": "Forensic Files - Season 4, Episode 10 - Core Evidence - Full Episode",
+      "by": "FilmRise True Crime"
+    }
     ]
   },
   {
     "id": "z30",
-    "num": 30,
+    "num": 706,
+    "type": "horror",
     "call": "TRUE",
     "name": "Horror at the Hotel",
     "desc": "A Rapper Is Shot and Killed in a Deadly Revenge Plot, A Young Woman Is Found Murdered in a Luxury Hotel",
@@ -10545,7 +10984,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "z31",
-    "num": 31,
+    "num": 160,
+    "type": "kids",
     "call": "YGO",
     "name": "Yu-Gi-Oh!",
     "desc": "Attack from the Deep, Everything's Relative",
@@ -10569,7 +11009,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b73",
-    "num": 73,
+    "num": 161,
+    "type": "kids",
     "call": "IPPO",
     "name": "Retro Anime",
     "desc": "Hajime No Ippo, Hajime No Ippo, Hajime No Ippo, Robot Carnival",
@@ -10605,7 +11046,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "e42",
-    "num": 42,
+    "num": 318,
+    "type": "comedy",
     "call": "DUNH",
     "name": "Jeff Dunham Comedy",
     "desc": "30 Minutes of Christmas With Achmed the Dead Terrorist, 45 Minutes Compilation: Every Retail Worker on Black Friday, 45 mins of Jeff Dunham: The Grumpiest Christmas Special Guest Ever, Jeff Dunham's Christmas Special: Walter, Achmed, Bubba J & Peanut",
@@ -10653,7 +11095,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b74",
-    "num": 74,
+    "num": 319,
+    "type": "comedy",
     "call": "COMD",
     "name": "Holiday Stand-Up",
     "desc": "45 mins of Larry the Cable Guy: Christmas Food, Walmart and Regret, From His Wife's Guilt Trips to His Disastrous Santa Joke, Lavell Crawford - Home for the Holidays [Full Special Livestream]",
@@ -10683,7 +11126,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "z32",
-    "num": 32,
+    "num": 320,
+    "type": "comedy",
     "call": "COMD",
     "name": "Stand-Up Specials",
     "desc": "45 Minutes of Tom Papa’s Funniest Stand-Up, Best of Dan Cummins: Get Outta Here; Devil - Stand-Up Comedy, Best of Dennis Gaxiola: Before the Wall Goes Up - stand-up comedy, Billy Sorrells: Closing Out the Year in Therapy",
@@ -10731,7 +11175,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t47",
-    "num": 47,
+    "num": 321,
+    "type": "comedy",
     "call": "COMD",
     "name": "Comedy Special Livestreams",
     "desc": "[Full Special Livestream] Zarna Garg: One in a Billion, 🔴 Jimmy O. Yang: Good Deal [FULL SPECIAL LIVESTREAM], 🔴 Kathleen Madigan: Madigan Again [Full Special Livestream]",
@@ -10761,7 +11206,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "v24",
-    "num": 24,
+    "num": 1315,
+    "type": "music",
     "call": "JAZZ",
     "name": "Jazz Legends",
     "desc": "John Scofield, Joe Lovano, Dave Holland, Al Foster - Full Concert [HD], Lou Donaldson Quartet ft. Lonnie Smith - Full Concert - Live at North Sea Jazz 2003, Dave Brubeck - Full Concert [HD], Cleo Laine & John Dankworth - Full Concert [HD]",
@@ -10797,7 +11243,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "v25",
-    "num": 25,
+    "num": 1316,
+    "type": "music",
     "call": "JAZZ",
     "name": "Latin Jazz Concerts",
     "desc": "Eddie Palmieri - Full Concert [HD], Buena Vista Social Club presents Ibrahim Ferrer - Full Concert [HD], Richard Bona Mandekan Cubano - Full Concert [HD]",
@@ -10827,7 +11274,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "e43",
-    "num": 43,
+    "num": 1317,
+    "type": "music",
     "call": "SOUL",
     "name": "Soul and Funk Concerts",
     "desc": "Jill Scott - Full Concert [HD], Cory Henry & The Funk Apostles - Full Concert [HD], Earth, Wind & Fire - Full Concert [HD], THE NEW POWER GENERATION CELEBRATING PRINCE - Full Concert [HD]",
@@ -10863,7 +11311,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "e44",
-    "num": 44,
+    "num": 1318,
+    "type": "music",
     "call": "BLUE",
     "name": "Blues and Jazz Guitar",
     "desc": "B.B. King - Full Concert [HD], Medeski, Scofield, Martin & Wood - Full Concert [HD], Roy Hargrove's The RH Factor - Full Concert [HD]",
@@ -10893,7 +11342,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "z33",
-    "num": 33,
+    "num": 1319,
+    "type": "music",
     "call": "JAZZ",
     "name": "Modern Jazz Concerts",
     "desc": "Norah Jones - Full Concert [HD], Esperanza Spalding - Full Concert [HD], Metro Special Edition - Full Concert [HD]",
@@ -10923,7 +11373,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "z34",
-    "num": 34,
+    "num": 1010,
+    "type": "nature",
     "call": "OCEA",
     "name": "Ocean Wildlife",
     "desc": "David Attenborough Presents: Whale Wisdom, Forgotten Islands: The Last Coral Paradise, Raja Ampat: Life in the Coral Kingdom, The Banda Sea: The Deepest Sea on Earth",
@@ -10983,7 +11434,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t48",
-    "num": 48,
+    "num": 1011,
+    "type": "nature",
     "call": "ISLE",
     "name": "Island Wildlife",
     "desc": "Destination Wild: Wild Islands, Wild Malaysia: Life on the Emerald Islands, Indonesia’s Bali: Wild Blue Paradise, Indonesia’s Komodo: Land of Dragons",
@@ -11025,7 +11477,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "z35",
-    "num": 35,
+    "num": 1012,
+    "type": "nature",
     "call": "AFRI",
     "name": "African Wildlife",
     "desc": "Destination Wild: Ethiopia - Animal Kingdom, Destination Wild: Rwanda - Heart of Africa, Destination Wild: The Sahara, Africa’s Wildest Coast: Life At The Sweeping Edge",
@@ -11079,7 +11532,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t49",
-    "num": 49,
+    "num": 1013,
+    "type": "nature",
     "call": "WILD",
     "name": "Forest and Prairie Wildlife",
     "desc": "Forests of Our World: Where Wildlife and Wilderness Thrive, Dr. Woodpecker: The Forest’s Feathered Doctor, Prairie Dogs: Life in the Wild West, A Wolf’s Journey: The Wolf With Golden Eyes",
@@ -11121,7 +11575,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "w23",
-    "num": 23,
+    "num": 1014,
+    "type": "nature",
     "call": "WILD",
     "name": "Animal Behavior",
     "desc": "Animal Record Breakers: Fastest, Strongest, Deadliest, Nature's Greatest Talents: Smart And Smarter, Nature's Greatest Talents: The Ultimate Animal Survival Guide, Nature’s Smartest Animals",
@@ -11181,7 +11636,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t50",
-    "num": 50,
+    "num": 1015,
+    "type": "nature",
     "call": "ATTN",
     "name": "Attenborough Nature",
     "desc": "David Attenborough Presents: Tasmania - Weird & Wonderful, David Attenborough presents: Wild City Singapore, David Attenborough: Nature’s Most Fascinating Creatures, David Attenborough’s Light on Earth",
@@ -11223,7 +11679,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "w24",
-    "num": 24,
+    "num": 1016,
+    "type": "nature",
     "call": "WILD",
     "name": "Wild Americas",
     "desc": "Mexico Untamed: At the Crossroads of the Wild, Mexico Untamed: Life in Wilderness of Mexico, Mexico's Wild Side: The Heart of the Wild, Wild Canada - Nature's Untamed Beauty",
@@ -11271,7 +11728,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "z36",
-    "num": 36,
+    "num": 1017,
+    "type": "nature",
     "call": "WILD",
     "name": "Wild Australia and Asia",
     "desc": "Wild Australia: Continent of Extremes, Wild Taiwan: Into the Mountain Wilderness, Wildest Indochina, Call of the Wild",
@@ -11313,7 +11771,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "f21",
-    "num": 21,
+    "num": 1018,
+    "type": "nature",
     "call": "WILD",
     "name": "Wildlife Survival",
     "desc": "Extreme Nature: Earth’s Wildest Frontiers, Rumble in the Jungle, Nature Never Sleeps, Under Cover: Every Body Needs A Coat",
@@ -11355,7 +11814,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t51",
-    "num": 51,
+    "num": 1019,
+    "type": "nature",
     "call": "BBC",
     "name": "BBC Earth in 4K",
     "desc": "3 Hours of Epic Nature Footage in 4K, 3 Hours of Incredible 4K Nature Footage, 4 Hours Of Remarkable Wildlife Narrated By David Attenborough, A Planet of Wildlife Wonders Narrated By David Attenborough",
@@ -11409,7 +11869,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "w25",
-    "num": 25,
+    "num": 1020,
+    "type": "nature",
     "call": "BBC",
     "name": "Blue Planet Oceans",
     "desc": "Blue Planet II in 4K Narrated By Sir David Attenborough, Travel to the Depths of Our Mysterious Oceans, Epic Animal Battles: Nature's Most Brutal Showdowns in 4K",
@@ -11439,7 +11900,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "f22",
-    "num": 22,
+    "num": 929,
+    "type": "docs",
     "call": "NASA",
     "name": "Space Documentaries",
     "desc": "Cosmic Dawn (NASA+ Original Documentary), Planetary Defenders (NASA+ Original Documentary), The Europa Concept (Full Documentary), The Year of Pluto - New Horizons Documentary Brings Humanity Closer to the Edge of the Solar System",
@@ -11481,7 +11943,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "u20",
-    "num": 20,
+    "num": 930,
+    "type": "docs",
     "call": "ESA",
     "name": "ESA Space Missions",
     "desc": "FIRE, Journeying through stunning cosmic views with James Webb Space Telescope, Let’s Smile (the full story), The making of Juice: the film",
@@ -11523,7 +11986,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "f23",
-    "num": 23,
+    "num": 931,
+    "type": "docs",
     "call": "NOVA",
     "name": "Cosmos and Physics",
     "desc": "Decoding the Universe: Cosmos, Decoding the Universe: Quantum, Einstein's Quantum Riddle, Pluto is Stranger Than We Ever Imagined",
@@ -11559,7 +12023,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "u21",
-    "num": 21,
+    "num": 932,
+    "type": "docs",
     "call": "NOVA",
     "name": "Earth Science",
     "desc": "When the Earth Swallows You Whole, When Whales Could Walk, The story of our planet, retold, The Mysteries of Earth's Largest Ocean",
@@ -11595,7 +12060,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "f24",
-    "num": 24,
+    "num": 933,
+    "type": "docs",
     "call": "SCI",
     "name": "Brain and Invention",
     "desc": "Your Brain: Perception Deception, Decoding da Vinci, The History of the Telescope, The Innovations Powering Space Travel",
@@ -11631,7 +12097,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "u22",
-    "num": 22,
+    "num": 934,
+    "type": "docs",
     "call": "AI",
     "name": "Artificial Intelligence Docs",
     "desc": "AI out of control? - Why Artificial Intelligence experts are sounding the alarm, Space power struggle: Is a new space race looming?, General Magic (1080p) FULL DOCUMENTARY - History, Technology, Business",
@@ -11661,7 +12128,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "v26",
-    "num": 26,
+    "num": 935,
+    "type": "docs",
     "call": "HIST",
     "name": "Space Race History",
     "desc": "PBS, PBS",
@@ -11685,7 +12153,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "u23",
-    "num": 23,
+    "num": 936,
+    "type": "docs",
     "call": "HIST",
     "name": "World History Documentaries",
     "desc": "Mao's Red Terror in China, The Wannsee Conference: How the Holocaust Was Organized, The Nehru-Gandhi dynasty - Power and legacy (1/2), The Nehru-Gandhi dynasty - Power and legacy (2/2)",
@@ -11727,7 +12196,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t52",
-    "num": 52,
+    "num": 937,
+    "type": "docs",
     "call": "TRVL",
     "name": "Travel Documentaries",
     "desc": "Paris by night - Fashion capital and city of dreams, Winter on remote North Sea islands, Dresden's patisseries - The art of sweet temptation, Flashpoint North Atlantic: The Faroe Islands and the Arctic power struggle",
@@ -11763,7 +12233,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "w26",
-    "num": 26,
+    "num": 1100,
+    "type": "news",
     "call": "NEWS",
     "name": "World Affairs",
     "desc": "Decoding conflicts - Sudan: The forgotten war, Inside Gaza - Journalists in the danger zone, North Korea - Propaganda and the next generation, State of emergency, blackouts, protests - Has Cuba hit a turning point?",
@@ -11811,7 +12282,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t53",
-    "num": 53,
+    "num": 938,
+    "type": "docs",
     "call": "NEWS",
     "name": "Investigative Documentaries",
     "desc": "Official and 2 more, Official, Official, Official",
@@ -11871,7 +12343,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "w27",
-    "num": 27,
+    "num": 939,
+    "type": "docs",
     "call": "SOC",
     "name": "Society Documentaries",
     "desc": "Autism in the working world: The Italian pizzeria making inclusion a reality, From hate to peace - The power of reconciliation, From hoarding to Diogenes syndrome - Life between isolation, chaos and trash, From overwhelm to hope - Families struggling for support with disabilities",
@@ -11931,7 +12404,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t54",
-    "num": 54,
+    "num": 940,
+    "type": "docs",
     "call": "SOC",
     "name": "Money and Power",
     "desc": "Luxury living and the ultra-rich - When money is no object, Private jets - How the richest travel, The diamond rush - Myth, power and marketing, Housing crisis despite empty homes",
@@ -11973,7 +12447,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "w28",
-    "num": 28,
+    "num": 941,
+    "type": "docs",
     "call": "CULT",
     "name": "Culture Documentaries",
     "desc": "Fantasy - Our longing for other worlds, How to survive a worldwide hit record, How does fear influence how we think and act?, Killing time - The science of boredom",
@@ -12051,7 +12526,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t55",
-    "num": 55,
+    "num": 942,
+    "type": "docs",
     "call": "HIST",
     "name": "History and Rebellion Docs",
     "desc": "No Man's Land (1080p) FULL MOVIE - Documentary, History, Rebellion, A Good American (1080p) FULL MOVIE - Documentary, Official",
@@ -12081,7 +12557,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "z37",
-    "num": 37,
+    "num": 414,
+    "type": "shows",
     "call": "FOOD",
     "name": "Chopped Challenges",
     "desc": "BINGE: Turning Holiday Treats into Delicious Feasts 🎄 Chopped, Chopped: Seafood-Filled Baskets 🦀 🦐, The ULTIMATE Offal Challenges 🫀🧠 Chopped, The WILDEST Fast Food Challenges 🍔🍟",
@@ -12117,7 +12594,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t56",
-    "num": 56,
+    "num": 415,
+    "type": "shows",
     "call": "FOOD",
     "name": "Holiday Baking",
     "desc": "BINGE Holiday Baking Championship Season 11🎄, Brad and Andy Try to Make the Perfect Turkey & Cranberry Sauce",
@@ -12141,7 +12619,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t57",
-    "num": 57,
+    "num": 416,
+    "type": "shows",
     "call": "FOOD",
     "name": "Kitchen Stories",
     "desc": "A Day with the Sous Chef at One of America's Most Influential Restaurants, Carla and Molly Try to Make the Perfect Pizza Cheese, Claire Tries To Make the Perfect Pizza Dough",
@@ -12171,7 +12650,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "w29",
-    "num": 29,
+    "num": 1208,
+    "type": "sports",
     "call": "OLYM",
     "name": "Olympic Skiing",
     "desc": "Men's 50km Mass Start Classic, Women's 50km Mass Start Classic, Cross-Country Skiing - Men's 15km Classic",
@@ -12201,7 +12681,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "e45",
-    "num": 45,
+    "num": 1209,
+    "type": "sports",
     "call": "NHL",
     "name": "NHL Classic Games",
     "desc": "NHL Classic Games: 1976 MTL vs. PHI, Stanley Cup Final, Gm 4, NHL Classic Games: 1977 MTL vs. BOS, NHL Classic Games: 1983 Conference Final, Gm1: Blackhawks vs Oilers, NHL Classic Games: Canadiens send Bruins home in 1979 Semi-Final",
@@ -12237,7 +12718,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "b75",
-    "num": 75,
+    "num": 162,
+    "type": "kids",
     "call": "PPG",
     "name": "Powerpuff Girls",
     "desc": "FULL EPISODE: Moral Decay/Meet the Beat Alls, FULL EPISODE: Bubblevicious/The Bare Facts",
@@ -12261,7 +12743,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "s32",
-    "num": 32,
+    "num": 163,
+    "type": "kids",
     "call": "LOON",
     "name": "Looney Tunes and Tom and Jerry",
     "desc": "Looney Tunes, Tom and Jerry, Looney Tunes",
@@ -12291,7 +12774,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "u24",
-    "num": 24,
+    "num": 1500,
+    "type": "cams",
     "call": "LIVE",
     "name": "Space Station Live",
     "desc": "Live Video from the International Space Station (Official NASA Stream), Live High-Definition Views from the International Space Station (Official NASA Stream)",
@@ -12317,7 +12801,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "w30",
-    "num": 30,
+    "num": 1501,
+    "type": "cams",
     "call": "LIVE",
     "name": "Aquarium and Reef Live Cams",
     "desc": "Live sea otter / fur seal cam - Seattle Aquarium, Coral City Camera",
@@ -12343,7 +12828,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t58",
-    "num": 58,
+    "num": 417,
+    "type": "shows",
     "call": "TRVL",
     "name": "Travel Man",
     "desc": "Richard Ayoade & Paul Rudd's 48hrs in Helsinki - the FULL episode, Noel Fielding & Richard Ayoade's Iconic Travel Man Episode, in Full, Richard Ayoade & Mel Giedroyc's Parisian Adventure, Aisling Bea & Richard Ayoade Take on Budapest",
@@ -12379,7 +12865,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "z38",
-    "num": 38,
+    "num": 164,
+    "type": "kids",
     "call": "SHAUN",
     "name": "Shaun the Sheep",
     "desc": "Shaun the Sheep, Shaun the Sheep",
@@ -12403,7 +12890,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "z39",
-    "num": 39,
+    "num": 165,
+    "type": "kids",
     "call": "CAIL",
     "name": "Caillou",
     "desc": "Caillou - 5+ Hour Long Full Episodes Compilation, Caillou Full Episodes",
@@ -12427,7 +12915,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "t59",
-    "num": 59,
+    "num": 1320,
+    "type": "music",
     "call": "CLAS",
     "name": "Classical Concerts",
     "desc": "Concert Gala: International Classical Music Awards 2025, HAUSER - Live in Zagreb FULL Classical Concert, Ludovico Einaudi - Live From The Steve Jobs Theatre, 2CELLOS - Back to the Roots FULL CONCERT 2015",
@@ -12463,7 +12952,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "s33",
-    "num": 33,
+    "num": 418,
+    "type": "shows",
     "call": "RADI",
     "name": "Old Time Radio Mysteries",
     "desc": "Classic Johnny Dollar Radio Marathon, The Shadow Radio Program: Classic Detective Adventures, Nero Wolfe & The Falcon Old Time Radio Marathon",
@@ -12493,7 +12983,8 @@ window.EDGEVISION_CHANNELS = [
   },
   {
     "id": "v27",
-    "num": 27,
+    "num": 1321,
+    "type": "music",
     "call": "JAZZ",
     "name": "Vintage Jazz Radio",
     "desc": "24/7 Vintage Noir Jazz Radio, Vintage Evening Radio Jazz – 1930s 1940s Smooth Swing",
@@ -12516,6 +13007,2607 @@ window.EDGEVISION_CHANNELS = [
         "live": true
       }
     ]
+  },
+  {
+    "id": "w31",
+    "num": 502,
+    "type": "truecrime",
+    "call": "TCRI",
+    "name": "True Crime TV",
+    "desc": "Dateline NBC's official Dateline 24/7 live stream, with recorded 48 Hours full episodes and FilmRise True Crime episodes of Forensic Files and Unsolved Mysteries if the live stream is unavailable.",
+    "cat": "live",
+    "items": [
+      {
+        "yt": "wJz2hdgnIlA",
+        "dur": 0,
+        "title": "LIVE: Dateline 24/7",
+        "by": "Dateline NBC",
+        "live": true
+      },
+      {
+        "yt": "f3_Oo4teSvY",
+        "dur": 2547,
+        "title": "Keeping the Porch Light on for Kiplyn | Full Episode",
+        "by": "48 Hours"
+      },
+      {
+        "yt": "Hoidr7HgYP0",
+        "dur": 1275,
+        "title": "Touch of Evil | Forensic Files | S14 E8 | FULL EPISODE",
+        "by": "FilmRise True Crime"
+      },
+      {
+        "yt": "eJwBtgPcma4",
+        "dur": 2898,
+        "title": "Unsolved Mysteries with Robert Stack - Season 1, Episode 1 - Full Episode",
+        "by": "FilmRise True Crime"
+      },
+      {
+        "yt": "RBF75BktkJw",
+        "dur": 2497,
+        "title": "The Missing Fiancée | Full Episode",
+        "by": "48 Hours"
+      },
+      {
+        "yt": "Ky_Zw7bQ7VE",
+        "dur": 1275,
+        "title": "Low Maintenance | Forensic Files | S14 E13 | FULL EPISODE",
+        "by": "FilmRise True Crime"
+      },
+      {
+        "yt": "_VSJMJ4wnmM",
+        "dur": 3038,
+        "title": "Unsolved Mysteries with Robert Stack - Season 1, Episode 2 - Full Episode",
+        "by": "FilmRise True Crime"
+      },
+      {
+        "yt": "wkOmciLtUpE",
+        "dur": 2512,
+        "title": "Who Shot MJ? | Full Episode",
+        "by": "48 Hours"
+      },
+      {
+        "yt": "zxQgyHlekFg",
+        "dur": 1276,
+        "title": "Skeleton Key | Forensic Files | S14 E19 | FULL EPISODE",
+        "by": "FilmRise True Crime"
+      },
+      {
+        "yt": "rfq0fIjAOiw",
+        "dur": 2763,
+        "title": "Unsolved Mysteries with Robert Stack - Season 1, Episode 3 - Full Episode",
+        "by": "FilmRise True Crime"
+      },
+      {
+        "yt": "1djXDCohu9M",
+        "dur": 2447,
+        "title": "Sarah Mattered | Full Episode",
+        "by": "48 Hours"
+      },
+      {
+        "yt": "S5-U-yuvbb0",
+        "dur": 1275,
+        "title": "Forensic Files (HD) - Season 13, Episode 39 - Separation Anxiety - Full Episode",
+        "by": "FilmRise True Crime"
+      },
+      {
+        "yt": "lIt9r8mj9rs",
+        "dur": 2766,
+        "title": "Unsolved Mysteries with Robert Stack - Season 1, Episode 4 - Full Episode",
+        "by": "FilmRise True Crime"
+      },
+      {
+        "yt": "KICazMV7L3w",
+        "dur": 2511,
+        "title": "Murder at Mount Hood | Full Episode",
+        "by": "48 Hours"
+      },
+      {
+        "yt": "VW2rrnhhCAs",
+        "dur": 1302,
+        "title": "Forensic Files - Season 10, Episode 5 - Soiled Plan - Full Episode",
+        "by": "FilmRise True Crime"
+      },
+      {
+        "yt": "vheOLu4p8MM",
+        "dur": 2567,
+        "title": "Unsolved Mysteries with Robert Stack - Season 1, Episode 5 - Full Episode",
+        "by": "FilmRise True Crime"
+      },
+      {
+        "yt": "4bbOJqIvoIs",
+        "dur": 2502,
+        "title": "Jade Benning's Final Call | Full Episode",
+        "by": "48 Hours"
+      },
+      {
+        "yt": "152vCF3pmU0",
+        "dur": 1302,
+        "title": "Forensic Files - Season 10, Episode 15 - Tight-Fitting Genes - Full Episode",
+        "by": "FilmRise True Crime"
+      },
+      {
+        "yt": "MPoizwsPn8g",
+        "dur": 2732,
+        "title": "Unsolved Mysteries with Robert Stack - Season 1, Episode 6 - New Updated Full Episode",
+        "by": "FilmRise True Crime"
+      },
+      {
+        "yt": "rudFjx_abes",
+        "dur": 2489,
+        "title": "What the Cameras Saw | Full Episode",
+        "by": "48 Hours"
+      },
+      {
+        "yt": "MDsiBut2SXQ",
+        "dur": 2514,
+        "title": "The Mansion Above Dale Hollow Lake | Full Episode",
+        "by": "48 Hours"
+      },
+      {
+        "yt": "LNs8bWLrlJE",
+        "dur": 2548,
+        "title": "The Corn Rake Witness | Full Episode",
+        "by": "48 Hours"
+      },
+      {
+        "yt": "z9Mi_9YcfdM",
+        "dur": 2520,
+        "title": "The Detective and the Chewing Gum Sting | Full Episode",
+        "by": "48 Hours"
+      }
+    ],
+    "decade": "20s"
+  },
+  {
+    "id": "w32",
+    "num": 503,
+    "type": "truecrime",
+    "call": "FBI",
+    "name": "The FBI Files",
+    "desc": "FilmRise Television's live stream of The FBI Files, with recorded full episodes from the official The FBI Files channel if the live stream is unavailable.",
+    "cat": "live",
+    "items": [
+      {
+        "yt": "AmqaQouXKhs",
+        "dur": 0,
+        "title": "The FBI Files | FULL EPISODES | True Crime Police Procedure Crime Lab",
+        "by": "FilmRise Television",
+        "live": true
+      },
+      {
+        "yt": "9G9oWPowwMA",
+        "dur": 3080,
+        "title": "Polly Klaas: Kidnapped | FULL EPISODE | The FBI Files",
+        "by": "The FBI Files"
+      },
+      {
+        "yt": "Au4Jfxxg1X4",
+        "dur": 3146,
+        "title": "Above The Law | FULL EPISODE | The FBI Files",
+        "by": "The FBI Files"
+      },
+      {
+        "yt": "UZlBN1WTj24",
+        "dur": 3158,
+        "title": "Human Prey | FULL EPISODE | The FBI Files",
+        "by": "The FBI Files"
+      },
+      {
+        "yt": "2KvmHm5v90s",
+        "dur": 3121,
+        "title": "Deadly Paradise | FULL EPISODE | The FBI Files",
+        "by": "The FBI Files"
+      },
+      {
+        "yt": "SyGuB06JjKE",
+        "dur": 3113,
+        "title": "Death In Alaska | FULL EPISODE | The FBI Files",
+        "by": "The FBI Files"
+      },
+      {
+        "yt": "JGclP87b7cs",
+        "dur": 3110,
+        "title": "The Crazy Don | FULL EPISODE | The FBI Files",
+        "by": "The FBI Files"
+      },
+      {
+        "yt": "m6V7zKrErH0",
+        "dur": 3114,
+        "title": "The Murdering Cowboy | FULL EPISODE | The FBI Files",
+        "by": "The FBI Files"
+      },
+      {
+        "yt": "CyRNI06ERpY",
+        "dur": 3011,
+        "title": "A Model Killer | FULL EPISODE | The FBI Files",
+        "by": "The FBI Files"
+      },
+      {
+        "yt": "crH6WbhHBQc",
+        "dur": 3140,
+        "title": "The World Trade Center Bombing | FULL EPISODE | The FBI Files",
+        "by": "The FBI Files"
+      },
+      {
+        "yt": "JOOF7Sh__tE",
+        "dur": 3113,
+        "title": "The Unabomber | FULL EPISODE | The FBI Files",
+        "by": "The FBI Files"
+      },
+      {
+        "yt": "WyUzouq8ybs",
+        "dur": 3147,
+        "title": "John Gotti: Convicted | FULL EPISODE | The FBI Files",
+        "by": "The FBI Files"
+      },
+      {
+        "yt": "Keqy_y4hBdE",
+        "dur": 3000,
+        "title": "Driven To Kill | FULL EPISODE | The FBI Files",
+        "by": "The FBI Files"
+      },
+      {
+        "yt": "SHopEPYWiLc",
+        "dur": 2993,
+        "title": "Deadly Obsession | FULL EPISODE | The FBI Files",
+        "by": "The FBI Files"
+      },
+      {
+        "yt": "7PWgoXj-esQ",
+        "dur": 2999,
+        "title": "First and Kennedy Street Crew | FULL EPISODE | The FBI Files",
+        "by": "The FBI Files"
+      },
+      {
+        "yt": "UadBU41TIHk",
+        "dur": 2976,
+        "title": "Terror In Disguise | FULL EPISODE | The FBI Files",
+        "by": "The FBI Files"
+      },
+      {
+        "yt": "QnuAj8_SYZk",
+        "dur": 2993,
+        "title": "Deadly Trail | FULL EPISODE | The FBI Files",
+        "by": "The FBI Files"
+      },
+      {
+        "yt": "3_zHWjga96Y",
+        "dur": 2993,
+        "title": "The Predator | FULL EPISODE | The FBI Files",
+        "by": "The FBI Files"
+      },
+      {
+        "yt": "vxJO6jT4x68",
+        "dur": 3009,
+        "title": "Dishonored | FULL EPISODE | The FBI Files",
+        "by": "The FBI Files"
+      },
+      {
+        "yt": "Z8pFbt3woD0",
+        "dur": 2993,
+        "title": "Millionaire Murder | FULL EPISODE | The FBI Files",
+        "by": "The FBI Files"
+      },
+      {
+        "yt": "lJ7i9_DXXg0",
+        "dur": 2993,
+        "title": "Deadly Business | FULL EPISODE | The FBI Files",
+        "by": "The FBI Files"
+      },
+      {
+        "yt": "7QQH3aGXbqc",
+        "dur": 2993,
+        "title": "Temple Of Fear | FULL EPISODE | The FBI Files",
+        "by": "The FBI Files"
+      },
+      {
+        "yt": "4y-eUOtDoKo",
+        "dur": 2993,
+        "title": "Silent Strike | FULL EPISODE | The FBI Files",
+        "by": "The FBI Files"
+      },
+      {
+        "yt": "PydeUrGwmXo",
+        "dur": 2993,
+        "title": "Deadly Stranger | FULL EPISODE | The FBI Files",
+        "by": "The FBI Files"
+      },
+      {
+        "yt": "31gYQ-DFsWw",
+        "dur": 3039,
+        "title": "Backstage Murder | FULL EPISODE | The FBI Files",
+        "by": "The FBI Files"
+      }
+    ],
+    "decade": "20s"
+  },
+  {
+    "id": "w33",
+    "num": 504,
+    "type": "truecrime",
+    "call": "UNSL",
+    "name": "Unsolved Mysteries",
+    "desc": "FilmRise Television's live stream of Unsolved Mysteries with Robert Stack, with recorded full episodes from FilmRise True Crime if the live stream is unavailable.",
+    "cat": "live",
+    "items": [
+      {
+        "yt": "quxkJY6GYvY",
+        "dur": 0,
+        "title": "Unsolved Mysteries | Robert Stack | FULL EPISODES | American Mystery Drama Cold Case Series",
+        "by": "FilmRise Television",
+        "live": true
+      },
+      {
+        "yt": "eJwBtgPcma4",
+        "dur": 2898,
+        "title": "Unsolved Mysteries with Robert Stack - Season 1, Episode 1 - Full Episode",
+        "by": "FilmRise True Crime"
+      },
+      {
+        "yt": "_VSJMJ4wnmM",
+        "dur": 3038,
+        "title": "Unsolved Mysteries with Robert Stack - Season 1, Episode 2 - Full Episode",
+        "by": "FilmRise True Crime"
+      },
+      {
+        "yt": "rfq0fIjAOiw",
+        "dur": 2763,
+        "title": "Unsolved Mysteries with Robert Stack - Season 1, Episode 3 - Full Episode",
+        "by": "FilmRise True Crime"
+      },
+      {
+        "yt": "lIt9r8mj9rs",
+        "dur": 2766,
+        "title": "Unsolved Mysteries with Robert Stack - Season 1, Episode 4 - Full Episode",
+        "by": "FilmRise True Crime"
+      },
+      {
+        "yt": "vheOLu4p8MM",
+        "dur": 2567,
+        "title": "Unsolved Mysteries with Robert Stack - Season 1, Episode 5 - Full Episode",
+        "by": "FilmRise True Crime"
+      },
+      {
+        "yt": "MPoizwsPn8g",
+        "dur": 2732,
+        "title": "Unsolved Mysteries with Robert Stack - Season 1, Episode 6 - New Updated Full Episode",
+        "by": "FilmRise True Crime"
+      },
+      {
+        "yt": "Qc5R3rSYmU0",
+        "dur": 2577,
+        "title": "Unsolved Mysteries with Robert Stack - Season 1, Episode 7 - Full Episode",
+        "by": "FilmRise True Crime"
+      },
+      {
+        "yt": "HnQW7ymUESc",
+        "dur": 3003,
+        "title": "Unsolved Mysteries with Robert Stack - Season 1, Episode 8 - Updated Full Episode",
+        "by": "FilmRise True Crime"
+      },
+      {
+        "yt": "jwvnkNJkw1U",
+        "dur": 2827,
+        "title": "Unsolved Mysteries with Robert Stack - Season 1, Episode 9 - Full Episode",
+        "by": "FilmRise True Crime"
+      },
+      {
+        "yt": "mYJemID1SMk",
+        "dur": 2885,
+        "title": "Unsolved Mysteries with Robert Stack - Season 1, Episode 10 - Full Episode",
+        "by": "FilmRise True Crime"
+      },
+      {
+        "yt": "4N9je7YYeaE",
+        "dur": 2804,
+        "title": "Unsolved Mysteries with Robert Stack - Season 1, Episode 11 - Full Episode",
+        "by": "FilmRise True Crime"
+      },
+      {
+        "yt": "yWwqd-E2Yrg",
+        "dur": 2868,
+        "title": "Unsolved Mysteries with Robert Stack - Season 1, Episode 12 - Full Episode",
+        "by": "FilmRise True Crime"
+      },
+      {
+        "yt": "m8xrkGxT9DE",
+        "dur": 2954,
+        "title": "Unsolved Mysteries with Robert Stack - Season 1, Episode 13 - Full Episode",
+        "by": "FilmRise True Crime"
+      },
+      {
+        "yt": "xe8OeNu11Tg",
+        "dur": 2804,
+        "title": "Unsolved Mysteries with Robert Stack - Season 1, Episode 14 - Updated Full Episode",
+        "by": "FilmRise True Crime"
+      },
+      {
+        "yt": "884-chcq4dA",
+        "dur": 2993,
+        "title": "Unsolved Mysteries with Robert Stack - Season 1, Episode 15 - Full Episode",
+        "by": "FilmRise True Crime"
+      },
+      {
+        "yt": "7TiR3OTtWus",
+        "dur": 2909,
+        "title": "Unsolved Mysteries with Robert Stack - Season 1, Episode 16 - Full Episode",
+        "by": "FilmRise True Crime"
+      },
+      {
+        "yt": "xIXzz1BcdoQ",
+        "dur": 3421,
+        "title": "Unsolved Mysteries with Robert Stack - Season 1, Episode 17 - Full Episode",
+        "by": "FilmRise True Crime"
+      },
+      {
+        "yt": "7iQd-bva-8w",
+        "dur": 2659,
+        "title": "Unsolved Mysteries with Robert Stack - Season 1, Episode 18 - Full Episode",
+        "by": "FilmRise True Crime"
+      },
+      {
+        "yt": "LpOYZO5JiGQ",
+        "dur": 2735,
+        "title": "Unsolved Mysteries with Robert Stack - Season 1, Episode 19 - Full Episode",
+        "by": "FilmRise True Crime"
+      },
+      {
+        "yt": "gKkF73whOXw",
+        "dur": 2745,
+        "title": "Unsolved Mysteries with Robert Stack - Season 1, Episode 20 - Full Episode",
+        "by": "FilmRise True Crime"
+      },
+      {
+        "yt": "t2j5go9WR2o",
+        "dur": 2695,
+        "title": "Unsolved Mysteries with Robert Stack - Season 1, Episode 21 - Full Episode",
+        "by": "FilmRise True Crime"
+      },
+      {
+        "yt": "Jcldgt9SL3Y",
+        "dur": 2653,
+        "title": "Unsolved Mysteries with Robert Stack - Season 1, Episode 22 - Updated Full Episode",
+        "by": "FilmRise True Crime"
+      },
+      {
+        "yt": "zGwDSXgqS58",
+        "dur": 2883,
+        "title": "Unsolved Mysteries with Robert Stack - Season 1, Episode 23 - Full Episode",
+        "by": "FilmRise True Crime"
+      },
+      {
+        "yt": "04-N2oOdn20",
+        "dur": 2971,
+        "title": "Unsolved Mysteries with Robert Stack - Season 1, Episode 24 - Full Episode",
+        "by": "FilmRise True Crime"
+      }
+    ],
+    "decade": "20s"
+  },
+  {
+    "id": "w34",
+    "num": 505,
+    "type": "truecrime",
+    "call": "48HR",
+    "name": "48 Hours",
+    "desc": "Full episodes of CBS's 48 Hours, from the official 48 Hours channel.",
+    "cat": "shows",
+    "items": [
+      {
+        "yt": "f3_Oo4teSvY",
+        "dur": 2547,
+        "title": "Keeping the Porch Light on for Kiplyn | Full Episode",
+        "by": "48 Hours"
+      },
+      {
+        "yt": "RBF75BktkJw",
+        "dur": 2497,
+        "title": "The Missing Fiancée | Full Episode",
+        "by": "48 Hours"
+      },
+      {
+        "yt": "wkOmciLtUpE",
+        "dur": 2512,
+        "title": "Who Shot MJ? | Full Episode",
+        "by": "48 Hours"
+      },
+      {
+        "yt": "1djXDCohu9M",
+        "dur": 2447,
+        "title": "Sarah Mattered | Full Episode",
+        "by": "48 Hours"
+      },
+      {
+        "yt": "KICazMV7L3w",
+        "dur": 2511,
+        "title": "Murder at Mount Hood | Full Episode",
+        "by": "48 Hours"
+      },
+      {
+        "yt": "4bbOJqIvoIs",
+        "dur": 2502,
+        "title": "Jade Benning's Final Call | Full Episode",
+        "by": "48 Hours"
+      },
+      {
+        "yt": "rudFjx_abes",
+        "dur": 2489,
+        "title": "What the Cameras Saw | Full Episode",
+        "by": "48 Hours"
+      },
+      {
+        "yt": "MDsiBut2SXQ",
+        "dur": 2514,
+        "title": "The Mansion Above Dale Hollow Lake | Full Episode",
+        "by": "48 Hours"
+      },
+      {
+        "yt": "LNs8bWLrlJE",
+        "dur": 2548,
+        "title": "The Corn Rake Witness | Full Episode",
+        "by": "48 Hours"
+      },
+      {
+        "yt": "z9Mi_9YcfdM",
+        "dur": 2520,
+        "title": "The Detective and the Chewing Gum Sting | Full Episode",
+        "by": "48 Hours"
+      },
+      {
+        "yt": "xx6EiW6XCkw",
+        "dur": 2522,
+        "title": "Kouri Richins: Behind the Facade | Full Episode",
+        "by": "48 Hours"
+      },
+      {
+        "yt": "a4VimQp4eT0",
+        "dur": 2492,
+        "title": "The Man with Two Names | Full Episode",
+        "by": "48 Hours"
+      },
+      {
+        "yt": "He7vFh0MqFI",
+        "dur": 2520,
+        "title": "Beverly Hills 911 | Full Episode",
+        "by": "48 Hours"
+      },
+      {
+        "yt": "0_E91AOveQ0",
+        "dur": 2502,
+        "title": "The Love Bombing of Gloria Choi | Full Episode",
+        "by": "48 Hours"
+      },
+      {
+        "yt": "cA-6LrUPbXo",
+        "dur": 2522,
+        "title": "The Killing of Theresa Fusco | Full Episode",
+        "by": "48 Hours"
+      },
+      {
+        "yt": "R8zHrCvm6Ww",
+        "dur": 2503,
+        "title": "Jade Colvin is Missing | Full Episode",
+        "by": "48 Hours"
+      },
+      {
+        "yt": "Xlwvf-_UG8k",
+        "dur": 2510,
+        "title": "Kimberly Langwell's Hidden Grave | Full Episode",
+        "by": "48 Hours"
+      },
+      {
+        "yt": "Ayw5FGAbLUg",
+        "dur": 2477,
+        "title": "The Root Beer Float Murder | Full Episode",
+        "by": "48 Hours"
+      },
+      {
+        "yt": "R0TfH54cq3M",
+        "dur": 2492,
+        "title": "Denise and Aaron Quinn Get the Last Word | Full Episode",
+        "by": "48 Hours"
+      },
+      {
+        "yt": "x1LGC3c2-NQ",
+        "dur": 2489,
+        "title": "What The Neighbors Saw | Full Episode",
+        "by": "48 Hours"
+      },
+      {
+        "yt": "ZY3j_ZYVK1E",
+        "dur": 2482,
+        "title": "Jocelyn Peters and the Notebook | Full Episode",
+        "by": "48 Hours"
+      },
+      {
+        "yt": "_xxpvYNJPrQ",
+        "dur": 2481,
+        "title": "Sade Robinson and The Secret Beach | Full Episode",
+        "by": "48 Hours"
+      },
+      {
+        "yt": "flCnh4Qixt8",
+        "dur": 2522,
+        "title": "The Girl from Wahoo | Full Episode",
+        "by": "48 Hours"
+      },
+      {
+        "yt": "gzoz3xwVYVM",
+        "dur": 2522,
+        "title": "The Rx Defense | Full Episode",
+        "by": "48 Hours"
+      }
+    ],
+    "decade": "20s"
+  },
+  {
+    "id": "w35",
+    "num": 809,
+    "type": "scifi",
+    "call": "UFO",
+    "name": "UFO Files",
+    "desc": "MagellanTV and SpaceRip 24/7 UFO live streams, with recorded Encounter UFO and Close Encounters episodes from those official channels if a live stream is unavailable.",
+    "cat": "live",
+    "items": [
+      {
+        "yt": "wvBocYWkv48",
+        "dur": 0,
+        "title": "🔴 24/7 LIVE: The Most Convincing UFO Sightings Ever Recorded | Encounter UFO",
+        "by": "MagellanTV",
+        "live": true
+      },
+      {
+        "yt": "RMwplKg9un0",
+        "dur": 0,
+        "title": "🔴 24/7 LIVE: Unsolved UFO Encounters From Around the World | Close Encounters",
+        "by": "SpaceRip",
+        "live": true
+      },
+      {
+        "yt": "94Y8v5Ztm9c",
+        "dur": 22480,
+        "title": "UFO Mysteries Uncovered: Shocking Footage & Stories | Encounter UFO Full Season Marathon",
+        "by": "MagellanTV"
+      },
+      {
+        "yt": "55M4RlXsGio",
+        "dur": 2810,
+        "title": "Witnesses Tell What Happened When Aliens Touched Them | Encounter UFO 108",
+        "by": "MagellanTV"
+      },
+      {
+        "yt": "2pNJw2qZ_og",
+        "dur": 2810,
+        "title": "Secrets of the World’s Most Active UFO Zones | Encounter UFO 107",
+        "by": "MagellanTV"
+      },
+      {
+        "yt": "XjiPib3xnH0",
+        "dur": 2810,
+        "title": "UFO Landing Sites That Shock Scientists | Encounter UFO 106",
+        "by": "MagellanTV"
+      },
+      {
+        "yt": "k71pzK2fVvU",
+        "dur": 2810,
+        "title": "UFOs Are Real: Witnesses Speak Out | Encounter UFO 105",
+        "by": "MagellanTV"
+      },
+      {
+        "yt": "eLu8LVYTcm4",
+        "dur": 2810,
+        "title": "Pilots Encounter UFOs at 35,000 Feet | Encounter UFO 104",
+        "by": "MagellanTV"
+      },
+      {
+        "yt": "3m6zH6HDcqs",
+        "dur": 2810,
+        "title": "What Really Happens During a UFO Abduction? | Encounter UFO 103",
+        "by": "MagellanTV"
+      },
+      {
+        "yt": "6yH276UwKwU",
+        "dur": 2810,
+        "title": "The Most Dangerous UFO Encounters Ever Recorded | Encounter UFO 102",
+        "by": "MagellanTV"
+      },
+      {
+        "yt": "wk-gDeZT65A",
+        "dur": 2810,
+        "title": "Nowhere Is Safe: UFO Encounters in Ordinary Places | Encounter UFO 101",
+        "by": "MagellanTV"
+      },
+      {
+        "yt": "Urioynyt-3k",
+        "dur": 1269,
+        "title": "The UFO Sighting Seen by an Entire Town | Close Encounters 214",
+        "by": "MagellanTV"
+      },
+      {
+        "yt": "b5wgBzxvxOM",
+        "dur": 1269,
+        "title": "The Doctor's Unexplained UFO Encounter | Close Encounters 213",
+        "by": "MagellanTV"
+      },
+      {
+        "yt": "kf8arsN45lM",
+        "dur": 1269,
+        "title": "The Barn-Sized UFO That Swooped at a Teen | Close Encounters 212",
+        "by": "MagellanTV"
+      },
+      {
+        "yt": "RTAuV0NvI10",
+        "dur": 1269,
+        "title": "US Pilots Confront a 60-Foot UFO | Close Encounters 211",
+        "by": "MagellanTV"
+      },
+      {
+        "yt": "bQlh7F7Y2yo",
+        "dur": 1269,
+        "title": "America's Mysterious UFO Sightings Wave | Close Encounters 210",
+        "by": "MagellanTV"
+      },
+      {
+        "yt": "_WRUEEr4UQM",
+        "dur": 1269,
+        "title": "500 Witnesses Saw the Same UFOs | Close Encounters 214",
+        "by": "SpaceRip"
+      },
+      {
+        "yt": "fVGWL-YSdtY",
+        "dur": 1269,
+        "title": "The UFO Case That Defied Medical Explanation | Close Encounters 213",
+        "by": "SpaceRip"
+      },
+      {
+        "yt": "2uRktTLKAXU",
+        "dur": 1269,
+        "title": "A UFO Encounter That Turned Aggressive | Close Encounters 212",
+        "by": "SpaceRip"
+      },
+      {
+        "yt": "j0kstIQclHA",
+        "dur": 1269,
+        "title": "The UFO That Targeted Air Force Pilots | Close Encounters 211",
+        "by": "SpaceRip"
+      },
+      {
+        "yt": "FL-wV2ZBHo8",
+        "dur": 1269,
+        "title": "Why Did 200 UFOs Appear Over Pennsylvania? | Close Encounters 210",
+        "by": "SpaceRip"
+      },
+      {
+        "yt": "DrIRTbZBRjo",
+        "dur": 1269,
+        "title": "UFO Mystery: What Is “Angel Hair”? | Close Encounters 209",
+        "by": "SpaceRip"
+      },
+      {
+        "yt": "Vpu071ThjRA",
+        "dur": 1269,
+        "title": "Alien Encounters That Defy Any Explanation | Close Encounters 208",
+        "by": "SpaceRip"
+      },
+      {
+        "yt": "iTTzQL68Fdo",
+        "dur": 1269,
+        "title": "The UFO Spotted in 13 Different Locations | Close Encounters 207",
+        "by": "SpaceRip"
+      },
+      {
+        "yt": "uvQV3uyDU4E",
+        "dur": 1269,
+        "title": "UFOs the Size of Six Football Fields | Close Encounters 206",
+        "by": "SpaceRip"
+      },
+      {
+        "yt": "dMzGmlzQNn0",
+        "dur": 1268,
+        "title": "Did a Missionary Meet Alien Visitors? | Close Encounters 205",
+        "by": "SpaceRip"
+      }
+    ],
+    "decade": "20s"
+  },
+  {
+    "id": "w36",
+    "num": 810,
+    "type": "scifi",
+    "call": "GHNT",
+    "name": "Ghost Hunters",
+    "desc": "The official Ghost Hunters 24/7 live stream, with recorded full episodes from the Ghost Hunters channel if the live stream is unavailable.",
+    "cat": "live",
+    "items": [
+      {
+        "yt": "lX32OA6wGvg",
+        "dur": 0,
+        "title": "Ghost Hunters LIVE- 24/7... Join the Paranormal Pioneers as they Investigate Haunted Locations",
+        "by": "Ghost Hunters",
+        "live": true
+      },
+      {
+        "yt": "L_SGrpio-aU",
+        "dur": 2730,
+        "title": "Ghost Hunters– A Chilling Hometown Haunting for Jason Hawes | Sn 6 | Ep 18 (Full Episode)",
+        "by": "Ghost Hunters"
+      },
+      {
+        "yt": "6mEeqUAQy4I",
+        "dur": 2730,
+        "title": "Ghost Hunters– Terrifying Hauntings Inside an Abandoned School | Sn 6 | Ep 17 (Full Episode)",
+        "by": "Ghost Hunters"
+      },
+      {
+        "yt": "hu7Z9W_qEGo",
+        "dur": 2730,
+        "title": "Ghost Hunters– Lemp Mansion: A Legacy of Tragedy and Terror | Sn 6 | Ep 16 (Full Episode)",
+        "by": "Ghost Hunters"
+      },
+      {
+        "yt": "WSeSirQjstQ",
+        "dur": 2730,
+        "title": "Ghost Hunters– Ghosts of Baseball Legends and a Haunted Island | Sn 6 | Ep 15 (Full Episode)",
+        "by": "Ghost Hunters"
+      },
+      {
+        "yt": "5FzzRi9ples",
+        "dur": 2730,
+        "title": "Ghost Hunters– A Shot in the Dark | Dark History at the Colonial Inn | Sn 6 | Ep 14 (Full Episode)",
+        "by": "Ghost Hunters"
+      },
+      {
+        "yt": "LkmvgAGH1ks",
+        "dur": 2730,
+        "title": "Ghost Hunters– Uninvited Guests Haunt a Historic New England Inn! | Sn 6 | Ep 13 (Full Episode)",
+        "by": "Ghost Hunters"
+      },
+      {
+        "yt": "0omSAeMvuYI",
+        "dur": 2730,
+        "title": "Ghost Hunters– Is America's Oldest Zoo Haunted? | Philadelphia Zoo | Sn 6 | Ep12 (Full Episode)",
+        "by": "Ghost Hunters"
+      },
+      {
+        "yt": "R7N3-pjWVxo",
+        "dur": 2618,
+        "title": "Ghost Hunters– TAPS vs NY's Otesaga Hotel | Spirits Never Checked Out | Sn 6 | Ep 11 (Full Episode)",
+        "by": "Ghost Hunters"
+      },
+      {
+        "yt": "ZMV9IgtF40M",
+        "dur": 2730,
+        "title": "Ghost Hunters– Dark History of CT's Infamous Norwich State Hospital! | Sn 6 | Ep 10 (Full Episode)",
+        "by": "Ghost Hunters"
+      },
+      {
+        "yt": "j8-1gCx9yOk",
+        "dur": 2730,
+        "title": "Ghost Hunters– Terrifying Spirits Haunt a Family Home! | Portals Exist? | Sn 6 | Ep 9 (Full Episode)",
+        "by": "Ghost Hunters"
+      },
+      {
+        "yt": "jQ1XuOB2VxI",
+        "dur": 2730,
+        "title": "Ghost Hunters– Inn of the Dead | Haunted Cape Cod | Sn 6 | Ep 8 (Full Episode)",
+        "by": "Ghost Hunters"
+      },
+      {
+        "yt": "vc76FXKcuXU",
+        "dur": 2730,
+        "title": "Ghost Hunters– Ghosts in the Attic | Chasing Entities | Sn 6 | Ep 7 (Full Episode)",
+        "by": "Ghost Hunters"
+      },
+      {
+        "yt": "CAoviw5KbHQ",
+        "dur": 2730,
+        "title": "Ghost Hunters– Haunted Reform School | Scary Evidence at Preston Castle | Sn 6 | Ep 6 (Full Episode)",
+        "by": "Ghost Hunters"
+      },
+      {
+        "yt": "bjWxZYnVDhg",
+        "dur": 2730,
+        "title": "Ghost Hunters- Touched by Evil | Terrified at a Southern Mansion | Sn 6 | Ep 5 (Full Episode)",
+        "by": "Ghost Hunters"
+      },
+      {
+        "yt": "QW_BSVOnjSc",
+        "dur": 2730,
+        "title": "Ghost Hunters– Ghosts of Atlantic City | Sn 6 | Ep 4 (Full Episode)",
+        "by": "Ghost Hunters"
+      },
+      {
+        "yt": "4cA5QWzqmIo",
+        "dur": 2730,
+        "title": "Ghost Hunters– Shamrock Spirits | Haunted Irish Pub Investigation | Sn 6 | Ep 3 (Full Episode)",
+        "by": "Ghost Hunters"
+      },
+      {
+        "yt": "Xsd_pW84c60",
+        "dur": 2730,
+        "title": "Ghost Hunters– Fort Ticonderoga, NY | The Dead Remain | Sn 6 | Ep 2 (Full Episode)",
+        "by": "Ghost Hunters"
+      },
+      {
+        "yt": "cGj1O0Wo-Rw",
+        "dur": 2730,
+        "title": "Ghost Hunters– TAPS Gets Locked Up At Alcatraz | Sn 6 | Ep 1 | 100th Episode Special",
+        "by": "Ghost Hunters"
+      },
+      {
+        "yt": "78tSig-dEAk",
+        "dur": 2730,
+        "title": "Ghost Hunters– TAPS Investigates the Haunted Hindenburg Crash Site in NJ | Sn5 | Ep25 (Full Episode)",
+        "by": "Ghost Hunters"
+      },
+      {
+        "yt": "kCXpWQOqNdk",
+        "dur": 2730,
+        "title": "Ghost Hunters– Chasing Shadows At Haunted Historic Sites | Sn 5 | Ep 24 (Full Episode)",
+        "by": "Ghost Hunters"
+      },
+      {
+        "yt": "aGHvDOdn6Gs",
+        "dur": 2730,
+        "title": "Ghost Hunters– TAPS Takes On The Mark Twain House | Sn 5 | Ep 23 (Full Episode)",
+        "by": "Ghost Hunters"
+      },
+      {
+        "yt": "74Fjau_vKkI",
+        "dur": 2730,
+        "title": "Ghost Hunters– Pensacola Lighthouse | The Trapped Ghostly Woman | Sn 5 | Ep 22 (Full Episode)",
+        "by": "Ghost Hunters"
+      },
+      {
+        "yt": "ZtPIdiE_f3M",
+        "dur": 2730,
+        "title": "Ghost Hunters– Something Is Watching… | New Hampshire Gothic | Sn 5 | Ep 21 (Full Episode)",
+        "by": "Ghost Hunters"
+      },
+      {
+        "yt": "qURDm-fIRR8",
+        "dur": 2730,
+        "title": "Ghost Hunters– The Haunted Gravesite of Buffalo Bill | Sn 5 | Ep 20 (Full Episode)",
+        "by": "Ghost Hunters"
+      }
+    ],
+    "decade": "20s"
+  },
+  {
+    "id": "w37",
+    "num": 419,
+    "type": "shows",
+    "call": "PAWN",
+    "name": "Pawn Stars",
+    "desc": "Full episodes of Pawn Stars from the official Pawn Stars channel.",
+    "cat": "shows",
+    "items": [
+      {
+        "yt": "1Ri2cGtaA5s",
+        "dur": 1281,
+        "title": "A Pirate’s Peg Leg Hobbles Into the Shop | Pawn Stars (S2, E16) | Full Episode",
+        "by": "Pawn Stars"
+      },
+      {
+        "yt": "kyY-9N6Y5Ck",
+        "dur": 1281,
+        "title": "This Civil War Stamp Has a Very Strange Secret | Pawn Stars (S2, E20) | Full Episode",
+        "by": "Pawn Stars"
+      },
+      {
+        "yt": "iLgM6uuR4P0",
+        "dur": 1281,
+        "title": "A Real NBA Championship Ring Hits the Shop | Pawn Stars (S2, E15) | Full Episode",
+        "by": "Pawn Stars"
+      },
+      {
+        "yt": "3aNB0KyW5Rw",
+        "dur": 1244,
+        "title": "The Old Man Sleeps Through These Big Deals | Pawn Stars (S2, E18) | Full Episode",
+        "by": "Pawn Stars"
+      },
+      {
+        "yt": "w8B0ZCUWcJQ",
+        "dur": 1267,
+        "title": "Can Rick Make a Deal on This Rare Aircraft? | Pawn Stars (S2, E13) | Full Episode",
+        "by": "Pawn Stars"
+      },
+      {
+        "yt": "uZBzHcU-XAY",
+        "dur": 1230,
+        "title": "Rare Roosevelt Footage Could Be Worth a Fortune | Pawn Stars (S2, E17) | Full Episode",
+        "by": "Pawn Stars"
+      },
+      {
+        "yt": "PA8JZbabY7g",
+        "dur": 1272,
+        "title": "Nikola Tesla’s Original AC Motor | Pawn Stars (S5, E9) | Full Episode",
+        "by": "Pawn Stars"
+      },
+      {
+        "yt": "dWXPoagLZng",
+        "dur": 1283,
+        "title": "Rick Investigates an Alleged Albrecht Dürer Print | Pawn Stars (S5, E10) | Full Episode",
+        "by": "Pawn Stars"
+      },
+      {
+        "yt": "zvayWrRm9Fo",
+        "dur": 1274,
+        "title": "JFK’s Personal Cigar Box is Worth How Much? | Pawn Stars (S7, E33) | Full Episode",
+        "by": "Pawn Stars"
+      },
+      {
+        "yt": "Rq7sUPikhdw",
+        "dur": 1268,
+        "title": "Rick Examines a Former Attorney General’s Secret Files | Pawn Stars (S5, E8) | Full Episode",
+        "by": "Pawn Stars"
+      },
+      {
+        "yt": "sRvx2w7Kosk",
+        "dur": 1284,
+        "title": "2,000-Year-Old Coin Hits the Shop | Pawn Stars (S7, E30) | Full Episode",
+        "by": "Pawn Stars"
+      },
+      {
+        "yt": "ZB8LdjHuwEo",
+        "dur": 1282,
+        "title": "Rick Examines a Limited Edition Einstein Photo | Pawn Stars (S5, E7) | Full Episode",
+        "by": "Pawn Stars"
+      },
+      {
+        "yt": "JMeIEFPuHgg",
+        "dur": 1302,
+        "title": "The 1932 Ford Hot Rod | Pawn Stars (S7, E28) | Full Episode",
+        "by": "Pawn Stars"
+      },
+      {
+        "yt": "IxF3L126aTI",
+        "dur": 1246,
+        "title": "$400K Lamborghini Hits the Pawn Shop | Pawn Stars (S5, E6) | Full Episode",
+        "by": "Pawn Stars"
+      },
+      {
+        "yt": "uLs4f1bm_Bg",
+        "dur": 1288,
+        "title": "$1 MILLION Nike Collection Hits the Shop | Pawn Stars (S7, E26) | Full Episode",
+        "by": "Pawn Stars"
+      },
+      {
+        "yt": "hxdJeX7_D1c",
+        "dur": 1263,
+        "title": "Is This Abraham Lincoln Signature Authentic? | Pawn Stars (S5, E5) | Full Episode",
+        "by": "Pawn Stars"
+      },
+      {
+        "yt": "LdLX_Ed2L_Q",
+        "dur": 1296,
+        "title": "Rare Sketches from a Notorious Murder Trial | Pawn Stars (S7, E24) | Full Episode",
+        "by": "Pawn Stars"
+      },
+      {
+        "yt": "xjPps45Z4Iw",
+        "dur": 1274,
+        "title": "Never-Before-Seen Jimi Hendrix Photos Worth a Fortune | Pawn Stars (S5, E4) | Full Episode",
+        "by": "Pawn Stars"
+      },
+      {
+        "yt": "P0xm30h64Mg",
+        "dur": 1297,
+        "title": "An Olympic Hovercraft Floats Into the Shop | Pawn Stars (S7, E22) | Full Episode",
+        "by": "Pawn Stars"
+      },
+      {
+        "yt": "eRBWRekcPYk",
+        "dur": 1265,
+        "title": "Did This 1937 Oldsmobile Belong to Bugsy Siegel? | Pawn Stars (S5, E3) | Full Episode",
+        "by": "Pawn Stars"
+      },
+      {
+        "yt": "O_jNhB8HT5E",
+        "dur": 1290,
+        "title": "Rare Dennis Rodman Memorabilia Worth Big Money | Pawn Stars (S7, E20) | Full Episode",
+        "by": "Pawn Stars"
+      },
+      {
+        "yt": "H4y4tJ15gvA",
+        "dur": 1269,
+        "title": "A Patriots Super Bowl Ring Hits the Shop | Pawn Stars (S5, E2) | Full Episode",
+        "by": "Pawn Stars"
+      },
+      {
+        "yt": "eLbHcn4Z83g",
+        "dur": 2528,
+        "title": "Rick Bids Big on Rare Willy Wonka Movie Props | Pawn Stars: Best Of (S1, E24) | Full Episode",
+        "by": "Pawn Stars"
+      },
+      {
+        "yt": "OBfSKMaOBBI",
+        "dur": 1298,
+        "title": "A Fighter Jet Lands at the Shop | Pawn Stars (S5, E1) | Full Episode",
+        "by": "Pawn Stars"
+      }
+    ],
+    "decade": "20s"
+  },
+  {
+    "id": "w38",
+    "num": 420,
+    "type": "shows",
+    "call": "FEUD",
+    "name": "Family Feud",
+    "desc": "Family Feud season marathons from the official Family Feud channel.",
+    "cat": "shows",
+    "items": [
+      {
+        "yt": "-tYBmOu1LkU",
+        "dur": 9619,
+        "title": "Family Feud WRECKS Steve Harvey! (1st season marathon)",
+        "by": "Family Feud"
+      },
+      {
+        "yt": "LamQ0OydvTs",
+        "dur": 6598,
+        "title": "Shocking answers BREAK Steve Harvey! (2nd season marathon 1/2)",
+        "by": "Family Feud"
+      },
+      {
+        "yt": "xXN1AXhKjew",
+        "dur": 6416,
+        "title": "Family Feud goes WILD on Steve Harvey! (2nd season marathon 2/2)",
+        "by": "Family Feud"
+      },
+      {
+        "yt": "GGAPJ84eYvY",
+        "dur": 12901,
+        "title": "Family Feud INFURIATES Steve Harvey! (2nd season marathon)",
+        "by": "Family Feud"
+      },
+      {
+        "yt": "d9q4wWWTOmo",
+        "dur": 4634,
+        "title": "Insane answers DESTROY Steve Harvey!! (3rd season marathon 1/2)",
+        "by": "Family Feud"
+      },
+      {
+        "yt": "Et6Pw0Ru1fM",
+        "dur": 4286,
+        "title": "Family Feud TORCHES Steve Harvey!! (3rd season marathon 2/2)",
+        "by": "Family Feud"
+      },
+      {
+        "yt": "a2rixp-tc-c",
+        "dur": 10198,
+        "title": "Hair-raising answers trigger Steve Harvey!! (3rd season marathon)",
+        "by": "Family Feud"
+      },
+      {
+        "yt": "WeEGdI3XWi0",
+        "dur": 32699,
+        "title": "GIGA marathon!! All hell breaks loose on the Feud. 🔥🔥🔥",
+        "by": "Family Feud"
+      },
+      {
+        "yt": "SA51JYgET6o",
+        "dur": 4640,
+        "title": "Family Feud RUINS Steve Harvey!! (Season 4 Marathon 1/2)",
+        "by": "Family Feud"
+      },
+      {
+        "yt": "A8bqeRFZjxo",
+        "dur": 3920,
+        "title": "BRUTAL answers SMASH Steve Harvey!! (Season 4 Marathon 2/2)",
+        "by": "Family Feud"
+      },
+      {
+        "yt": "cBmA5hdhBB8",
+        "dur": 10541,
+        "title": "Sinful answers BURN Steve Harvey!! (Season 4 Marathon)",
+        "by": "Family Feud"
+      },
+      {
+        "yt": "1MD4U-uYjHQ",
+        "dur": 6896,
+        "title": "Steve Harvey LOSES IT on the Feud! (Season 5 Marathon 1/2)",
+        "by": "Family Feud"
+      },
+      {
+        "yt": "aei92Bf733M",
+        "dur": 3074,
+        "title": "Steve Harvey goes NUTS on the Feud!! (Season 5 Marathon 2/2)",
+        "by": "Family Feud"
+      },
+      {
+        "yt": "PGRaMpVVvXU",
+        "dur": 10147,
+        "title": "Family Feud WRECKS Steve Harvey!! (Season 5 Marathon)",
+        "by": "Family Feud"
+      }
+    ],
+    "decade": "20s"
+  },
+  {
+    "id": "w39",
+    "num": 421,
+    "type": "shows",
+    "call": "TGRC",
+    "name": "Top Gear",
+    "desc": "Top Gear Classic's live stream of classic Top Gear moments, with recorded compilations from the official Top Gear Classic channel if the live stream is unavailable.",
+    "cat": "live",
+    "items": [
+      {
+        "yt": "Xw2Xu5wKQVw",
+        "dur": 0,
+        "title": "🔴 LIVE: Non-stop Classic Top Gear Moments",
+        "by": "Top Gear Classic",
+        "live": true
+      },
+      {
+        "yt": "RB5KYU2d3kc",
+        "dur": 1452,
+        "title": "1980s Hatchback Challenges! | Top Gear Classic",
+        "by": "Top Gear Classic"
+      },
+      {
+        "yt": "xGFO9SBYdxo",
+        "dur": 1359,
+        "title": "Terrible Christmas Presents | Top Gear Classic",
+        "by": "Top Gear Classic"
+      },
+      {
+        "yt": "xv2LpwGsOSs",
+        "dur": 4179,
+        "title": "Top Gear vs Fire | Top Gear Classic",
+        "by": "Top Gear Classic"
+      },
+      {
+        "yt": "UIX8LR3u9UI",
+        "dur": 7217,
+        "title": "The Most Ridiculous Ways to Test a Car | 2+ Hours | Top Gear Classic",
+        "by": "Top Gear Classic"
+      },
+      {
+        "yt": "enLysd0SuVM",
+        "dur": 6992,
+        "title": "Top Gear Takes the Scenic Route | 2 HOURS | Top Gear Classic",
+        "by": "Top Gear Classic"
+      },
+      {
+        "yt": "ChpX-1YaJcE",
+        "dur": 1409,
+        "title": "Budget SUVs Put to the Ultimate Off-Road Test!",
+        "by": "Top Gear Classic"
+      },
+      {
+        "yt": "55keVBPELO0",
+        "dur": 1733,
+        "title": "Savage Challenges & Sabotage! | Top Gear Classic",
+        "by": "Top Gear Classic"
+      },
+      {
+        "yt": "Jo3Oh7xagZo",
+        "dur": 1203,
+        "title": "Building Ridiculously Long Limousines! | Top Gear Classic",
+        "by": "Top Gear Classic"
+      },
+      {
+        "yt": "-TqniHhlNhM",
+        "dur": 7183,
+        "title": "Top Gear’s Fastest Road Cars | Top Gear Classic",
+        "by": "Top Gear Classic"
+      },
+      {
+        "yt": "eE_ZId_jec8",
+        "dur": 1933,
+        "title": "Top Gear goes racing... in a diesel BMW | Top Gear Classic",
+        "by": "Top Gear Classic"
+      },
+      {
+        "yt": "ca4J5sfh9GM",
+        "dur": 3348,
+        "title": "More Challenges from Across the World | Top Gear Classic",
+        "by": "Top Gear Classic"
+      },
+      {
+        "yt": "Xr5omkg9XhY",
+        "dur": 4607,
+        "title": "Remarkable Road Tests and Chaotic Challenges You Need to Rewatch | Top Gear Classic",
+        "by": "Top Gear Classic"
+      },
+      {
+        "yt": "pT4wXf61CQE",
+        "dur": 4073,
+        "title": "Challenges and Cars from Britain and Across the World | Top Gear Classic",
+        "by": "Top Gear Classic"
+      },
+      {
+        "yt": "l7yu4HF03CI",
+        "dur": 4051,
+        "title": "One Hour of Crazy Challenges and Custom Cars | Top Gear Classic",
+        "by": "Top Gear Classic"
+      },
+      {
+        "yt": "55B06Ku0_u4",
+        "dur": 2854,
+        "title": "Reckless Races and Car Chases | Top Gear Classic",
+        "by": "Top Gear Classic"
+      },
+      {
+        "yt": "YRccclHk5M0",
+        "dur": 4046,
+        "title": "Speed and Demolition | Series 17 Highlights | Top Gear Classic",
+        "by": "Top Gear Classic"
+      },
+      {
+        "yt": "6BO8hSmyzqY",
+        "dur": 6086,
+        "title": "Top Gear Goes Off-Road | Top Gear Classic",
+        "by": "Top Gear Classic"
+      },
+      {
+        "yt": "vxX_woCBZHk",
+        "dur": 3507,
+        "title": "(Some of) The Wildest Challenges from 2011 | Top Gear Classic",
+        "by": "Top Gear Classic"
+      },
+      {
+        "yt": "f_0CzNnBcpM",
+        "dur": 4367,
+        "title": "Extreme Top Gear Tests from 2010 | Top Gear Classic",
+        "by": "Top Gear Classic"
+      },
+      {
+        "yt": "zOxzn-pH720",
+        "dur": 3399,
+        "title": "(Some Of) Jeremy’s Most Chaotic Ideas | Top Gear Classic",
+        "by": "Top Gear Classic"
+      },
+      {
+        "yt": "40pNSk9ay8M",
+        "dur": 3567,
+        "title": "More Challenges, Races and Road Tests You Need to Rewatch | Top Gear Classic",
+        "by": "Top Gear Classic"
+      },
+      {
+        "yt": "uvxSqCu1eG4",
+        "dur": 8116,
+        "title": "(Some of) Top Gear's Greatest Rivalries | Top Gear Classic",
+        "by": "Top Gear Classic"
+      }
+    ],
+    "decade": "20s"
+  },
+  {
+    "id": "w40",
+    "num": 422,
+    "type": "shows",
+    "call": "MIDS",
+    "name": "Midsomer Murders",
+    "desc": "Full episodes of Midsomer Murders from the official Midsomer Murders channel.",
+    "cat": "shows",
+    "items": [
+      {
+        "yt": "6S57a788Ky4",
+        "dur": 6049,
+        "title": "Midsomer Murders Season 1 Episode 1 | The Killings at Badger’s Drift",
+        "by": "Midsomer Murders"
+      },
+      {
+        "yt": "l1XRFM04DyQ",
+        "dur": 6051,
+        "title": "Midsomer Murders Season 1 Episode 2 | Written in Blood",
+        "by": "Midsomer Murders"
+      },
+      {
+        "yt": "VAaQkrbiftw",
+        "dur": 5883,
+        "title": "Midsomer Murders Season 1 Episode 3 | Death of a Hollow Man",
+        "by": "Midsomer Murders"
+      },
+      {
+        "yt": "Eqid6DZgv10",
+        "dur": 6054,
+        "title": "Midsomer Murders Season 1 Episode 4 | Faithful Unto Death",
+        "by": "Midsomer Murders"
+      },
+      {
+        "yt": "wH9Y2Y3lVHc",
+        "dur": 5974,
+        "title": "Midsomer Murders Season 1 Episode 5 | Death In Disguise",
+        "by": "Midsomer Murders"
+      },
+      {
+        "yt": "31NMyFVB2vo",
+        "dur": 6017,
+        "title": "Midsomer Murders Season 2 Episode 1 | Death's Shadow",
+        "by": "Midsomer Murders"
+      },
+      {
+        "yt": "JtzM-HTkwFs",
+        "dur": 6009,
+        "title": "Midsomer Murders Season 2 Episode 2 | Strangler's Wood",
+        "by": "Midsomer Murders"
+      },
+      {
+        "yt": "365E0YUS6EY",
+        "dur": 6060,
+        "title": "Midsomer Murders Season 2 Episode 3 | Beyond The Grave",
+        "by": "Midsomer Murders"
+      },
+      {
+        "yt": "GRKWNIlYDqA",
+        "dur": 5955,
+        "title": "Midsomer Murders Season 2 Episode 4 | Blood Will Out",
+        "by": "Midsomer Murders"
+      },
+      {
+        "yt": "gy3Qxkd4Yjo",
+        "dur": 5893,
+        "title": "Midsomer Murders Season 3 Episode 1 | Dead Man's Eleven",
+        "by": "Midsomer Murders"
+      },
+      {
+        "yt": "otybWOLNbAE",
+        "dur": 5885,
+        "title": "Midsomer Murders Season 3 Episode 2 | Blue Herrings",
+        "by": "Midsomer Murders"
+      },
+      {
+        "yt": "OaKYYu6KKOI",
+        "dur": 5888,
+        "title": "Midsomer Murders Season 3 Episode 3 | Judgement Day",
+        "by": "Midsomer Murders"
+      },
+      {
+        "yt": "Qk4mCwpgQhA",
+        "dur": 5908,
+        "title": "Midsomer Murders Season 3 Episode 4 | Death Of A Stranger",
+        "by": "Midsomer Murders"
+      },
+      {
+        "yt": "cTfsUhjSXFk",
+        "dur": 5915,
+        "title": "Midsomer Murders Season 4 Episode 1 | Garden Of Death",
+        "by": "Midsomer Murders"
+      },
+      {
+        "yt": "ts1f7uKAfzo",
+        "dur": 5882,
+        "title": "Midsomer Murders Season 4 Episode 2 | Destroying Angel",
+        "by": "Midsomer Murders"
+      },
+      {
+        "yt": "BkPm6lK4viA",
+        "dur": 5860,
+        "title": "Midsomer Murders Season 4 Episode 3 | The Electric Vendetta",
+        "by": "Midsomer Murders"
+      },
+      {
+        "yt": "8HyuRmc7GMM",
+        "dur": 5875,
+        "title": "Midsomer Murders Season 4 Episode 4 | Who Killed Cock Robin?",
+        "by": "Midsomer Murders"
+      },
+      {
+        "yt": "Npip13UneCU",
+        "dur": 5875,
+        "title": "Midsomer Murders Season 4 Episode 5 | Dark Autumn",
+        "by": "Midsomer Murders"
+      },
+      {
+        "yt": "ELBXYrQz2dU",
+        "dur": 5895,
+        "title": "Midsomer Murders Season 5 Episode 1 | Tainted Fruit",
+        "by": "Midsomer Murders"
+      },
+      {
+        "yt": "I3tEnaGRNXw",
+        "dur": 5915,
+        "title": "Midsomer Murders Season 5 Episode 2 | Ring Out Your Dead",
+        "by": "Midsomer Murders"
+      },
+      {
+        "yt": "OL4xAW2krS4",
+        "dur": 5921,
+        "title": "Midsomer Murders Season 5 Episode 3 | Murder On St. Malley's Day",
+        "by": "Midsomer Murders"
+      },
+      {
+        "yt": "zswFos8QFqQ",
+        "dur": 5925,
+        "title": "Midsomer Murders Season 5 Episode 4 | Market For Murder",
+        "by": "Midsomer Murders"
+      },
+      {
+        "yt": "3YL6KSvvWeE",
+        "dur": 5924,
+        "title": "Midsomer Murders Season 5 Episode 5 | A Worm In The Bud",
+        "by": "Midsomer Murders"
+      },
+      {
+        "yt": "8Ec4DyhGgMM",
+        "dur": 5893,
+        "title": "Midsomer Murders Season 6 Episode 1 | A Talent For Life",
+        "by": "Midsomer Murders"
+      }
+    ],
+    "decade": "20s"
+  },
+  {
+    "id": "w41",
+    "num": 1101,
+    "type": "news",
+    "call": "ABCN",
+    "name": "ABC News Live",
+    "desc": "ABC News Live, the official 24/7 news stream, with recent full broadcasts of Good Morning America, World News Tonight, Nightline, and This Week if the live stream is unavailable.",
+    "cat": "live",
+    "items": [
+      {
+        "yt": "KQhNZQ_Uag8",
+        "dur": 0,
+        "title": "LIVE: ABC News Live - 24/7 news, context and analysis",
+        "by": "ABC News",
+        "live": true
+      },
+      {
+        "yt": "Qkj4EyegnBY",
+        "dur": 4226,
+        "title": "Good Morning America Full Broadcast — Tuesday, December 29, 2026",
+        "by": "ABC News"
+      },
+      {
+        "yt": "AlDWUS9C8JM",
+        "dur": 1346,
+        "title": "GMA First Look Full Broadcast - Dec. 29, 2026",
+        "by": "ABC News"
+      },
+      {
+        "yt": "qrp02bBEIRc",
+        "dur": 1109,
+        "title": "Nightline Full Broadcast — Monday, December 28, 2026",
+        "by": "ABC News"
+      },
+      {
+        "yt": "nB_BL0U5d-c",
+        "dur": 1282,
+        "title": "ABC World News Tonight with David Muir Full Broadcast - Dec. 28, 2026",
+        "by": "ABC News"
+      },
+      {
+        "yt": "_52O3gRW9l8",
+        "dur": 3882,
+        "title": "Good Morning America Full Broadcast — Monday, December 28, 2026",
+        "by": "ABC News"
+      },
+      {
+        "yt": "GaMUeyAAJMQ",
+        "dur": 1220,
+        "title": "ABC World News Tonight with David Muir Full Broadcast - Dec. 27, 2026",
+        "by": "ABC News"
+      },
+      {
+        "yt": "JB5VULMRP5I",
+        "dur": 2826,
+        "title": "This Week with George Stephanopoulos Full Broadcast - Sunday, December 27, 2026",
+        "by": "ABC News"
+      },
+      {
+        "yt": "KWXqHMSA7V4",
+        "dur": 2006,
+        "title": "Good Morning America Full Broadcast — Sunday, December 27, 2026",
+        "by": "ABC News"
+      },
+      {
+        "yt": "lUTc4Rn7UsU",
+        "dur": 4055,
+        "title": "Good Morning America Full Broadcast — Saturday, December 26, 2026",
+        "by": "ABC News"
+      },
+      {
+        "yt": "4QSVCIeysp4",
+        "dur": 4283,
+        "title": "Good Morning America Full Broadcast — Friday, December 25, 2026",
+        "by": "ABC News"
+      },
+      {
+        "yt": "K8VrDR2npzM",
+        "dur": 1261,
+        "title": "GMA First Look Full Broadcast - Dec. 25, 2026",
+        "by": "ABC News"
+      },
+      {
+        "yt": "3zLUvTL8HDI",
+        "dur": 1118,
+        "title": "Nightline Full Broadcast - Thursday, December 24, 2026",
+        "by": "ABC News"
+      },
+      {
+        "yt": "SZkcsCgb9YE",
+        "dur": 1182,
+        "title": "ABC World News Tonight with David Muir Full Broadcast - (Dec. 24, 2026)",
+        "by": "ABC News"
+      },
+      {
+        "yt": "SjA0b3SuE3E",
+        "dur": 4122,
+        "title": "Good Morning America Full Broadcast — Thursday, December 24, 2026",
+        "by": "ABC News"
+      },
+      {
+        "yt": "iqtBUBWPG1o",
+        "dur": 1257,
+        "title": "GMA First Look Full Broadcast - Dec. 24, 2026",
+        "by": "ABC News"
+      },
+      {
+        "yt": "QRXa0ez4Q18",
+        "dur": 1097,
+        "title": "Nightline Full Broadcast - Wednesday, December 23, 2026",
+        "by": "ABC News"
+      },
+      {
+        "yt": "ao6GvxfdZi0",
+        "dur": 1197,
+        "title": "ABC World News Tonight with David Muir Full Broadcast - Dec. 23, 2026",
+        "by": "ABC News"
+      },
+      {
+        "yt": "4aM8yAj2v3Q",
+        "dur": 4059,
+        "title": "Good Morning America Full Broadcast — Wednesday, December 23, 2026",
+        "by": "ABC News"
+      },
+      {
+        "yt": "wRh6z8MlU_w",
+        "dur": 1260,
+        "title": "GMA First Look Full Broadcast - Dec. 23, 2026",
+        "by": "ABC News"
+      },
+      {
+        "yt": "yom1rFCbNy4",
+        "dur": 1156,
+        "title": "Nightline Full Broadcast — Tuesday, December 22, 2026",
+        "by": "ABC News"
+      }
+    ],
+    "decade": "20s"
+  },
+  {
+    "id": "w42",
+    "num": 1102,
+    "type": "news",
+    "call": "FOXW",
+    "name": "FOX Weather",
+    "desc": "FOX Weather's official live stream, with recent FOX Weather forecasts and storm reports if the live stream is unavailable.",
+    "cat": "live",
+    "items": [
+      {
+        "yt": "wt6SIE7BXS8",
+        "dur": 0,
+        "title": "Watch FOX Weather Channel Live Stream: Tracking Breaking Weather News, Local and National Forecasts",
+        "by": "FOX Weather",
+        "live": true
+      },
+      {
+        "yt": "ceYeH4OzU5Q",
+        "dur": 293,
+        "title": "Intense, Strong Storms Batter New England as Millions Brace for More Impacts",
+        "by": "FOX Weather"
+      },
+      {
+        "yt": "WhpcKgsakTU",
+        "dur": 307,
+        "title": "A Series Of Storms Targets The West Coast With Rain And Snow In Higher Elevations",
+        "by": "FOX Weather"
+      },
+      {
+        "yt": "1pYnIxiqn5Q",
+        "dur": 381,
+        "title": "Nor'easter Begins To Slam The East Coast With Nasty Storm Conditions",
+        "by": "FOX Weather"
+      },
+      {
+        "yt": "gHxtM_3UoS8",
+        "dur": 415,
+        "title": "Looking Back At The 2026 Hurricane Season",
+        "by": "FOX Weather"
+      },
+      {
+        "yt": "gujYZC_-2VU",
+        "dur": 515,
+        "title": "Heavy Rain And Snow Slam Northern California, Pacific Northwest As Flood Risk Increases",
+        "by": "FOX Weather"
+      },
+      {
+        "yt": "qVZt6FkFl0c",
+        "dur": 362,
+        "title": "Fox Weather's Mike Seidel Braves Treacherous Lake-effect Snow In The Great Lakes",
+        "by": "FOX Weather"
+      },
+      {
+        "yt": "9RimHzE7qSU",
+        "dur": 241,
+        "title": "Narrow But Heavy Band Of Lake-Effect Snow Bringing White Christmas To Western New York",
+        "by": "FOX Weather"
+      },
+      {
+        "yt": "UcoQgh4CweU",
+        "dur": 467,
+        "title": "Flood Threat Lingers Over Parts Of The Northeast After Christmas Storm Shattered Rain Records",
+        "by": "FOX Weather"
+      },
+      {
+        "yt": "1OrLLwORgqA",
+        "dur": 243,
+        "title": "Heavy Wind And Rain Whipping Through The Northeast As Christmas Eve Flash Flood Threat Mounts",
+        "by": "FOX Weather"
+      },
+      {
+        "yt": "ABGSl5F9oVQ",
+        "dur": 261,
+        "title": "New York City Emergency Management Active And Ready For Severe Weather Disruptions",
+        "by": "FOX Weather"
+      },
+      {
+        "yt": "asYoYvhz50M",
+        "dur": 548,
+        "title": "Christmas Eve Storm Drenching Eastern Seaboard As Flash Flood Threat Stretches From Florida To Maine",
+        "by": "FOX Weather"
+      },
+      {
+        "yt": "DcUYQt5BQDA",
+        "dur": 260,
+        "title": "Flash Flood Emergency in Alabama After 1+ foot of Rain Closes County Roads",
+        "by": "FOX Weather"
+      },
+      {
+        "yt": "3vsoJVDNuvo",
+        "dur": 340,
+        "title": "EF-3 Tornado Rips Through Texas Community Days Before Christmas",
+        "by": "FOX Weather"
+      },
+      {
+        "yt": "e4UMCu9DS8E",
+        "dur": 333,
+        "title": "Winds Picking Up In Northeast As Christmas Week Storm Impacts Inch Closer",
+        "by": "FOX Weather"
+      },
+      {
+        "yt": "gp00FvLUNw0",
+        "dur": 339,
+        "title": "Powerful Christmas Storm Brings Blizzard Conditions To The Midwest",
+        "by": "FOX Weather"
+      },
+      {
+        "yt": "5Zy-qm-m234",
+        "dur": 654,
+        "title": "Deadly Christmas Week Storm To Bring More Severe Weather, Rain And Snow Across 35 States",
+        "by": "FOX Weather"
+      },
+      {
+        "yt": "y_zaSPwD19s",
+        "dur": 550,
+        "title": "Christmas Week Storm Unleashes Snow, Severe Weather As It Marches East",
+        "by": "FOX Weather"
+      },
+      {
+        "yt": "-y-pAIQz2Fc",
+        "dur": 336,
+        "title": "Tornado Warning Issued In Oklahoma City As Dangerous Line Of Severe Storms Charges Across the Plains",
+        "by": "FOX Weather"
+      },
+      {
+        "yt": "dEWPCoyXdPc",
+        "dur": 601,
+        "title": "Powerful Christmas Week Storm Begins, Bringing Snow, Severe Weather And Flooding Across 35+ States",
+        "by": "FOX Weather"
+      },
+      {
+        "yt": "rvg3f_i2gjo",
+        "dur": 252,
+        "title": "Major Christmas Week Storm Threatens Travel Across More Than 35 States",
+        "by": "FOX Weather"
+      }
+    ],
+    "decade": "20s"
+  },
+  {
+    "id": "w43",
+    "num": 201,
+    "type": "creators",
+    "call": "REPT",
+    "name": "Reptile TV",
+    "desc": "Hand-picked reptile videos for kids from Clint's Reptiles and Snake Discovery, including bearded dragons, chameleons, tortoises, and turtles.",
+    "cat": "kids",
+    "items": [
+      {
+        "yt": "JqQE7t7-Pn8",
+        "dur": 1291,
+        "title": "Mata Mata, The Best Pet Turtle?",
+        "by": "Clint's Reptiles"
+      },
+      {
+        "yt": "svK7iPhTwkE",
+        "dur": 3535,
+        "title": "1 Hour of Tortoise Eating & Nature - Deep Focus to Work, Study, Relax",
+        "by": "Snake Discovery"
+      },
+      {
+        "yt": "8yOyq4lrPXQ",
+        "dur": 531,
+        "title": "Box Turtle, The Best Pet Turtle?",
+        "by": "Clint's Reptiles"
+      },
+      {
+        "yt": "kU4n2rhPPy4",
+        "dur": 1570,
+        "title": "Unboxing Snakes and... Aldabra Tortoises?!",
+        "by": "Snake Discovery"
+      },
+      {
+        "yt": "ORLyARly6Rg",
+        "dur": 932,
+        "title": "Big Daddy, The Sulcata Tortoise, Gets A HUGE Enclosure Upgrade!",
+        "by": "Clint's Reptiles"
+      },
+      {
+        "yt": "aoSE0-dps3U",
+        "dur": 1921,
+        "title": "Moving Our Giant Tortoise Outside!",
+        "by": "Snake Discovery"
+      },
+      {
+        "yt": "pONEDPfxQP8",
+        "dur": 328,
+        "title": "Why Tortoises Are The Best Pet Reptiles",
+        "by": "Clint's Reptiles"
+      },
+      {
+        "yt": "Q19VnfyD5kc",
+        "dur": 2088,
+        "title": "Meet our New Tortoise!! (we needed special permits)",
+        "by": "Snake Discovery"
+      },
+      {
+        "yt": "_7DPhtkTVTU",
+        "dur": 535,
+        "title": "Russian Tortoise, The Best Pet Turtle?",
+        "by": "Clint's Reptiles"
+      },
+      {
+        "yt": "1nSw8q2KR2I",
+        "dur": 1100,
+        "title": "We Helped Police Confiscate a Snapping Turtle :(",
+        "by": "Snake Discovery"
+      },
+      {
+        "yt": "lBTeEjP4xhA",
+        "dur": 1662,
+        "title": "Top 5 Pet Tortoises At Kamp Kenan",
+        "by": "Clint's Reptiles"
+      },
+      {
+        "yt": "xEtbQYvBreE",
+        "dur": 1703,
+        "title": "Driving Cross-Country for Rescued Tortoises!",
+        "by": "Snake Discovery"
+      },
+      {
+        "yt": "VNyG0Omc4do",
+        "dur": 640,
+        "title": "Painted Turtle, The Best Pet Turtle?",
+        "by": "Clint's Reptiles"
+      },
+      {
+        "yt": "K6xRsFawZF8",
+        "dur": 1478,
+        "title": "Saving Baby Sea Turtles!!  (ReptiCruise Part 1)",
+        "by": "Snake Discovery"
+      },
+      {
+        "yt": "Y0OGhYn7SY8",
+        "dur": 959,
+        "title": "Experimental BIOACTIVE Enclosure For Blue Tongues, Leopard Geckos, Bearded Dragons, etc.",
+        "by": "Clint's Reptiles"
+      },
+      {
+        "yt": "mYctdTg5SgE",
+        "dur": 425,
+        "title": "Driving South to Save Tortoises!!",
+        "by": "Snake Discovery"
+      },
+      {
+        "yt": "GaW6JF2SzvE",
+        "dur": 884,
+        "title": "Painted Agama, The Better Bearded Dragon?",
+        "by": "Clint's Reptiles"
+      },
+      {
+        "yt": "_6OXJaMFwZ8",
+        "dur": 1051,
+        "title": "Red-Eared Slider, The Best Pet Turtle?",
+        "by": "Clint's Reptiles"
+      },
+      {
+        "yt": "hjUsoD0kGyc",
+        "dur": 783,
+        "title": "Why Rankin's Dragons are Better than Bearded Dragons!",
+        "by": "Snake Discovery"
+      },
+      {
+        "yt": "-i6gtiiYwSs",
+        "dur": 972,
+        "title": "Cuban False Chameleon, The Best Pet Lizard?",
+        "by": "Clint's Reptiles"
+      },
+      {
+        "yt": "tEAJhkty4O0",
+        "dur": 1574,
+        "title": "Meet all of our Turtles and Tortoises!",
+        "by": "Snake Discovery"
+      },
+      {
+        "yt": "JjHpqy4beA0",
+        "dur": 1426,
+        "title": "Bearded Dragons - 27 Rad Facts! Dāv Kaufman and Clint's Reptiles",
+        "by": "Clint's Reptiles"
+      },
+      {
+        "yt": "frmofrIshKo",
+        "dur": 1594,
+        "title": "Our Bearded Dragon sees a full Eclipse! (Vlog MN to TX)",
+        "by": "Snake Discovery"
+      },
+      {
+        "yt": "q3SCXC_1yXs",
+        "dur": 819,
+        "title": "Chameleon Gecko, The Best Pet Lizard?",
+        "by": "Clint's Reptiles"
+      },
+      {
+        "yt": "io18ogrezBw",
+        "dur": 466,
+        "title": "How to Brush your Bearded Dragon's Teeth!",
+        "by": "Snake Discovery"
+      }
+    ],
+    "decade": "20s"
+  },
+  {
+    "id": "w44",
+    "num": 202,
+    "type": "creators",
+    "call": "ROBR",
+    "name": "Mark Rober Science",
+    "desc": "Science and engineering videos from Mark Rober's official channel, picked for kids.",
+    "cat": "kids",
+    "items": [
+      {
+        "yt": "26P1KyvrmjI",
+        "dur": 1733,
+        "title": "I Solved Every Board Game",
+        "by": "Mark Rober"
+      },
+      {
+        "yt": "_L1Rim7-IPo",
+        "dur": 1970,
+        "title": "Last Cheater Standing Wins $10,000",
+        "by": "Mark Rober"
+      },
+      {
+        "yt": "jjpjjcMeujM",
+        "dur": 1517,
+        "title": "Ronaldo vs My Unbeatable Goalie Robot",
+        "by": "Mark Rober"
+      },
+      {
+        "yt": "pLtHyLlLt4Y",
+        "dur": 1447,
+        "title": "How to Escape Alcatraz With Basic Engineering",
+        "by": "Mark Rober"
+      },
+      {
+        "yt": "0XgcOz95hTs",
+        "dur": 1248,
+        "title": "I Blew Up A 24 Story Building",
+        "by": "Mark Rober"
+      },
+      {
+        "yt": "q2C1JpQi5G4",
+        "dur": 1198,
+        "title": "Uncovering America's Underwater City",
+        "by": "Mark Rober"
+      },
+      {
+        "yt": "9IiYOTzJ2uw",
+        "dur": 1127,
+        "title": "I Built a Roller Coaster In My Lab",
+        "by": "Mark Rober"
+      },
+      {
+        "yt": "qr1AvisQcV8",
+        "dur": 1275,
+        "title": "I Spent $5,000,000 So You Can Go To Space For FREE",
+        "by": "Mark Rober"
+      },
+      {
+        "yt": "g6tlNyr5sl8",
+        "dur": 1065,
+        "title": "Testing What Happens If You Jump On A Moving Train",
+        "by": "Mark Rober"
+      },
+      {
+        "yt": "IQJL3htsDyQ",
+        "dur": 1134,
+        "title": "Can You Fool A Self Driving Car?",
+        "by": "Mark Rober"
+      },
+      {
+        "yt": "tpg3VvoIVfA",
+        "dur": 1374,
+        "title": "Testing The World's Smartest Crow",
+        "by": "Mark Rober"
+      },
+      {
+        "yt": "6KcV1C1Ui5s",
+        "dur": 1499,
+        "title": "I Tried Building My Own Space Satellite",
+        "by": "Mark Rober"
+      },
+      {
+        "yt": "Twn_4AW0M6U",
+        "dur": 1156,
+        "title": "My Rock, Paper, Scissors Robot Never Loses (+9 Other Inventions)",
+        "by": "Mark Rober"
+      },
+      {
+        "yt": "P4gNS0Iiu0Q",
+        "dur": 1140,
+        "title": "Mark Rober vs Dude Perfect- Ultimate Robot Battle",
+        "by": "Mark Rober"
+      },
+      {
+        "yt": "Sqr-PdVYhY4",
+        "dur": 1280,
+        "title": "My Puzzle Robot is 200x Faster Than a Human",
+        "by": "Mark Rober"
+      },
+      {
+        "yt": "SrGENEXocJU",
+        "dur": 1244,
+        "title": "Vortex Cannon vs Drone",
+        "by": "Mark Rober"
+      },
+      {
+        "yt": "QpwJEYGCngI",
+        "dur": 1008,
+        "title": "You've Never Seen A Wheelchair Like This",
+        "by": "Mark Rober"
+      },
+      {
+        "yt": "M7-h3FO-KKo",
+        "dur": 1026,
+        "title": "Testing If You Can Blow Your Own Sail",
+        "by": "Mark Rober"
+      },
+      {
+        "yt": "7__r4FVj-EI",
+        "dur": 1033,
+        "title": "Octopus vs Underwater Maze",
+        "by": "Mark Rober"
+      },
+      {
+        "yt": "9c2NqlUWZfo",
+        "dur": 1310,
+        "title": "World’s Smallest Nerf Gun Shoots an Ant",
+        "by": "Mark Rober"
+      },
+      {
+        "yt": "T9xsTO6ujqM",
+        "dur": 1460,
+        "title": "This Ball is Impossible to Hit",
+        "by": "Mark Rober"
+      },
+      {
+        "yt": "DOWDNBu9DkU",
+        "dur": 1292,
+        "title": "Amazing Invention- This Drone Will Change Everything",
+        "by": "Mark Rober"
+      },
+      {
+        "yt": "BYVZh5kqaFg",
+        "dur": 1616,
+        "title": "Egg Drop From Space",
+        "by": "Mark Rober"
+      },
+      {
+        "yt": "lg5wznn3IBE",
+        "dur": 1394,
+        "title": "Backyard Squirrelympics 3.0- The Summer Games",
+        "by": "Mark Rober"
+      }
+    ],
+    "decade": "20s"
+  },
+  {
+    "id": "w45",
+    "num": 203,
+    "type": "creators",
+    "call": "CRUN",
+    "name": "CrunchLabs Builds",
+    "desc": "Build and engineering videos from CrunchLabs, Mark Rober's engineering channel, picked for kids.",
+    "cat": "kids",
+    "items": [
+      {
+        "yt": "klyUCpCmgz8",
+        "dur": 725,
+        "title": "Engineers vs Red Bull's Craziest Race",
+        "by": "CrunchLabs"
+      },
+      {
+        "yt": "mvtPrx57G64",
+        "dur": 675,
+        "title": "What Stops a 400 MPH Golf Ball?",
+        "by": "CrunchLabs"
+      },
+      {
+        "yt": "4fvkgAJiBQI",
+        "dur": 1003,
+        "title": "I Engineered the First-Ever Human Car Wash",
+        "by": "CrunchLabs"
+      },
+      {
+        "yt": "vr_ADr-XrR4",
+        "dur": 982,
+        "title": "Can Anything Survive My Crunchinator?",
+        "by": "CrunchLabs"
+      },
+      {
+        "yt": "iSbLf1iOcZQ",
+        "dur": 1118,
+        "title": "Water Experiments That Look Like Magic",
+        "by": "CrunchLabs"
+      },
+      {
+        "yt": "9QldsLTaQHo",
+        "dur": 1167,
+        "title": "Animals vs Engineers",
+        "by": "CrunchLabs"
+      },
+      {
+        "yt": "QMFrtyT5a2k",
+        "dur": 1247,
+        "title": "Making Impossible Items Float",
+        "by": "CrunchLabs"
+      },
+      {
+        "yt": "rSgvY33JRt4",
+        "dur": 1020,
+        "title": "Engineers vs GIANT Egg Drop",
+        "by": "CrunchLabs"
+      },
+      {
+        "yt": "e4icPIRX9nc",
+        "dur": 542,
+        "title": "Revealing 5 Secret Magic Tricks With Science 2.0",
+        "by": "CrunchLabs"
+      },
+      {
+        "yt": "1ekU0_GPi-g",
+        "dur": 847,
+        "title": "Engineers vs Thanksgiving Dinner",
+        "by": "CrunchLabs"
+      },
+      {
+        "yt": "f8-uvmL58nE",
+        "dur": 688,
+        "title": "This Is What 400 MPH Looks Like",
+        "by": "CrunchLabs"
+      },
+      {
+        "yt": "UssG5h_ZoCk",
+        "dur": 188,
+        "title": "The Secret To Being More Creative w/Mark Rober",
+        "by": "CrunchLabs"
+      },
+      {
+        "yt": "c0EJY15IYc8",
+        "dur": 1235,
+        "title": "Build Your Own Dream Treehouse w/Salish Matter",
+        "by": "CrunchLabs"
+      },
+      {
+        "yt": "3sbYbckT1VY",
+        "dur": 696,
+        "title": "Engineers vs Pumpkin Carving 2.0",
+        "by": "CrunchLabs"
+      },
+      {
+        "yt": "J0zxk-bAnL4",
+        "dur": 795,
+        "title": "Destroying Camp CrunchLabs!",
+        "by": "CrunchLabs"
+      },
+      {
+        "yt": "oUIk1KLFXOY",
+        "dur": 1518,
+        "title": "Filling My Warehouse w/10,000+ Balloons!",
+        "by": "CrunchLabs"
+      },
+      {
+        "yt": "xqedO-SoLeA",
+        "dur": 1361,
+        "title": "Testing Zero Gravity w/Adley!",
+        "by": "CrunchLabs"
+      },
+      {
+        "yt": "UvCAhz9kmP8",
+        "dur": 845,
+        "title": "Air Cannon Destruction w/ The Muppets!",
+        "by": "CrunchLabs"
+      },
+      {
+        "yt": "efovc4SiXic",
+        "dur": 1512,
+        "title": "Ultimate Nerf Gun Battle w/ Zach King!",
+        "by": "CrunchLabs"
+      },
+      {
+        "yt": "Hwuw3sJAJdY",
+        "dur": 898,
+        "title": "Extreme Laser Maze w/ Toys and Colors!",
+        "by": "CrunchLabs"
+      },
+      {
+        "yt": "nHPEHFsjJe4",
+        "dur": 1272,
+        "title": "Velcro Suit Mini Games w/Pierson!",
+        "by": "CrunchLabs"
+      },
+      {
+        "yt": "nBfK04-QPpg",
+        "dur": 889,
+        "title": "Engineers vs Almost Impossible Tasks",
+        "by": "CrunchLabs"
+      },
+      {
+        "yt": "02k8vRi5f_I",
+        "dur": 547,
+        "title": "Revealing 5 Secret Magic Tricks With Science",
+        "by": "CrunchLabs"
+      },
+      {
+        "yt": "16LuvR2CARA",
+        "dur": 724,
+        "title": "Inside Disney’s Secret Engineering Lab",
+        "by": "CrunchLabs"
+      }
+    ],
+    "decade": "20s"
+  },
+  {
+    "id": "w46",
+    "num": 204,
+    "type": "creators",
+    "call": "DUDE",
+    "name": "Dude Perfect Trick Shots",
+    "desc": "Trick shot videos from the official Dude Perfect channel, picked for kids.",
+    "cat": "kids",
+    "items": [
+      {
+        "yt": "VJwoSfTOhyM",
+        "dur": 297,
+        "title": "Water Bottle Flip 2 | Dude Perfect",
+        "by": "Dude Perfect"
+      },
+      {
+        "yt": "VRJmcxCrAOA",
+        "dur": 258,
+        "title": "Real Life Trick Shots 2 | Dude Perfect",
+        "by": "Dude Perfect"
+      },
+      {
+        "yt": "UeG1ftTmLAg",
+        "dur": 437,
+        "title": "Ping Pong Trick Shots 3 | Dude Perfect",
+        "by": "Dude Perfect"
+      },
+      {
+        "yt": "8IQbF0IK-f4",
+        "dur": 289,
+        "title": "Airplane Trick Shots | Dude Perfect",
+        "by": "Dude Perfect"
+      },
+      {
+        "yt": "A2FsgKoGD04",
+        "dur": 304,
+        "title": "Real Life Trick Shots | Dude Perfect",
+        "by": "Dude Perfect"
+      },
+      {
+        "yt": "3J6o7hcm8bE",
+        "dur": 394,
+        "title": "Fidget Spinner Trick Shots: GOLDEN SNITCH vs. RAINBOW TROUT!",
+        "by": "Dude Perfect"
+      },
+      {
+        "yt": "TvNTcB6c-V8",
+        "dur": 406,
+        "title": "Card Throwing Trick Shots | Dude Perfect",
+        "by": "Dude Perfect"
+      },
+      {
+        "yt": "DkW87-Z9FAY",
+        "dur": 350,
+        "title": "Ping Pong Trick Shots 4 | Dude Perfect",
+        "by": "Dude Perfect"
+      },
+      {
+        "yt": "8YydogFXCPM",
+        "dur": 318,
+        "title": "Flip Edition: World's Most IMPOSSIBLE Trick Shots!",
+        "by": "Dude Perfect"
+      },
+      {
+        "yt": "P8V_bx0L4RY",
+        "dur": 447,
+        "title": "Water Bottle Flip Edition | Dude Perfect",
+        "by": "Dude Perfect"
+      },
+      {
+        "yt": "qZHycHI3F1Q",
+        "dur": 398,
+        "title": "Football vs Soccer Trick Shots | Dude Perfect",
+        "by": "Dude Perfect"
+      },
+      {
+        "yt": "4o1PTcoZbKQ",
+        "dur": 476,
+        "title": "Giant Nerf Trick Shots | Dude Perfect",
+        "by": "Dude Perfect"
+      },
+      {
+        "yt": "ofyyJWHnEPM",
+        "dur": 373,
+        "title": "Pool Trick Shots 2 |  Dude Perfect",
+        "by": "Dude Perfect"
+      },
+      {
+        "yt": "gA8Gru79DcE",
+        "dur": 473,
+        "title": "Blitzball Trick Shots 3 | Dude Perfect",
+        "by": "Dude Perfect"
+      },
+      {
+        "yt": "LcZ2AuvxXNA",
+        "dur": 383,
+        "title": "Nerf Bow Trick Shots | Dude Perfect",
+        "by": "Dude Perfect"
+      },
+      {
+        "yt": "QWV3cEI-zoE",
+        "dur": 415,
+        "title": "Epic Trick Shot Battle 3 | Dude Perfect",
+        "by": "Dude Perfect"
+      },
+      {
+        "yt": "779akDPBNYc",
+        "dur": 483,
+        "title": "New Office Trick Shots: DPHQ2 Tour!",
+        "by": "Dude Perfect"
+      },
+      {
+        "yt": "ygtvRzTLPNo",
+        "dur": 370,
+        "title": "Baseball Trick Shots: BAT SMASH, Dunk Tank, and BOOM STICK!",
+        "by": "Dude Perfect"
+      },
+      {
+        "yt": "XM23h-eJ08A",
+        "dur": 355,
+        "title": "Soccer Trick Shots 2 | Dude Perfect",
+        "by": "Dude Perfect"
+      },
+      {
+        "yt": "Gq59egL20dg",
+        "dur": 415,
+        "title": "Blitzball Trick Shots 2 | Dude Perfect",
+        "by": "Dude Perfect"
+      },
+      {
+        "yt": "SOk-KVq-O1I",
+        "dur": 533,
+        "title": "World Record Edition 2 | Dude Perfect",
+        "by": "Dude Perfect"
+      },
+      {
+        "yt": "hYirFqEc8Tg",
+        "dur": 370,
+        "title": "Crossbow Trick Shots | Dude Perfect",
+        "by": "Dude Perfect"
+      },
+      {
+        "yt": "rWt4ME_xyfM",
+        "dur": 807,
+        "title": "Dude Perfect vs Robots",
+        "by": "Dude Perfect"
+      },
+      {
+        "yt": "GsLopdvhFpk",
+        "dur": 506,
+        "title": "Unpredictable Trick Shots 2",
+        "by": "Dude Perfect"
+      },
+      {
+        "yt": "0ADQauuOJto",
+        "dur": 418,
+        "title": "Impossible Ping Pong Trick Shots",
+        "by": "Dude Perfect"
+      },
+      {
+        "yt": "t8JCJZM8tCw",
+        "dur": 483,
+        "title": "Optical Illusion Trick Shots ft. Zach King",
+        "by": "Dude Perfect"
+      }
+    ],
+    "decade": "20s"
+  },
+  {
+    "id": "w47",
+    "num": 205,
+    "type": "creators",
+    "call": "BEAS",
+    "name": "MrBeast Challenges",
+    "desc": "Challenge videos from the official MrBeast channel, picked for kids.",
+    "cat": "kids",
+    "items": [
+      {
+        "yt": "_c2e1NcI3Sc",
+        "dur": 1347,
+        "title": "Beat Professional Athlete, Win $100,000",
+        "by": "MrBeast"
+      },
+      {
+        "yt": "plN7JMbadRg",
+        "dur": 3479,
+        "title": "Eat Everything In A Grocery Store, Win $1,000,000",
+        "by": "MrBeast"
+      },
+      {
+        "yt": "Qtl8lJwbd4g",
+        "dur": 1228,
+        "title": "Escape 100 Cops, Win $500,000",
+        "by": "MrBeast"
+      },
+      {
+        "yt": "Af6i6ChAVTw",
+        "dur": 3471,
+        "title": "Last To Leave Mansion, Keeps It",
+        "by": "MrBeast"
+      },
+      {
+        "yt": "__fmDj0ZJ1Q",
+        "dur": 1927,
+        "title": "50 YouTube Legends Fight For $1,000,000",
+        "by": "MrBeast"
+      },
+      {
+        "yt": "zRtGL0-5rg4",
+        "dur": 2577,
+        "title": "Last To Leave Grocery Store, Wins $250,000",
+        "by": "MrBeast"
+      },
+      {
+        "yt": "DXVHmGoCTco",
+        "dur": 2971,
+        "title": "50 Streamers Fight for $1,000,000",
+        "by": "MrBeast"
+      },
+      {
+        "yt": "9WEQts7b8Pw",
+        "dur": 1349,
+        "title": "Ages 1 - 100 Race For $250,000!",
+        "by": "MrBeast"
+      },
+      {
+        "yt": "QJI0an6irrA",
+        "dur": 2499,
+        "title": "30 Celebrities Fight For $1,000,000!",
+        "by": "MrBeast"
+      },
+      {
+        "yt": "ZFoNBxpXen4",
+        "dur": 2078,
+        "title": "Survive 30 Days Trapped In The Sky, Win $250,000",
+        "by": "MrBeast"
+      },
+      {
+        "yt": "8bMh8azh3CY",
+        "dur": 1725,
+        "title": "100 Pilots Fight For A Private Jet",
+        "by": "MrBeast"
+      },
+      {
+        "yt": "DZIASl9q90s",
+        "dur": 1673,
+        "title": "Beat Neymar, Win $500,000",
+        "by": "MrBeast"
+      },
+      {
+        "yt": "zajUgQLviwk",
+        "dur": 2318,
+        "title": "Last to Leave Their Circle Wins $500,000",
+        "by": "MrBeast"
+      },
+      {
+        "yt": "gs8qfL9PNac",
+        "dur": 1397,
+        "title": "2,000 People Fight For $5,000,000",
+        "by": "MrBeast"
+      },
+      {
+        "yt": "0BjlBnfHcHM",
+        "dur": 1266,
+        "title": "Beat Ronaldo, Win $1,000,000",
+        "by": "MrBeast"
+      },
+      {
+        "yt": "snX5YyflrGw",
+        "dur": 2139,
+        "title": "100 Identical Twins Fight For $250,000",
+        "by": "MrBeast"
+      },
+      {
+        "yt": "4SNThp0YiU4",
+        "dur": 2487,
+        "title": "50 YouTubers Fight For $1,000,000",
+        "by": "MrBeast"
+      },
+      {
+        "yt": "l-nMKJ5J3Uc",
+        "dur": 2402,
+        "title": "Ages 1 - 100 Decide Who Wins $250,000",
+        "by": "MrBeast"
+      },
+      {
+        "yt": "mKdjycj-7eE",
+        "dur": 1141,
+        "title": "Stop This Train, Win a Lamborghini",
+        "by": "MrBeast"
+      },
+      {
+        "yt": "FM7Z-Xq8Drc",
+        "dur": 1535,
+        "title": "Ages 1 - 100 Fight For $500,000",
+        "by": "MrBeast"
+      },
+      {
+        "yt": "2isYuQZMbdU",
+        "dur": 930,
+        "title": "100 People Fight For A Private Island",
+        "by": "MrBeast"
+      },
+      {
+        "yt": "x9TQ6culXIA",
+        "dur": 724,
+        "title": "World's Biggest YouTubers Fight for $1,000,000",
+        "by": "MrBeast"
+      },
+      {
+        "yt": "zxYjTTXc-J8",
+        "dur": 1063,
+        "title": "Last To Leave Circle Wins $500,000",
+        "by": "MrBeast"
+      },
+      {
+        "yt": "NZlClr_ivb4",
+        "dur": 796,
+        "title": "Hit The Target, Win $300,000",
+        "by": "MrBeast"
+      }
+    ],
+    "decade": "20s"
   }
 ];
 
