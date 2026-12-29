@@ -1,0 +1,136 @@
+{
+  "license": "MIT",
+  "note": "All 16 EdgeVision Arcade games, sound synthesis, and UI are original works created for EdgeVision and released under the MIT License. No commercial ROMs or trademarked characters, art, or music are used.",
+  "games": [
+    {
+      "id": "star-viper",
+      "title": "Star Viper",
+      "floor": "80s",
+      "genre": "Space Shooter",
+      "source": "Original (EdgeVision)",
+      "license": "MIT"
+    },
+    {
+      "id": "meteor-drift",
+      "title": "Meteor Drift",
+      "floor": "80s",
+      "genre": "Asteroid Shooter",
+      "source": "Original (EdgeVision)",
+      "license": "MIT"
+    },
+    {
+      "id": "neon-chomp",
+      "title": "Neon Chomp",
+      "floor": "80s",
+      "genre": "Maze Chase",
+      "source": "Original (EdgeVision)",
+      "license": "MIT"
+    },
+    {
+      "id": "brick-breaker",
+      "title": "Brick Breaker '84",
+      "floor": "80s",
+      "genre": "Action / Puzzle",
+      "source": "Original (EdgeVision)",
+      "license": "MIT"
+    },
+    {
+      "id": "turbo-brawl",
+      "title": "Turbo Brawl",
+      "floor": "90s",
+      "genre": "Street Fighting (1P/2P)",
+      "source": "Original (EdgeVision)",
+      "license": "MIT"
+    },
+    {
+      "id": "highway-rush",
+      "title": "Outrun Highway",
+      "floor": "90s",
+      "genre": "Racing (1P/2P)",
+      "source": "Original (EdgeVision)",
+      "license": "MIT"
+    },
+    {
+      "id": "pixel-hopper",
+      "title": "Pixel Hopper",
+      "floor": "90s",
+      "genre": "Side-Scrolling Platformer",
+      "source": "Original (EdgeVision)",
+      "license": "MIT"
+    },
+    {
+      "id": "block-drop",
+      "title": "Block Drop '94",
+      "floor": "90s",
+      "genre": "Gem Columns Puzzle",
+      "source": "Original (EdgeVision)",
+      "license": "MIT"
+    },
+    {
+      "id": "beat-pulse",
+      "title": "Beat Pulse",
+      "floor": "00s",
+      "genre": "Rhythm Dance",
+      "source": "Original (EdgeVision)",
+      "license": "MIT"
+    },
+    {
+      "id": "hyper-kart",
+      "title": "Hyper Kart",
+      "floor": "00s",
+      "genre": "Kart Racing (1P/2P)",
+      "source": "Original (EdgeVision)",
+      "license": "MIT"
+    },
+    {
+      "id": "laser-range",
+      "title": "Laser Range",
+      "floor": "00s",
+      "genre": "Target Shooter",
+      "source": "Original (EdgeVision)",
+      "license": "MIT"
+    },
+    {
+      "id": "air-hockey",
+      "title": "Air Hockey 2K",
+      "floor": "00s",
+      "genre": "Sports (1P/2P)",
+      "source": "Original (EdgeVision)",
+      "license": "MIT"
+    },
+    {
+      "id": "claw-machine",
+      "title": "Cyber Claw",
+      "floor": "prize",
+      "genre": "Prize Machine",
+      "source": "Original (EdgeVision)",
+      "license": "MIT"
+    },
+    {
+      "id": "skee-ball",
+      "title": "Alley Roll",
+      "floor": "prize",
+      "genre": "Skee-Ball Prize Machine",
+      "source": "Original (EdgeVision)",
+      "license": "MIT"
+    },
+    {
+      "id": "basketball",
+      "title": "Hoop Shot",
+      "floor": "prize",
+      "genre": "Basketball Prize Machine",
+      "source": "Original (EdgeVision)",
+      "license": "MIT"
+    },
+    {
+      "id": "pinball-flux",
+      "title": "Pinball Flux",
+      "floor": "bonus",
+      "genre": "Neon Pinball (Prize Shop Unlock)",
+      "source": "Original (EdgeVision)",
+      "license": "MIT"
+    }
+  ],
+  "audio": "Decade jukebox reuses EdgeVision's existing live radio streams (80s, 90s, 00s). Arcade ambience and game sound effects are procedurally synthesized via Web Audio API.",
+  "artwork": "Decade arcade floor backdrops (arcade-1980s.webp, arcade-1990s.webp, arcade-2000s.webp) are original generated images for EdgeVision."
+}

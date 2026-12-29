@@ -2643,7 +2643,87 @@
       screenRect: function () { return $("screenBox").getBoundingClientRect(); },
       zoomed: function () { return zoomed; },
       openSheet: openSheet,
-      tuned: function () { return tuned; }
+      tuned: function () { return tuned; },
+      currentDecade: function () { return radioEra(); },
+      radioStations: RADIO_STATIONS,
+      enterArcade: function () {
+        arcadeHold = {
+          wasRadio: !!radioOn,
+          wasMuted: !!(state && state.muted),
+          wasPaused: playbackPaused()
+        };
+        if (radioOn) stopRadio(true);
+        try { if (player && player.mute) player.mute(); if (player && player.pauseVideo) player.pauseVideo(); } catch (e) {}
+        try { var av = $("archivePlayer"); if (av) { av.muted = true; av.pause(); } } catch (e) {}
+        try {
+          var dm = dmEl();
+          if (dm && !dm.hidden && dm.getAttribute("src")) {
+            arcadeHold.dmSrc = dm.getAttribute("src");
+            dm.removeAttribute("src");
+          }
+        } catch (e) {}
+      },
+      exitArcade: function () {
+        if (!arcadeHold) return;
+        var h = arcadeHold;
+        arcadeHold = null;
+        try {
+          var dm = dmEl();
+          if (h.dmSrc && dm && !dm.hidden) dm.src = h.dmSrc;
+        } catch (e) {}
+        if (!h.wasPaused && state && state.power) {
+          try { if (player && player.playVideo) player.playVideo(); } catch (e) {}
+          try { var av = $("archivePlayer"); if (av && !av.hidden) av.play(); } catch (e) {}
+        }
+        if (h.wasRadio) startRadio();
+        else applySound();
+      },
+      openArcade: function (opts) { return loadAndOpenArcade(opts); }
     };
+
+    var arcadeHold = null;
+    var arcadeLoading = null;
+    function loadScript(src) {
+      return new Promise(function (resolve, reject) {
+        var s = document.createElement("script");
+        s.src = src;
+        s.onload = resolve;
+        s.onerror = reject;
+        document.body.appendChild(s);
+      });
+    }
+    function loadAndOpenArcade(opts) {
+      if (window.EV_ARCADE) { window.EV_ARCADE.open(opts); return Promise.resolve(); }
+      if (!arcadeLoading) {
+        if (!document.getElementById("evArcadeCss")) {
+          var lk = document.createElement("link");
+          lk.id = "evArcadeCss";
+          lk.rel = "stylesheet";
+          lk.href = "arcade/arcade.css";
+          document.head.appendChild(lk);
+        }
+        arcadeLoading = loadScript("arcade/arcade-games.js")
+          .then(function () { return loadScript("arcade/arcade-more-games.js"); })
+          .then(function () { return loadScript("arcade/arcade.js"); });
+      }
+      return arcadeLoading.then(function () {
+        if (window.EV_ARCADE) window.EV_ARCADE.open(opts);
+      });
+    }
+    ["btnArcadeTop", "btnArcade"].forEach(function (id) {
+      var el = $(id);
+      if (el) el.addEventListener("click", function () { loadAndOpenArcade({}); });
+    });
+    try {
+      var qs = new URLSearchParams(location.search);
+      if (qs.get("arcade")) {
+        loadAndOpenArcade({
+          floor: qs.get("floor") || "",
+          bms: qs.get("bms") || "",
+          tourney: qs.get("tourney") || "",
+          own: qs.get("own") || ""
+        });
+      }
+    } catch (e) {}
   });
 })();

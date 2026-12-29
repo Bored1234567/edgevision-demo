@@ -1,0 +1,1434 @@
+/* EdgeVision Arcade — Floor, Cabinets, Prize Shop, Daily, Tournaments, Owner & Branded Builder, Jukebox */
+(function () {
+  "use strict";
+
+  var G = window.EV_ARCADE_GAMES;
+  if (!G) return;
+  var REG = G.registry;
+  var SFX = G.SFX;
+
+  var STORE_KEY = "edgevision_arcade_v1";
+  var DB_NAME = "edgevision_arcade_db";
+
+  var CAB_COLORS = [
+    { id: "classic", name: "Classic Midnight", price: 0, cab: "#1b1528", trim: "#ff3fa4" },
+    { id: "cyber", name: "Cyber Cyan", price: 80, cab: "#0d1f30", trim: "#2be8ff" },
+    { id: "gold", name: "Gold Chrome", price: 160, cab: "#2b210c", trim: "#ffcf56" },
+    { id: "wood", name: "Retro Woodgrain", price: 120, cab: "#2d1a0f", trim: "#d48844" },
+    { id: "mint", name: "Mint Wave", price: 140, cab: "#0d2620", trim: "#38f2b0" },
+    { id: "crimson", name: "Turbo Crimson", price: 200, cab: "#2b0d17", trim: "#ff4757" }
+  ];
+
+  var DECORATIONS = [
+    { id: "disco", name: "Ceiling Disco Ball", price: 100, icon: "🪩", cls: "disco" },
+    { id: "palms", name: "Neon Palm Trees", price: 120, icon: "🌴", cls: "palm" },
+    { id: "trophy", name: "Champion Trophy Shelf", price: 150, icon: "🏆", cls: "trophy" },
+    { id: "stars", name: "Retro Star Banner", price: 90, icon: "✨", cls: "stars" }
+  ];
+
+  var BADGE_DEFS = [
+    { id: "first-play", name: "First Quarter", desc: "Play your first arcade game.", icon: "🪙" },
+    { id: "tickets-200", name: "Ticket Collector", desc: "Earn 200 lifetime tickets.", icon: "🎟️" },
+    { id: "tickets-1000", name: "High Roller", desc: "Earn 1,000 lifetime tickets.", icon: "👑" },
+    { id: "streak-3", name: "3-Day Regular", desc: "Play 3 days in a row.", icon: "🔥" },
+    { id: "streak-7", name: "Arcade Legend", desc: "Play 7 days in a row.", icon: "⚡" },
+    { id: "daily-done", name: "Daily Contender", desc: "Complete a Daily Challenge.", icon: "📅" },
+    { id: "tourney-done", name: "Tournament Entry", desc: "Post a Weekend Tournament run.", icon: "🏆" },
+    { id: "explorer", name: "Floor Explorer", desc: "Play games on 1980s, 1990s, and 2000s floors.", icon: "🗺️" },
+    { id: "prize-buyer", name: "Prize Counter VIP", desc: "Redeem your first item in the Prize Shop.", icon: "🎁" },
+    { id: "two-player", name: "Couch Co-Op", desc: "Start a 2-Player same-screen match.", icon: "🤝" },
+    { id: "claw-win", name: "Claw Master", desc: "Score 300+ on Cyber Claw.", icon: "🧸" },
+    { id: "owner", name: "Arcade Boss", desc: "Customize your own arcade floor.", icon: "🏗️" }
+  ];
+
+  var FLOORS = {
+    "80s": { id: "80s", label: "1980s Neon", bg: "assets/arcade-1980s.webp", accent: "#ff3fa4", accent2: "#2be8ff", games: ["star-viper", "meteor-drift", "neon-chomp", "brick-breaker", "claw-machine", "skee-ball", "basketball"] },
+    "90s": { id: "90s", label: "1990s Mall", bg: "assets/arcade-1990s.webp", accent: "#ff9f1a", accent2: "#38f2b0", games: ["turbo-brawl", "highway-rush", "pixel-hopper", "block-drop", "claw-machine", "skee-ball", "basketball"] },
+    "00s": { id: "00s", label: "2000s Cyber", bg: "assets/arcade-2000s.webp", accent: "#2be8ff", accent2: "#ff7f32", games: ["beat-pulse", "hyper-kart", "laser-range", "air-hockey", "claw-machine", "skee-ball", "basketball"] },
+    "owner": { id: "owner", label: "My Arcade", bg: "assets/arcade-1990s.webp", accent: "#ffb547", accent2: "#2be8ff", games: [] }
+  };
+
+  function defaultState() {
+    return {
+      v: 1,
+      tickets: 50,
+      lifetimeTickets: 50,
+      highScores: {},
+      playedGames: [],
+      playedFloors: [],
+      unlockedColors: ["classic"],
+      activeColor: "classic",
+      unlockedDecor: [],
+      activeDecor: [],
+      bonusUnlocked: false,
+      nameplateUnlocked: false,
+      nameplateText: "",
+      nickname: "Player 1",
+      streak: 0,
+      lastPlayDate: "",
+      badges: [],
+      dailyDone: {},
+      tourneyScores: {},
+      owner: {
+        name: "My Retro Arcade",
+        tagline: "Custom Floor",
+        theme: "90s",
+        payout: 1.0,
+        cabinets: ["star-viper", "turbo-brawl", "hyper-kart", "beat-pulse", "claw-machine", "basketball"],
+        brandMode: false,
+        accent: "#ffb547",
+        accent2: "#2be8ff",
+        logoUrl: "",
+        logoDataUrl: ""
+      }
+    };
+  }
+
+  var state = defaultState();
+  var sharedOwnerFloor = null;
+  var currentFloor = "90s";
+  var isOpen = false;
+
+  // ---------- Persistence (IndexedDB + localStorage mirror) ----------
+  function openArcDb() {
+    return new Promise(function (resolve) {
+      if (!window.indexedDB) return resolve(null);
+      try {
+        var req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = function () { req.result.createObjectStore("kv"); };
+        req.onsuccess = function () { resolve(req.result); };
+        req.onerror = function () { resolve(null); };
+      } catch (e) { resolve(null); }
+    });
+  }
+
+  function loadArcadeState() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          state = Object.assign(defaultState(), parsed);
+          state.owner = Object.assign(defaultState().owner, parsed.owner || {});
+        }
+      }
+    } catch (e) {}
+    return openArcDb().then(function (db) {
+      if (!db) return;
+      return new Promise(function (resolve) {
+        try {
+          var tx = db.transaction("kv", "readonly");
+          var req = tx.objectStore("kv").get(STORE_KEY);
+          req.onsuccess = function () {
+            if (req.result && typeof req.result === "object") {
+              var merged = Object.assign(defaultState(), req.result);
+              merged.owner = Object.assign(defaultState().owner, req.result.owner || {});
+              if ((merged.lifetimeTickets || 0) >= (state.lifetimeTickets || 0)) state = merged;
+            }
+            resolve();
+          };
+          req.onerror = function () { resolve(); };
+        } catch (e) { resolve(); }
+      });
+    });
+  }
+
+  function saveArcadeState() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+    openArcDb().then(function (db) {
+      if (!db) return;
+      try {
+        var tx = db.transaction("kv", "readwrite");
+        tx.objectStore("kv").put(state, STORE_KEY);
+      } catch (e) {}
+    });
+  }
+
+  // ---------- Calendar Helpers (Seasons, Floor Events, Daily, Weekend Tourney) ----------
+  function todayKey() {
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+
+  function getSeasonInfo() {
+    var m = new Date().getMonth(); // 0..11
+    if (m === 11 || m === 0 || m === 1) return { id: "winter", name: "Winter Frost", icon: "❄️", fx: "snow", cls: "event-frost" };
+    if (m >= 2 && m <= 4) return { id: "spring", name: "Spring Neon Bloom", icon: "🌸", fx: "petals", cls: "" };
+    if (m >= 5 && m <= 7) return { id: "summer", name: "Summer Arcade Bash", icon: "☀️", fx: "sparkles", cls: "" };
+    return { id: "fall", name: "Autumn Blacklight", icon: "🎃", fx: "sparks", cls: "event-blacklight" };
+  }
+
+  function getFloorEvent() {
+    var dow = new Date().getDay();
+    var events = [
+      { floor: "90s", name: "Sunday Mall Marathon (+25% Tickets)", cls: "" },
+      { floor: "80s", name: "80s High-Score Night (+25% Tickets)", cls: "" },
+      { floor: "00s", name: "Cyber Rhythm Tuesday (+25% Tickets)", cls: "" },
+      { floor: "90s", name: "90s Blacklight Jam (+25% Tickets)", cls: "event-blacklight" },
+      { floor: "80s", name: "Neon Throwback Thursday (+25% Tickets)", cls: "" },
+      { floor: "00s", name: "Friday Kart & Laser Rush (+25% Tickets)", cls: "" },
+      { floor: "90s", name: "Saturday Arcade Fest (+25% Tickets)", cls: "" }
+    ];
+    return events[dow];
+  }
+
+  function getDailyChallenge() {
+    var key = todayKey();
+    var seed = G.hashSeed("ev-daily-" + key);
+    var pool = Object.keys(REG).filter(function (id) { return !REG[id].unlockable; });
+    var gameId = pool[seed % pool.length];
+    return { key: key, seed: seed, gameId: gameId, game: REG[gameId] };
+  }
+
+  function getTournamentInfo() {
+    var d = new Date();
+    var day = d.getDay(); // 0=Sun, 6=Sat
+    var isWeekend = (day === 0 || day === 6);
+    var startOfYear = new Date(d.getFullYear(), 0, 1);
+    var weekNum = Math.ceil((((d - startOfYear) / 86400000) + startOfYear.getDay() + 1) / 7);
+    var weekKey = d.getFullYear() + "-W" + String(weekNum).padStart(2, "0");
+    var seed = G.hashSeed("ev-tourney-" + weekKey);
+    var pool = ["star-viper", "meteor-drift", "neon-chomp", "highway-rush", "pixel-hopper", "beat-pulse", "hyper-kart", "laser-range", "skee-ball", "basketball"];
+    var gameId = pool[seed % pool.length];
+    return { weekKey: weekKey, seed: seed, gameId: gameId, game: REG[gameId], isWeekend: isWeekend };
+  }
+
+  // ---------- Badges & Streaks ----------
+  function unlockBadge(id) {
+    if (state.badges.indexOf(id) >= 0) return;
+    state.badges.push(id);
+    var def = BADGE_DEFS.find(function (b) { return b.id === id; });
+    if (def) showToast("Badge Unlocked: " + def.icon + " " + def.name);
+  }
+
+  function updateStreak() {
+    var today = todayKey();
+    if (state.lastPlayDate === today) return;
+    var y = new Date();
+    y.setDate(y.getDate() - 1);
+    var yKey = y.getFullYear() + "-" + String(y.getMonth() + 1).padStart(2, "0") + "-" + String(y.getDate()).padStart(2, "0");
+    state.streak = (state.lastPlayDate === yKey) ? (state.streak + 1) : 1;
+    state.lastPlayDate = today;
+    if (state.streak >= 3) unlockBadge("streak-3");
+    if (state.streak >= 7) unlockBadge("streak-7");
+  }
+
+  // ---------- URL Encode/Decode Helpers ----------
+  function b64uEncode(obj) {
+    var json = JSON.stringify(obj);
+    var bytes = new TextEncoder().encode(json);
+    var bin = "";
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).split("+").join("-").split("/").join("_").replace(/=+$/, "");
+  }
+  function b64uDecode(str) {
+    var b64 = str.replace(/-/g, "+").replace(/_/g, "/");
+    while (b64.length % 4) b64 += "=";
+    var bin = atob(b64);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+
+  // ---------- Jukebox & Synthesized Arcade Ambience ----------
+  var jukeboxAudio = null;
+  var jukeboxPlaying = false;
+  var jukeboxStationIdx = 0;
+  var ambienceOn = false;
+  var ambienceTimer = null;
+
+  function getJukeboxStations(floorId) {
+    var era = (floorId === "80s" || floorId === "90s" || floorId === "00s") ? floorId : (state.owner.theme || "90s");
+    var evStations = window.EV && window.EV.radioStations && window.EV.radioStations[era];
+    if (evStations && evStations.length) return evStations;
+    return [
+      { name: "Heart 90s", credit: "Heart 90s", tracks: ["https://media-ssl.musicradio.com/Heart90sMP3"] }
+    ];
+  }
+
+  function startJukebox(idx) {
+    var list = getJukeboxStations(currentFloor);
+    if (typeof idx === "number") jukeboxStationIdx = idx;
+    if (jukeboxStationIdx >= list.length) jukeboxStationIdx = 0;
+    var st = list[jukeboxStationIdx];
+    if (!jukeboxAudio) {
+      jukeboxAudio = new Audio();
+      jukeboxAudio.preload = "none";
+      jukeboxAudio.volume = 0.55;
+    }
+    jukeboxAudio.src = st.tracks[0];
+    jukeboxPlaying = true;
+    var p = jukeboxAudio.play();
+    if (p && p.catch) p.catch(function () {});
+    updateJukeboxBtn();
+  }
+
+  function stopJukebox() {
+    jukeboxPlaying = false;
+    if (jukeboxAudio) { try { jukeboxAudio.pause(); } catch (e) {} }
+    updateJukeboxBtn();
+  }
+
+  function setAmbience(on) {
+    ambienceOn = !!on;
+    if (ambienceTimer) { clearInterval(ambienceTimer); ambienceTimer = null; }
+    if (ambienceOn) {
+      SFX.getCtx();
+      ambienceTimer = setInterval(function () {
+        if (!isOpen || !ambienceOn) return;
+        try {
+          var ctx = SFX.getCtx();
+          if (!ctx) return;
+          var o = ctx.createOscillator();
+          var g = ctx.createGain();
+          var freqs = [220, 330, 440, 587, 660, 880];
+          o.type = "triangle";
+          o.frequency.value = freqs[Math.floor(Math.random() * freqs.length)];
+          g.gain.setValueAtTime(0.015, ctx.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.0005, ctx.currentTime + 0.14);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(); o.stop(ctx.currentTime + 0.14);
+        } catch (e) {}
+      }, 1400);
+    }
+    updateJukeboxBtn();
+  }
+
+  function updateJukeboxBtn() {
+    var b = document.getElementById("arcBtnJukebox");
+    if (!b) return;
+    var anyOn = jukeboxPlaying || ambienceOn || SFX.isEnabled();
+    b.textContent = anyOn ? "🔊 Sound" : "🔇 Sound";
+    b.classList.toggle("cyan", anyOn);
+  }
+
+  // ---------- DOM Construction ----------
+  var root = null;
+  var toastTimer = null;
+  function showToast(msg) {
+    var t = document.getElementById("arcToast");
+    if (!t) return;
+    t.textContent = msg;
+    t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.hidden = true; }, 2800);
+  }
+
+  function buildDOM() {
+    if (root) return;
+    root = document.createElement("div");
+    root.id = "arcadeRoot";
+    root.className = "ev-arcade-root";
+    root.hidden = true;
+    root.innerHTML =
+      '<div class="arc-topbar">' +
+        '<div class="arc-brand"><span class="arc-brand-dot"></span>EDGE<span>ARCADE</span></div>' +
+        '<div class="arc-floors" id="arcFloorTabs" role="tablist" aria-label="Arcade Floors">' +
+          '<button type="button" class="arc-pill" data-floor="80s">1980s</button>' +
+          '<button type="button" class="arc-pill" data-floor="90s">1990s</button>' +
+          '<button type="button" class="arc-pill" data-floor="00s">2000s</button>' +
+          '<button type="button" class="arc-pill" data-floor="owner">My Arcade</button>' +
+        '</div>' +
+        '<div class="arc-hud-tools">' +
+          '<button type="button" class="arc-ticket-chip" id="arcBtnShop" title="Prize Shop">🎟️ <span id="arcTicketCount">0</span></button>' +
+          '<button type="button" class="arc-pill" id="arcBtnFinder">🔍 Finder</button>' +
+          '<button type="button" class="arc-pill gold" id="arcBtnDaily">📅 Daily</button>' +
+          '<button type="button" class="arc-pill" id="arcBtnTourney">🏆 Tourney</button>' +
+          '<button type="button" class="arc-pill" id="arcBtnBadges">🏅 <span id="arcStreakCount">0</span>d</button>' +
+          '<button type="button" class="arc-pill" id="arcBtnJukebox">🔇 Sound</button>' +
+          '<button type="button" class="arc-pill" id="arcBtnBuilder">🏗️ Build</button>' +
+          '<button type="button" class="arc-pill exit" id="arcBtnExit">✕ Back to TV</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="arc-floor-wrap" id="arcFloorWrap">' +
+        '<img class="arc-floor-bg" id="arcFloorBg" alt="Arcade floor background">' +
+        '<div class="arc-floor-vignette"></div>' +
+        '<div class="arc-decor-layer" id="arcDecorLayer"></div>' +
+        '<canvas class="arc-fx-canvas" id="arcFxCanvas"></canvas>' +
+        '<canvas class="arc-visitors-canvas" id="arcVisitorsCanvas"></canvas>' +
+        '<div class="arc-floor-banner">' +
+          '<div class="arc-floor-title-box">' +
+            '<img class="arc-brand-logo-img" id="arcBrandLogo" hidden alt="Floor logo">' +
+            '<div><div class="arc-floor-title" id="arcFloorTitle">1990s Mall Arcade</div><div class="arc-floor-sub" id="arcFloorSub">Tap any cabinet to walk up and play</div></div>' +
+          '</div>' +
+          '<div class="arc-event-tag" id="arcEventTag"></div>' +
+        '</div>' +
+        '<div class="arc-cabinet-row" id="arcCabinetRow" aria-label="Arcade cabinets"></div>' +
+      '</div>' +
+      '<div class="arc-play-view" id="arcPlayView" hidden>' +
+        '<div class="arc-play-head">' +
+          '<button type="button" class="arc-pill" id="arcPlayBack">← Floor</button>' +
+          '<span class="arc-play-title" id="arcPlayTitle">Game</span>' +
+          '<button type="button" class="arc-pill" id="arcPlayFull">⛶ Full</button>' +
+          '<button type="button" class="arc-pill" id="arcPlaySfx">🔇 SFX</button>' +
+          '<div class="arc-play-stats"><span id="arcPlayScore">Score: 0</span><span id="arcPlayExtra"></span></div>' +
+        '</div>' +
+        '<div class="arc-mode-banner" id="arcModeBanner" hidden></div>' +
+        '<div class="arc-cab-shell" id="arcCabShell">' +
+          '<div class="arc-nameplate" id="arcNameplate" hidden></div>' +
+          '<div class="arc-canvas-wrap">' +
+            '<canvas class="arc-game-canvas" id="arcGameCanvas" width="480" height="360"></canvas>' +
+            '<div class="arc-screen-overlay" id="arcScreenOverlay">' +
+              '<div class="arc-ov-title" id="arcOvTitle">Ready</div>' +
+              '<div class="arc-ov-score" id="arcOvScore" hidden></div>' +
+              '<div class="arc-ov-sub" id="arcOvSub"></div>' +
+              '<div class="arc-ov-actions" id="arcOvActions"></div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="arc-controls" id="arcControls"></div>' +
+        '<div class="arc-kb-hint" id="arcKbHint"></div>' +
+      '</div>' +
+      '<div class="arc-modal-backdrop" id="arcModalBackdrop" hidden>' +
+        '<div class="arc-modal" role="dialog" aria-modal="true">' +
+          '<div class="arc-modal-head"><h2 id="arcModalTitle">Modal</h2><button type="button" class="arc-pill" id="arcModalClose">✕</button></div>' +
+          '<div class="arc-modal-body" id="arcModalBody"></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="arc-toast" id="arcToast" hidden></div>';
+    document.body.appendChild(root);
+
+    // Wire top buttons
+    root.querySelectorAll("#arcFloorTabs button").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        sharedOwnerFloor = null;
+        switchFloor(btn.getAttribute("data-floor"));
+      });
+    });
+    document.getElementById("arcBtnShop").addEventListener("click", openPrizeShop);
+    document.getElementById("arcBtnFinder").addEventListener("click", openFinder);
+    document.getElementById("arcBtnDaily").addEventListener("click", openDailyModal);
+    document.getElementById("arcBtnTourney").addEventListener("click", openTourneyModal);
+    document.getElementById("arcBtnBadges").addEventListener("click", openBadgesModal);
+    document.getElementById("arcBtnJukebox").addEventListener("click", openJukeboxModal);
+    document.getElementById("arcBtnBuilder").addEventListener("click", openBuilderModal);
+    document.getElementById("arcBtnExit").addEventListener("click", closeArcade);
+    document.getElementById("arcModalClose").addEventListener("click", closeModal);
+    document.getElementById("arcModalBackdrop").addEventListener("click", function (e) {
+      if (e.target === e.currentTarget) closeModal();
+    });
+    document.getElementById("arcPlayBack").addEventListener("click", closeCabinet);
+    document.getElementById("arcPlayFull").addEventListener("click", function () {
+      var pv = document.getElementById("arcPlayView");
+      pv.classList.toggle("is-fullscreen");
+    });
+    document.getElementById("arcPlaySfx").addEventListener("click", function () {
+      SFX.setEnabled(!SFX.isEnabled());
+      updateSfxButton();
+      updateJukeboxBtn();
+    });
+  }
+
+  function updateSfxButton() {
+    var b = document.getElementById("arcPlaySfx");
+    if (b) b.textContent = SFX.isEnabled() ? "🔊 SFX" : "🔇 SFX";
+  }
+
+  function refreshHud() {
+    var tc = document.getElementById("arcTicketCount");
+    var sc = document.getElementById("arcStreakCount");
+    if (tc) tc.textContent = String(state.tickets);
+    if (sc) sc.textContent = String(state.streak);
+    var col = CAB_COLORS.find(function (c) { return c.id === state.activeColor; }) || CAB_COLORS[0];
+    if (root) {
+      root.style.setProperty("--arc-cab", col.cab);
+      root.style.setProperty("--arc-cab-trim", col.trim);
+    }
+  }
+
+  // ---------- Floor Rendering & Ambient FX / Visitors ----------
+  var fxRaf = null;
+  var fxParticles = [];
+  var visitors = [];
+
+  function initVisitors() {
+    visitors = [];
+    var colors = ["#ff3fa4", "#2be8ff", "#38f2b0", "#ffcf56", "#a270ff"];
+    for (var i = 0; i < 6; i++) {
+      visitors.push({
+        x: 60 + Math.random() * 600,
+        targetX: 80 + Math.random() * 580,
+        col: colors[i % colors.length],
+        wait: Math.floor(Math.random() * 90),
+        bob: Math.random() * 6
+      });
+    }
+  }
+
+  function startFloorFxLoop() {
+    if (fxRaf) cancelAnimationFrame(fxRaf);
+    var fxCanvas = document.getElementById("arcFxCanvas");
+    var visCanvas = document.getElementById("arcVisitorsCanvas");
+    var season = getSeasonInfo();
+    fxParticles = [];
+    for (var i = 0; i < 28; i++) {
+      fxParticles.push({ x: Math.random(), y: Math.random(), r: 1.5 + Math.random() * 2.5, sp: 0.001 + Math.random() * 0.002 });
+    }
+    initVisitors();
+
+    function step() {
+      if (!isOpen) { fxRaf = null; return; }
+      if (fxCanvas && fxCanvas.offsetWidth > 0) {
+        if (fxCanvas.width !== fxCanvas.offsetWidth || fxCanvas.height !== fxCanvas.offsetHeight) {
+          fxCanvas.width = fxCanvas.offsetWidth;
+          fxCanvas.height = fxCanvas.offsetHeight;
+        }
+        var ctx = fxCanvas.getContext("2d");
+        ctx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+        ctx.fillStyle = season.id === "winter" ? "rgba(225,245,255,0.55)" : (season.id === "spring" ? "rgba(255,180,220,0.45)" : "rgba(255,215,120,0.35)");
+        fxParticles.forEach(function (p) {
+          p.y += p.sp;
+          if (p.y > 1) { p.y = 0; p.x = Math.random(); }
+          ctx.beginPath();
+          ctx.arc(p.x * fxCanvas.width, p.y * fxCanvas.height, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+
+      if (visCanvas && visCanvas.offsetWidth > 0) {
+        if (visCanvas.width !== visCanvas.offsetWidth || visCanvas.height !== visCanvas.offsetHeight) {
+          visCanvas.width = visCanvas.offsetWidth;
+          visCanvas.height = visCanvas.offsetHeight;
+        }
+        var vctx = visCanvas.getContext("2d");
+        vctx.clearRect(0, 0, visCanvas.width, visCanvas.height);
+        if (currentFloor === "owner") {
+          var baseY = visCanvas.height - 26;
+          visitors.forEach(function (v) {
+            v.bob += 0.12;
+            if (v.wait > 0) {
+              v.wait--;
+            } else {
+              var dx = v.targetX - v.x;
+              if (Math.abs(dx) < 6) {
+                v.wait = 70 + Math.floor(Math.random() * 110);
+                v.targetX = 50 + Math.random() * Math.max(200, visCanvas.width - 100);
+              } else {
+                v.x += Math.sign(dx) * 1.1;
+              }
+            }
+            var yOff = v.wait > 0 ? Math.sin(v.bob) * 1.5 : Math.abs(Math.sin(v.bob)) * -3;
+            vctx.fillStyle = v.col;
+            vctx.fillRect(v.x - 6, baseY - 22 + yOff, 12, 16);
+            vctx.beginPath(); vctx.arc(v.x, baseY - 28 + yOff, 6, 0, Math.PI * 2); vctx.fill();
+            if (v.wait > 40 && v.wait % 30 < 15) {
+              vctx.fillStyle = "#ffcf56";
+              vctx.font = "11px sans-serif";
+              vctx.fillText("★", v.x - 4, baseY - 40);
+            }
+          });
+        }
+      }
+      fxRaf = requestAnimationFrame(step);
+    }
+    fxRaf = requestAnimationFrame(step);
+  }
+
+  function renderDecorations() {
+    var layer = document.getElementById("arcDecorLayer");
+    if (!layer) return;
+    layer.innerHTML = "";
+    state.activeDecor.forEach(function (id) {
+      if (id === "palms") {
+        ["palm-l", "palm-r"].forEach(function (c) {
+          var el = document.createElement("div");
+          el.className = "arc-decor " + c;
+          el.textContent = "🌴";
+          layer.appendChild(el);
+        });
+      } else {
+        var d = DECORATIONS.find(function (x) { return x.id === id; });
+        if (d) {
+          var el2 = document.createElement("div");
+          el2.className = "arc-decor " + d.cls;
+          el2.textContent = d.icon;
+          layer.appendChild(el2);
+        }
+      }
+    });
+  }
+
+  function switchFloor(floorId) {
+    currentFloor = FLOORS[floorId] ? floorId : "90s";
+    var wrap = document.getElementById("arcFloorWrap");
+    var bg = document.getElementById("arcFloorBg");
+    var titleEl = document.getElementById("arcFloorTitle");
+    var subEl = document.getElementById("arcFloorSub");
+    var logoEl = document.getElementById("arcBrandLogo");
+    var evTag = document.getElementById("arcEventTag");
+    var row = document.getElementById("arcCabinetRow");
+
+    root.querySelectorAll("#arcFloorTabs button").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-floor") === currentFloor);
+    });
+
+    var season = getSeasonInfo();
+    var ev = getFloorEvent();
+    var cfg = currentFloor === "owner" ? (sharedOwnerFloor || state.owner) : null;
+    var fl = FLOORS[currentFloor];
+    var bgPath = cfg ? (FLOORS[cfg.theme || "90s"].bg) : fl.bg;
+    bg.src = bgPath;
+
+    wrap.classList.remove("event-blacklight", "event-frost");
+    if (season.cls) wrap.classList.add(season.cls);
+    if (ev.floor === currentFloor && ev.cls) wrap.classList.add(ev.cls);
+
+    if (cfg) {
+      root.style.setProperty("--arc-accent", cfg.accent || "#ffb547");
+      root.style.setProperty("--arc-accent2", cfg.accent2 || "#2be8ff");
+      titleEl.textContent = cfg.name || "My Retro Arcade";
+      subEl.textContent = (cfg.tagline || "Owner Mode") + " · " + (cfg.payout || 1) + "x Ticket Payout";
+      var logoSrc = cfg.logoDataUrl || cfg.logoUrl || "";
+      if (logoSrc) { logoEl.src = logoSrc; logoEl.hidden = false; } else { logoEl.hidden = true; }
+    } else {
+      root.style.setProperty("--arc-accent", fl.accent);
+      root.style.setProperty("--arc-accent2", fl.accent2);
+      titleEl.textContent = fl.label + " Arcade";
+      subEl.textContent = "Walk up to any cabinet to play";
+      logoEl.hidden = true;
+    }
+
+    evTag.textContent = season.icon + " " + season.name + (ev.floor === currentFloor ? " · " + ev.name : "");
+
+    // Build cabinets — NO floating text label chips! Marquee is cabinet art only.
+    var gameIds = cfg ? (cfg.cabinets || []).slice(0, 6) : fl.games.slice();
+    if (!cfg && state.bonusUnlocked && gameIds.indexOf("pinball-flux") < 0) {
+      gameIds.splice(4, 0, "pinball-flux");
+    }
+    var daily = getDailyChallenge();
+    row.innerHTML = "";
+    gameIds.forEach(function (gid) {
+      var g = REG[gid];
+      if (!g) return;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "arc-cabinet" + (g.floor === "prize" ? " is-prize" : "") + (daily.gameId === gid ? " is-daily" : "");
+      btn.style.setProperty("--cab-color", g.color);
+      btn.style.setProperty("--cab-glow", g.color + "55");
+      btn.style.setProperty("--cab-marquee", g.marquee);
+      btn.setAttribute("aria-label", "Play " + g.title + (g.twoPlayer ? " (1P or 2P)" : ""));
+      btn.setAttribute("data-game", g.id);
+      btn.innerHTML =
+        '<div class="cab-marquee"><span class="cab-marquee-art">' + g.title + '</span></div>' +
+        '<div class="cab-bezel"><div class="cab-screen"><span class="cab-art-icon" aria-hidden="true">' + g.icon + '</span></div></div>' +
+        '<div class="cab-deck" aria-hidden="true"><span class="cab-stick"></span><span class="cab-btns"><span></span><span></span></span></div>' +
+        '<div class="cab-coin-door" aria-hidden="true"><span class="cab-slot"></span><span class="cab-slot"></span></div>';
+      btn.addEventListener("click", function () { openCabinet(g.id, { mode: "normal" }); });
+      row.appendChild(btn);
+    });
+
+    renderDecorations();
+    if (jukeboxPlaying) startJukebox(0);
+  }
+
+  // ---------- Walk-Up Cabinet & Active Game Runner ----------
+  var activeGame = null;
+  var activeGameDef = null;
+  var activeRunOpts = null;
+  var gameRaf = null;
+  var inp = {
+    left: false, right: false, up: false, down: false, a: false, b: false,
+    p2Left: false, p2Right: false, p2Up: false, p2Down: false, p2A: false, p2B: false,
+    r0: false, r1: false, r2: false, r3: false
+  };
+
+  function resetInput() {
+    Object.keys(inp).forEach(function (k) { inp[k] = false; });
+  }
+
+  function buildControlsForGame(def, twoPlayer) {
+    var box = document.getElementById("arcControls");
+    var hint = document.getElementById("arcKbHint");
+    box.innerHTML = "";
+    hint.textContent = def.hint || "";
+
+    function bindHold(el, key) {
+      var down = function (e) { e.preventDefault(); inp[key] = true; el.classList.add("pressed"); };
+      var up = function (e) { e.preventDefault(); inp[key] = false; el.classList.remove("pressed"); };
+      el.addEventListener("pointerdown", down);
+      el.addEventListener("pointerup", up);
+      el.addEventListener("pointerleave", up);
+      el.addEventListener("pointercancel", up);
+    }
+
+    if (def.controls === "rhythm") {
+      var wrap = document.createElement("div");
+      wrap.className = "arc-rhythm-pads";
+      var syms = ["◀", "▼", "▲", "▶"];
+      var cols = ["#ff3fa4", "#2be8ff", "#38f2b0", "#ffcf56"];
+      for (var i = 0; i < 4; i++) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "arc-rhythm-pad";
+        b.style.background = cols[i] + "33";
+        b.style.borderColor = cols[i];
+        b.textContent = syms[i];
+        bindHold(b, "r" + i);
+        wrap.appendChild(b);
+      }
+      box.appendChild(wrap);
+      return;
+    }
+
+    if (twoPlayer) {
+      var row = document.createElement("div");
+      row.className = "arc-2p-controls";
+      function mkSide(tag, prefix) {
+        var side = document.createElement("div");
+        side.className = "arc-2p-side";
+        side.innerHTML = '<span class="arc-2p-tag">' + tag + '</span>';
+        var keys = def.id === "air-hockey"
+          ? [["◀", prefix + "Left"], ["▲", prefix + "Up"], ["▼", prefix + "Down"], ["▶", prefix + "Right"]]
+          : [["◀", prefix + "Left"], ["▲", prefix + "Up"], ["▶", prefix + "Right"], ["A", prefix + "A"], ["B", prefix + "B"]];
+        keys.forEach(function (kv) {
+          var bt = document.createElement("button");
+          bt.type = "button";
+          bt.className = "arc-pad-btn";
+          bt.textContent = kv[0];
+          bindHold(bt, kv[1]);
+          side.appendChild(bt);
+        });
+        return side;
+      }
+      var s1 = document.createElement("div");
+      s1.className = "arc-2p-side";
+      s1.innerHTML = '<span class="arc-2p-tag">P1</span>';
+      [["◀", "left"], ["▲", "up"], ["▶", "right"], ["A", "a"], ["B", "b"]].forEach(function (kv) {
+        var bt = document.createElement("button");
+        bt.type = "button"; bt.className = "arc-pad-btn"; bt.textContent = kv[0];
+        bindHold(bt, kv[1]); s1.appendChild(bt);
+      });
+      row.appendChild(s1);
+      row.appendChild(mkSide("P2", "p2"));
+      box.appendChild(row);
+      return;
+    }
+
+    // Standard 1P controls
+    var dpad = document.createElement("div");
+    dpad.className = "arc-dpad";
+    var slots = [
+      null, ["▲", "up"], null,
+      ["◀", "left"], ["▼", "down"], ["▶", "right"]
+    ];
+    slots.forEach(function (s) {
+      if (!s) { dpad.appendChild(document.createElement("div")); return; }
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "arc-pad-btn"; b.textContent = s[0];
+      bindHold(b, s[1]);
+      dpad.appendChild(b);
+    });
+    box.appendChild(dpad);
+
+    var acts = document.createElement("div");
+    acts.className = "arc-action-group";
+    var bA = document.createElement("button");
+    bA.type = "button"; bA.className = "arc-act-btn"; bA.textContent = def.id === "claw-machine" ? "DROP" : (def.id === "basketball" || def.id === "skee-ball" ? "SHOOT" : "A");
+    bindHold(bA, "a");
+    acts.appendChild(bA);
+    if (def.controls === "dpad-ab" || def.controls === "fight" || def.id === "pinball-flux") {
+      var bB = document.createElement("button");
+      bB.type = "button"; bB.className = "arc-act-btn alt"; bB.textContent = "B";
+      bindHold(bB, "b");
+      acts.appendChild(bB);
+    }
+    box.appendChild(acts);
+  }
+
+  function openCabinet(gameId, runOpts) {
+    var def = REG[gameId];
+    if (!def) return;
+    activeGameDef = def;
+    activeRunOpts = Object.assign({ mode: "normal", seed: Math.floor(Math.random() * 999999) + 1, twoPlayer: false }, runOpts || {});
+    if (activeRunOpts.mode === "daily") {
+      var dc = getDailyChallenge();
+      activeRunOpts.seed = dc.seed;
+    } else if (activeRunOpts.mode === "tourney") {
+      var ti = getTournamentInfo();
+      activeRunOpts.seed = ti.seed;
+    }
+
+    var pv = document.getElementById("arcPlayView");
+    pv.hidden = false;
+    document.getElementById("arcPlayTitle").textContent = def.icon + " " + def.title;
+    document.getElementById("arcPlayScore").textContent = "Score: 0";
+    document.getElementById("arcPlayExtra").textContent = "";
+    updateSfxButton();
+
+    var np = document.getElementById("arcNameplate");
+    if (state.nameplateUnlocked && state.nameplateText) {
+      np.textContent = state.nameplateText;
+      np.hidden = false;
+    } else {
+      np.hidden = true;
+    }
+
+    var banner = document.getElementById("arcModeBanner");
+    if (activeRunOpts.mode === "daily") {
+      banner.textContent = "📅 DAILY CHALLENGE · Shared Seed · 2x Ticket Payout!";
+      banner.hidden = false;
+    } else if (activeRunOpts.mode === "tourney") {
+      banner.textContent = "🏆 WEEKEND TOURNAMENT · Seeded Run · Bonus Tickets!";
+      banner.hidden = false;
+    } else if (activeRunOpts.mode === "bms") {
+      banner.textContent = "⚔️ BEAT MY SCORE: Try to beat " + (activeRunOpts.targetNick || "Friend") + "'s score of " + activeRunOpts.targetScore + "!";
+      banner.hidden = false;
+    } else {
+      banner.hidden = true;
+    }
+
+    showCabinetOverlay("ready");
+  }
+
+  function showCabinetOverlay(kind, finalScore, msg) {
+    var ov = document.getElementById("arcScreenOverlay");
+    var title = document.getElementById("arcOvTitle");
+    var scEl = document.getElementById("arcOvScore");
+    var sub = document.getElementById("arcOvSub");
+    var acts = document.getElementById("arcOvActions");
+    ov.hidden = false;
+    acts.innerHTML = "";
+
+    if (kind === "ready") {
+      title.textContent = activeGameDef.icon + " " + activeGameDef.title;
+      scEl.hidden = true;
+      var best = state.highScores[activeGameDef.id] || 0;
+      sub.textContent = activeGameDef.hint + (best ? " · Your Best: " + best : "");
+
+      var b1 = document.createElement("button");
+      b1.type = "button"; b1.className = "arc-btn-primary"; b1.textContent = activeGameDef.twoPlayer ? "Play 1P" : "Start Game";
+      b1.addEventListener("click", function () { startGameRun(false); });
+      acts.appendChild(b1);
+
+      if (activeGameDef.twoPlayer && activeRunOpts.mode === "normal") {
+        var b2 = document.createElement("button");
+        b2.type = "button"; b2.className = "arc-btn-secondary"; b2.textContent = "Play 2P (Same Screen)";
+        b2.addEventListener("click", function () { startGameRun(true); });
+        acts.appendChild(b2);
+      }
+      return;
+    }
+
+    // Game Over summary + tickets + Beat-My-Score link
+    var score = Math.max(0, Math.floor(finalScore || 0));
+    var mult = 1;
+    if (activeRunOpts.mode === "daily") mult = 2;
+    else if (activeRunOpts.mode === "tourney") mult = 1.5;
+    else if (currentFloor === "owner") mult = (sharedOwnerFloor || state.owner).payout || 1;
+    if (getFloorEvent().floor === currentFloor) mult += 0.25;
+
+    var ticketsWon = Math.max(5, Math.round(score * (activeGameDef.ticketRate || 0.06) * mult));
+    if (activeRunOpts.mode === "bms" && score > (activeRunOpts.targetScore || 0)) {
+      ticketsWon += 40;
+    }
+
+    state.tickets += ticketsWon;
+    state.lifetimeTickets += ticketsWon;
+    if (score > (state.highScores[activeGameDef.id] || 0)) state.highScores[activeGameDef.id] = score;
+    if (state.playedGames.indexOf(activeGameDef.id) < 0) state.playedGames.push(activeGameDef.id);
+    if (["80s", "90s", "00s"].indexOf(currentFloor) >= 0 && state.playedFloors.indexOf(currentFloor) < 0) state.playedFloors.push(currentFloor);
+    updateStreak();
+    unlockBadge("first-play");
+    if (state.lifetimeTickets >= 200) unlockBadge("tickets-200");
+    if (state.lifetimeTickets >= 1000) unlockBadge("tickets-1000");
+    if (state.playedFloors.length >= 3) unlockBadge("explorer");
+    if (activeGameDef.id === "claw-machine" && score >= 300) unlockBadge("claw-win");
+    if (activeRunOpts.mode === "daily") {
+      state.dailyDone[todayKey()] = Math.max(state.dailyDone[todayKey()] || 0, score);
+      unlockBadge("daily-done");
+    }
+    if (activeRunOpts.mode === "tourney") {
+      var ti = getTournamentInfo();
+      if (!state.tourneyScores[ti.weekKey]) state.tourneyScores[ti.weekKey] = [];
+      state.tourneyScores[ti.weekKey].push({ nick: state.nickname || "You", score: score, date: todayKey(), self: true });
+      state.tourneyScores[ti.weekKey].sort(function (a, b) { return b.score - a.score; });
+      state.tourneyScores[ti.weekKey] = state.tourneyScores[ti.weekKey].slice(0, 12);
+      unlockBadge("tourney-done");
+    }
+    saveArcadeState();
+    refreshHud();
+
+    var extraMsg = msg || "Game Over";
+    if (activeRunOpts.mode === "bms") {
+      extraMsg = score > (activeRunOpts.targetScore || 0)
+        ? "🎉 You beat " + (activeRunOpts.targetNick || "Friend") + "'s score of " + activeRunOpts.targetScore + "! (+40 bonus tickets)"
+        : "Target was " + activeRunOpts.targetScore + " — try again!";
+    }
+    title.textContent = extraMsg;
+    scEl.textContent = "Score: " + score + " · +" + ticketsWon + " 🎟️";
+    scEl.hidden = false;
+    sub.textContent = "Personal Best: " + (state.highScores[activeGameDef.id] || score);
+
+    var again = document.createElement("button");
+    again.type = "button"; again.className = "arc-btn-primary"; again.textContent = "Play Again";
+    again.addEventListener("click", function () { startGameRun(activeRunOpts.twoPlayer); });
+    acts.appendChild(again);
+
+    var shareBtn = document.createElement("button");
+    shareBtn.type = "button"; shareBtn.className = "arc-btn-secondary"; shareBtn.textContent = "🔗 Beat-My-Score Link";
+    shareBtn.addEventListener("click", function () {
+      var nick = encodeURIComponent((state.nickname || "Player1").slice(0, 16));
+      var base = location.origin + location.pathname;
+      var url = base + "?arcade=1&bms=" + activeGameDef.id + "." + activeRunOpts.seed + "." + score + "." + nick;
+      copyShareLink(url, "Beat-My-Score link copied!");
+    });
+    acts.appendChild(shareBtn);
+
+    if (activeRunOpts.mode === "tourney") {
+      var tShare = document.createElement("button");
+      tShare.type = "button"; tShare.className = "arc-btn-secondary"; tShare.textContent = "🏆 Share Tourney Score";
+      tShare.addEventListener("click", function () {
+        var ti2 = getTournamentInfo();
+        var nick2 = encodeURIComponent((state.nickname || "Player1").slice(0, 16));
+        var url2 = location.origin + location.pathname + "?arcade=1&tourney=" + ti2.weekKey + "." + score + "." + nick2;
+        copyShareLink(url2, "Tournament score link copied!");
+      });
+      acts.appendChild(tShare);
+    }
+  }
+
+  function copyShareLink(url, msg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { showToast(msg); }).catch(function () { prompt("Copy link:", url); });
+    } else {
+      prompt("Copy link:", url);
+    }
+  }
+
+  function startGameRun(twoP) {
+    if (gameRaf) cancelAnimationFrame(gameRaf);
+    resetInput();
+    activeRunOpts.twoPlayer = !!twoP;
+    if (twoP) unlockBadge("two-player");
+    document.getElementById("arcScreenOverlay").hidden = true;
+    buildControlsForGame(activeGameDef, !!twoP);
+
+    var canvas = document.getElementById("arcGameCanvas");
+    var ctx = canvas.getContext("2d");
+    activeGame = activeGameDef.create({
+      seed: activeRunOpts.seed,
+      twoPlayer: !!twoP,
+      onHud: function (h) {
+        document.getElementById("arcPlayScore").textContent = "Score: " + (h.score || 0);
+        document.getElementById("arcPlayExtra").textContent = h.extra || "";
+      },
+      onGameOver: function (finalScore, msg) {
+        if (gameRaf) { cancelAnimationFrame(gameRaf); gameRaf = null; }
+        showCabinetOverlay("over", finalScore, msg);
+      }
+    });
+    canvas.width = activeGame.width || 480;
+    canvas.height = activeGame.height || 360;
+
+    // Pointer events for direct-touch games (Laser Range, Brick Breaker, Air Hockey, Skee-Ball, Basketball)
+    canvas.onpointerdown = function (e) { forwardPointer(canvas, e, "down"); };
+    canvas.onpointermove = function (e) { if (e.buttons > 0 || e.pointerType === "touch") forwardPointer(canvas, e, "move"); };
+    canvas.onpointerup = function (e) { forwardPointer(canvas, e, "up"); };
+
+    function loop() {
+      if (!activeGame) return;
+      activeGame.update(inp);
+      activeGame.draw(ctx);
+      gameRaf = requestAnimationFrame(loop);
+    }
+    gameRaf = requestAnimationFrame(loop);
+  }
+
+  function forwardPointer(canvas, e, type) {
+    if (!activeGame || !activeGame.onPointer) return;
+    var r = canvas.getBoundingClientRect();
+    var nx = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+    var ny = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+    activeGame.onPointer(nx, ny, type);
+  }
+
+  function closeCabinet() {
+    if (gameRaf) { cancelAnimationFrame(gameRaf); gameRaf = null; }
+    activeGame = null;
+    resetInput();
+    var pv = document.getElementById("arcPlayView");
+    if (pv) { pv.hidden = true; pv.classList.remove("is-fullscreen"); }
+  }
+
+  // ---------- Keyboard Listener ----------
+  function onKey(e, isDown) {
+    if (!isOpen) return;
+    if (isDown && e.key === "Escape") {
+      if (!document.getElementById("arcModalBackdrop").hidden) closeModal();
+      else if (!document.getElementById("arcPlayView").hidden) closeCabinet();
+      else closeArcade();
+      return;
+    }
+    if (!activeGame) return;
+    var k = e.key.toLowerCase();
+    var twoP = activeRunOpts && activeRunOpts.twoPlayer;
+    if (twoP) {
+      if (k === "a") inp.left = isDown;
+      if (k === "d") inp.right = isDown;
+      if (k === "w") inp.up = isDown;
+      if (k === "s") inp.down = isDown;
+      if (k === "f" || k === " ") inp.a = isDown;
+      if (k === "g") inp.b = isDown;
+      if (e.key === "ArrowLeft") inp.p2Left = isDown;
+      if (e.key === "ArrowRight") inp.p2Right = isDown;
+      if (e.key === "ArrowUp") inp.p2Up = isDown;
+      if (e.key === "ArrowDown") inp.p2Down = isDown;
+      if (k === "k" || k === "enter") inp.p2A = isDown;
+      if (k === "l") inp.p2B = isDown;
+    } else {
+      if (e.key === "ArrowLeft" || k === "a") inp.left = isDown;
+      if (e.key === "ArrowRight" || k === "d") inp.right = isDown;
+      if (e.key === "ArrowUp" || k === "w") inp.up = isDown;
+      if (e.key === "ArrowDown" || k === "s") inp.down = isDown;
+      if (k === " " || k === "z" || k === "f" || k === "enter") inp.a = isDown;
+      if (k === "x" || k === "g" || k === "shift") inp.b = isDown;
+      // Rhythm lane keys D/F/J/K
+      if (k === "d") inp.r0 = isDown;
+      if (k === "f") inp.r1 = isDown;
+      if (k === "j") inp.r2 = isDown;
+      if (k === "k") inp.r3 = isDown;
+    }
+    if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", " "].indexOf(e.key) >= 0) e.preventDefault();
+  }
+  window.addEventListener("keydown", function (e) { onKey(e, true); });
+  window.addEventListener("keyup", function (e) { onKey(e, false); });
+
+  // ---------- Modals ----------
+  function openModal(title, renderFn) {
+    document.getElementById("arcModalTitle").textContent = title;
+    var body = document.getElementById("arcModalBody");
+    body.innerHTML = "";
+    renderFn(body);
+    document.getElementById("arcModalBackdrop").hidden = false;
+  }
+  function closeModal() {
+    document.getElementById("arcModalBackdrop").hidden = true;
+  }
+
+  // 1. Game Finder with Floors Menu
+  function openFinder() {
+    openModal("🔍 Game Finder & Floors Menu", function (body) {
+      var search = document.createElement("input");
+      search.className = "arc-input";
+      search.placeholder = "Search games by title or genre...";
+      body.appendChild(search);
+
+      var filterFloor = "all";
+      var filterCat = "all";
+
+      var floorRow = document.createElement("div");
+      floorRow.className = "arc-filter-row";
+      [["all", "All Floors"], ["80s", "1980s"], ["90s", "1990s"], ["00s", "2000s"], ["prize", "Prize Machines"]].forEach(function (f) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "arc-pill" + (f[0] === "all" ? " active" : ""); b.textContent = f[1];
+        b.addEventListener("click", function () {
+          filterFloor = f[0];
+          floorRow.querySelectorAll("button").forEach(function (x) { x.classList.remove("active"); });
+          b.classList.add("active");
+          renderList();
+        });
+        floorRow.appendChild(b);
+      });
+      body.appendChild(floorRow);
+
+      var catRow = document.createElement("div");
+      catRow.className = "arc-filter-row";
+      [["all", "All Genres"], ["action", "Action"], ["racing", "Racing"], ["puzzles", "Puzzles"], ["sports", "Sports"], ["2p", "Two-Player"]].forEach(function (c) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "arc-pill" + (c[0] === "all" ? " active" : ""); b.textContent = c[1];
+        b.addEventListener("click", function () {
+          filterCat = c[0];
+          catRow.querySelectorAll("button").forEach(function (x) { x.classList.remove("active"); });
+          b.classList.add("active");
+          renderList();
+        });
+        catRow.appendChild(b);
+      });
+      var randBtn = document.createElement("button");
+      randBtn.type = "button"; randBtn.className = "arc-pill gold"; randBtn.textContent = "🎲 Random Cabinet";
+      randBtn.addEventListener("click", function () {
+        var avail = Object.keys(REG).filter(function (id) { return !REG[id].unlockable || state.bonusUnlocked; });
+        var pick = avail[Math.floor(Math.random() * avail.length)];
+        closeModal();
+        openCabinet(pick, { mode: "normal" });
+      });
+      catRow.appendChild(randBtn);
+      body.appendChild(catRow);
+
+      var grid = document.createElement("div");
+      grid.className = "arc-grid";
+      body.appendChild(grid);
+
+      function renderList() {
+        var q = search.value.trim().toLowerCase();
+        grid.innerHTML = "";
+        Object.keys(REG).forEach(function (id) {
+          var g = REG[id];
+          if (g.unlockable && !state.bonusUnlocked) return;
+          if (filterFloor !== "all" && g.floor !== filterFloor) return;
+          if (filterCat === "2p" && !g.twoPlayer) return;
+          if (filterCat !== "all" && filterCat !== "2p" && g.category !== filterCat) return;
+          if (q && (g.title + " " + g.category + " " + g.floor).toLowerCase().indexOf(q) < 0) return;
+
+          var card = document.createElement("div");
+          card.className = "arc-card";
+          card.innerHTML = "<h3>" + g.icon + " " + g.title + "</h3><p>" + g.floor.toUpperCase() + " · " + g.category + (g.twoPlayer ? " · 2P" : "") + "</p>";
+          var btn = document.createElement("button");
+          btn.type = "button"; btn.className = "arc-pill active"; btn.textContent = "Walk Up & Play";
+          btn.addEventListener("click", function () { closeModal(); openCabinet(g.id, { mode: "normal" }); });
+          card.appendChild(btn);
+          grid.appendChild(card);
+        });
+      }
+      search.addEventListener("input", renderList);
+      renderList();
+    });
+  }
+
+  // 2. Prize Shop
+  function openPrizeShop() {
+    openModal("🎟️ Prize Shop (" + state.tickets + " Tickets)", function (body) {
+      var h1 = document.createElement("h3"); h1.textContent = "Cabinet Colors"; body.appendChild(h1);
+      var g1 = document.createElement("div"); g1.className = "arc-grid";
+      CAB_COLORS.forEach(function (c) {
+        var owned = state.unlockedColors.indexOf(c.id) >= 0;
+        var active = state.activeColor === c.id;
+        var card = document.createElement("div"); card.className = "arc-card";
+        card.innerHTML = '<h3 style="color:' + c.trim + '">' + c.name + '</h3><p>' + (owned ? (active ? "Equipped" : "Owned") : c.price + " 🎟️") + '</p>';
+        var b = document.createElement("button"); b.type = "button"; b.className = "arc-pill" + (active ? " active" : " gold");
+        b.textContent = active ? "Active" : (owned ? "Equip" : "Redeem (" + c.price + ")");
+        b.addEventListener("click", function () {
+          if (owned) { state.activeColor = c.id; }
+          else if (state.tickets >= c.price) { state.tickets -= c.price; state.unlockedColors.push(c.id); state.activeColor = c.id; unlockBadge("prize-buyer"); SFX.win(); }
+          else { showToast("Need " + (c.price - state.tickets) + " more tickets!"); return; }
+          saveArcadeState(); refreshHud(); openPrizeShop();
+        });
+        card.appendChild(b); g1.appendChild(card);
+      });
+      body.appendChild(g1);
+
+      var h2 = document.createElement("h3"); h2.textContent = "Floor Decorations"; body.appendChild(h2);
+      var g2 = document.createElement("div"); g2.className = "arc-grid";
+      DECORATIONS.forEach(function (d) {
+        var owned = state.unlockedDecor.indexOf(d.id) >= 0;
+        var on = state.activeDecor.indexOf(d.id) >= 0;
+        var card = document.createElement("div"); card.className = "arc-card";
+        card.innerHTML = "<h3>" + d.icon + " " + d.name + "</h3><p>" + (owned ? (on ? "Displayed on floor" : "Owned") : d.price + " 🎟️") + "</p>";
+        var b = document.createElement("button"); b.type = "button"; b.className = "arc-pill" + (on ? " active" : " gold");
+        b.textContent = owned ? (on ? "Hide" : "Display") : "Redeem (" + d.price + ")";
+        b.addEventListener("click", function () {
+          if (owned) {
+            if (on) state.activeDecor = state.activeDecor.filter(function (x) { return x !== d.id; });
+            else state.activeDecor.push(d.id);
+          } else if (state.tickets >= d.price) {
+            state.tickets -= d.price; state.unlockedDecor.push(d.id); state.activeDecor.push(d.id); unlockBadge("prize-buyer"); SFX.win();
+          } else { showToast("Need " + (d.price - state.tickets) + " more tickets!"); return; }
+          saveArcadeState(); refreshHud(); renderDecorations(); openPrizeShop();
+        });
+        card.appendChild(b); g2.appendChild(card);
+      });
+      body.appendChild(g2);
+
+      var h3 = document.createElement("h3"); h3.textContent = "Special Prizes"; body.appendChild(h3);
+      var g3 = document.createElement("div"); g3.className = "arc-grid";
+      // Bonus Game
+      var cBonus = document.createElement("div"); cBonus.className = "arc-card";
+      cBonus.innerHTML = "<h3>⚡ Pinball Flux (Bonus Game)</h3><p>Unlock the neon pinball cabinet on every floor.</p>";
+      var bBonus = document.createElement("button"); bBonus.type = "button"; bBonus.className = "arc-pill" + (state.bonusUnlocked ? " active" : " gold");
+      bBonus.textContent = state.bonusUnlocked ? "Unlocked! Play Now" : "Unlock (250 🎟️)";
+      bBonus.addEventListener("click", function () {
+        if (state.bonusUnlocked) { closeModal(); openCabinet("pinball-flux", { mode: "normal" }); return; }
+        if (state.tickets < 250) { showToast("Need " + (250 - state.tickets) + " more tickets!"); return; }
+        state.tickets -= 250; state.bonusUnlocked = true; unlockBadge("prize-buyer"); SFX.win();
+        saveArcadeState(); refreshHud(); switchFloor(currentFloor); openPrizeShop();
+      });
+      cBonus.appendChild(bBonus); g3.appendChild(cBonus);
+
+      // Cabinet Nameplate
+      var cNp = document.createElement("div"); cNp.className = "arc-card";
+      cNp.innerHTML = "<h3>🏷️ Engraved Cabinet Nameplate</h3><p>Put your custom brass nameplate on top of every cabinet screen.</p>";
+      var inpNp = document.createElement("input"); inpNp.className = "arc-input"; inpNp.placeholder = "Your Nameplate (e.g. MIKE)"; inpNp.value = state.nameplateText || "";
+      cNp.appendChild(inpNp);
+      var bNp = document.createElement("button"); bNp.type = "button"; bNp.className = "arc-pill" + (state.nameplateUnlocked ? " active" : " gold");
+      bNp.textContent = state.nameplateUnlocked ? "Save Nameplate" : "Unlock (120 🎟️)";
+      bNp.addEventListener("click", function () {
+        if (!state.nameplateUnlocked) {
+          if (state.tickets < 120) { showToast("Need " + (120 - state.tickets) + " more tickets!"); return; }
+          state.tickets -= 120; state.nameplateUnlocked = true; unlockBadge("prize-buyer"); SFX.win();
+        }
+        state.nameplateText = inpNp.value.trim().slice(0, 22) || "EDGE CHAMPION";
+        saveArcadeState(); refreshHud(); showToast("Nameplate saved!"); openPrizeShop();
+      });
+      cNp.appendChild(bNp); g3.appendChild(cNp);
+      body.appendChild(g3);
+    });
+  }
+
+  // 3. Daily Challenge
+  function openDailyModal() {
+    var dc = getDailyChallenge();
+    openModal("📅 Daily Challenge · " + dc.key, function (body) {
+      var bestToday = state.dailyDone[dc.key] || 0;
+      var card = document.createElement("div"); card.className = "arc-card";
+      card.innerHTML = "<h3>" + dc.game.icon + " " + dc.game.title + "</h3>" +
+        "<p>Everyone playing today gets the exact same seeded layout & waves. Pays <strong>2x tickets</strong>!</p>" +
+        "<p>Your Best Today: <strong>" + (bestToday || "Not played yet") + "</strong></p>";
+      var b = document.createElement("button"); b.type = "button"; b.className = "arc-btn-primary"; b.textContent = "Play Daily Challenge";
+      b.addEventListener("click", function () { closeModal(); openCabinet(dc.gameId, { mode: "daily", seed: dc.seed }); });
+      card.appendChild(b);
+      body.appendChild(card);
+    });
+  }
+
+  // 4. Weekend Tournament (Local Standings + Shared Score Links, ZERO fake players!)
+  function openTourneyModal() {
+    var ti = getTournamentInfo();
+    openModal("🏆 Weekend Tournament · " + ti.weekKey, function (body) {
+      var card = document.createElement("div"); card.className = "arc-card";
+      card.innerHTML = "<h3>" + ti.game.icon + " " + ti.game.title + "</h3>" +
+        "<p>Status: <strong>" + (ti.isWeekend ? "LIVE THIS WEEKEND!" : "Practice / Qualifying open (official weekend runs Sat–Sun)") + "</strong></p>" +
+        "<p>Seeded weekly run with <strong>1.5x bonus tickets</strong>. Standings below show only your local runs and scores shared by real friends via links.</p>";
+      var nickIn = document.createElement("input"); nickIn.className = "arc-input"; nickIn.placeholder = "Your nickname for standings"; nickIn.value = state.nickname || "";
+      nickIn.addEventListener("change", function () { state.nickname = nickIn.value.trim().slice(0, 16) || "Player 1"; saveArcadeState(); });
+      card.appendChild(nickIn);
+      var b = document.createElement("button"); b.type = "button"; b.className = "arc-btn-primary"; b.textContent = "Start Tournament Run";
+      b.addEventListener("click", function () { closeModal(); openCabinet(ti.gameId, { mode: "tourney", seed: ti.seed }); });
+      card.appendChild(b);
+      body.appendChild(card);
+
+      var list = state.tourneyScores[ti.weekKey] || [];
+      var board = document.createElement("div"); board.className = "arc-card";
+      if (!list.length) {
+        board.innerHTML = "<h3>Local Standings</h3><p>No scores recorded yet for " + ti.weekKey + ". Play a run to post the first score!</p>";
+      } else {
+        board.innerHTML = "<h3>Local Standings (" + ti.weekKey + ")</h3>" + list.map(function (r, idx) {
+          return "<p>#" + (idx + 1) + " <strong>" + r.nick + "</strong> — " + r.score + " pts (" + r.date + ")</p>";
+        }).join("");
+      }
+      body.appendChild(board);
+    });
+  }
+
+  // 5. Badges & Streaks
+  function openBadgesModal() {
+    openModal("🏅 Badges & Streaks", function (body) {
+      var top = document.createElement("div"); top.className = "arc-card";
+      top.innerHTML = "<h3>🔥 Current Play Streak: " + state.streak + " day" + (state.streak === 1 ? "" : "s") + "</h3>" +
+        "<p>Lifetime Tickets: " + state.lifetimeTickets + " · Games Tried: " + state.playedGames.length + "/" + Object.keys(REG).length + "</p>";
+      body.appendChild(top);
+      var grid = document.createElement("div"); grid.className = "arc-grid";
+      BADGE_DEFS.forEach(function (b) {
+        var got = state.badges.indexOf(b.id) >= 0;
+        var c = document.createElement("div"); c.className = "arc-card";
+        c.style.opacity = got ? "1" : "0.48";
+        c.innerHTML = "<h3>" + b.icon + " " + b.name + (got ? " ✓" : "") + "</h3><p>" + b.desc + "</p>";
+        grid.appendChild(c);
+      });
+      body.appendChild(grid);
+    });
+  }
+
+  // 6. Jukebox & Arcade Sounds
+  function openJukeboxModal() {
+    openModal("🎵 Jukebox & Arcade Sounds", function (body) {
+      var stations = getJukeboxStations(currentFloor);
+      var c1 = document.createElement("div"); c1.className = "arc-card";
+      c1.innerHTML = "<h3>Decade Jukebox (Live Radio)</h3><p>Audio stays off until you start it. Uses EdgeVision's decade radio stations.</p>";
+      var row = document.createElement("div"); row.className = "arc-filter-row";
+      stations.forEach(function (st, idx) {
+        var b = document.createElement("button"); b.type = "button";
+        b.className = "arc-pill" + (jukeboxPlaying && jukeboxStationIdx === idx ? " active" : "");
+        b.textContent = st.name;
+        b.addEventListener("click", function () { startJukebox(idx); openJukeboxModal(); });
+        row.appendChild(b);
+      });
+      if (jukeboxPlaying) {
+        var stopB = document.createElement("button"); stopB.type = "button"; stopB.className = "arc-pill exit"; stopB.textContent = "Stop Jukebox";
+        stopB.addEventListener("click", function () { stopJukebox(); openJukeboxModal(); });
+        row.appendChild(stopB);
+      }
+      c1.appendChild(row);
+      body.appendChild(c1);
+
+      var c2 = document.createElement("div"); c2.className = "arc-card";
+      c2.innerHTML = "<h3>Arcade Room Ambience & Game SFX</h3><p>Synthesized retro bleeps and cabinet sound effects.</p>";
+      var row2 = document.createElement("div"); row2.className = "arc-filter-row";
+      var ambBtn = document.createElement("button"); ambBtn.type = "button"; ambBtn.className = "arc-pill" + (ambienceOn ? " active" : "");
+      ambBtn.textContent = ambienceOn ? "Arcade Ambience: ON" : "Arcade Ambience: OFF";
+      ambBtn.addEventListener("click", function () { setAmbience(!ambienceOn); openJukeboxModal(); });
+      var sfxBtn = document.createElement("button"); sfxBtn.type = "button"; sfxBtn.className = "arc-pill" + (SFX.isEnabled() ? " active" : "");
+      sfxBtn.textContent = SFX.isEnabled() ? "Game SFX: ON" : "Game SFX: OFF";
+      sfxBtn.addEventListener("click", function () { SFX.setEnabled(!SFX.isEnabled()); updateJukeboxBtn(); openJukeboxModal(); });
+      row2.appendChild(ambBtn); row2.appendChild(sfxBtn);
+      c2.appendChild(row2);
+      body.appendChild(c2);
+    });
+  }
+
+  // 7. Owner Mode & Branded Floor Builder
+  function openBuilderModal() {
+    openModal("🏗️ Arcade Owner & Branded Floor Builder", function (body) {
+      var o = state.owner;
+      var form = document.createElement("div"); form.className = "arc-card";
+      form.innerHTML =
+        '<label>Arcade / Brand Name<input class="arc-input" id="ownName" maxlength="36"></label>' +
+        '<label>Tagline<input class="arc-input" id="ownTag" maxlength="48"></label>' +
+        '<div class="arc-filter-row">' +
+          '<label style="flex:1">Floor Theme<select class="arc-select" id="ownTheme"><option value="80s">1980s Neon</option><option value="90s">1990s Mall</option><option value="00s">2000s Cyber</option></select></label>' +
+          '<label style="flex:1">Ticket Payout<select class="arc-select" id="ownPayout"><option value="0.5">0.5x Tight</option><option value="1">1x Standard</option><option value="1.5">1.5x Generous</option><option value="2">2x Jackpot</option></select></label>' +
+        '</div>' +
+        '<div class="arc-filter-row">' +
+          '<label style="flex:1">Primary Color<input type="color" id="ownCol1" class="arc-input" style="height:40px;padding:3px"></label>' +
+          '<label style="flex:1">Accent Color<input type="color" id="ownCol2" class="arc-input" style="height:40px;padding:3px"></label>' +
+        '</div>' +
+        '<label>Logo Image URL (travels in share links)<input class="arc-input" id="ownLogoUrl" placeholder="https://... (optional)"></label>' +
+        '<label>Or Upload Logo Locally (saved on this device only — too large for URL)<input type="file" accept="image/*" id="ownLogoFile" class="arc-input"></label>';
+      body.appendChild(form);
+
+      form.querySelector("#ownName").value = o.name || "My Retro Arcade";
+      form.querySelector("#ownTag").value = o.tagline || "Custom Floor";
+      form.querySelector("#ownTheme").value = o.theme || "90s";
+      form.querySelector("#ownPayout").value = String(o.payout || 1);
+      form.querySelector("#ownCol1").value = o.accent || "#ffb547";
+      form.querySelector("#ownCol2").value = o.accent2 || "#2be8ff";
+      form.querySelector("#ownLogoUrl").value = o.logoUrl || "";
+
+      form.querySelector("#ownLogoFile").addEventListener("change", function (e) {
+        var f = e.target.files && e.target.files[0];
+        if (!f) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          o.logoDataUrl = String(reader.result || "");
+          saveArcadeState();
+          showToast("Logo saved locally on this device!");
+        };
+        reader.readAsDataURL(f);
+      });
+
+      // Pick up to 6 cabinets
+      var cPick = document.createElement("div"); cPick.className = "arc-card";
+      cPick.innerHTML = "<h3>Place Up to 6 Cabinets on Your Floor</h3>";
+      var sel = (o.cabinets || []).slice(0, 6);
+      var pickRow = document.createElement("div"); pickRow.className = "arc-filter-row";
+      Object.keys(REG).forEach(function (id) {
+        var g = REG[id];
+        if (g.unlockable && !state.bonusUnlocked) return;
+        var b = document.createElement("button"); b.type = "button";
+        b.className = "arc-pill" + (sel.indexOf(id) >= 0 ? " active" : "");
+        b.textContent = g.icon + " " + g.title;
+        b.addEventListener("click", function () {
+          var idx = sel.indexOf(id);
+          if (idx >= 0) sel.splice(idx, 1);
+          else if (sel.length < 6) sel.push(id);
+          else { showToast("Max 6 cabinets on your floor!"); return; }
+          b.classList.toggle("active", sel.indexOf(id) >= 0);
+        });
+        pickRow.appendChild(b);
+      });
+      cPick.appendChild(pickRow);
+      body.appendChild(cPick);
+
+      var actions = document.createElement("div"); actions.className = "arc-filter-row";
+      var saveBtn = document.createElement("button"); saveBtn.type = "button"; saveBtn.className = "arc-btn-primary"; saveBtn.textContent = "Save & Visit My Arcade";
+      saveBtn.addEventListener("click", function () {
+        o.name = form.querySelector("#ownName").value.trim().slice(0, 36) || "My Retro Arcade";
+        o.tagline = form.querySelector("#ownTag").value.trim().slice(0, 48) || "Custom Floor";
+        o.theme = form.querySelector("#ownTheme").value;
+        o.payout = Number(form.querySelector("#ownPayout").value) || 1;
+        o.accent = form.querySelector("#ownCol1").value;
+        o.accent2 = form.querySelector("#ownCol2").value;
+        o.logoUrl = form.querySelector("#ownLogoUrl").value.trim();
+        o.cabinets = sel.length ? sel : ["star-viper", "turbo-brawl", "claw-machine"];
+        sharedOwnerFloor = null;
+        unlockBadge("owner");
+        saveArcadeState();
+        closeModal();
+        switchFloor("owner");
+      });
+      var shareBtn = document.createElement("button"); shareBtn.type = "button"; shareBtn.className = "arc-btn-secondary"; shareBtn.textContent = "🔗 Share Floor Link";
+      shareBtn.addEventListener("click", function () {
+        var payload = {
+          name: form.querySelector("#ownName").value.trim().slice(0, 36) || "My Retro Arcade",
+          tagline: form.querySelector("#ownTag").value.trim().slice(0, 48) || "Custom Floor",
+          theme: form.querySelector("#ownTheme").value,
+          payout: Number(form.querySelector("#ownPayout").value) || 1,
+          accent: form.querySelector("#ownCol1").value,
+          accent2: form.querySelector("#ownCol2").value,
+          logoUrl: form.querySelector("#ownLogoUrl").value.trim(),
+          cabinets: sel.length ? sel : ["star-viper", "turbo-brawl", "claw-machine"]
+        };
+        var url = location.origin + location.pathname + "?arcade=1&own=" + b64uEncode(payload);
+        copyShareLink(url, "Custom arcade floor link copied!");
+      });
+      actions.appendChild(saveBtn); actions.appendChild(shareBtn);
+      body.appendChild(actions);
+    });
+  }
+
+  // ---------- Open & Close Arcade ----------
+  function mapDecadeToFloor(dec) {
+    if (dec === "80s" || dec === "60s" || dec === "70s") return "80s";
+    if (dec === "90s") return "90s";
+    return "00s";
+  }
+
+  function openArcade(opts) {
+    opts = opts || {};
+    buildDOM();
+    isOpen = true;
+    if (window.EV && window.EV.enterArcade) window.EV.enterArcade();
+    root.hidden = false;
+    loadArcadeState().then(function () {
+      refreshHud();
+      var startFloor = opts.floor || mapDecadeToFloor(window.EV && window.EV.currentDecade ? window.EV.currentDecade() : "90s");
+      if (opts.own) {
+        try { sharedOwnerFloor = b64uDecode(opts.own); startFloor = "owner"; } catch (e) {}
+      }
+      switchFloor(startFloor);
+      startFloorFxLoop();
+
+      if (opts.bms) {
+        var parts = String(opts.bms).split(".");
+        if (parts.length >= 3 && REG[parts[0]]) {
+          openCabinet(parts[0], {
+            mode: "bms",
+            seed: Number(parts[1]) || 1337,
+            targetScore: Number(parts[2]) || 0,
+            targetNick: decodeURIComponent(parts[3] || "Friend")
+          });
+        }
+      } else if (opts.tourney) {
+        var tp = String(opts.tourney).split(".");
+        if (tp.length >= 3) {
+          var wk = tp[0], sc = Number(tp[1]) || 0, nk = decodeURIComponent(tp[2] || "Friend");
+          if (!state.tourneyScores[wk]) state.tourneyScores[wk] = [];
+          if (!state.tourneyScores[wk].some(function (x) { return x.nick === nk && x.score === sc; })) {
+            state.tourneyScores[wk].push({ nick: nk, score: sc, date: "Shared", self: false });
+            state.tourneyScores[wk].sort(function (a, b) { return b.score - a.score; });
+            saveArcadeState();
+          }
+          openTourneyModal();
+        }
+      }
+    });
+  }
+
+  function closeArcade() {
+    closeCabinet();
+    closeModal();
+    stopJukebox();
+    setAmbience(false);
+    isOpen = false;
+    if (fxRaf) { cancelAnimationFrame(fxRaf); fxRaf = null; }
+    if (root) root.hidden = true;
+    if (window.EV && window.EV.exitArcade) window.EV.exitArcade();
+  }
+
+  window.EV_ARCADE = {
+    open: openArcade,
+    close: closeArcade,
+    openCabinet: openCabinet,
+    games: function () { return Object.keys(REG); },
+    state: function () { return state; }
+  };
+})();

@@ -543,3 +543,32 @@ body.tv-fullscreen .things-btn, body.tv-fullscreen .things-panel, body.tv-fullsc
 .upload-preview { max-height: 280px; }
 .upload-preview img { width: auto; max-width: 100%; max-height: 280px; }
 .upload-tv-box { /* positioned against preview; if image is centered, percentages are of preview box */ }
+
+/* Arcade entry buttons beside Rooms */
+.arcade-top {
+  font-weight: 800;
+  border-color: #2be8ff;
+  color: #bff8ff;
+  background: rgba(43, 232, 255, 0.14);
+}
+.arcade-btn {
+  position: absolute;
+  left: 94px;
+  top: 10px;
+  z-index: 7;
+  background: linear-gradient(135deg, #ff3fa4, #6b21ff);
+  border: 1px solid #9beeff;
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-weight: 800;
+  font-size: 15px;
+  min-height: 44px;
+  min-width: 78px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+@media (max-width: 860px) {
+  .arcade-top { display: inline-block !important; min-height: 44px; }
+  .top-actions .arcade-top { display: inline-block !important; }
+}
+body.streamer .arcade-btn, body.tv-fullscreen .arcade-btn { display: none !important; }
