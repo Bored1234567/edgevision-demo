@@ -1012,6 +1012,12 @@
     layout();
     if (typeof syncRadioRoom === "function") syncRadioRoom();
     if (typeof renderRoomObjects === "function") renderRoomObjects();
+    if (window.EV_ROOM_CONSOLE) {
+      if (window.EV_ROOM_CONSOLE.isOn()) window.EV_ROOM_CONSOLE.off();
+      window.EV_ROOM_CONSOLE.setEra(radioEraSafe());
+    } else if (consoleEraWanted !== radioEraSafe()) {
+      consoleEraWanted = radioEraSafe();
+    }
     save();
   }
 
@@ -1071,6 +1077,7 @@
 
   // ---------- layout: align the player to the CRT glass ----------
   var zoomed = false;
+  var lastView = { z: 1, tx: 0, ty: 0, stageW: 1280, stageH: 720, imgW: 1280, imgH: 720 };
 
 
   var fakeRoomFull = false;
@@ -1329,6 +1336,7 @@
       ty = Math.min(0, Math.max(stageH - stageH * z, ty));
     }
     var tr = "translate(" + tx + "px," + ty + "px) scale(" + z + ")";
+    lastView = { z: z, tx: tx, ty: ty, stageW: stageW, stageH: stageH, imgW: IMG_W, imgH: IMG_H };
     var img = $("roomImg");
     img.style.transformOrigin = "0 0";
     img.style.transform = tr;
@@ -1364,6 +1372,7 @@
     }
     movieButton();
     if (typeof layoutRoomObjects === "function") layoutRoomObjects();
+    if (typeof placeRoomConsole === "function") placeRoomConsole();
   }
 
   // ---------- channel changes ----------
@@ -2543,6 +2552,7 @@
         b.addEventListener("click", function () { $("thingsPanel").hidden = true; runRoomObject(obj); });
         things.appendChild(b);
       });
+      if (typeof addConsoleToThings === "function") addConsoleToThings();
     }
     layoutRoomObjects();
   }
@@ -2697,11 +2707,97 @@
     renderRoomsGallery();
   }
 
+    // ---------- room game systems (lazy-loaded with the arcade code) ----------
+  var consoleEraWanted = null;
+  function radioEraSafe() {
+    var rr = roomById(state.room);
+    return (rr && rr.decade) || state.decade || "90s";
+  }
+  function consoleObjects() {
+    var list = (typeof objectsForRoom === "function") ? objectsForRoom() : [];
+    var rr = roomById(state.room);
+    var dim = roomSize(rr);
+    return list.map(function (o) { return { x: o.x / 1280 * dim.w, y: o.y / 720 * dim.h, w: o.w / 1280 * dim.w, h: o.h / 720 * dim.h }; });
+  }
+  function placeRoomConsole() {
+    if (!window.EV_ROOM_CONSOLE) return;
+    var rr = roomById(state.room);
+    window.EV_ROOM_CONSOLE.setEra(radioEraSafe());
+    window.EV_ROOM_CONSOLE.place({
+      imgW: lastView.imgW, imgH: lastView.imgH, screen: rr.screen,
+      z: lastView.z, tx: lastView.tx, ty: lastView.ty, stageW: lastView.stageW, stageH: lastView.stageH,
+      objects: consoleObjects()
+    });
+  }
+  var consoleHold = null;
+  window.EV_ROOM_HOST = {
+    pauseTv: function () {
+      consoleHold = { wasPaused: playbackPaused() };
+      try { if (player && player.mute) player.mute(); if (player && player.pauseVideo) player.pauseVideo(); } catch (e) {}
+      try { var av = $("archivePlayer"); if (av) { av.muted = true; av.pause(); } } catch (e) {}
+      try {
+        var dm = dmEl();
+        if (dm && !dm.hidden && dm.getAttribute("src")) { consoleHold.dmSrc = dm.getAttribute("src"); dm.removeAttribute("src"); }
+      } catch (e) {}
+      if (radioOn) stopRadio(true);
+    },
+    resumeTv: function () {
+      var h = consoleHold || {};
+      consoleHold = null;
+      try { var dm = dmEl(); if (h.dmSrc && dm && !dm.hidden) dm.src = h.dmSrc; } catch (e) {}
+      if (!h.wasPaused && state && state.power && tuned) {
+        try { if (player && player.playVideo) player.playVideo(); } catch (e) {}
+        try { var av = $("archivePlayer"); if (av && !av.hidden && av.src) { var p = av.play(); if (p && p.catch) p.catch(function () {}); } } catch (e) {}
+      }
+      applySound();
+    },
+    layout: function () { layout(); },
+    ready: function () { placeRoomConsole(); if (pendingConsoleOpen) { pendingConsoleOpen = false; window.EV_ROOM_CONSOLE.open(); } }
+  };
+  var pendingConsoleOpen = false;
+  var consoleLoading = null;
+  function loadRoomConsole(open) {
+    if (window.EV_ROOM_CONSOLE) { if (open) window.EV_ROOM_CONSOLE.open(); return; }
+    if (open) pendingConsoleOpen = true;
+    if (consoleLoading) return;
+    if (!document.getElementById("evArcadeCss")) {
+      var lk = document.createElement("link");
+      lk.id = "evArcadeCss";
+      lk.rel = "stylesheet";
+      lk.href = "arcade/arcade.css";
+      document.head.appendChild(lk);
+    }
+    var chain = Promise.resolve();
+    ["arcade/arcade-art.js", "arcade/arcade-games.js", "arcade/arcade-more-games.js", "arcade/arcade.js", "arcade/room-console.js"].forEach(function (src) {
+      chain = chain.then(function () {
+        return new Promise(function (resolve, reject) {
+          if (document.querySelector('script[src="' + src + '"]')) return resolve();
+          var sc = document.createElement("script");
+          sc.src = src; sc.onload = resolve; sc.onerror = reject;
+          document.body.appendChild(sc);
+        });
+      });
+    });
+    consoleLoading = chain.catch(function () { consoleLoading = null; });
+  }
+  function addConsoleToThings() {
+    var things = $("thingsList");
+    if (!things || $("thingsConsole")) return;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.id = "thingsConsole";
+    b.textContent = "Game system";
+    b.addEventListener("click", function () { $("thingsPanel").hidden = true; loadRoomConsole(true); });
+    things.insertBefore(b, things.firstChild);
+  }
+
+
   // ---------- boot ----------
   loadState().then(function () {
     bind();
     bindRadio();
     bindRoomObjects();
+    loadRoomConsole(false);
     bindUploadRoom();
     setRoom(state.room);
     document.body.classList.toggle("powered-off", !state.power);
@@ -2715,7 +2811,7 @@
     }, 1000);
     setInterval(checkDrift, 5000);
     setInterval(saveMovieProgress, 5000);
-    // expose for tests
+  // expose for tests
 
     window.EV = {
       state: function () { return snapshot(); },

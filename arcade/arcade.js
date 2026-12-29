@@ -1700,7 +1700,21 @@
     if (window.EV && window.EV.exitArcade) window.EV.exitArcade();
   }
 
+  var sharedStateReady = null;
   window.EV_ARCADE = {
+    // Shared saved state (tickets, scores, badges) for the room game systems.
+    ensureState: function () {
+      if (!sharedStateReady) sharedStateReady = loadArcadeState();
+      return sharedStateReady;
+    },
+    shared: function () { return state; },
+    saveShared: function () { saveArcadeState(); },
+    registry: function () { return REG; },
+    unlock: function (id) { unlockBadge(id); },
+    isTouch: function () { return isTouchPlay(); },
+    actionLabel: function (def, which) { return actionLabel(def, which); },
+    touchHint: function (def) { return touchHintFor(def, false); },
+    sfx: function () { return SFX; },
     open: openArcade,
     close: closeArcade,
     openCabinet: openCabinet,

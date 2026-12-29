@@ -729,3 +729,198 @@ body.room-fullscreen.room-controls-open .room-controls { display: flex; }
   .room-radio.radio-80s { width: 104px; }
   .room-radio .radio-face { }
 }
+
+/* Room game systems: a decade-matched console near the TV. No visible label. */
+.room-console {
+  position: absolute; z-index: 6; padding: 0; border: 0; background: transparent; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; container-type: size;
+}
+.room-console .rc-obj-art { position: absolute; inset: 0; display: block; }
+.room-console i { position: absolute; display: block; box-sizing: border-box; }
+.room-console:focus-visible { outline: 2px solid rgba(255,224,160,.95); outline-offset: 2px; border-radius: 8px; }
+.room-console:hover .rc-obj-art, .room-console:active .rc-obj-art { filter: brightness(1.15); }
+.room-console.on .rc-o-light { box-shadow: 0 0 8px 2px #7CFF6B; background: #7CFF6B !important; }
+.rc-o-pad, .rc-o-wire { display: none !important; }
+
+/* 1960s Beam-O-Matic: walnut TV game box with two cream paddle knobs */
+.rc-60s .rc-o-body { left: 4%; right: 4%; top: 18%; bottom: 6%; border-radius: 8%; border: 2px solid #4a2c12;
+  background: repeating-linear-gradient(0deg, rgba(70,35,10,.25) 0 2px, transparent 2px 6px), linear-gradient(#b5793f, #7a4a1f); box-shadow: 0 4px 8px rgba(0,0,0,.45); }
+.rc-60s .rc-o-slot { left: 16%; top: 34%; width: 30%; height: 44%; border-radius: 6%; background: #1b2a1e; border: 2px solid #e8d7a8; }
+.rc-60s .rc-o-light { right: 14%; top: 36%; width: 22%; height: 40%; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff6d8, #d8b36a 60%, #6a4318); border: 2px solid #3d2712;
+  box-shadow: 34% 0 0 -2px #d8b36a; }
+.rc-60s .rc-o-pad { display: block !important; right: 34%; top: 36%; width: 22%; height: 40%; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff6d8, #d8b36a 60%, #6a4318); border: 2px solid #3d2712; }
+.rc-60s .rc-o-wire { display: block !important; left: 44%; top: 0; width: 12%; height: 20%; background: #3a3a3a; }
+
+/* 1970s Woodgrain Pongster: long wood-grain console with paddle knobs and switches */
+.rc-70s .rc-o-body { left: 2%; right: 2%; top: 22%; bottom: 8%; border-radius: 4%; border: 2px solid #2e1a0a;
+  background: repeating-linear-gradient(0deg, rgba(50,25,8,.35) 0 2px, rgba(170,100,45,.18) 2px 5px), linear-gradient(#a8642c, #6a3812); box-shadow: 0 4px 8px rgba(0,0,0,.45); }
+.rc-70s .rc-o-slot { left: 8%; top: 40%; width: 22%; height: 16%; background: #1a0e04; border-radius: 2px; box-shadow: 0 10px 0 -2px #d9c08a; }
+.rc-70s .rc-o-pad { display: block !important; left: 40%; top: 36%; width: 20%; height: 46%; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f4e2b8, #b98a3e 60%, #4a2c10); border: 2px solid #2a1808; }
+.rc-70s .rc-o-light { right: 10%; top: 36%; width: 20%; height: 46%; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f4e2b8, #b98a3e 60%, #4a2c10); border: 2px solid #2a1808; }
+
+/* 1980s Cartridge Cruiser: black cartridge console with a red power light and a wired joystick */
+.rc-80s .rc-o-body { left: 2%; right: 26%; top: 26%; bottom: 10%; border-radius: 6%; background: linear-gradient(#3a3d44, #15171b); border: 2px solid #07080a; box-shadow: inset 0 3px 0 rgba(255,255,255,.12), 0 4px 8px rgba(0,0,0,.5); }
+.rc-80s .rc-o-slot { left: 14%; right: 38%; top: 40%; height: 16%; background: #050506; border: 1px solid #555; }
+.rc-80s .rc-o-light { left: 8%; bottom: 18%; width: 7%; height: 12%; border-radius: 50%; background: #c0392b; }
+.rc-80s .rc-o-pad { display: block !important; right: 3%; bottom: 10%; width: 20%; height: 50%; border-radius: 18% 18% 10% 10%; background: linear-gradient(#2a2c31, #0d0e10); border: 2px solid #000; }
+.rc-80s .rc-o-pad::before { content: ""; position: absolute; left: 38%; top: -55%; width: 24%; height: 60%; background: #111; }
+.rc-80s .rc-o-pad::after { content: ""; position: absolute; left: 22%; top: -90%; width: 56%; height: 40%; border-radius: 50%; background: #d8232a; }
+.rc-80s .rc-o-wire { display: block !important; right: 22%; bottom: 14%; width: 8%; height: 3%; background: #111; }
+
+/* 1990s TurboDeck 16: grey console with purple accents and a wired pad */
+.rc-90s .rc-o-body { left: 2%; right: 28%; top: 20%; bottom: 12%; border-radius: 10%; background: linear-gradient(#d5d2cc, #a19e98); border: 2px solid #5d5b57; box-shadow: inset 0 3px 0 #fff, 0 4px 8px rgba(0,0,0,.45); }
+.rc-90s .rc-o-slot { left: 12%; right: 38%; top: 30%; height: 14%; background: #4b3a6b; border-radius: 3px; }
+.rc-90s .rc-o-light { left: 12%; bottom: 22%; width: 8%; height: 12%; border-radius: 2px; background: #7b5cc4; }
+.rc-90s .rc-o-pad { display: block !important; right: 2%; bottom: 14%; width: 26%; height: 40%; border-radius: 40%; background: linear-gradient(#c9c6c0, #8f8c86); border: 2px solid #555; }
+.rc-90s .rc-o-pad::before { content: ""; position: absolute; left: 12%; top: 36%; width: 26%; height: 28%; background: #333; clip-path: polygon(35% 0, 65% 0, 65% 35%, 100% 35%, 100% 65%, 65% 65%, 65% 100%, 35% 100%, 35% 65%, 0 65%, 0 35%, 35% 35%); }
+.rc-90s .rc-o-pad::after { content: ""; position: absolute; right: 12%; top: 34%; width: 18%; height: 32%; border-radius: 50%; background: #c0392b; box-shadow: -8px 4px 0 -1px #e0b020; }
+.rc-90s .rc-o-wire { display: block !important; right: 26%; bottom: 20%; width: 6%; height: 3%; background: #222; }
+
+/* 2000s DiscWave: black disc console with a blue ring and a wireless pad */
+.rc-00s .rc-o-body { left: 6%; right: 30%; top: 8%; bottom: 8%; border-radius: 8%; background: linear-gradient(90deg, #1a1c22, #2c3038 50%, #15171c); border: 2px solid #050608; box-shadow: 0 4px 8px rgba(0,0,0,.5); }
+.rc-00s .rc-o-slot { left: 16%; right: 40%; top: 44%; height: 6%; background: #05070a; }
+.rc-00s .rc-o-light { left: 30%; top: 18%; width: 18%; height: 18%; border-radius: 50%; border: 2px solid #3aa0ff; background: transparent; box-shadow: 0 0 6px #3aa0ff; }
+.rc-00s .rc-o-pad { display: block !important; right: 2%; bottom: 16%; width: 28%; height: 36%; border-radius: 45%; background: linear-gradient(#3a3f4a, #1b1e25); border: 2px solid #0a0b0e; }
+.rc-00s .rc-o-pad::after { content: ""; position: absolute; left: 40%; top: 30%; width: 20%; height: 36%; border-radius: 50%; background: #3aa0ff; }
+
+/* 2010s MotionSlate: slim white console lying flat with a motion wand */
+.rc-10s .rc-o-body { left: 4%; right: 24%; top: 40%; bottom: 14%; border-radius: 12%; background: linear-gradient(#ffffff, #d7dbe0); border: 1px solid #9aa1aa; box-shadow: 0 4px 8px rgba(0,0,0,.35); }
+.rc-10s .rc-o-slot { left: 12%; width: 30%; top: 52%; height: 5%; background: #8c939c; }
+.rc-10s .rc-o-light { right: 30%; top: 50%; width: 6%; height: 12%; border-radius: 50%; background: #4cd964; }
+.rc-10s .rc-o-pad { display: block !important; right: 6%; top: 6%; width: 12%; height: 70%; border-radius: 40%; background: linear-gradient(#f7f7f7, #c8ccd2); border: 1px solid #8c939c; }
+.rc-10s .rc-o-pad::after { content: ""; position: absolute; left: 25%; top: 12%; width: 50%; height: 16%; border-radius: 50%; background: #3d7bff; }
+
+/* 2020s StreamBox Mini: small glossy cube console with a compact pad */
+.rc-20s .rc-o-body { left: 10%; width: 46%; top: 8%; bottom: 8%; border-radius: 14%; background: linear-gradient(135deg, #2b2d33, #0e0f12); border: 1px solid #000; box-shadow: inset 0 2px 0 rgba(255,255,255,.18), 0 4px 8px rgba(0,0,0,.5); }
+.rc-20s .rc-o-slot { left: 22%; width: 22%; bottom: 18%; height: 4%; background: #444; }
+.rc-20s .rc-o-light { left: 28%; top: 22%; width: 12%; height: 18%; border-radius: 3px; background: #ffffff; box-shadow: 0 0 8px #fff; }
+.rc-20s .rc-o-pad { display: block !important; right: 4%; bottom: 14%; width: 34%; height: 44%; border-radius: 40% 40% 50% 50%; background: linear-gradient(#fafafa, #cfd3d8); border: 1px solid #888; }
+.rc-20s .rc-o-pad::before { content: ""; position: absolute; left: 14%; top: 22%; width: 22%; height: 30%; background: #222; border-radius: 2px; }
+.rc-20s .rc-o-pad::after { content: ""; position: absolute; right: 14%; top: 22%; width: 18%; height: 26%; border-radius: 50%; background: #2ee6d6; }
+
+/* 2050s HoloCore: hovering hologram console projecting a small game scene */
+.rc-50s .rc-o-body { left: 18%; right: 18%; bottom: 6%; height: 26%; border-radius: 50%; background: radial-gradient(ellipse at 50% 30%, #1d4a6e, #0a1628 70%); border: 1px solid #6ef0ff; box-shadow: 0 0 14px rgba(80,220,255,.7); }
+.rc-50s .rc-o-light { left: 44%; bottom: 14%; width: 12%; height: 10%; border-radius: 50%; background: #e8ffff; box-shadow: 0 0 8px #7af7ff; }
+.rc-50s .rc-o-slot { left: 22%; right: 22%; top: 6%; height: 58%; border-radius: 8%; background: linear-gradient(rgba(122,247,255,.05), rgba(122,247,255,.35)); border: 1px solid rgba(122,247,255,.6); clip-path: polygon(30% 100%, 70% 100%, 100% 0, 0 0); }
+.rc-50s .rc-o-pad { display: block !important; left: 36%; top: 22%; width: 28%; height: 22%; background: repeating-linear-gradient(90deg, #ff3fa4 0 18%, transparent 18% 30%, #ffcf56 30% 48%, transparent 48% 60%, #38f2b0 60% 78%, transparent 78%); opacity: .9; }
+
+/* 2070s Synapse Orb: floating crystal orb with orbiting rings */
+.rc-2070s .rc-o-body { left: 24%; width: 52%; top: 8%; height: 80%; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.9), rgba(210,123,255,.55) 30%, rgba(70,20,120,.85) 70%, rgba(20,6,40,.95));
+  border: 1px solid rgba(230,200,255,.8); box-shadow: 0 0 16px rgba(210,123,255,.8); }
+.rc-2070s .rc-o-slot { left: 6%; right: 6%; top: 36%; height: 26%; border-radius: 50%; border: 2px solid rgba(122,247,255,.75); transform: rotate(-16deg); }
+.rc-2070s .rc-o-light { left: 44%; top: 38%; width: 12%; height: 20%; border-radius: 50%; background: #fff; box-shadow: 0 0 10px #fff, 0 0 18px #d27bff; }
+.rc-2070s .rc-o-wire { display: block !important; left: 10%; right: 10%; top: 30%; height: 36%; border-radius: 50%; border: 2px solid rgba(255,190,255,.7); transform: rotate(20deg); }
+body.tv-fullscreen .room-console, body.streamer .room-console { display: none !important; }
+
+/* Game on the room TV */
+.rc-layer { position: absolute; inset: 0; z-index: 6; background: #05030a; overflow: hidden; }
+.rc-layer[hidden] { display: none !important; }
+.rc-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
+.rc-topbar { position: absolute; left: 0; right: 0; top: 0; z-index: 3; display: flex; gap: 4px; align-items: center; padding: 3px 4px;
+  background: linear-gradient(rgba(0,0,0,.7), rgba(0,0,0,0)); color: #fff; font-size: 11px; pointer-events: none; }
+.rc-topbar button { pointer-events: auto; }
+.rc-title { font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 40%; }
+.rc-score { flex: 1 1 auto; color: #ffe08a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rc-mini { border: 1px solid #9beeff; background: rgba(10,7,16,.8); color: #dffaff; border-radius: 999px; padding: 2px 7px; font-size: 11px; font-weight: 700; min-height: 24px; cursor: pointer; }
+.rc-mini.rc-off { border-color: #ffb547; color: #ffe2a8; }
+.rc-overlay { position: absolute; inset: 0; z-index: 2; background: rgba(5, 3, 12, .9); display: flex; align-items: center; justify-content: center; overflow: auto; padding: 22px 4px 4px; box-sizing: border-box; }
+.rc-overlay[hidden] { display: none !important; }
+.rc-pick { width: 100%; color: #fff; }
+.rc-pick-head { display: flex; justify-content: space-between; gap: 6px; font-size: 12px; padding: 0 4px 3px; color: #ffe2a8; }
+.rc-pick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 4px; }
+.rc-pick-game { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 3px 2px; border-radius: 6px; border: 1px solid #5a4a70; background: rgba(30, 20, 44, .92); color: #fff; font-size: 10px; line-height: 1.1; cursor: pointer; min-height: 40px; }
+.rc-pick-game.era { border-color: #ffb547; box-shadow: inset 0 0 0 1px rgba(255,181,71,.5); }
+.rc-pick-ico { font-size: 14px; }
+.rc-pick-name { font-weight: 700; text-align: center; }
+.rc-pick-game small { color: #9ff7ee; font-size: 9px; }
+.rc-pick-note { margin: 3px 0 0; font-size: 9px; color: #cbb9dc; text-align: center; }
+.rc-card { background: rgba(16, 10, 26, .94); border: 1px solid #9beeff; border-radius: 10px; padding: 8px 10px; color: #fff; text-align: center; max-width: 94%; }
+.rc-card b { display: block; font-size: 14px; }
+.rc-card small { display: block; margin: 3px 0 6px; color: #d9cff0; font-size: 11px; }
+.rc-card-actions { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+.rc-go { border: 0; border-radius: 999px; padding: 6px 14px; font-weight: 800; background: linear-gradient(135deg, #ff3fa4, #ff9f1a); color: #fff; min-height: 34px; cursor: pointer; }
+.rc-alt { border: 1px solid #9beeff; border-radius: 999px; padding: 6px 12px; font-weight: 700; background: rgba(10,7,16,.8); color: #dffaff; min-height: 34px; cursor: pointer; }
+body.room-console-on #tuneOverlay { visibility: hidden; }
+
+/* Controller styled for each era */
+.rc-pad { margin-top: 8px; border-radius: 16px; padding: 8px; border: 2px solid #444; background: linear-gradient(#2a2c31, #15171b); color: #fff; touch-action: none; user-select: none; -webkit-user-select: none; }
+.rc-pad[hidden] { display: none !important; }
+.rc-pad-head { display: flex; gap: 6px; align-items: center; margin-bottom: 6px; }
+.rc-pad-name { flex: 1 1 auto; font-weight: 800; font-size: 13px; letter-spacing: .04em; opacity: .9; }
+.rc-pad .rc-mini { min-height: 32px; font-size: 12px; padding: 4px 10px; }
+.rc-pad-body { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 8px 6px; }
+.rc-pad-body.is-2p { gap: 6px; }
+.rc-side { display: flex; align-items: center; gap: 6px; flex: 1 1 0; justify-content: center; flex-wrap: wrap; }
+.rc-tag { font-weight: 800; font-size: 12px; color: #ffe08a; }
+.rc-dpad { display: grid; grid-template-columns: repeat(3, 46px); grid-template-rows: repeat(2, 44px); gap: 2px; }
+.rc-dbtn, .rc-rbtn { border: 1px solid #111; border-radius: 8px; background: linear-gradient(#4a4d55, #23252a); color: #fff; font-size: 18px; font-weight: 800; touch-action: none; cursor: pointer; }
+.rc-dbtn.pressed, .rc-abtn.pressed, .rc-rbtn.pressed { filter: brightness(1.5); transform: translateY(1px); }
+.rc-actions { display: flex; gap: 10px; align-items: center; }
+.rc-abtn { min-width: 64px; height: 64px; padding: 0 8px; border-radius: 50%; border: 2px solid rgba(0,0,0,.5); background: radial-gradient(circle at 35% 30%, #ff7a7a, #c8232a); color: #fff; font-weight: 900; font-size: 12px; touch-action: none; cursor: pointer; box-shadow: 0 4px 0 rgba(0,0,0,.4); }
+.rc-abtn.alt { background: radial-gradient(circle at 35% 30%, #7ad7ff, #1d6fd1); }
+.rc-pad-note { margin: 0; font-size: 13px; color: #ddd; }
+.rc-rhythm { display: flex; gap: 8px; width: 100%; justify-content: center; }
+.rc-rbtn { flex: 1 1 0; height: 60px; max-width: 110px; }
+.rc-r0 { background: linear-gradient(#ff6fbf, #c2186f); } .rc-r1 { background: linear-gradient(#6ff0ff, #1286a0); }
+.rc-r2 { background: linear-gradient(#7dffd0, #159a6c); } .rc-r3 { background: linear-gradient(#ffe08a, #c79a1e); color: #222; }
+
+.rc-pad.rc-60s { background: linear-gradient(#b5793f, #7a4a1f); border-color: #4a2c12; color: #fff6e0; }
+.rc-pad.rc-60s .rc-dbtn { background: linear-gradient(#fff6d8, #d8b36a); color: #3d2712; border-radius: 50%; }
+.rc-pad.rc-60s .rc-abtn { background: radial-gradient(circle at 35% 35%, #fff6d8, #c89a4a); color: #3d2712; }
+.rc-pad.rc-70s { background: repeating-linear-gradient(0deg, rgba(50,25,8,.3) 0 3px, rgba(170,100,45,.15) 3px 7px), linear-gradient(#a8642c, #6a3812); border-color: #2e1a0a; }
+.rc-pad.rc-70s .rc-dbtn { background: linear-gradient(#f4e2b8, #b98a3e); color: #2a1808; border-radius: 50%; }
+.rc-pad.rc-70s .rc-abtn { background: radial-gradient(circle at 35% 35%, #f4e2b8, #a8742e); color: #2a1808; }
+.rc-pad.rc-80s { background: linear-gradient(#3a3d44, #15171b); border-color: #07080a; }
+.rc-pad.rc-80s .rc-abtn { background: radial-gradient(circle at 35% 30%, #ff5a5a, #b3141a); }
+.rc-pad.rc-90s { background: linear-gradient(#d5d2cc, #a19e98); border-color: #5d5b57; color: #222; }
+.rc-pad.rc-90s .rc-mini { background: #4b3a6b; }
+.rc-pad.rc-90s .rc-dbtn { background: linear-gradient(#6a6a70, #3a3a40); }
+.rc-pad.rc-90s .rc-abtn { background: radial-gradient(circle at 35% 30%, #f0604a, #a8231a); }
+.rc-pad.rc-90s .rc-abtn.alt { background: radial-gradient(circle at 35% 30%, #ffe070, #d1a010); color: #222; }
+.rc-pad.rc-00s { background: linear-gradient(#2c3038, #15171c); border-color: #050608; box-shadow: inset 0 0 0 2px rgba(58,160,255,.35); }
+.rc-pad.rc-00s .rc-abtn { background: radial-gradient(circle at 35% 30%, #7cc4ff, #1d5fd1); }
+.rc-pad.rc-00s .rc-abtn.alt { background: radial-gradient(circle at 35% 30%, #ff8ab0, #c2185b); }
+.rc-pad.rc-10s { background: linear-gradient(#ffffff, #d7dbe0); border-color: #9aa1aa; color: #222; }
+.rc-pad.rc-10s .rc-mini { background: #2b2d33; }
+.rc-pad.rc-10s .rc-dbtn { background: linear-gradient(#f7f7f7, #bfc4cb); color: #222; border-color: #8c939c; }
+.rc-pad.rc-10s .rc-abtn { background: radial-gradient(circle at 35% 30%, #7fb0ff, #2d5fd1); }
+.rc-pad.rc-20s { background: linear-gradient(135deg, #2b2d33, #0e0f12); border-color: #000; border-radius: 26px; }
+.rc-pad.rc-20s .rc-dbtn { border-radius: 50%; background: linear-gradient(#3a3d45, #1b1d22); }
+.rc-pad.rc-20s .rc-abtn { background: radial-gradient(circle at 35% 30%, #7dfff2, #14a89c); color: #062; }
+.rc-pad.rc-50s { background: linear-gradient(135deg, #0a1628, #10243a); border-color: #6ef0ff; box-shadow: 0 0 16px rgba(80,220,255,.45); }
+.rc-pad.rc-50s .rc-dbtn { background: rgba(122,247,255,.16); border-color: #6ef0ff; color: #dffcff; }
+.rc-pad.rc-50s .rc-abtn { background: radial-gradient(circle at 35% 30%, #e8ffff, #2bb8d6); color: #04202a; }
+.rc-pad.rc-2070s { background: radial-gradient(circle at 30% 0%, #3a1a60, #120826 70%); border-color: #d27bff; box-shadow: 0 0 16px rgba(210,123,255,.45); }
+.rc-pad.rc-2070s .rc-dbtn { border-radius: 50%; background: rgba(210,123,255,.2); border-color: #d27bff; }
+.rc-pad.rc-2070s .rc-abtn { background: radial-gradient(circle at 35% 30%, #fff, #c77dff); color: #2a0a40; }
+
+/* Expanded: the TV screen fills the window, controller floats over the bottom */
+body.room-game-expanded { overflow: hidden; }
+body.room-game-expanded #screenBox {
+  position: fixed !important; inset: 0 !important; left: 0 !important; top: 0 !important;
+  width: 100vw !important; height: 100vh !important; height: 100dvh !important;
+  border-radius: 0 !important; z-index: 90 !important; transform: none !important; visibility: visible !important;
+}
+body.room-game-expanded .rc-pad {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 95; margin: 0; border-radius: 16px 16px 0 0;
+  padding-bottom: max(8px, env(safe-area-inset-bottom)); background-blend-mode: normal; opacity: .96;
+}
+body.room-game-expanded .rc-topbar { display: none; }
+body.room-game-expanded .rc-overlay { padding-bottom: 150px; padding-top: 8px; }
+body.room-game-expanded .rc-pick-grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; }
+body.room-game-expanded .rc-pick-game { font-size: 12px; min-height: 56px; }
+body.room-game-expanded .rc-pick-ico { font-size: 20px; }
+@media (orientation: landscape) and (max-height: 520px) {
+  body.room-game-expanded .rc-pad { left: 0; right: 0; background: transparent; border-color: transparent; pointer-events: none; }
+  body.room-game-expanded .rc-pad > * { pointer-events: auto; }
+  body.room-game-expanded .rc-pad-head { justify-content: center; }
+  body.room-game-expanded .rc-pad-name { flex: 0 0 auto; }
+  body.room-game-expanded .rc-overlay { padding-bottom: 8px; }
+}
+
+body.room-game-expanded .rc-overlay { align-items: flex-start; }
+body.room-game-expanded .rc-pick { margin: auto 0; }
+body.room-game-expanded .rc-pick-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+body.room-game-expanded .rc-pick-head { font-size: 16px; padding: 4px 6px 8px; }
+.room-console.is-pinned { filter: drop-shadow(0 3px 6px rgba(0,0,0,.7)); }
