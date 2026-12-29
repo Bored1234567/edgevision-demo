@@ -573,34 +573,97 @@
         return grid[r][c] === "#" || grid[r][c] === "-";
       }
       function canStep(x, y, dx, dy) {
-        var nx = x + dx * 12, ny = y + dy * 12;
-        var c = Math.floor(nx / TILE), r = Math.floor(ny / TILE);
+        // x, y are tile centers; check the neighboring tile in the requested direction.
+        var c = Math.floor(x / TILE) + dx, r = Math.floor(y / TILE) + dy;
+        if (c < 0 || c >= COLS) return r >= 0 && r < ROWS && !isWall(Math.floor(x / TILE), r) && dy === 0;
         return !isWall(c, r);
       }
 
+      var swipeFrom = null, swipeDir = null;
       return {
         width: W, height: H,
+        onPointer: function (nx, ny, type) {
+          if (type === "down") { swipeFrom = { x: nx, y: ny }; return; }
+          if (!swipeFrom) return;
+          var dx = nx - swipeFrom.x, dy = ny - swipeFrom.y;
+          if (Math.max(Math.abs(dx), Math.abs(dy)) > 0.045) {
+            swipeDir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : (dy > 0 ? "down" : "up");
+            swipeFrom = { x: nx, y: ny };
+          }
+          if (type === "up") swipeFrom = null;
+        },
         update: function (inp) {
           if (over) return;
           tick++;
-          if (inp.left) { player.wantDx = -1; player.wantDy = 0; }
-          else if (inp.right) { player.wantDx = 1; player.wantDy = 0; }
-          else if (inp.up) { player.wantDx = 0; player.wantDy = -1; }
-          else if (inp.down) { player.wantDx = 0; player.wantDy = 1; }
+          if (swipeDir) { inp = Object.assign({}, inp, { pendingDir: swipeDir }); swipeDir = null; }
+          // Queue the latest requested direction (tap, hold, key or swipe) until the next opening.
+          var req = null;
+          if (inp.left) req = [-1, 0];
+          else if (inp.right) req = [1, 0];
+          else if (inp.up) req = [0, -1];
+          else if (inp.down) req = [0, 1];
+          var pend = inp.pendingDir;
+          if (pend) {
+            if (pend === "left") req = [-1, 0];
+            else if (pend === "right") req = [1, 0];
+            else if (pend === "up") req = [0, -1];
+            else if (pend === "down") req = [0, 1];
+            inp.pendingDir = null;
+          }
+          if (req) { player.wantDx = req[0]; player.wantDy = req[1]; player.wantAge = 0; }
+          else player.wantAge = (player.wantAge || 0) + 1;
 
           var sp = 2.0;
-          var cx = Math.floor(player.x / TILE) * TILE + 12;
-          var cy = Math.floor(player.y / TILE) * TILE + 12;
-          if (Math.abs(player.x - cx) <= 2.2 && Math.abs(player.y - cy) <= 2.2) {
-            if (canStep(cx, cy, player.wantDx, player.wantDy)) {
-              player.x = cx; player.y = cy;
-              player.dx = player.wantDx; player.dy = player.wantDy;
+          function cxOf(x) { return Math.floor(x / TILE) * TILE + 12; }
+          function cyOf(y) { return Math.floor(y / TILE) * TILE + 12; }
+          function atCenter() { return Math.abs(player.x - cxOf(player.x)) < 0.01 && Math.abs(player.y - cyOf(player.y)) < 0.01; }
+          function open(dx, dy) { return canStep(cxOf(player.x), cyOf(player.y), dx, dy); }
+          var stopped = player.dx === 0 && player.dy === 0;
+          // Reverse direction immediately, even between tile centers.
+          if (!stopped && player.wantDx === -player.dx && player.wantDy === -player.dy) {
+            player.dx = player.wantDx; player.dy = player.wantDy;
+          }
+          if (stopped && atCenter() && open(player.wantDx, player.wantDy)) {
+            player.dx = player.wantDx; player.dy = player.wantDy;
+          }
+          if (!stopped || player.dx || player.dy) {
+            var horiz = player.dx !== 0;
+            var before = horiz ? player.x : player.y;
+            var nx = player.x + player.dx * sp, ny = player.y + player.dy * sp;
+            // Tile centers crossed during this step (including wrap-around tunnel).
+            var centers = [];
+            if (horiz) {
+              for (var c = -1; c <= COLS; c++) centers.push(c * TILE + 12);
+            } else {
+              for (var rr = 0; rr < ROWS; rr++) centers.push(rr * TILE + 12);
             }
-            if (!canStep(cx, cy, player.dx, player.dy)) {
-              player.dx = 0; player.dy = 0;
+            var hit = null;
+            centers.forEach(function (cc) {
+              var after = horiz ? nx : ny;
+              if (player.dx > 0 || player.dy > 0) { if (before < cc - 0.001 && after >= cc - 0.001) hit = hit === null ? cc : Math.min(hit, cc); }
+              else { if (before > cc + 0.001 && after <= cc + 0.001) hit = hit === null ? cc : Math.max(hit, cc); }
+            });
+            if (hit !== null) {
+              if (horiz) { player.x = hit; player.y = cyOf(player.y); }
+              else { player.y = hit; player.x = cxOf(player.x); }
+              if (player.x < 0) player.x += W;
+              if (player.x >= W) player.x -= W;
+              var wantTurn = (player.wantDx !== player.dx || player.wantDy !== player.dy);
+              if (wantTurn && (player.wantDx !== 0 || player.wantDy !== 0) && open(player.wantDx, player.wantDy)) {
+                player.dx = player.wantDx; player.dy = player.wantDy;
+              }
+              if (!open(player.dx, player.dy)) {
+                // Blocked: take the queued turn if it opens, otherwise stop at the center.
+                if (open(player.wantDx, player.wantDy) && (player.wantDx !== 0 || player.wantDy !== 0)) {
+                  player.dx = player.wantDx; player.dy = player.wantDy;
+                } else {
+                  player.dx = 0; player.dy = 0;
+                }
+              }
+            } else {
+              player.x = nx; player.y = ny;
             }
           }
-          player.x += player.dx * sp; player.y += player.dy * sp;
           if (player.x < 0) player.x = W - 2; if (player.x >= W) player.x = 2;
 
           var pc = Math.floor(player.x / TILE), pr = Math.floor(player.y / TILE);
@@ -647,6 +710,7 @@
               } else {
                 player.hp--; SFX.hit();
                 player.x = 10 * TILE + 12; player.y = 11 * TILE + 12;
+                player.dx = 1; player.dy = 0; player.wantDx = 1; player.wantDy = 0;
                 if (player.hp <= 0) { over = true; SFX.over(); opts.onGameOver(score); }
               }
             }

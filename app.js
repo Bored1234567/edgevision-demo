@@ -3010,10 +3010,14 @@ $("btnGames").addEventListener("click", function () {
           lk.href = "arcade/arcade.css";
           document.head.appendChild(lk);
         }
-        arcadeLoading = loadScript("arcade/arcade-art.js")
-          .then(function () { return loadScript("arcade/arcade-games.js"); })
-          .then(function () { return loadScript("arcade/arcade-more-games.js"); })
-          .then(function () { return loadScript("arcade/arcade.js"); });
+        var loadOnce = function (src) {
+          if (document.querySelector('script[src="' + src + '"]')) return Promise.resolve();
+          return loadScript(src);
+        };
+        arcadeLoading = loadOnce("arcade/arcade-art.js")
+          .then(function () { return loadOnce("arcade/arcade-games.js"); })
+          .then(function () { return loadOnce("arcade/arcade-more-games.js"); })
+          .then(function () { return loadOnce("arcade/arcade.js"); });
       }
       return arcadeLoading.then(function () {
         if (window.EV_ARCADE) window.EV_ARCADE.open(opts);

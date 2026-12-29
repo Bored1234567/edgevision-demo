@@ -509,16 +509,36 @@
       var puck = { x: W / 2, y: H / 2, vx: 3.4, vy: 2.1, r: 12 };
       var over = false;
 
+      var stillT = 0, lastPX = puck.x, lastPY = puck.y, serveDir = 1, resetNote = 0;
+      var dragOwner = {};
       function resetPuck(dir) {
-        puck.x = W / 2; puck.y = H / 2; puck.vx = 3.2 * dir; puck.vy = (Math.random() - 0.5) * 3;
+        serveDir = dir || serveDir;
+        puck.x = W / 2; puck.y = H / 2; puck.vx = 3.6 * serveDir; puck.vy = (rngDir() ) * 2.4;
+        stillT = 0; lastPX = puck.x; lastPY = puck.y;
+      }
+      function rngDir() { return Math.random() < 0.5 ? -1 : 1; }
+      function keepPuckMoving() {
+        var sp = Math.hypot(puck.vx, puck.vy);
+        if (sp < 2.2) {
+          if (sp < 0.05) { puck.vx = 2.6 * serveDir; puck.vy = 1.4 * rngDir(); }
+          else { puck.vx *= 2.2 / sp; puck.vy *= 2.2 / sp; }
+        }
+        if (sp > 11) { puck.vx *= 11 / sp; puck.vy *= 11 / sp; }
       }
 
       return {
         width: W, height: H,
-        onPointer: function (nx, ny, type) {
-          if (type !== "move" && type !== "down") return;
+        onPointer: function (nx, ny, type, pid) {
+          pid = pid === undefined ? 0 : pid;
           var px = nx * W, py = ny * H;
-          if (px < W / 2) { p1.x = Math.max(26, Math.min(W / 2 - 24, px)); p1.y = Math.max(26, Math.min(H - 26, py)); }
+          if (type === "down") {
+            // The finger controls the mallet on the half where it first touches.
+            dragOwner[pid] = px < W / 2 ? 1 : 2;
+          }
+          if (type === "up") { delete dragOwner[pid]; return; }
+          if (type !== "move" && type !== "down") return;
+          var who = dragOwner[pid] || (px < W / 2 ? 1 : 2);
+          if (who === 1) { p1.x = Math.max(26, Math.min(W / 2 - 24, px)); p1.y = Math.max(26, Math.min(H - 26, py)); }
           else if (twoP) { p2.x = Math.max(W / 2 + 24, Math.min(W - 26, px)); p2.y = Math.max(26, Math.min(H - 26, py)); }
         },
         update: function (inp) {
@@ -528,6 +548,8 @@
           if (inp.up) p1.y -= sp; if (inp.down) p1.y += sp;
           p1.x = Math.max(26, Math.min(W / 2 - 24, p1.x));
           p1.y = Math.max(26, Math.min(H - 26, p1.y));
+          p1.vx = p1.x - (p1.px === undefined ? p1.x : p1.px); p1.vy = p1.y - (p1.py === undefined ? p1.y : p1.py);
+          p1.px = p1.x; p1.py = p1.y;
 
           if (twoP) {
             if (inp.p2Left) p2.x -= sp; if (inp.p2Right) p2.x += sp;
@@ -541,7 +563,8 @@
           p2.y = Math.max(26, Math.min(H - 26, p2.y));
 
           puck.x += puck.vx; puck.y += puck.vy;
-          puck.vx *= 0.996; puck.vy *= 0.996;
+          puck.vx *= 0.998; puck.vy *= 0.998;
+          if (resetNote > 0) resetNote--;
 
           if (puck.y < puck.r + 6 || puck.y > H - puck.r - 6) { puck.vy *= -1; puck.y = Math.max(puck.r + 6, Math.min(H - puck.r - 6, puck.y)); SFX.coin(); }
           var inGoal = puck.y > H / 2 - 58 && puck.y < H / 2 + 58;
@@ -556,14 +579,37 @@
 
           [p1, p2].forEach(function (m) {
             var dx = puck.x - m.x, dy = puck.y - m.y, d = Math.hypot(dx, dy);
-            if (d < m.r + puck.r && d > 0.01) {
-              var nx = dx / d, ny = dy / d;
-              puck.x = m.x + nx * (m.r + puck.r + 1);
-              puck.y = m.y + ny * (m.r + puck.r + 1);
-              puck.vx = nx * 7.2; puck.vy = ny * 7.2;
+            if (d < m.r + puck.r) {
+              var nx, ny;
+              if (d > 0.01) { nx = dx / d; ny = dy / d; }
+              else { nx = m === p1 ? 1 : -1; ny = 0; }
+              // Push the puck out, and if a wall is behind it, push it toward the middle instead.
+              var tx = m.x + nx * (m.r + puck.r + 1), ty = m.y + ny * (m.r + puck.r + 1);
+              if (tx < puck.r + 6 || tx > W - puck.r - 6 || ty < puck.r + 6 || ty > H - puck.r - 6) {
+                nx = (W / 2 - m.x) >= 0 ? Math.abs(nx) || 0.6 : -(Math.abs(nx) || 0.6);
+                if (m === p2) nx = -Math.abs(nx || 0.6);
+                ny = ny * 0.6;
+                var nl = Math.hypot(nx, ny) || 1; nx /= nl; ny /= nl;
+                tx = m.x + nx * (m.r + puck.r + 1); ty = m.y + ny * (m.r + puck.r + 1);
+              }
+              puck.x = Math.max(puck.r + 6, Math.min(W - puck.r - 6, tx));
+              puck.y = Math.max(puck.r + 6, Math.min(H - puck.r - 6, ty));
+              var mvx = m.vx || 0, mvy = m.vy || 0;
+              puck.vx = nx * 7.2 + mvx * 0.6; puck.vy = ny * 7.2 + mvy * 0.6;
               SFX.jump();
             }
           });
+          // Corner trap: if the puck is wedged in a corner, kick it out.
+          var nearSide = puck.x < puck.r + 10 || puck.x > W - puck.r - 10;
+          var nearTop = puck.y < puck.r + 10 || puck.y > H - puck.r - 10;
+          if (nearSide && nearTop && Math.hypot(puck.x - lastPX, puck.y - lastPY) < 1.0) {
+            puck.vx = (puck.x < W / 2 ? 1 : -1) * 4.5;
+            puck.vy = (puck.y < H / 2 ? 1 : -1) * 4.0;
+          }
+          keepPuckMoving();
+          if (Math.hypot(puck.x - lastPX, puck.y - lastPY) < 0.8) stillT++; else stillT = 0;
+          lastPX = puck.x; lastPY = puck.y;
+          if (stillT > 120) { resetPuck(-serveDir); resetNote = 70; }
 
           if (p1.sc >= 7 || p2.sc >= 7) {
             over = true;
@@ -610,6 +656,11 @@
             ctx.fillStyle = dark; ctx.beginPath(); ctx.arc(m.x, m.y, m.r * 0.5, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = col; ctx.beginPath(); ctx.arc(m.x, m.y, m.r * 0.36, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = "rgba(255,255,255,0.55)"; ctx.beginPath(); ctx.arc(m.x - m.r * 0.35, m.y - m.r * 0.35, m.r * 0.18, 0, Math.PI * 2); ctx.fill();
+          }
+          if (resetNote > 0) {
+            ctx.fillStyle = "rgba(16,24,40,0.8)"; ctx.fillRect(W / 2 - 90, H / 2 - 16, 180, 30);
+            ctx.fillStyle = "#ffffff"; ctx.font = "bold 15px monospace"; ctx.textAlign = "center";
+            ctx.fillText("Puck reset", W / 2, H / 2 + 4);
           }
           mallet(p1, "#2bb8e8", "#0d5a80");
           mallet(p2, "#ff3f7a", "#8a1238");
@@ -919,7 +970,7 @@
       function shoot() {
         if (cd > 0 || over) return;
         cd = 18; SFX.jump();
-        balls.push({ x: aimX, y: H - 36, vx: (aimX - W / 2) * 0.015, vy: -10.8, scored: false });
+        balls.push({ x: aimX, y: H - 36, vx: (aimX - W / 2) * 0.015, vy: -13.2, scored: false });
       }
 
       return {
@@ -1039,111 +1090,218 @@
     floor: "bonus",
     category: "action",
     twoPlayer: false,
-    icon: "⚡",
+    icon: "\u26a1",
     color: "#ffcf56",
     marquee: "linear-gradient(135deg,#ffd000,#ff0099)",
     controls: "lr-a",
-    hint: "Left/Right: Flippers · Space/A: Launch Ball · Hit neon bumpers for massive jackpots!",
+    hint: "Left/Right or Z/X: Flippers \u00b7 Tap the left or right half of the table to flip \u00b7 Ball launches automatically",
     ticketRate: 0.08,
     unlockable: true,
     create: function (opts) {
       var W = 480, H = 360;
       var rng = mulberry32(opts.seed);
-      var ball = { x: 240, y: 120, vx: (rng() - 0.5) * 4, vy: -2 };
-      var balls = 3, score = 0, over = false;
+      var balls = 3, score = 0, over = false, tick = 0;
       var bumpers = [
         { x: 185, y: 110, r: 22, lit: 0, pts: 100 },
         { x: 295, y: 110, r: 22, lit: 0, pts: 100 },
         { x: 240, y: 175, r: 24, lit: 0, pts: 150 }
       ];
+      // Flipper geometry: pivot and length
+      var FL = { px: 132, py: 306, len: 92 };
+      var FR = { px: 348, py: 306, len: 92 };
+      var leftAng = 0.22, rightAng = Math.PI - 0.22; // resting angles
+      var leftUpAng = -0.48, rightUpAng = Math.PI + 0.48;
+      var lang = leftAng, rang = rightAng;
+      var touchL = {}, touchR = {};
+      var plunger = 0, launching = true, launchTimer = 50;
+      var ball = { x: 356, y: 300, vx: 0, vy: 0, r: 8 };
+      var stillT = 0, lastX = ball.x, lastY = ball.y;
+      var msg = "", msgT = 0;
+
+      function serve() {
+        launching = true; launchTimer = 55; plunger = 0;
+        ball = { x: 356, y: 292, vx: 0, vy: 0, r: 8 };
+        stillT = 0;
+      }
+      function launch() {
+        launching = false;
+        ball.vx = -1.2 - rng() * 0.8;
+        ball.vy = -11.5 - rng() * 1.5;
+        SFX.jump();
+      }
+      function segDist(px, py, x1, y1, x2, y2) {
+        var vx = x2 - x1, vy = y2 - y1;
+        var t = ((px - x1) * vx + (py - y1) * vy) / (vx * vx + vy * vy);
+        t = Math.max(0, Math.min(1, t));
+        var cx = x1 + vx * t, cy = y1 + vy * t;
+        return { d: Math.hypot(px - cx, py - cy), cx: cx, cy: cy, t: t };
+      }
+      function flipperHit(F, ang, prevAng, up) {
+        var x2 = F.px + Math.cos(ang) * F.len, y2 = F.py + Math.sin(ang) * F.len;
+        var h = segDist(ball.x, ball.y, F.px, F.py, x2, y2);
+        if (h.d < ball.r + 6) {
+          var nx = (ball.x - h.cx) / (h.d || 1), ny = (ball.y - h.cy) / (h.d || 1);
+          if (h.d < 0.01) { nx = 0; ny = -1; }
+          ball.x = h.cx + nx * (ball.r + 6.5);
+          ball.y = h.cy + ny * (ball.r + 6.5);
+          var vn = ball.vx * nx + ball.vy * ny;
+          if (vn < 0) { ball.vx -= 1.6 * vn * nx; ball.vy -= 1.6 * vn * ny; }
+          if (up && Math.abs(ang - prevAng) > 0.001) {
+            var swing = Math.min(1, h.t + 0.25);
+            ball.vy = -7.5 - 4.5 * swing;
+            ball.vx += (F === FL ? 1 : -1) * (1.2 + 2.2 * swing);
+            SFX.jump();
+          } else if (ball.vy > 0 && ball.vy < 1.2) {
+            ball.vy *= 0.5;
+          }
+        }
+      }
 
       return {
         width: W, height: H,
+        onPointer: function (nx, ny, type, pid) {
+          pid = pid === undefined ? 0 : pid;
+          if (type === "down") {
+            if (nx < 0.5) touchL[pid] = true; else touchR[pid] = true;
+          } else if (type === "up") {
+            delete touchL[pid]; delete touchR[pid];
+          }
+        },
         update: function (inp) {
           if (over) return;
-          ball.vy += 0.19;
-          ball.x += ball.vx; ball.y += ball.vy;
-          if (ball.x < 108) { ball.x = 108; ball.vx = Math.abs(ball.vx) * 0.9; }
-          if (ball.x > W - 108) { ball.x = W - 108; ball.vx = -Math.abs(ball.vx) * 0.9; }
-          if (ball.y < 24) { ball.y = 24; ball.vy = Math.abs(ball.vy) * 0.9; }
+          tick++;
+          var tl = false, tr = false;
+          Object.keys(touchL).forEach(function () { tl = true; });
+          Object.keys(touchR).forEach(function () { tr = true; });
+          var leftUp = !!inp.left || !!inp.a || tl;
+          var rightUp = !!inp.right || !!inp.b || tr;
+          var pl = lang, pr = rang;
+          lang += ((leftUp ? leftUpAng : leftAng) - lang) * 0.55;
+          rang += ((rightUp ? rightUpAng : rightAng) - rang) * 0.55;
 
-          bumpers.forEach(function (bm) {
-            if (bm.lit > 0) bm.lit--;
-            var dx = ball.x - bm.x, dy = ball.y - bm.y, d = Math.hypot(dx, dy);
-            if (d < bm.r + 9 && d > 0.01) {
-              ball.vx = (dx / d) * 6.8; ball.vy = (dy / d) * 6.8;
-              bm.lit = 14; score += bm.pts; SFX.coin();
-            }
-          });
-
-          // Flippers zone
-          var leftUp = !!inp.left || !!inp.a;
-          var rightUp = !!inp.right || !!inp.b;
-          if (ball.y > 292 && ball.y < 322) {
-            if (ball.x > 125 && ball.x < 234 && leftUp && ball.vy > 0) {
-              ball.vy = -8.6; ball.vx = 2.4 + (ball.x - 180) * 0.06; SFX.jump();
-            } else if (ball.x > 246 && ball.x < 355 && rightUp && ball.vy > 0) {
-              ball.vy = -8.6; ball.vx = -2.4 + (ball.x - 300) * 0.06; SFX.jump();
-            }
+          if (launching) {
+            plunger = Math.min(1, plunger + 0.04);
+            ball.x = 356; ball.y = 292 + plunger * 10;
+            launchTimer--;
+            if (launchTimer <= 0 || inp.a || inp.b || tl || tr) launch();
+            opts.onHud({ score: score, extra: "Balls: " + balls });
+            return;
           }
+
+          // physics substeps for stable flipper collisions
+          for (var step = 0; step < 2; step++) {
+            ball.vy += 0.095;
+            ball.x += ball.vx * 0.5; ball.y += ball.vy * 0.5;
+            if (ball.x < 108 + ball.r) { ball.x = 108 + ball.r; ball.vx = Math.abs(ball.vx) * 0.85; }
+            if (ball.x > 372 - ball.r) { ball.x = 372 - ball.r; ball.vx = -Math.abs(ball.vx) * 0.85; }
+            if (ball.y < 24 + ball.r) { ball.y = 24 + ball.r; ball.vy = Math.abs(ball.vy) * 0.85; }
+            // side guides funnel the ball toward the flippers
+            if (ball.y > 236 && ball.y < 306) {
+              var gl = 112 + (ball.y - 236) * (22 / 70);
+              var gr = W - 112 - (ball.y - 236) * (22 / 70);
+              if (ball.x < gl + ball.r && ball.x > 108) { ball.x = gl + ball.r; if (ball.vx < 0) ball.vx = Math.abs(ball.vx) * 0.6 + 0.8; }
+              if (ball.x > gr - ball.r && ball.x < 372) { ball.x = gr - ball.r; if (ball.vx > 0) ball.vx = -Math.abs(ball.vx) * 0.6 - 0.8; }
+            }
+            bumpers.forEach(function (bm) {
+              var dx = ball.x - bm.x, dy = ball.y - bm.y, d = Math.hypot(dx, dy);
+              if (d < bm.r + ball.r && d > 0.01) {
+                ball.x = bm.x + dx / d * (bm.r + ball.r + 0.5);
+                ball.y = bm.y + dy / d * (bm.r + ball.r + 0.5);
+                ball.vx = (dx / d) * 6.4; ball.vy = (dy / d) * 6.4;
+                if (step === 0 && bm.lit <= 0) { score += bm.pts; }
+                bm.lit = 14; if (step === 0) SFX.coin();
+              }
+            });
+            flipperHit(FL, lang, pl, leftUp);
+            flipperHit(FR, rang, pr, rightUp);
+          }
+          bumpers.forEach(function (bm) { if (bm.lit > 0) bm.lit--; });
+
+          // Stuck detection: nudge, then relaunch if still stuck.
+          if (Math.hypot(ball.x - lastX, ball.y - lastY) < 1.2) stillT++; else stillT = 0;
+          lastX = ball.x; lastY = ball.y;
+          if (stillT === 120) {
+            ball.vy = -6.5; ball.vx = (ball.x < 240 ? 2.5 : -2.5);
+            msg = "Nudge!"; msgT = 50;
+          } else if (stillT > 240) {
+            serve(); msg = "Ball reset"; msgT = 60;
+          }
+          if (msgT > 0) msgT--;
 
           if (ball.y > H + 15) {
             balls--; SFX.hit();
             if (balls <= 0) { over = true; SFX.over(); opts.onGameOver(score, "Pinball Complete!"); return; }
-            ball = { x: 240, y: 80, vx: (rng() - 0.5) * 4.5, vy: 1 };
+            serve();
           }
           opts.onHud({ score: score, extra: "Balls: " + balls });
         },
         draw: function (ctx) {
           var A = window.EV_ARCADE_ART;
-          var t = performance.now() / 1000;
-          // cabinet sides
           A.vgrad(ctx, 0, 0, W, H, [[0, "#1a0a30"], [1, "#0a0518"]]);
           for (var i = 0; i < 24; i++) { ctx.fillStyle = "rgba(255,207,86,0.35)"; ctx.fillRect(Math.floor(A.hash(i) * 90), Math.floor(A.hash(i + 9) * H), 2, 2); ctx.fillRect(W - 90 + Math.floor(A.hash(i + 3) * 90), Math.floor(A.hash(i + 5) * H), 2, 2); }
           ctx.fillStyle = "#ff3fa4"; ctx.font = "bold 12px monospace"; ctx.textAlign = "center";
           ctx.save(); ctx.translate(48, H / 2); ctx.rotate(-Math.PI / 2); ctx.fillText("FLUX", 0, 0); ctx.restore();
           ctx.save(); ctx.translate(W - 48, H / 2); ctx.rotate(Math.PI / 2); ctx.fillText("PINBALL", 0, 0); ctx.restore();
-          // playfield
           var pg = ctx.createLinearGradient(0, 0, 0, H);
           pg.addColorStop(0, "#2a1450"); pg.addColorStop(1, "#160a30");
           ctx.fillStyle = pg; ctx.fillRect(98, 12, W - 196, H - 16);
-          // playfield art: stars and lightning
           for (var sI = 0; sI < 18; sI++) { ctx.fillStyle = "rgba(255,255,255,0.25)"; ctx.fillRect(106 + Math.floor(A.hash(sI + 40) * (W - 212)), 20 + Math.floor(A.hash(sI + 80) * (H - 40)), 2, 2); }
           ctx.strokeStyle = "rgba(255,207,86,0.25)"; ctx.lineWidth = 2;
           ctx.beginPath(); ctx.moveTo(150, 40); ctx.lineTo(170, 70); ctx.lineTo(158, 74); ctx.lineTo(180, 110); ctx.stroke();
           ctx.beginPath(); ctx.moveTo(330, 40); ctx.lineTo(310, 70); ctx.lineTo(322, 74); ctx.lineTo(300, 110); ctx.stroke();
-          // lanes near flippers
-          ctx.strokeStyle = "rgba(43,232,255,0.5)"; ctx.lineWidth = 2;
-          ctx.beginPath(); ctx.moveTo(112, 230); ctx.lineTo(130, 300); ctx.stroke();
-          ctx.beginPath(); ctx.moveTo(W - 112, 230); ctx.lineTo(W - 130, 300); ctx.stroke();
+          // guides
+          ctx.strokeStyle = "rgba(43,232,255,0.6)"; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(112, 236); ctx.lineTo(134, 306); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(W - 112, 236); ctx.lineTo(W - 134, 306); ctx.stroke();
           ctx.strokeStyle = "#ffcf56"; ctx.lineWidth = 3; ctx.strokeRect(98, 12, W - 196, H - 16);
           ctx.strokeStyle = "#ff3fa4"; ctx.lineWidth = 1; ctx.strokeRect(102, 16, W - 204, H - 24);
-          bumpers.forEach(function (bm, bi) {
+          // plunger lane
+          ctx.strokeStyle = "rgba(255,255,255,0.25)"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(344, 250); ctx.lineTo(344, 340); ctx.stroke();
+          ctx.fillStyle = "#c9ced6"; ctx.fillRect(350, 318 + plunger * 8, 12, 8);
+          ctx.fillStyle = "#ff3fa4"; ctx.fillRect(353, 326 + plunger * 8, 6, 18);
+
+          bumpers.forEach(function (bm) {
             A.glow(ctx, bm.x, bm.y, bm.r * 2, bm.lit > 0 ? "rgba(255,255,255,0.7)" : "rgba(255,63,164,0.45)");
             ctx.fillStyle = "rgba(0,0,0,0.4)"; ctx.beginPath(); ctx.arc(bm.x + 3, bm.y + 4, bm.r, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = "#8a1a50"; ctx.beginPath(); ctx.arc(bm.x, bm.y, bm.r, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = bm.lit > 0 ? "#ffffff" : "#ff3fa4"; ctx.beginPath(); ctx.arc(bm.x, bm.y - 2, bm.r - 3, 0, Math.PI * 2); ctx.fill();
             ctx.strokeStyle = "#2be8ff"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(bm.x, bm.y - 2, bm.r - 7, 0, Math.PI * 2); ctx.stroke();
             ctx.fillStyle = bm.lit > 0 ? "#ff3fa4" : "#fff6c0"; ctx.beginPath(); ctx.arc(bm.x, bm.y - 2, 6, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = "rgba(255,255,255,0.6)"; ctx.fillRect(bm.x - bm.r * 0.5, bm.y - bm.r * 0.6, 5, 3);
           });
-          // Flippers
-          function flipper(x1, y1, x2, y2) {
-            ctx.strokeStyle = "#0a3a4a"; ctx.lineWidth = 12; ctx.lineCap = "round";
-            ctx.beginPath(); ctx.moveTo(x1, y1 + 2); ctx.lineTo(x2, y2 + 2); ctx.stroke();
-            ctx.strokeStyle = "#2be8ff"; ctx.lineWidth = 9;
-            ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+          function flipper(F, ang, col) {
+            var x2 = F.px + Math.cos(ang) * F.len, y2 = F.py + Math.sin(ang) * F.len;
+            ctx.strokeStyle = "#0a3a4a"; ctx.lineWidth = 13; ctx.lineCap = "round";
+            ctx.beginPath(); ctx.moveTo(F.px, F.py + 2); ctx.lineTo(x2, y2 + 2); ctx.stroke();
+            ctx.strokeStyle = col; ctx.lineWidth = 9;
+            ctx.beginPath(); ctx.moveTo(F.px, F.py); ctx.lineTo(x2, y2); ctx.stroke();
             ctx.strokeStyle = "rgba(255,255,255,0.6)"; ctx.lineWidth = 2;
-            ctx.beginPath(); ctx.moveTo(x1, y1 - 2); ctx.lineTo(x2, y2 - 2); ctx.stroke();
-            ctx.fillStyle = "#ff3fa4"; ctx.beginPath(); ctx.arc(x1, y1, 6, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.moveTo(F.px, F.py - 2); ctx.lineTo(x2, y2 - 2); ctx.stroke();
+            ctx.fillStyle = "#ff3fa4"; ctx.beginPath(); ctx.arc(F.px, F.py, 6, 0, Math.PI * 2); ctx.fill();
           }
-          flipper(132, 306, 222, 314);
-          flipper(348, 306, 258, 314);
-          // Ball
-          A.glow(ctx, ball.x, ball.y, 16, "rgba(200,240,255,0.5)");
-          ctx.fillStyle = "#8aa0b8"; ctx.beginPath(); ctx.arc(ball.x, ball.y, 9, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = "#e2f8ff"; ctx.beginPath(); ctx.arc(ball.x - 1, ball.y - 1, 7.5, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = "#ffffff"; ctx.fillRect(ball.x - 4, ball.y - 5, 3, 3);
+          var lActive = Math.abs(lang - leftUpAng) < 0.25, rActive = Math.abs(rang - rightUpAng) < 0.25;
+          flipper(FL, lang, lActive ? "#fff27a" : "#2be8ff");
+          flipper(FR, rang, rActive ? "#fff27a" : "#2be8ff");
+          // side hints
+          ctx.font = "bold 13px monospace"; ctx.textAlign = "center";
+          ctx.fillStyle = lActive ? "#fff27a" : "rgba(155,238,255,0.85)";
+          ctx.fillText("\u25c0 LEFT", 52, 330);
+          ctx.fillStyle = rActive ? "#fff27a" : "rgba(155,238,255,0.85)";
+          ctx.fillText("RIGHT \u25b6", W - 50, 330);
+          if (launching) {
+            ctx.fillStyle = "#fff6c0"; ctx.font = "bold 14px monospace";
+            ctx.fillText("LAUNCH", 240, 60);
+          }
+          if (msgT > 0) {
+            ctx.fillStyle = "#fff27a"; ctx.font = "bold 16px monospace";
+            ctx.fillText(msg, 240, 250);
+          }
+          if (!launching || true) {
+            A.glow(ctx, ball.x, ball.y, 16, "rgba(200,240,255,0.5)");
+            ctx.fillStyle = "#8aa0b8"; ctx.beginPath(); ctx.arc(ball.x, ball.y, 9, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#e2f8ff"; ctx.beginPath(); ctx.arc(ball.x - 1, ball.y - 1, 7.5, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#ffffff"; ctx.fillRect(ball.x - 4, ball.y - 5, 3, 3);
+          }
         }
       };
     }

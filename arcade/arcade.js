@@ -3,7 +3,7 @@
   "use strict";
 
   var G = window.EV_ARCADE_GAMES;
-  if (!G) return;
+  if (!G || window.EV_ARCADE) return;
   var REG = G.registry;
   var SFX = G.SFX;
 
@@ -360,7 +360,7 @@
         '<div class="arc-play-head">' +
           '<button type="button" class="arc-pill" id="arcPlayBack">← Floor</button>' +
           '<span class="arc-play-title" id="arcPlayTitle">Game</span>' +
-          '<button type="button" class="arc-pill" id="arcPlayFull">⛶ Full</button>' +
+          '<button type="button" class="arc-pill" id="arcPlayReset" aria-label="Reset game">&#8635; Reset</button><button type="button" class="arc-pill" id="arcPlayFull">⛶ Full</button>' +
           '<button type="button" class="arc-pill" id="arcPlaySfx">🔇 SFX</button>' +
           '<div class="arc-play-stats"><span id="arcPlayScore">Score: 0</span><span id="arcPlayExtra"></span></div>' +
         '</div>' +
@@ -409,6 +409,11 @@
       if (e.target === e.currentTarget) closeModal();
     });
     document.getElementById("arcPlayBack").addEventListener("click", closeCabinet);
+    document.getElementById("arcPlayReset").addEventListener("click", function () {
+      if (!activeGameDef) return;
+      // Restart the current game with the same seed (daily, tournament and beat-my-score stay identical).
+      startGameRun(!!(activeRunOpts && activeRunOpts.twoPlayer));
+    });
     document.getElementById("arcPlayFull").addEventListener("click", function () {
       var pv = document.getElementById("arcPlayView");
       pv.classList.toggle("is-fullscreen");
@@ -709,6 +714,8 @@
 
   function resetInput() {
     Object.keys(inp).forEach(function (k) { inp[k] = false; });
+    inp.pendingDir = null;
+    if (typeof clearHeldButtons === "function") clearHeldButtons(inp);
   }
 
   // ---------- Touch detection & labels ----------
@@ -768,6 +775,47 @@
     return TOUCH_HINTS[def.id] || "Use the on-screen buttons to play";
   }
 
+  // Hold buttons: track each pointer so multi-touch works, release on up/cancel,
+  // and remember quick taps so a press shorter than one frame still registers.
+  var heldPointers = {};
+  function bindHoldButton(el, key, target) {
+    var mine = {};
+    function refresh() {
+      var any = Object.keys(mine).length > 0;
+      if (!any) {
+        var still = false;
+        Object.keys(heldPointers).forEach(function (pid) { if (heldPointers[pid].key === key && heldPointers[pid].target === target) still = true; });
+        any = still;
+      }
+      target[key] = any;
+      el.classList.toggle("pressed", any);
+    }
+    el.addEventListener("pointerdown", function (e) {
+      e.preventDefault();
+      mine[e.pointerId] = true;
+      heldPointers[e.pointerId] = { key: key, target: target, el: el };
+      target[key] = true;
+      el.classList.add("pressed");
+      if (key === "left" || key === "right" || key === "up" || key === "down") target.pendingDir = key;
+      try { el.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    function release(e) {
+      if (e && e.cancelable) e.preventDefault();
+      if (e && e.pointerId !== undefined) { delete mine[e.pointerId]; delete heldPointers[e.pointerId]; }
+      refresh();
+    }
+    el.addEventListener("pointerup", release);
+    el.addEventListener("pointercancel", release);
+    el.addEventListener("lostpointercapture", release);
+    el.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  }
+  function clearHeldButtons(target) {
+    Object.keys(heldPointers).forEach(function (pid) {
+      var h = heldPointers[pid];
+      if (!target || h.target === target) { h.el.classList.remove("pressed"); delete heldPointers[pid]; }
+    });
+  }
+
   function buildControlsForGame(def, twoPlayer) {
     var box = document.getElementById("arcControls");
     var hint = document.getElementById("arcKbHint");
@@ -777,14 +825,7 @@
     hint.classList.toggle("is-touch", touch);
     root.classList.toggle("is-touch", touch);
 
-    function bindHold(el, key) {
-      var down = function (e) { e.preventDefault(); inp[key] = true; el.classList.add("pressed"); };
-      var up = function (e) { e.preventDefault(); inp[key] = false; el.classList.remove("pressed"); };
-      el.addEventListener("pointerdown", down);
-      el.addEventListener("pointerup", up);
-      el.addEventListener("pointerleave", up);
-      el.addEventListener("pointercancel", up);
-    }
+    function bindHold(el, key) { bindHoldButton(el, key, inp); }
 
     if (def.controls === "rhythm") {
       var wrap = document.createElement("div");
@@ -829,7 +870,10 @@
       var s1 = document.createElement("div");
       s1.className = "arc-2p-side";
       s1.innerHTML = '<span class="arc-2p-tag">P1</span>';
-      [["◀", "left"], ["▲", "up"], ["▶", "right"], ["A", "a"], ["B", "b"]].forEach(function (kv) {
+      var p1keys = def.id === "air-hockey"
+        ? [["◀", "left"], ["▲", "up"], ["▼", "down"], ["▶", "right"]]
+        : [["◀", "left"], ["▲", "up"], ["▶", "right"], ["A", "a"], ["B", "b"]];
+      p1keys.forEach(function (kv) {
         var bt = document.createElement("button");
         bt.type = "button"; bt.className = "arc-pad-btn"; bt.textContent = kv[0];
         if (kv[1] === "a" || kv[1] === "b") { bt.textContent = ""; bt.appendChild(actLabel(actionLabel(def, kv[1]))); bt.classList.add("is-action"); }
@@ -1101,10 +1145,12 @@
     canvas.onpointerdown = function (e) { forwardPointer(canvas, e, "down"); };
     canvas.onpointermove = function (e) { if (e.buttons > 0 || e.pointerType === "touch") forwardPointer(canvas, e, "move"); };
     canvas.onpointerup = function (e) { forwardPointer(canvas, e, "up"); };
+    canvas.onpointercancel = function (e) { forwardPointer(canvas, e, "up"); };
 
     function loop() {
       if (!activeGame) return;
       activeGame.update(inp);
+      if (!activeGame) return;
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       activeGame.draw(ctx);
       presentGame(canvas);
@@ -1213,7 +1259,7 @@
     var py = (e.clientY - r.top) * (canvas.height / Math.max(1, r.height));
     var nx = Math.max(0, Math.min(1, (px - presentInfo.dx) / Math.max(1, presentInfo.dw)));
     var ny = Math.max(0, Math.min(1, (py - presentInfo.dy) / Math.max(1, presentInfo.dh)));
-    activeGame.onPointer(nx, ny, type);
+    activeGame.onPointer(nx, ny, type, e.pointerId);
   }
 
   function closeCabinet() {

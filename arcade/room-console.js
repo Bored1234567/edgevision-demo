@@ -27,7 +27,7 @@
   var twoP = false;
   var lastResult = null;
   var inp = { left: false, right: false, up: false, down: false, a: false, b: false, p2Left: false, p2Right: false, p2Up: false, p2Down: false, p2A: false, p2B: false, r0: false, r1: false, r2: false, r3: false };
-  function resetInput() { Object.keys(inp).forEach(function (k) { inp[k] = false; }); }
+  function resetInput() { Object.keys(inp).forEach(function (k) { inp[k] = false; }); inp.pendingDir = null; }
 
   function host() { return window.EV_ROOM_HOST || {}; }
   function con() { return CONSOLES[era] || CONSOLES["90s"]; }
@@ -45,6 +45,7 @@
       '<canvas id="rcCanvas" class="rc-canvas" width="480" height="360"></canvas>' +
       '<div id="rcOverlay" class="rc-overlay"></div>' +
       '<div class="rc-topbar"><span id="rcTitle" class="rc-title"></span><span id="rcScore" class="rc-score"></span>' +
+      '<button type="button" id="rcReset" class="rc-mini" aria-label="Reset game">&#8635; Reset</button>' +
       '<button type="button" id="rcExpand" class="rc-mini" aria-label="Expand game">&#9974; Expand</button>' +
       '<button type="button" id="rcOff" class="rc-mini rc-off" aria-label="Turn off the game system">&#9211; Off</button></div>';
     sb.appendChild(layer);
@@ -63,7 +64,9 @@
     canvas.addEventListener("pointerdown", function (e) { fwd(e, "down"); });
     canvas.addEventListener("pointermove", function (e) { if (e.buttons > 0 || e.pointerType === "touch") fwd(e, "move"); });
     canvas.addEventListener("pointerup", function (e) { fwd(e, "up"); });
+    canvas.addEventListener("pointercancel", function (e) { fwd(e, "up"); });
     $("rcExpand").addEventListener("click", function () { setExpanded(!expanded); });
+    $("rcReset").addEventListener("click", function () { resetRun(); });
     $("rcOff").addEventListener("click", function () { turnOff(); });
   }
 
@@ -273,7 +276,13 @@
   }
 
   // ---------- running a game ----------
-  function startRun(tp) {
+  var runSeed = 1;
+  function resetRun() {
+    if (!def) return;
+    if (phase !== "play" && phase !== "over" && phase !== "ready") return;
+    startRun(twoP, true);
+  }
+  function startRun(tp, keepSeed) {
     stopGame();
     twoP = !!tp;
     resetInput();
@@ -283,7 +292,7 @@
     if (st.playedGames.indexOf(def.id) < 0) st.playedGames.push(def.id);
     if (twoP) A.unlock("two-player");
     game = def.create({
-      seed: Math.floor(Math.random() * 999999) + 1,
+      seed: (function () { if (!keepSeed) runSeed = Math.floor(Math.random() * 999999) + 1; return runSeed; })(),
       twoPlayer: twoP,
       onHud: function (h) { $("rcScore").textContent = "Score: " + (h.score || 0) + (h.extra ? " · " + h.extra : ""); },
       onGameOver: function (finalScore, msg) { endRun(finalScore, msg); }
@@ -295,6 +304,7 @@
     function loop() {
       if (!game) return;
       game.update(inp);
+      if (!game) return; // game over during update clears the game
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       game.draw(ctx);
       present();
@@ -387,18 +397,34 @@
     var py = (e.clientY - r.top) * (canvas.height / Math.max(1, r.height));
     var nx = Math.max(0, Math.min(1, (px - pinfo.dx) / Math.max(1, pinfo.dw)));
     var ny = Math.max(0, Math.min(1, (py - pinfo.dy) / Math.max(1, pinfo.dh)));
-    game.onPointer(nx, ny, type);
+    game.onPointer(nx, ny, type, e.pointerId);
     e.preventDefault();
   }
 
   // ---------- controller ----------
+  var heldPointers = {};
   function bindHold(el, key) {
-    var down = function (e) { e.preventDefault(); inp[key] = true; el.classList.add("pressed"); };
-    var up = function (e) { if (e.cancelable) e.preventDefault(); inp[key] = false; el.classList.remove("pressed"); };
-    el.addEventListener("pointerdown", down);
-    el.addEventListener("pointerup", up);
-    el.addEventListener("pointerleave", up);
-    el.addEventListener("pointercancel", up);
+    var mine = {};
+    function release(e) {
+      if (e && e.cancelable) e.preventDefault();
+      if (e && e.pointerId !== undefined) { delete mine[e.pointerId]; delete heldPointers[e.pointerId]; }
+      var any = Object.keys(mine).length > 0;
+      inp[key] = any;
+      el.classList.toggle("pressed", any);
+    }
+    el.addEventListener("pointerdown", function (e) {
+      e.preventDefault();
+      mine[e.pointerId] = true;
+      heldPointers[e.pointerId] = { key: key, el: el };
+      inp[key] = true;
+      el.classList.add("pressed");
+      if (key === "left" || key === "right" || key === "up" || key === "down") inp.pendingDir = key;
+      try { el.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    el.addEventListener("pointerup", release);
+    el.addEventListener("pointercancel", release);
+    el.addEventListener("lostpointercapture", release);
+    el.addEventListener("contextmenu", function (e) { e.preventDefault(); });
   }
   function mkBtn(cls, text, key, label) {
     var b = document.createElement("button");
@@ -425,6 +451,12 @@
     off.type = "button"; off.className = "rc-mini rc-off"; off.id = "rcPadOff";
     off.innerHTML = "&#9211; Turn off";
     off.addEventListener("click", function () { turnOff(); });
+    var reset = document.createElement("button");
+    reset.type = "button"; reset.className = "rc-mini"; reset.id = "rcPadReset";
+    reset.innerHTML = "&#8635; Reset";
+    reset.setAttribute("aria-label", "Reset game");
+    reset.addEventListener("click", function () { resetRun(); });
+    head.appendChild(reset);
     var games = document.createElement("button");
     games.type = "button"; games.className = "rc-mini"; games.id = "rcPadGames";
     games.textContent = "Games";
