@@ -1135,6 +1135,10 @@
         showCabinetOverlay("over", finalScore, msg);
       }
     });
+    if (activeGame.setPortrait) {
+      var initWrap = document.getElementById("arcGameCanvas").parentElement;
+      activeGame.setPortrait(initWrap.clientHeight > initWrap.clientWidth * 1.05);
+    }
     var gw = activeGame.width || 480, gh = activeGame.height || 360;
     if (!gameBuf) gameBuf = document.createElement("canvas");
     gameBuf.width = gw; gameBuf.height = gh;
@@ -1147,8 +1151,17 @@
     canvas.onpointerup = function (e) { forwardPointer(canvas, e, "up"); };
     canvas.onpointercancel = function (e) { forwardPointer(canvas, e, "up"); };
 
+    function syncOrientation() {
+      if (!activeGame || !activeGame.setPortrait) return;
+      var wrap = canvas.parentElement;
+      activeGame.setPortrait(wrap.clientHeight > wrap.clientWidth * 1.05);
+      if (gameBuf.width !== activeGame.width || gameBuf.height !== activeGame.height) {
+        gameBuf.width = activeGame.width; gameBuf.height = activeGame.height;
+      }
+    }
     function loop() {
       if (!activeGame) return;
+      syncOrientation();
       activeGame.update(inp);
       if (!activeGame) return;
       ctx.setTransform(1, 0, 0, 1, 0, 0);

@@ -499,117 +499,276 @@
     color: "#38f2b0",
     marquee: "linear-gradient(135deg,#00f5a0,#00d9f5)",
     controls: "dpad",
-    hint: "1P: WASD or drag left half · 2P: Arrows or drag right half · First to 7 goals!",
+    hint: "1P: WASD or drag anywhere · 2P: Arrows or drag second half · First to 7 goals!",
     ticketRate: 0.14,
     create: function (opts) {
-      var W = 480, H = 360;
+      var W = 480, H = 360, M = 18;
+      var rng = mulberry32(opts.seed);
       var twoP = !!opts.twoPlayer;
-      var p1 = { x: 80, y: H / 2, r: 22, sc: 0 };
-      var p2 = { x: W - 80, y: H / 2, r: 22, sc: 0 };
-      var puck = { x: W / 2, y: H / 2, vx: 3.4, vy: 2.1, r: 12 };
+      var portrait = false;
+      var p1 = { x: 80, y: H / 2, r: 22, sc: 0, vx: 0, vy: 0 };
+      var p2 = { x: W - 80, y: H / 2, r: 22, sc: 0, vx: 0, vy: 0 };
+      p2.x = twoP ? W - 80 : W - 58;
+      var puck = { x: W / 2, y: H / 2, vx: -3.4, vy: (rng() < 0.5 ? -1 : 1) * 1.8, r: 12 };
       var over = false;
+      var frame = 0, stillT = 0, anchorX = puck.x, anchorY = puck.y, serveDir = -1, resetNote = 0;
+      var cpuWait = 18, cpuTarget = { x: W - 58, y: H / 2 };
+      var drags = {};
 
-      var stillT = 0, lastPX = puck.x, lastPY = puck.y, serveDir = 1, resetNote = 0;
-      var dragOwner = {};
+      function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
       function resetPuck(dir) {
         serveDir = dir || serveDir;
-        puck.x = W / 2; puck.y = H / 2; puck.vx = 3.6 * serveDir; puck.vy = (rngDir() ) * 2.4;
-        stillT = 0; lastPX = puck.x; lastPY = puck.y;
+        puck.x = W / 2; puck.y = H / 2;
+        puck.vx = 3.6 * serveDir; puck.vy = (rng() < 0.5 ? -1 : 1) * (1 + rng() * 1.6);
+        stillT = 0; anchorX = puck.x; anchorY = puck.y;
+        // Do not serve the puck inside a paddle standing at the center line.
+        [p1, p2].forEach(function (m) {
+          if (Math.hypot(puck.x - m.x, puck.y - m.y) < m.r + puck.r) {
+            m.x = m === p1 ? 80 : W - 58;
+          }
+        });
       }
-      function rngDir() { return Math.random() < 0.5 ? -1 : 1; }
       function keepPuckMoving() {
         var sp = Math.hypot(puck.vx, puck.vy);
-        if (sp < 2.2) {
-          if (sp < 0.05) { puck.vx = 2.6 * serveDir; puck.vy = 1.4 * rngDir(); }
-          else { puck.vx *= 2.2 / sp; puck.vy *= 2.2 / sp; }
+        if (!isFinite(sp) || sp < 0.05) { puck.vx = 2.6 * serveDir; puck.vy = (rng() - 0.5) * 2; return; }
+        if (sp < 2.4) { puck.vx *= 2.4 / sp; puck.vy *= 2.4 / sp; }
+        else if (sp > 11) { puck.vx *= 11 / sp; puck.vy *= 11 / sp; }
+      }
+      function clampMallet(m) {
+        if (m === p1) m.x = clamp(m.x, 26, W / 2 - 24);
+        else m.x = clamp(m.x, W / 2 + 24, W - 26);
+        m.y = clamp(m.y, 26, H - 26);
+      }
+      function goalCheck() {
+        var inGoal = puck.y > H / 2 - 62 && puck.y < H / 2 + 62;
+        if (puck.x < puck.r + 6) {
+          if (inGoal) { p2.sc++; SFX.hit(); resetPuck(1); return true; }
+          puck.x = puck.r + 6; puck.vx = Math.abs(puck.vx); SFX.coin();
         }
-        if (sp > 11) { puck.vx *= 11 / sp; puck.vy *= 11 / sp; }
+        if (puck.x > W - puck.r - 6) {
+          if (inGoal) { p1.sc++; SFX.power(); resetPuck(-1); return true; }
+          puck.x = W - puck.r - 6; puck.vx = -Math.abs(puck.vx); SFX.coin();
+        }
+        if (puck.y < puck.r + 6) { puck.y = puck.r + 6; puck.vy = Math.abs(puck.vy); SFX.coin(); }
+        if (puck.y > H - puck.r - 6) { puck.y = H - puck.r - 6; puck.vy = -Math.abs(puck.vy); SFX.coin(); }
+        return false;
       }
 
-      return {
+      function collide(m) {
+        var R = m.r + puck.r;
+        var dx = puck.x - m.x, dy = puck.y - m.y, d = Math.hypot(dx, dy);
+        var forward = m === p1 ? 1 : -1;
+        // A fast drag can sweep the mallet across the puck between frames.
+        var swept = false;
+        if (d >= R && m.ox !== undefined) {
+          var ax = m.ox - (puck.ox === undefined ? puck.x : puck.ox);
+          var ay = m.oy - (puck.oy === undefined ? puck.y : puck.oy);
+          var bx = m.x - puck.x, by = m.y - puck.y;
+          var sx = bx - ax, sy = by - ay, ll = sx * sx + sy * sy;
+          if (ll > 0.01) {
+            var t = clamp(-(ax * sx + ay * sy) / ll, 0, 1);
+            var cx = ax + sx * t, cy = ay + sy * t;
+            if (Math.hypot(cx, cy) < R) {
+              swept = true;
+              // Carry the struck puck along to the current mallet.
+              var ml = Math.hypot(m.vx, m.vy);
+              if (ml > 0.01) { dx = m.vx / ml; dy = m.vy / ml; }
+              else { dx = -ax; dy = -ay; }
+              var dl = Math.hypot(dx, dy) || 1;
+              dx /= dl; dy /= dl;
+              dx *= R; dy *= R; d = R;
+            }
+          }
+        }
+        if (!swept && d >= R) return;
+
+        var nx, ny;
+        if (d > 0.01) { nx = dx / d; ny = dy / d; }
+        else { nx = forward; ny = 0; }
+
+        var tx = m.x + nx * (R + 1), ty = m.y + ny * (R + 1);
+        var trapped = tx < M || tx > W - M || ty < M || ty > H - M;
+        if (trapped) {
+          // Let a puck that is already entering the opponent's goal continue into it.
+          var opponentGoal = m === p1 ? (tx > W - M) : (tx < M);
+          if (opponentGoal && Math.abs(puck.y - H / 2) < 50 && puck.vx * forward > 0) {
+            puck.x = m === p1 ? W - 7 : 7;
+            return;
+          }
+          // Find an open place around the mallet, preferring the way toward the opponent.
+          var best = null, bestScore = -Infinity;
+          for (var i = 0; i < 24; i++) {
+            var ang = i * Math.PI * 2 / 24;
+            var ux = Math.cos(ang), uy = Math.sin(ang);
+            var qx = m.x + ux * (R + 3), qy = m.y + uy * (R + 3);
+            if (qx < M || qx > W - M || qy < M || qy > H - M) continue;
+            var score = ux * nx * 0.8 + ux * forward * 1.4 + (m.vx * ux + m.vy * uy) * 0.04;
+            if (score > bestScore) { bestScore = score; best = [ux, uy, qx, qy]; }
+          }
+          if (best) { nx = best[0]; ny = best[1]; tx = best[2]; ty = best[3]; }
+        }
+        puck.x = clamp(tx, M, W - M);
+        puck.y = clamp(ty, M, H - M);
+
+        var mvx = m.vx || 0, mvy = m.vy || 0;
+        var ms = Math.hypot(mvx, mvy);
+        if (ms > 14) { mvx *= 14 / ms; mvy *= 14 / ms; }
+        var rvx = puck.vx - mvx, rvy = puck.vy - mvy;
+        var along = rvx * nx + rvy * ny;
+        if (along < 0 || trapped || swept) {
+          // Reflect relative velocity and transfer the mallet's momentum.
+          var closing = Math.min(0, along);
+          var outX = puck.vx - 1.9 * closing * nx + mvx * 0.12;
+          var outY = puck.vy - 1.9 * closing * ny + mvx * 0;
+          outY += mvy * 0.12;
+          puck.vx = outX; puck.vy = outY;
+          SFX.jump();
+        }
+        // Always leave the puck separating from the mallet.
+        var sep = (puck.vx - mvx) * nx + (puck.vy - mvy) * ny;
+        var minSep = 2.8 + Math.max(0, mvx * nx + mvy * ny) * 0.25;
+        // Don't require separation faster than a sensible cap.
+        minSep = Math.min(minSep, 4.5);
+        var actualSep = puck.vx * nx + puck.vy * ny;
+        var paddleSep = Math.max(0, mvx * nx + mvy * ny);
+        var want = Math.max(minSep, paddleSep + 1.2);
+        if (actualSep < want) {
+          puck.vx += (want - actualSep) * nx;
+          puck.vy += (want - actualSep) * ny;
+        }
+        // A puck caught behind a mallet should not be knocked straight into its own goal.
+        if (puck.vx * forward < -1 && (m.x - puck.x) * forward > 0) {
+          var speed = Math.max(3.2, Math.min(7, Math.hypot(puck.vx, puck.vy)));
+          var side = puck.y < H / 2 ? 1 : -1;
+          if (Math.abs(ny) > 0.45) side = ny > 0 ? 1 : -1;
+          // Route around the mallet: move the puck to the open side.
+          var sx2 = m.x + forward * 6;
+          var sy2 = m.y + side * (R + 4);
+          if (sy2 < M || sy2 > H - M) { side = -side; sy2 = m.y + side * (R + 4); }
+          sy2 = clamp(sy2, M, H - M);
+          if (Math.hypot(sx2 - m.x, sy2 - m.y) < R) sx2 = m.x + forward * R * 0.65;
+          puck.x = clamp(sx2, M, W - M); puck.y = sy2;
+          puck.vx = forward * speed * 0.8;
+          puck.vy = side * speed * 0.6;
+        }
+        keepPuckMoving();
+      }
+
+      var game = {
         width: W, height: H,
+        setPortrait: function (on) {
+          portrait = !!on;
+          this.width = portrait ? H : W;
+          this.height = portrait ? W : H;
+        },
         onPointer: function (nx, ny, type, pid) {
           pid = pid === undefined ? 0 : pid;
-          var px = nx * W, py = ny * H;
-          if (type === "down") {
-            // The finger controls the mallet on the half where it first touches.
-            dragOwner[pid] = px < W / 2 ? 1 : 2;
-          }
-          if (type === "up") { delete dragOwner[pid]; return; }
+          var sx = nx * this.width, sy = ny * this.height;
+          // Inverse of the counter-clockwise rotation used for portrait screens.
+          var px = portrait ? W - sy : sx;
+          var py = portrait ? sx : sy;
+          if (type === "up") { delete drags[pid]; return; }
           if (type !== "move" && type !== "down") return;
-          var who = dragOwner[pid] || (px < W / 2 ? 1 : 2);
-          if (who === 1) { p1.x = Math.max(26, Math.min(W / 2 - 24, px)); p1.y = Math.max(26, Math.min(H - 26, py)); }
-          else if (twoP) { p2.x = Math.max(W / 2 + 24, Math.min(W - 26, px)); p2.y = Math.max(26, Math.min(H - 26, py)); }
+          var dr = drags[pid];
+          if (!dr || type === "down") {
+            var who = twoP && px >= W / 2 ? 2 : 1;
+            var m0 = who === 1 ? p1 : p2;
+            dr = drags[pid] = { who: who, relative: false, ox: 0, oy: 0 };
+            // In one-player mode, a drag that starts on the CPU half moves P1 relatively,
+            // keeping the paddle from being stuck against the center line.
+            if (!twoP && px > W / 2 - 24) {
+              dr.relative = true;
+              dr.ox = m0.x - px;
+              dr.oy = 0;
+            }
+          }
+          var m = dr.who === 1 ? p1 : p2;
+          if (dr.relative && px > W / 2 - 24) {
+            m.x = px + dr.ox;
+          } else {
+            m.x = px;
+            if (dr.relative) dr.relative = false;
+          }
+          m.y = py;
+          clampMallet(m);
         },
         update: function (inp) {
           if (over) return;
+          frame++;
           var sp = 5.2;
-          if (inp.left) p1.x -= sp; if (inp.right) p1.x += sp;
-          if (inp.up) p1.y -= sp; if (inp.down) p1.y += sp;
-          p1.x = Math.max(26, Math.min(W / 2 - 24, p1.x));
-          p1.y = Math.max(26, Math.min(H - 26, p1.y));
-          p1.vx = p1.x - (p1.px === undefined ? p1.x : p1.px); p1.vy = p1.y - (p1.py === undefined ? p1.y : p1.py);
-          p1.px = p1.x; p1.py = p1.y;
+          function move(m, left, right, up, down) {
+            var hx = (right ? 1 : 0) - (left ? 1 : 0);
+            var hy = (down ? 1 : 0) - (up ? 1 : 0);
+            if (portrait) { m.x -= hy * sp; m.y += hx * sp; }
+            else { m.x += hx * sp; m.y += hy * sp; }
+          }
+          [p1, p2].forEach(function (m) {
+            if (m.px === undefined) { m.px = m.x; m.py = m.y; }
+          });
+          move(p1, inp.left, inp.right, inp.up, inp.down);
+          clampMallet(p1);
 
           if (twoP) {
-            if (inp.p2Left) p2.x -= sp; if (inp.p2Right) p2.x += sp;
-            if (inp.p2Up) p2.y -= sp; if (inp.p2Down) p2.y += sp;
+            move(p2, inp.p2Left, inp.p2Right, inp.p2Up, inp.p2Down);
           } else {
-            var ty = puck.x > W * 0.42 ? puck.y : H / 2;
-            p2.y += Math.max(-4.1, Math.min(4.1, ty - p2.y));
-            p2.x += Math.max(-3.0, Math.min(3.0, (puck.x > W * 0.55 ? Math.min(W - 40, puck.x + 12) : W - 75) - p2.x));
+            // CPU reacts late and aims imperfectly, and guards the area in front of its goal.
+            cpuWait--;
+            if (cpuWait <= 0) {
+              cpuWait = 16 + Math.floor(rng() * 15);
+              if (puck.x > W * 0.58) {
+                var err = (rng() - 0.5) * 104;
+                cpuTarget.y = clamp(puck.y + err, 52, H - 52);
+                cpuTarget.x = clamp(Math.max(W - 116, puck.x + 34), W - 116, W - 42);
+              } else {
+                cpuTarget.x = W - 56;
+                cpuTarget.y = H / 2 + (puck.y - H / 2) * 0.2;
+              }
+            }
+            var cx = cpuTarget.x - p2.x, cy = cpuTarget.y - p2.y;
+            var cd = Math.hypot(cx, cy), cs = 2.1;
+            if (cd > 0.01) {
+              var step = Math.min(cs, cd);
+              p2.x += cx / cd * step; p2.y += cy / cd * step;
+            }
           }
-          p2.x = Math.max(W / 2 + 24, Math.min(W - 26, p2.x));
-          p2.y = Math.max(26, Math.min(H - 26, p2.y));
-
-          puck.x += puck.vx; puck.y += puck.vy;
-          puck.vx *= 0.998; puck.vy *= 0.998;
-          if (resetNote > 0) resetNote--;
-
-          if (puck.y < puck.r + 6 || puck.y > H - puck.r - 6) { puck.vy *= -1; puck.y = Math.max(puck.r + 6, Math.min(H - puck.r - 6, puck.y)); SFX.coin(); }
-          var inGoal = puck.y > H / 2 - 58 && puck.y < H / 2 + 58;
-          if (puck.x < puck.r + 6) {
-            if (inGoal) { p2.sc++; SFX.hit(); resetPuck(1); }
-            else { puck.vx = Math.abs(puck.vx); SFX.coin(); }
-          }
-          if (puck.x > W - puck.r - 6) {
-            if (inGoal) { p1.sc++; SFX.power(); resetPuck(-1); }
-            else { puck.vx = -Math.abs(puck.vx); SFX.coin(); }
-          }
+          clampMallet(p2);
 
           [p1, p2].forEach(function (m) {
-            var dx = puck.x - m.x, dy = puck.y - m.y, d = Math.hypot(dx, dy);
-            if (d < m.r + puck.r) {
-              var nx, ny;
-              if (d > 0.01) { nx = dx / d; ny = dy / d; }
-              else { nx = m === p1 ? 1 : -1; ny = 0; }
-              // Push the puck out, and if a wall is behind it, push it toward the middle instead.
-              var tx = m.x + nx * (m.r + puck.r + 1), ty = m.y + ny * (m.r + puck.r + 1);
-              if (tx < puck.r + 6 || tx > W - puck.r - 6 || ty < puck.r + 6 || ty > H - puck.r - 6) {
-                nx = (W / 2 - m.x) >= 0 ? Math.abs(nx) || 0.6 : -(Math.abs(nx) || 0.6);
-                if (m === p2) nx = -Math.abs(nx || 0.6);
-                ny = ny * 0.6;
-                var nl = Math.hypot(nx, ny) || 1; nx /= nl; ny /= nl;
-                tx = m.x + nx * (m.r + puck.r + 1); ty = m.y + ny * (m.r + puck.r + 1);
-              }
-              puck.x = Math.max(puck.r + 6, Math.min(W - puck.r - 6, tx));
-              puck.y = Math.max(puck.r + 6, Math.min(H - puck.r - 6, ty));
-              var mvx = m.vx || 0, mvy = m.vy || 0;
-              puck.vx = nx * 7.2 + mvx * 0.6; puck.vy = ny * 7.2 + mvy * 0.6;
-              SFX.jump();
-            }
+            m.vx = m.x - m.px; m.vy = m.y - m.py;
+            m.ox = m.px; m.oy = m.py;
+            m.px = m.x; m.py = m.y;
           });
-          // Corner trap: if the puck is wedged in a corner, kick it out.
-          var nearSide = puck.x < puck.r + 10 || puck.x > W - puck.r - 10;
-          var nearTop = puck.y < puck.r + 10 || puck.y > H - puck.r - 10;
-          if (nearSide && nearTop && Math.hypot(puck.x - lastPX, puck.y - lastPY) < 1.0) {
-            puck.vx = (puck.x < W / 2 ? 1 : -1) * 4.5;
-            puck.vy = (puck.y < H / 2 ? 1 : -1) * 4.0;
+
+          var distance = Math.hypot(puck.vx, puck.vy) + Math.max(Math.hypot(p1.vx, p1.vy), Math.hypot(p2.vx, p2.vy));
+          var steps = Math.max(1, Math.min(12, Math.ceil(distance / 8)));
+          var p1a = p1.ox, p1b = p1.oy, p2a = p2.ox, p2b = p2.oy;
+          var p1x = p1.x, p1y = p1.y, p2x = p2.x, p2y = p2.y;
+          for (var k = 1; k <= steps; k++) {
+            var f0 = (k - 1) / steps, f1 = k / steps;
+            p1.ox = p1a + (p1x - p1a) * f0; p1.oy = p1b + (p1y - p1b) * f0;
+            p2.ox = p2a + (p2x - p2a) * f0; p2.oy = p2b + (p2y - p2b) * f0;
+            p1.x = p1a + (p1x - p1a) * f1; p1.y = p1b + (p1y - p1b) * f1;
+            p2.x = p2a + (p2x - p2a) * f1; p2.y = p2b + (p2y - p2b) * f1;
+            puck.ox = puck.x; puck.oy = puck.y;
+            puck.x += puck.vx / steps; puck.y += puck.vy / steps;
+            if (goalCheck()) break;
+            collide(p1);
+            if (goalCheck()) break;
+            collide(p2);
+            if (goalCheck()) break;
           }
+          p1.x = p1x; p1.y = p1y; p2.x = p2x; p2.y = p2y;
+          puck.vx *= 0.998; puck.vy *= 0.998;
+          if (resetNote > 0) resetNote--;
           keepPuckMoving();
-          if (Math.hypot(puck.x - lastPX, puck.y - lastPY) < 0.8) stillT++; else stillT = 0;
-          lastPX = puck.x; lastPY = puck.y;
-          if (stillT > 120) { resetPuck(-serveDir); resetNote = 70; }
+
+          // Count time spent in a small area, including jitter back and forth.
+          if (Math.hypot(puck.x - anchorX, puck.y - anchorY) > 24) {
+            anchorX = puck.x; anchorY = puck.y; stillT = 0;
+          } else {
+            stillT++;
+          }
+          if (stillT >= 120) { resetPuck(-serveDir); resetNote = 70; }
 
           if (p1.sc >= 7 || p2.sc >= 7) {
             over = true;
@@ -620,6 +779,8 @@
           opts.onHud({ score: p1.sc * 100, extra: "P1 " + p1.sc + " - " + p2.sc + (twoP ? " P2" : " CPU") });
         },
         draw: function (ctx) {
+          ctx.save();
+          if (portrait) { ctx.translate(0, W); ctx.rotate(-Math.PI / 2); }
           var A = window.EV_ARCADE_ART;
           // icy table with sheen
           A.vgrad(ctx, 0, 0, W, H, [[0, "#d8f4ff"], [0.5, "#b8e6fa"], [1, "#d0f0ff"]]);
@@ -644,11 +805,9 @@
           ctx.beginPath(); ctx.arc(8, H / 2, 70, -Math.PI / 2, Math.PI / 2); ctx.stroke();
           ctx.beginPath(); ctx.arc(W - 8, H / 2, 70, Math.PI / 2, Math.PI * 1.5); ctx.stroke();
           // Goals
-          ctx.fillStyle = "#101828"; ctx.fillRect(0, H / 2 - 58, 8, 116); ctx.fillRect(W - 8, H / 2 - 58, 8, 116);
-          ctx.fillStyle = "#ff3fa4"; ctx.fillRect(0, H / 2 - 58, 5, 116); ctx.fillRect(W - 5, H / 2 - 58, 5, 116);
-          // score lights
-          ctx.textAlign = "center"; ctx.font = "bold 26px monospace";
-          ctx.fillStyle = "rgba(27,58,106,0.35)"; ctx.fillText(String(p1.sc), W / 2 - 60, 44); ctx.fillText(String(p2.sc), W / 2 + 60, 44);
+          ctx.fillStyle = "#101828"; ctx.fillRect(0, H / 2 - 62, 8, 124); ctx.fillRect(W - 8, H / 2 - 62, 8, 124);
+          ctx.fillStyle = "#ff3fa4"; ctx.fillRect(0, H / 2 - 62, 5, 124); ctx.fillRect(W - 5, H / 2 - 62, 5, 124);
+
           function mallet(m, col, dark) {
             ctx.fillStyle = "rgba(0,0,0,0.25)"; ctx.beginPath(); ctx.arc(m.x + 3, m.y + 4, m.r, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = dark; ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2); ctx.fill();
@@ -657,11 +816,6 @@
             ctx.fillStyle = col; ctx.beginPath(); ctx.arc(m.x, m.y, m.r * 0.36, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = "rgba(255,255,255,0.55)"; ctx.beginPath(); ctx.arc(m.x - m.r * 0.35, m.y - m.r * 0.35, m.r * 0.18, 0, Math.PI * 2); ctx.fill();
           }
-          if (resetNote > 0) {
-            ctx.fillStyle = "rgba(16,24,40,0.8)"; ctx.fillRect(W / 2 - 90, H / 2 - 16, 180, 30);
-            ctx.fillStyle = "#ffffff"; ctx.font = "bold 15px monospace"; ctx.textAlign = "center";
-            ctx.fillText("Puck reset", W / 2, H / 2 + 4);
-          }
           mallet(p1, "#2bb8e8", "#0d5a80");
           mallet(p2, "#ff3f7a", "#8a1238");
           // puck
@@ -669,8 +823,28 @@
           ctx.fillStyle = "#1a1a22"; ctx.beginPath(); ctx.arc(puck.x, puck.y, puck.r, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = "#3a3a48"; ctx.beginPath(); ctx.arc(puck.x, puck.y - 1, puck.r - 2, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = "#5a5a6a"; ctx.fillRect(puck.x - 3, puck.y - 3, 3, 2);
+          ctx.restore();
+          // Scores and messages stay upright in both orientations.
+          ctx.save();
+          ctx.textAlign = "center"; ctx.font = "bold 26px monospace";
+          ctx.fillStyle = "rgba(27,58,106,0.35)";
+          if (portrait) {
+            ctx.fillText(String(p2.sc), H - 30, 44);
+            ctx.fillText(String(p1.sc), H - 30, W - 20);
+          } else {
+            ctx.fillText(String(p1.sc), W / 2 - 60, 44);
+            ctx.fillText(String(p2.sc), W / 2 + 60, 44);
+          }
+          if (resetNote > 0) {
+            var dw = portrait ? H : W, dh = portrait ? W : H;
+            ctx.fillStyle = "rgba(16,24,40,0.8)"; ctx.fillRect(dw / 2 - 90, dh / 2 - 16, 180, 30);
+            ctx.fillStyle = "#ffffff"; ctx.font = "bold 15px monospace"; ctx.textAlign = "center";
+            ctx.fillText("Puck reset", dw / 2, dh / 2 + 4);
+          }
+          ctx.restore();
         }
       };
+      return game;
     }
   });
 

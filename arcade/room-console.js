@@ -298,11 +298,19 @@
       onGameOver: function (finalScore, msg) { endRun(finalScore, msg); }
     });
     if (!buf) buf = document.createElement("canvas");
+    var ctx = buf.getContext("2d");
+    function syncOrientation() {
+      if (game && game.setPortrait) game.setPortrait(layer.clientHeight > layer.clientWidth * 1.05);
+    }
+    syncOrientation();
     buf.width = game.width || 480; buf.height = game.height || 360;
     buildPad(def);
-    var ctx = buf.getContext("2d");
     function loop() {
       if (!game) return;
+      syncOrientation();
+      if (buf.width !== (game.width || 480) || buf.height !== (game.height || 360)) {
+        buf.width = game.width || 480; buf.height = game.height || 360;
+      }
       game.update(inp);
       if (!game) return; // game over during update clears the game
       ctx.setTransform(1, 0, 0, 1, 0, 0);
