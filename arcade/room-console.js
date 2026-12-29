@@ -209,11 +209,16 @@
         '<span class="rc-pick-ico" aria-hidden="true">' + (g.icon || "&#127918;") + '</span><span class="rc-pick-name">' + g.title + '</span>' +
         (best ? '<small>Best ' + best + '</small>' : '') + '</button>';
     });
+    html += '<button type="button" class="rc-pick-game" data-chess="1"><span class="rc-pick-ico" aria-hidden="true">&#9823;</span><span class="rc-pick-name">Chess</span></button>';
     html += '</div><p class="rc-pick-note">Games from this era are listed first.</p></div>';
     overlay.innerHTML = html;
     overlay.hidden = false;
     Array.prototype.forEach.call(overlay.querySelectorAll("[data-game]"), function (b) {
       b.addEventListener("click", function () { chooseGame(b.dataset.game); });
+    });
+    var chessPick = overlay.querySelector("[data-chess]");
+    if (chessPick) chessPick.addEventListener("click", function () {
+      if (window.EV_CHESS) window.EV_CHESS.open({ from: "room" });
     });
     $("rcTitle").textContent = con().name;
     $("rcScore").textContent = "";

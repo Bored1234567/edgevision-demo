@@ -176,7 +176,11 @@
     var key = todayKey();
     var seed = G.hashSeed("ev-daily-" + key);
     var pool = Object.keys(REG).filter(function (id) { return !REG[id].unlockable; });
-    var gameId = pool[seed % pool.length];
+    var slot = seed % (pool.length + 1);
+    if (slot === pool.length) {
+      return { key: key, seed: seed, gameId: "chess", chess: true, game: { id: "chess", title: "Daily Chess Puzzle", icon: "♟️" } };
+    }
+    var gameId = pool[slot];
     return { key: key, seed: seed, gameId: gameId, game: REG[gameId] };
   }
 
@@ -625,6 +629,30 @@
       btn.addEventListener("click", function () { openCabinet(g.id, { mode: "normal" }); });
       row.appendChild(btn);
     });
+
+    if (!cfg) {
+      var chessBtn = document.createElement("button");
+      chessBtn.type = "button";
+      chessBtn.className = "arc-cabinet";
+      chessBtn.id = "arcChessCabinet";
+      chessBtn.style.setProperty("--cab-color", "#d6b27a");
+      chessBtn.style.setProperty("--cab-glow", "#d6b27a55");
+      chessBtn.style.setProperty("--cab-marquee", "linear-gradient(135deg,#f0d7b0,#8a5a32)");
+      chessBtn.setAttribute("aria-label", "Play Chess");
+      chessBtn.setAttribute("data-game", "chess");
+      chessBtn.innerHTML =
+        '<div class="cab-top" aria-hidden="true"></div>' +
+        '<div class="cab-marquee"><span class="cab-marquee-art">Chess</span></div>' +
+        '<div class="cab-bezel"><div class="cab-screen"><span class="cab-chess-art" aria-hidden="true"></span><span class="cab-screen-glass" aria-hidden="true"></span></div></div>' +
+        '<div class="cab-deck" aria-hidden="true"><span class="cab-stick"><i></i></span><span class="cab-btns"><span></span><span></span><span></span></span></div>' +
+        '<div class="cab-coin-door" aria-hidden="true"><span class="cab-slot"></span><span class="cab-slot"></span></div>' +
+        '<div class="cab-kick" aria-hidden="true"></div>' +
+        '<div class="cab-side cab-side-l" aria-hidden="true"></div><div class="cab-side cab-side-r" aria-hidden="true"></div>';
+      chessBtn.addEventListener("click", function () {
+        if (window.EV_CHESS) window.EV_CHESS.open({ from: "arcade" });
+      });
+      row.appendChild(chessBtn);
+    }
 
     renderDecorations();
     if (jukeboxPlaying) startJukebox(0);
@@ -1413,6 +1441,20 @@
           card.appendChild(btn);
           grid.appendChild(card);
         });
+        var chessOk = (filterFloor === "all") && (filterCat === "all" || filterCat === "puzzles" || filterCat === "2p") && (!q || "chess puzzles two-player".indexOf(q) >= 0 || q.indexOf("chess") >= 0);
+        if (chessOk) {
+          var cc = document.createElement("div");
+          cc.className = "arc-card";
+          cc.innerHTML = "<h3>♟️ Chess</h3><p>ALL FLOORS · puzzles · 2P</p>";
+          var cb = document.createElement("button");
+          cb.type = "button"; cb.className = "arc-pill active"; cb.textContent = "Walk Up & Play";
+          cb.addEventListener("click", function () {
+            closeModal();
+            if (window.EV_CHESS) window.EV_CHESS.open({ from: "arcade" });
+          });
+          cc.appendChild(cb);
+          grid.appendChild(cc);
+        }
       }
       search.addEventListener("input", renderList);
       renderList();
@@ -1508,7 +1550,11 @@
         "<p>Everyone playing today gets the exact same seeded layout & waves. Pays <strong>2x tickets</strong>!</p>" +
         "<p>Your Best Today: <strong>" + (bestToday || "Not played yet") + "</strong></p>";
       var b = document.createElement("button"); b.type = "button"; b.className = "arc-btn-primary"; b.textContent = "Play Daily Challenge";
-      b.addEventListener("click", function () { closeModal(); openCabinet(dc.gameId, { mode: "daily", seed: dc.seed }); });
+      b.addEventListener("click", function () {
+        closeModal();
+        if (dc.chess && window.EV_CHESS) window.EV_CHESS.open({ from: "arcade", daily: true });
+        else openCabinet(dc.gameId, { mode: "daily", seed: dc.seed });
+      });
       card.appendChild(b);
       body.appendChild(card);
     });

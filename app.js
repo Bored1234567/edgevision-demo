@@ -2558,6 +2558,12 @@
         things.appendChild(b);
       });
       if (typeof addConsoleToThings === "function") addConsoleToThings();
+      if (things && !document.getElementById("thingsChess")) {
+        var cb = document.createElement("button");
+        cb.type = "button"; cb.id = "thingsChess"; cb.textContent = "Chess";
+        cb.addEventListener("click", function () { $("thingsPanel").hidden = true; if (window.EV_CHESS) window.EV_CHESS.openFrom({ from: "room" }); });
+        things.insertBefore(cb, things.firstChild);
+      }
     }
     layoutRoomObjects();
   }
