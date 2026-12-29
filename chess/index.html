@@ -1175,6 +1175,35 @@
 #shopGrid, #rewardCatalogList, #myRewardRequests, #earnRulesText, #myCoinHistory { display:none !important; }
 #profileModal .section-title { }
 </style>
+<style id="evChess2">
+#coinChip, #evVoiceSection, #calmThemeGrid, #funThemeGrid, .ev-chess-hidden { display:none !important; }
+.ev-difficulty { width:100%; min-height:44px; font: inherit; font-weight:700; border-radius:10px; padding:6px 10px; margin-bottom:8px; }
+
+body[data-ev-decade="60s"] { --sq-light:#efd6ac; --sq-dark:#8d572e; --board-frame:#57351b; }
+body[data-ev-decade="70s"] { --sq-light:#f6d58c; --sq-dark:#c9652b; --board-frame:#8b3b16; }
+body[data-ev-decade="80s"] { --sq-light:#3b276b; --sq-dark:#b51d78; --board-frame:#22d3ee; }
+body[data-ev-decade="90s"] { --sq-light:#d7f5e8; --sq-dark:#2f8f78; --board-frame:#6542a6; }
+body[data-ev-decade="00s"] { --sq-light:#e7f1ff; --sq-dark:#3d6fb6; --board-frame:#aeb8c6; }
+body[data-ev-decade="10s"] { --sq-light:#eeeeee; --sq-dark:#626262; --board-frame:#292929; }
+body[data-ev-decade="20s"] { --sq-light:#f2e4df; --sq-dark:#a8758c; --board-frame:#66505d; }
+body[data-ev-decade="50s"] { --sq-light:#b8f2f5; --sq-dark:#287f9e; --board-frame:#075b75; }
+body[data-ev-decade="70f"] { --sq-light:#dec8ff; --sq-dark:#5534a8; --board-frame:#f2b84b; }
+body[data-ev-decade] .piece-el {
+ filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1.5px #fff) drop-shadow(0 1px 1px #111) !important;
+}
+body[data-ev-decade="60s"] .sq.dark { background-image: repeating-linear-gradient(8deg,transparent 0 5px,rgba(60,30,10,.12) 5px 7px) !important; }
+body[data-ev-decade="60s"] .sq.light { background-image: repeating-linear-gradient(8deg,transparent 0 6px,rgba(120,75,30,.09) 6px 8px) !important; }
+body[data-ev-decade="70s"] .sq { background-image: radial-gradient(circle at center,transparent 0 35%,rgba(255,240,180,.18) 36% 43%,transparent 44% 100%) !important; }
+body[data-ev-decade="70s"] #boardFrame { box-shadow: 0 0 0 4px #e9a23b, 0 0 0 8px #7b4d20 !important; }
+body[data-ev-decade="80s"] .sq { box-shadow: inset 0 0 0 1px rgba(43,232,255,.75); }
+body[data-ev-decade="90s"] .sq.dark { background-image: repeating-conic-gradient(rgba(255,255,255,.08) 0 25%,transparent 0 50%) !important; background-size:8px 8px !important; }
+body[data-ev-decade="00s"] .sq.light { background-image: linear-gradient(180deg,rgba(255,255,255,.8),transparent) !important; }
+body[data-ev-decade="00s"] .sq.dark { background-image: linear-gradient(180deg,rgba(255,255,255,.35),transparent 65%) !important; }
+body[data-ev-decade="10s"] #boardFrame { border-radius: 0 !important; box-shadow:none !important; }
+body[data-ev-decade="20s"] #boardFrame { border-radius: 22px !important; overflow:hidden; }
+body[data-ev-decade="50s"] .sq { background-image: linear-gradient(0deg,transparent 0 46%,rgba(255,255,255,.18) 46% 50%,transparent 50%), linear-gradient(90deg,transparent 0 46%,rgba(255,255,255,.18) 46% 50%,transparent 50%) !important; }
+body[data-ev-decade="70f"] .sq { background-image: linear-gradient(135deg,transparent 45%,rgba(255,220,130,.22) 46% 50%,transparent 51%) !important; }
+</style>
 </head>
 <body data-theme="classic" data-appearance="auto">
 
@@ -1263,7 +1292,7 @@
 <div id="settingsBackdrop" class="sheet-backdrop" role="dialog" aria-modal="true" aria-label="Game settings">
   <div class="sheet">
     <div class="sheet-header">
-      <h2>Edge5 Chess v1.4 — Settings</h2>
+      <h2>Chess Settings</h2>
       <button id="closeSettingsBtn" class="icon-btn" aria-label="Close settings">✕</button>
     </div>
     <div class="sheet-body">
@@ -1321,7 +1350,7 @@
           </label>
           <div id="liveSection" style="display:none; flex-direction:column; gap:8px;">
             <div class="parent-note">
-              <strong>Parent Note:</strong> Live Play connects two devices directly using WebRTC so there are no accounts or servers storing games. Direct connections reveal each device's IP address to the other player — only share Live Play links with family or friends you know. There is no public lobby: friends join only with your invite code. Chat is filtered, and voice stays off until a grown-up turns it on.
+              Live Play connects two devices directly using WebRTC so there are no accounts or servers storing games. Direct connections reveal each device's IP address to the other player — only share Live Play links with family or friends you know. There is no public lobby: friends join only with your invite code. Chat is filtered.
             </div>
             <div class="btn-row">
               <button id="hostLiveBtn" class="btn-solid">Create Live Room</button>
@@ -4739,8 +4768,7 @@ document.getElementById('welcomeComputerBtn').onclick = () => {
   state.mode = 'computer';
   buildSettingsUI();
   startNewGame();
-  openSettings();
-  document.getElementById('opponentGrid').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  closeSettings();
 };
 document.getElementById('welcomePassBtn').onclick = () => {
   closeWelcomeModal();
@@ -5067,9 +5095,7 @@ const coinLedger = (() => {
   catch (_) { return new CoinLedger(new MemoryLedgerAdapter()); }
 })();
 function v14Award(amount, source, note) {
-  const pid = activeProfile().id;
-  const r = coinLedger.earn(pid, amount, source, note);
-  return r.ok ? amount : 0;
+  return 0;
 }
 function v14BumpCoinChip() {
   const chip = document.getElementById('coinChip');
@@ -5637,7 +5663,7 @@ function closeParentPanel() {
   V14.unlocked = false;
   clearTimeout(V14.suggestTimer);
 }
-function openParentPanel() { v14OpenParentGate(); }
+function openParentPanel() { return; }
 
 /* ---------- grown-up panel rendering ---------- */
 function v14RenderParentPanel() {
@@ -5815,6 +5841,7 @@ function v14DriveEnqueue(reason) {
   v14DriveFlush();
 }
 function v14MaybeAutoDriveSave() {
+  if (window.EV_CHESS_TRIMMED !== false) return;
   const p = getParent();
   if (!p.driveSaveEnabled || !p.webAppUrl || !p.secretToken) return;
   if (p.driveProfileId && p.driveProfileId !== activeProfile().id) return;
@@ -6033,6 +6060,7 @@ function v14WireCall(call) {
   v14RenderVoiceUi();
 }
 async function v14StartVoice() {
+  if (window.EV_CHESS_TRIMMED !== false) return;
   if (!v14LiveReady() || !profileSafety(activeProfile().id).voice || V14.voice.call) return;
   try {
     const stream = await v14GetMic();
@@ -6508,7 +6536,7 @@ function v14RenderPuzzleTrail() {
   document.querySelectorAll('#trailLevelPicker .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.level === V14.trailLevel));
   const list = V14_CONTENT.puzzles.filter(p => p.level === V14.trailLevel);
   const solved = list.filter(p => done['pack:' + p.id]).length;
-  document.getElementById('trailProgress').textContent = `${solved} of ${list.length} solved · +${APP_SETTINGS.coins.puzzle} 🪙 each (first solve)`;
+  document.getElementById('trailProgress').textContent = `${solved} of ${list.length} solved · +15 tickets each (first solve)`;
   el.innerHTML = '';
   list.forEach((p, i) => {
     const b = document.createElement('button');
@@ -6619,9 +6647,54 @@ if (params.get('room')) {
     document.querySelectorAll('#profileModal .section-title').forEach(function (el) {
       if (/coin|reward|earn/i.test(el.textContent || '')) el.style.display = 'none';
     });
+
+    var voice = document.getElementById('voiceStartBtn');
+    if (voice && voice.closest('.setting-group')) voice.closest('.setting-group').id = 'evVoiceSection';
+    ['calmThemeGrid','funThemeGrid'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el && el.previousElementSibling && el.previousElementSibling.classList.contains('setting-label')) el.previousElementSibling.classList.add('ev-chess-hidden');
+    });
+    var note = document.createElement('div');
+    note.className = 'muted'; note.style.marginTop = '6px';
+    note.textContent = 'The board style follows the decade of your room or arcade floor.';
+    var lastTheme = document.getElementById('funThemeGrid');
+    if (lastTheme) lastTheme.insertAdjacentElement('afterend', note);
+
+    // Difficulty is chosen by the player.
+    var computer = document.getElementById('computerOptions');
+    if (computer && !document.getElementById('evDifficulty')) {
+      var label = document.createElement('label');
+      label.setAttribute('for','evDifficulty'); label.className='setting-label';
+      label.style.cssText='display:block;margin:8px 0 6px;';
+      label.textContent='Computer Difficulty';
+      var diff=document.createElement('select');
+      diff.id='evDifficulty'; diff.className='ev-difficulty';
+      [['easy','Easy'],['medium','Medium'],['master','Hard'],['adaptive','Adaptive'],['off','Choose a character']].forEach(function(o){
+        var op=document.createElement('option'); op.value=o[0]; op.textContent=o[1]; diff.appendChild(op);
+      });
+      diff.value=getParent().strengthMode || 'off';
+      diff.addEventListener('change',function(){
+        var par=getParent(); par.strengthMode=diff.value; saveParent();
+        state.mode='computer'; startNewGame(); buildSettingsUI();
+        closeSettings();
+      });
+      var grid=document.getElementById('opponentGrid');
+      var choose=Array.from(computer.querySelectorAll('.setting-label')).find(function(el){return el.textContent.trim()==='Choose Opponent';}) || grid.previousElementSibling;
+      computer.insertBefore(label, choose || grid);
+      computer.insertBefore(diff, choose || grid);
+      // Selecting a character overrides the difficulty preset.
+      grid.addEventListener('click',function(){
+        setTimeout(function(){ diff.value=getParent().strengthMode || 'off'; },0);
+      },true);
+      grid.addEventListener('click',function(e){
+        if (!e.target.closest('button')) return;
+        var par=getParent(); par.strengthMode='off'; saveParent(); diff.value='off';
+      },true);
+    }
+
     var chip = document.getElementById('coinChip');
-    if (chip) {
-      chip.setAttribute('aria-label', 'Arcade tickets');
+    if (chip) chip.remove();
+    if (false) {
       var coin = chip.querySelector('span');
       if (coin) coin.textContent = '🎟️';
     }
@@ -6648,13 +6721,15 @@ if (params.get('room')) {
     if (typeof v14OnGameFinished === 'function' && !v14OnGameFinished.__ev) {
       var og = v14OnGameFinished;
       v14OnGameFinished = function (actualWin, isDraw) {
+        var already = V14.gameAwardedId === V14.gameId;
         var text = og.apply(this, arguments);
         try {
-          if (actualWin && !isDraw && state.mode !== 'puzzle') {
+          if (!already && actualWin && !isDraw && state.mode !== 'puzzle') {
             post({ type: 'win', id: String(V14.gameId || Date.now()) + ':' + state.mode, mode: state.mode });
+            return '+25 🎟️ tickets!';
           }
         } catch (e) {}
-        return text;
+        return '';
       };
       v14OnGameFinished.__ev = true;
     }
@@ -6669,7 +6744,14 @@ if (params.get('room')) {
           before = !!prog.puzzlesDone[key];
         } catch (e) {}
         var out = op.apply(this, arguments);
-        if (!before) post({ type: 'puzzle', id: key, daily: !puzzleState.family });
+        if (!before) {
+        post({ type: 'puzzle', id: key, daily: !puzzleState.family });
+        var sub = document.getElementById('puzzleSolvedSub');
+        if (sub) sub.textContent = 'Awesome tactics! +' + (!puzzleState.family ? 30 : 15) + ' 🎟️ tickets.';
+      } else {
+        var sub2 = document.getElementById('puzzleSolvedSub');
+        if (sub2) sub2.textContent = 'Awesome tactics! You already earned tickets for this puzzle.';
+      }
         return out;
       };
       v14OnPuzzleSolved.__ev = true;
