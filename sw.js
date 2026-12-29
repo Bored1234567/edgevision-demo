@@ -1,7 +1,7 @@
 /* EdgeVision service worker: enables "Add to Home screen" / install on Android.
    Network first, falling back to the last cached copy of the app shell when offline.
    YouTube requests are never intercepted. */
-var CACHE = "edgevision-shell-v29";
+var CACHE = "edgevision-shell-v30";
 var SHELL = ["./", "./index.html", "./styles.css", "./app.js", "./channels.js", "./ads.js", "./ads/ads.json", "./manifest.webmanifest",
   "./assets/room-video-store.webp", "./assets/room-basement.webp",
   "./assets/room-1980s-living.webp", "./assets/room-2010s-living.webp",
@@ -17,7 +17,7 @@ var SHELL = ["./", "./index.html", "./styles.css", "./app.js", "./channels.js", 
   "./assets/objects/chess-00s.webp", "./assets/objects/chess-10s.webp", "./assets/objects/chess-20s.webp", "./assets/objects/chess-50s.webp", "./assets/objects/chess-60s.webp", "./assets/objects/chess-70f.webp", "./assets/objects/chess-70s.webp", "./assets/objects/chess-80s.webp", "./assets/objects/chess-90s.webp", "./assets/objects/console-00s.webp", "./assets/objects/console-10s.webp", "./assets/objects/console-20s.webp", "./assets/objects/console-50s.webp", "./assets/objects/console-60s.webp", "./assets/objects/console-70f.webp", "./assets/objects/console-70s.webp", "./assets/objects/console-80s.webp", "./assets/objects/console-90s.webp", "./assets/objects/radio-00s.webp", "./assets/objects/radio-10s.webp", "./assets/objects/radio-20s.webp", "./assets/objects/radio-50s.webp", "./assets/objects/radio-60s.webp", "./assets/objects/radio-70f.webp", "./assets/objects/radio-70s.webp", "./assets/objects/radio-80s.webp", "./assets/objects/radio-90s.webp"];
 
 self.addEventListener("install", function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
+  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL.map(function (u) { return new Request(u, { cache: "reload" }); })); }).then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener("activate", function (e) {
   e.waitUntil(caches.keys().then(function (keys) {
@@ -27,7 +27,14 @@ self.addEventListener("activate", function (e) {
 self.addEventListener("fetch", function (e) {
   var url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== self.location.origin) return;
-  e.respondWith(fetch(e.request).then(function (res) {
+  var path = url.pathname;
+  var revalidate = e.request.mode === "navigate" || path.endsWith("/") || /\.(html|js|css|json|webmanifest)$/i.test(path) ||
+    (e.request.headers.get("accept") || "").indexOf("text/html") >= 0;
+  var net;
+  if (e.request.mode === "navigate") net = fetch(e.request.url, { cache: "no-cache", credentials: "same-origin" });
+  else if (revalidate) net = fetch(e.request, { cache: "no-cache" });
+  else net = fetch(e.request);
+  e.respondWith(net.then(function (res) {
     if (res && res.ok) { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(e.request, copy); }); }
     return res;
   }).catch(function () {

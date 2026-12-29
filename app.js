@@ -2894,16 +2894,16 @@
       var lk = document.createElement("link");
       lk.id = "evArcadeCss";
       lk.rel = "stylesheet";
-      lk.href = "arcade/arcade.css";
+      lk.href = "arcade/arcade.css?v=30";
       document.head.appendChild(lk);
     }
     var chain = Promise.resolve();
     ["arcade/arcade-art.js", "arcade/arcade-games.js", "arcade/arcade-more-games.js", "arcade/arcade.js", "arcade/room-console.js"].forEach(function (src) {
       chain = chain.then(function () {
         return new Promise(function (resolve, reject) {
-          if (document.querySelector('script[src="' + src + '"]')) return resolve();
+          if (document.querySelector('script[src="' + src + '?v=30"]')) return resolve();
           var sc = document.createElement("script");
-          sc.src = src; sc.onload = resolve; sc.onerror = reject;
+          sc.src = src + "?v=30"; sc.onload = resolve; sc.onerror = reject;
           document.body.appendChild(sc);
         });
       });
@@ -3021,7 +3021,7 @@ $("btnGames").addEventListener("click", function () {
     function loadScript(src) {
       return new Promise(function (resolve, reject) {
         var s = document.createElement("script");
-        s.src = src;
+        s.src = src + "?v=30";
         s.onload = resolve;
         s.onerror = reject;
         document.body.appendChild(s);
@@ -3034,11 +3034,11 @@ $("btnGames").addEventListener("click", function () {
           var lk = document.createElement("link");
           lk.id = "evArcadeCss";
           lk.rel = "stylesheet";
-          lk.href = "arcade/arcade.css";
+          lk.href = "arcade/arcade.css?v=30";
           document.head.appendChild(lk);
         }
         var loadOnce = function (src) {
-          if (document.querySelector('script[src="' + src + '"]')) return Promise.resolve();
+          if (document.querySelector('script[src="' + src + '?v=30"]')) return Promise.resolve();
           return loadScript(src);
         };
         arcadeLoading = loadOnce("arcade/arcade-art.js")
