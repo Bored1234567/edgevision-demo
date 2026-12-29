@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex">
 <title>EdgeVision · Retro TV Beta</title>
 <meta name="description" content="EdgeVision: an original retro TV beta with rooms from the 1960s to the 2070s and an arcade.">
-<link rel="stylesheet" href="styles.css?v=34">
+<link rel="stylesheet" href="styles.css?v=35">
 <meta name="theme-color" content="#0d0a12">
-<link rel="manifest" href="manifest.webmanifest?v=34">
+<link rel="manifest" href="manifest.webmanifest?v=35">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -46,6 +46,7 @@
     <button class="btn" id="btnFavs" type="button">Favorites</button>
     <button class="btn" id="btnShare" type="button">Share</button>
     <button class="btn" id="btnStreamer" type="button">Streamer Mode</button>
+    <button class="btn kids-badge" id="kidsBadge" type="button" hidden title="Kids Mode active">Kids Mode</button>
     <button class="btn icon" id="btnSettings" type="button" aria-label="Settings" title="Settings">&#9881;</button>
     <button class="btn icon" id="btnMore" type="button" aria-label="More" title="More">&#9776;</button>
   </nav>
@@ -64,6 +65,7 @@
         <div id="player"></div>
         <video id="archivePlayer" class="archive-player" playsinline hidden></video>
         <iframe id="dmPlayer" class="dm-player" title="Dailymotion player" hidden allow="autoplay; fullscreen" allowfullscreen></iframe>
+        <iframe id="livePlayer" class="dm-player" title="YouTube live stream" hidden allow="autoplay; fullscreen" allowfullscreen></iframe>
         <button id="btnExitFull" class="exit-full" type="button" aria-label="Exit full screen" hidden><span class="room-exit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/></svg></span></button>
       </div>
       <div id="fullTransport" class="full-transport" hidden>
@@ -101,6 +103,7 @@
       <button id="btnThings" class="things-btn" type="button" aria-expanded="false">Things</button>
       <button id="btnFull" class="full-btn" type="button">Full screen TV</button>
       <button id="btnFullRoom" class="full-room-btn" type="button">Full screen room</button>
+      <button id="btnPip" class="pip-btn" type="button" aria-pressed="false">PiP</button>
       <button id="btnZoom" class="zoom-btn" type="button" hidden>See whole room</button>
       <button id="btnBackLive" class="back-live" type="button" hidden>Back to live TV</button>
     </div>
@@ -177,8 +180,9 @@
   <div class="sheet-card wide">
     <div class="sheet-head"><h2 id="guideTitle">Channel Guide</h2><button class="x" type="button" data-close="guideSheet" aria-label="Close">&times;</button></div>
     <div class="guide-tools">
-      <input type="search" id="guideSearch" placeholder="Search channels" aria-label="Search channels">
+      <input type="search" id="guideSearch" placeholder="Search channels, numbers, shows, types" aria-label="Search channels, numbers, shows, and types">
       <label class="chk"><input type="checkbox" id="guideFavOnly"> Favorites only</label>
+      <button class="btn kids-toggle" id="btnKidsGuide" type="button" aria-pressed="false">Kids Mode</button>
     </div>
     <div id="guideDecades" class="guide-cats guide-decades" role="group" aria-label="Filter by decade"></div>
     <div id="guideCats" class="guide-cats" role="group" aria-label="Channel categories"></div>
@@ -221,7 +225,7 @@
 <!-- Share -->
 <div class="sheet" id="shareSheet" hidden role="dialog" aria-modal="true" aria-labelledby="shareTitle">
   <div class="sheet-card">
-    <div class="sheet-head"><h2 id="shareTitle">Share</h2><button class="x" type="button" data-close="shareSheet" aria-label="Close">&times;</button></div>
+    <div class="sheet-head"><h2 id="shareTitle">Share &amp; Connect</h2><button class="x" type="button" data-close="shareSheet" aria-label="Close">&times;</button></div>
     <div class="share-block">
       <h3>This channel</h3>
       <p class="hint" id="shareChDesc"></p>
@@ -231,6 +235,10 @@
       <h3>All my channels and favorites</h3>
       <p class="hint">A link that carries your custom channels and favorites, so they open on another device or browser.</p>
       <div class="copy-row"><input type="text" id="shareAllLink" readonly aria-label="My channels link"><button class="btn primary" type="button" id="shareAllCopy">Copy</button></div>
+    </div>
+    <div class="form-actions" style="margin-top:10px">
+      <button class="btn primary" type="button" id="btnWatchTogetherOpen">Watch Together</button>
+      <button class="btn" type="button" id="btnRemoteOpen">Phone as TV Remote</button>
     </div>
     <p class="share-note" id="shareNote" aria-live="polite"></p>
     <p class="hint" id="shareFileNote" hidden>Links only open for other people once EdgeVision is hosted online. Until then, use Backup in Settings to move your channels as a file.</p>
@@ -287,6 +295,7 @@
     <div class="sheet-head"><h2 id="settingsTitle">Settings</h2><button class="x" type="button" data-close="settingsSheet" aria-label="Close">&times;</button></div>
     <p class="hint" id="settingsSaveInfo"></p>
     <div class="form-actions">
+      <button class="btn kids-toggle" type="button" id="btnKidsSettings" aria-pressed="false">Kids Mode</button>
       <button class="btn primary" type="button" id="btnAds">Ad manager</button>
       <button class="btn" type="button" id="btnBackup">Download backup</button>
       <button class="btn" type="button" id="btnRestore">Restore from backup</button>
@@ -347,6 +356,10 @@
       <button class="btn" type="button" data-more="mineSheet">My Channels</button>
       <button class="btn" type="button" data-more="favSheet">Favorites</button>
       <button class="btn" type="button" data-more="shareSheet">Share</button>
+      <button class="btn" type="button" id="btnWatchMore">Watch Together</button>
+      <button class="btn" type="button" id="btnRemoteMore">Phone as TV Remote</button>
+      <button class="btn" type="button" id="btnDecorMore">Room Decor Shop</button>
+      <button class="btn kids-toggle" type="button" id="btnKidsMore" aria-pressed="false">Kids Mode</button>
       <button class="btn" type="button" data-more="streamerSheet">Streamer Mode</button>
       <button class="btn" type="button" data-more="settingsSheet">Settings &amp; Backup</button>
       <button class="btn" type="button" data-more="adsSheet">Ad manager</button>
@@ -432,8 +445,8 @@
   </div>
 </div>
 
-<script src="channels.js?v=34"></script>
-<script src="ads.js?v=34"></script>
+<script src="channels.js?v=35"></script>
+<script src="ads.js?v=35"></script>
 <script>
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
     var swHadController = !!navigator.serviceWorker.controller;
@@ -452,7 +465,7 @@
     window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(function () {}); });
   }
 </script>
-<script src="app.js?v=34"></script>
+<script src="app.js?v=35"></script>
       <div id="radioPanel" class="radio-panel" hidden>
         <div class="radio-panel-head"><b id="radioEra">Radio</b><button id="radioClose" type="button" aria-label="Close radio">&times;</button></div>
         <p id="radioNow" class="radio-now">Off</p>
@@ -468,7 +481,108 @@
     <div class="radio-panel-head"><b>Things in this room</b><button id="thingsClose" type="button" aria-label="Close things">&times;</button></div>
     <div id="thingsList" class="things-list"></div>
   </div>
-<link rel="stylesheet" href="arcade/chess-host.css?v=34">
-<script src="arcade/chess-host.js?v=34" defer></script>
+<link rel="stylesheet" href="arcade/chess-host.css?v=35">
+<script src="arcade/chess-host.js?v=35" defer></script>
+
+<!-- Kids Mode Parent PIN -->
+<div class="sheet" id="kidsPinSheet" hidden role="dialog" aria-modal="true" aria-labelledby="kidsPinTitle">
+  <div class="sheet-card small">
+    <div class="sheet-head"><h2 id="kidsPinTitle">Kids Mode</h2><button class="x" type="button" data-close="kidsPinSheet" aria-label="Close">&times;</button></div>
+    <p class="hint" id="kidsPinHint"></p>
+    <form id="kidsPinForm" class="chan-form" autocomplete="off">
+      <label>Parent PIN (4 digits)
+        <input type="password" id="kidsPinInput" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="1234" autocomplete="off">
+      </label>
+      <p class="share-note" id="kidsPinErr" aria-live="polite" style="color:#ff8ea8"></p>
+      <div class="form-actions">
+        <button class="btn primary" type="submit" id="kidsPinSubmit">Confirm</button>
+        <button class="btn" type="button" data-close="kidsPinSheet">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Room Decor Shop -->
+<div class="sheet" id="decorSheet" hidden role="dialog" aria-modal="true" aria-labelledby="decorTitle">
+  <div class="sheet-card wide">
+    <div class="sheet-head"><h2 id="decorTitle">Room Decor Shop</h2><button class="x" type="button" data-close="decorSheet" aria-label="Close">&times;</button></div>
+    <p class="hint">Spend arcade tickets on realistic decorations for your rooms. Balance: <b id="decorTickets">50</b> tickets.</p>
+    <div id="decorGrid" class="decor-grid"></div>
+  </div>
+</div>
+
+<!-- Watch Together -->
+<div class="sheet" id="watchSheet" hidden role="dialog" aria-modal="true" aria-labelledby="watchTitle">
+  <div class="sheet-card">
+    <div class="sheet-head"><h2 id="watchTitle">Watch Together</h2><button class="x" type="button" data-close="watchSheet" aria-label="Close">&times;</button></div>
+    <p class="hint" id="watchSheetStatus">Start a room to watch the same channel in sync with friends.</p>
+    <div id="watchLinkWrap" hidden>
+      <label>Shareable room link
+        <input type="text" id="watchLinkInput" readonly>
+      </label>
+      <div class="form-actions">
+        <button class="btn primary" type="button" id="btnWatchCopy">Copy invite link</button>
+        <button class="btn danger" type="button" id="btnWatchLeave">End session</button>
+      </div>
+    </div>
+    <div class="form-actions" style="margin-top:8px">
+      <button class="btn" type="button" id="btnWatchStart">New room link</button>
+    </div>
+  </div>
+</div>
+
+<div id="watchStatusPill" class="watch-pill" hidden>
+  <span id="watchStatusText">Watch Together</span>
+  <button type="button" id="btnWatchPillLeave" aria-label="Leave Watch Together">&times;</button>
+</div>
+
+<!-- Phone as TV Remote (Host pairing) -->
+<div class="sheet" id="remoteSheet" hidden role="dialog" aria-modal="true" aria-labelledby="remoteTitle">
+  <div class="sheet-card">
+    <div class="sheet-head"><h2 id="remoteTitle">Phone as a TV Remote</h2><button class="x" type="button" data-close="remoteSheet" aria-label="Close">&times;</button></div>
+    <p class="hint" id="remoteHostStatus">Scan the QR code or open this link on your phone.</p>
+    <div class="qr-box"><canvas id="remoteQrCanvas" aria-label="QR code to pair phone remote"></canvas></div>
+    <label>Pairing link
+      <input type="text" id="remoteLinkInput" readonly>
+    </label>
+    <div class="form-actions">
+      <button class="btn primary" type="button" id="btnRemoteCopy">Copy pairing link</button>
+    </div>
+  </div>
+</div>
+
+<!-- Phone Remote Client View -->
+<div id="phoneRemoteOverlay" class="phone-remote-overlay" hidden>
+  <div class="phone-remote-card">
+    <div class="phone-remote-head">
+      <b>EdgeVision Remote</b>
+      <span id="phoneRemoteStatus" class="hint">Connecting…</span>
+      <button type="button" class="btn" data-rcmd="exit">Watch here</button>
+    </div>
+    <div class="phone-remote-screen">
+      <div id="phoneRemoteCh" class="phone-remote-ch">CH --</div>
+      <div id="phoneRemoteNow" class="phone-remote-now">Waiting for TV…</div>
+      <div id="phoneRemoteVol" class="phone-remote-vol"></div>
+    </div>
+    <div class="phone-remote-grid">
+      <button type="button" class="rb" data-rcmd="chUp">CH &#9650;</button>
+      <button type="button" class="rb" data-rcmd="pause">Play / Pause</button>
+      <button type="button" class="rb" data-rcmd="volUp">VOL +</button>
+      <button type="button" class="rb" data-rcmd="chDown">CH &#9660;</button>
+      <button type="button" class="rb" data-rcmd="mute">Mute</button>
+      <button type="button" class="rb" data-rcmd="volDown">VOL &minus;</button>
+      <button type="button" class="rb" data-rcmd="rew">&#8634; 30s</button>
+      <button type="button" class="rb" data-rcmd="guide">Guide</button>
+      <button type="button" class="rb" data-rcmd="ffwd">30s &#8635;</button>
+      <button type="button" class="rb power" data-rcmd="power" style="grid-column:1/-1">Power</button>
+    </div>
+    <div id="phoneRemoteGuideBox" class="phone-remote-guide" hidden>
+      <input type="search" id="phoneRemoteSearch" placeholder="Filter channels…">
+      <div id="phoneRemoteGuideList" class="phone-remote-guide-list"></div>
+    </div>
+  </div>
+</div>
+
+<script src="features.js?v=35" defer></script>
 </body>
 </html>

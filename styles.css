@@ -1171,3 +1171,91 @@ body.fullscreen-ui :where(#fullTransport, #roomControlsToggle, #btnExitFull, #bt
   body.fullscreen-ui #btnExitFull,
   body.fullscreen-ui #btnRoomExitFull { transition: none; }
 }
+
+/* v35: Recently watched, Kids mode, PiP, Room decor, Watch Together, Phone Remote */
+.screen-box.live-on iframe#player { visibility: hidden; }
+.guide-recent-row { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 2px 10px; }
+.guide-recent-chip {
+  background: rgba(255,181,71,.12); border: 1px solid rgba(255,181,71,.45); color: #ffe7c2;
+  border-radius: 999px; padding: 5px 11px; font-size: 12.5px; cursor: pointer;
+}
+.guide-recent-chip.on { background: #ffb547; color: #1a1006; font-weight: 800; }
+.kids-badge {
+  background: #2f9e44; border: 1px solid #8ce99a; color: #fff; font-weight: 800; font-size: 12px;
+  border-radius: 999px; padding: 5px 11px; min-height: 32px;
+}
+.kids-toggle.on { background: #2f9e44; border-color: #8ce99a; color: #fff; font-weight: 800; }
+.room-controls .pip-btn { background: rgba(10,7,16,.84); border: 1px solid #9beeff; color: #dffaff; font-weight: 700; }
+
+/* Floating mini-player PiP fallback */
+body.mini-pip #screenBox {
+  position: fixed !important; left: auto !important; top: auto !important;
+  right: 12px !important; bottom: 12px !important;
+  width: min(320px, calc(100vw - 24px)) !important; height: auto !important; aspect-ratio: 16 / 9 !important;
+  z-index: 88 !important; border-radius: 12px !important; transform: none !important;
+  box-shadow: 0 12px 36px rgba(0,0,0,.78); border: 1px solid rgba(255,181,71,.65);
+}
+.mini-pip-bar {
+  position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); z-index: 15;
+  display: flex; gap: 4px; align-items: center;
+  background: rgba(10,7,16,.8); border: 1px solid rgba(255,181,71,.5); border-radius: 999px; padding: 2px 5px;
+}
+.mini-pip-bar[hidden] { display: none !important; }
+.mini-pip-bar button {
+  background: transparent; border: 0; color: #ffe2a8; font-size: 12px; font-weight: 800;
+  padding: 4px 7px; min-height: 26px; border-radius: 999px; cursor: pointer;
+}
+.mini-pip-bar button:hover { background: rgba(255,255,255,.14); }
+
+/* Room decorations */
+.decor-layer { position: absolute; inset: 0; z-index: 5; pointer-events: none; overflow: hidden; }
+.room-decor-item {
+  position: absolute; pointer-events: none; user-select: none; -webkit-user-drag: none;
+  filter: brightness(.92) contrast(1.02) drop-shadow(0 3px 5px rgba(0,0,0,.45));
+}
+.decor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 8px; }
+.decor-card {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px;
+  border-radius: 12px; background: rgba(24,16,34,.92); border: 1px solid var(--line);
+}
+.decor-card.on { border-color: #ffb547; box-shadow: inset 0 0 0 1px rgba(255,181,71,.4); }
+.decor-card img { width: 84px; height: 84px; object-fit: contain; }
+.decor-name { font-weight: 700; font-size: 13px; text-align: center; }
+.decor-card .btn { width: 100%; font-size: 12px; min-height: 34px; }
+
+/* Watch Together pill & QR */
+.watch-pill {
+  position: fixed; left: 50%; top: 10px; transform: translateX(-50%); z-index: 82;
+  display: flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px;
+  background: rgba(18,12,30,.92); border: 1px solid #ff3fa4; color: #fff; font-size: 12.5px; font-weight: 700;
+  box-shadow: 0 6px 20px rgba(0,0,0,.5);
+}
+.watch-pill[hidden] { display: none !important; }
+.watch-pill button { background: transparent; border: 0; color: #ff9ec9; font-size: 16px; cursor: pointer; padding: 0 4px; }
+.qr-box { display: flex; justify-content: center; padding: 10px; background: #fff; border-radius: 12px; width: fit-content; margin: 10px auto; }
+.qr-box canvas { display: block; }
+
+/* Phone Remote client */
+.phone-remote-overlay {
+  position: fixed; inset: 0; z-index: 120; background: #0d0a12; color: #f6f0ff;
+  overflow: auto; padding: 14px; display: flex; justify-content: center; align-items: flex-start;
+}
+.phone-remote-overlay[hidden] { display: none !important; }
+.phone-remote-card { width: min(420px, 100%); display: flex; flex-direction: column; gap: 12px; }
+.phone-remote-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.phone-remote-screen {
+  background: #1a1224; border: 1px solid var(--line); border-radius: 14px; padding: 12px;
+}
+.phone-remote-ch { font-weight: 800; color: #ffd48a; font-size: 16px; }
+.phone-remote-now { font-size: 13px; color: #e2d8ef; margin-top: 3px; }
+.phone-remote-vol { font-size: 12px; color: #a799bd; margin-top: 4px; }
+.phone-remote-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.phone-remote-grid .rb { min-height: 52px; font-size: 14px; }
+.phone-remote-guide { display: flex; flex-direction: column; gap: 8px; }
+.phone-remote-guide[hidden] { display: none !important; }
+.phone-remote-guide-list { display: flex; flex-direction: column; gap: 5px; max-height: 45vh; overflow: auto; }
+.phone-guide-item {
+  display: flex; gap: 8px; align-items: center; text-align: left; padding: 9px 10px;
+  border-radius: 10px; background: #1d1528; border: 1px solid var(--line); color: #f6f0ff; cursor: pointer;
+}
+.phone-guide-item b { color: #ffd48a; min-width: 42px; }
