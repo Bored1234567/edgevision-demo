@@ -1372,6 +1372,7 @@
     }
     movieButton();
     if (typeof layoutRoomObjects === "function") layoutRoomObjects();
+    if (typeof restoreRoomDevices === "function") restoreRoomDevices();
     if (typeof placeRoomConsole === "function") placeRoomConsole();
     if (typeof layoutRadio === "function") layoutRadio();
   }
@@ -2310,10 +2311,12 @@
     var btn = $("roomRadio");
     if (!btn) return;
     var era = radioEra();
+    var changed = !btn.classList.contains("radio-" + era);
     btn.className = "room-radio radio-" + era + (radioOn ? " on" : "");
     var names = { "60s": "1960s radio", "70s": "1970s radio", "80s": "1980s boombox", "90s": "1990s radio", "00s": "2000s digital radio", "10s": "2010s radio", "20s": "2020s speaker", "50s": "2050s radio", "2070s": "2070s radio" };
     btn.setAttribute("aria-label", (names[era] || "Radio") + (radioOn ? ", on" : ", off"));
     btn.setAttribute("aria-expanded", $("radioPanel") && !$("radioPanel").hidden ? "true" : "false");
+    if (changed && typeof layout === "function" && typeof lastView !== "undefined" && lastView && btn.offsetParent !== null) layout();
   }
   function renderRadioPanel() {
     var list = radioList();
@@ -2710,6 +2713,65 @@
   }
 
 
+  var deviceMarkers = {};
+  function restoreRoomDevices() {
+    Object.keys(deviceMarkers).forEach(function (id) {
+      var el = $(id), marker = deviceMarkers[id];
+      if (el && marker.parentNode) {
+        marker.parentNode.replaceChild(el, marker);
+        el.style.left = ""; el.style.top = ""; el.style.right = ""; el.style.bottom = "";
+        el.style.transform = ""; el.style.transformOrigin = "";
+        el.style.width = ""; el.style.height = "";
+        el.style.position = "";
+        el.style.visibility = "";
+      }
+      delete deviceMarkers[id];
+    });
+    var strip = $("roomDeviceStrip");
+    if (strip) strip.hidden = true;
+  }
+  function dockZoomedDevices() {
+    var strip = $("roomDeviceStrip"), radio = $("roomRadio"), con = $("roomConsole");
+    if (!strip || !radio || !lastView || lastView.z <= 1.01) return false;
+    if (document.body.classList.contains("streamer")) return false;
+
+    strip.hidden = false;
+    [radio, con].forEach(function (el) {
+      if (!el) return;
+      var marker = document.createComment("room device");
+      el.parentNode.replaceChild(marker, el);
+      deviceMarkers[el.id] = marker;
+      strip.appendChild(el);
+      el.style.visibility = "";
+      el.style.left = ""; el.style.top = ""; el.style.right = ""; el.style.bottom = "";
+      el.style.transform = "none"; el.style.transformOrigin = "left top";
+    });
+    radio.removeAttribute("data-tv-hidden");
+    if (con) { con.tabIndex = 0; con.removeAttribute("aria-hidden"); }
+    var W = strip.clientWidth, H = 72;
+    var rb = radio.getBoundingClientRect();
+    var contentBottom = rb.bottom;
+    Array.prototype.forEach.call(radio.children, function (child) {
+      var cr = child.getBoundingClientRect();
+      if (cr.height) contentBottom = Math.max(contentBottom, cr.bottom);
+    });
+    var rw = radio.offsetWidth, rh = Math.max(radio.offsetHeight, contentBottom - rb.top);
+    var f = Math.min(1, (H - 8) / Math.max(rh, 1), (W * .48 - 16) / Math.max(rw, 1));
+    radio.style.transform = "scale(" + f + ")";
+    radio.style.left = (W * .25 - rw * f / 2) + "px";
+    radio.style.top = ((H - rh * f) / 2) + "px";
+    radio.style.bottom = "auto";
+    if (con) {
+      var cw = Math.min(116, W * .36), ch = cw * .6;
+      con.style.position = "absolute";
+      con.style.width = cw + "px"; con.style.height = ch + "px";
+      con.style.left = (W * .75 - cw / 2) + "px";
+      con.style.top = ((H - ch) / 2) + "px";
+      con.style.bottom = "auto";
+    }
+    return true;
+  }
+
   function layoutRadio() {
     var radio = $("roomRadio"), stage = $("stage"), sb = $("screenBox");
     if (!radio || !stage || !sb) return;
@@ -2717,6 +2779,7 @@
     radio.style.transform = ""; radio.style.transformOrigin = "";
     radio.style.visibility = "";
     radio.removeAttribute("data-tv-hidden");
+    if (dockZoomedDevices()) return;
     if (document.body.classList.contains("room-console-on")) return;
     var st = stage.getBoundingClientRect();
     var rr = radio.getBoundingClientRect(), tv = sb.getBoundingClientRect();
@@ -2735,7 +2798,7 @@
     if (!hit(initial, screen) && (!cb || !hit(initial, cb))) return;
 
     var W = st.width, H = st.height;
-    var scales = [1, .72, .55];
+    var scales = [1, .72];
     for (var si = 0; si < scales.length; si++) {
       var f = scales[si], w = rr.width * f, h = rr.height * f;
       var spots = [
@@ -2809,7 +2872,7 @@
       applySound();
     },
     layout: function () { layout(); },
-    ready: function () { placeRoomConsole(); if (pendingConsoleOpen) { pendingConsoleOpen = false; window.EV_ROOM_CONSOLE.open(); } }
+    ready: function () { layout(); if (pendingConsoleOpen) { pendingConsoleOpen = false; window.EV_ROOM_CONSOLE.open(); } }
   };
   var pendingConsoleOpen = false;
   var consoleLoading = null;

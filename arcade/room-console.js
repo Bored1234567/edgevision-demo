@@ -134,7 +134,7 @@
       { x: s.x - cw - gap, y: s.y + s.h + gap }
     ];
     // The radio normally rests in the bottom-left corner of the whole room.
-    var radioArea = { x: 0, y: H * 0.68, w: W * 0.18, h: H * 0.32 };
+    var radioArea = { x: 0, y: H * 0.66, w: W * 0.24, h: H * 0.34 };
     var best = null, bestScore = -1e9;
     function consider(c, i) {
       var box = { x: c.x, y: c.y, w: cw, h: ch };
