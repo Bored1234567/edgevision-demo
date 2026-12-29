@@ -170,7 +170,7 @@
     var W = (info && info.imgW) || 1280, H = (info && info.imgH) || 720;
     var x = Number(b.dataset.x || 40), y = Number(b.dataset.y || 560), w = Number(b.dataset.w || 150), h = Number(b.dataset.h || 90);
     var z = (info && info.z) || 1, tx = (info && info.tx) || 0, ty = (info && info.ty) || 0;
-    var left = x / W * sw * z, top = y / H * sh * z;
+    var left = x / W * sw * z + tx, top = y / H * sh * z + ty;
     var bw = w / W * sw * z, bh = h / H * sh * z;
     b.style.left = left + "px";
     b.style.top = top + "px";

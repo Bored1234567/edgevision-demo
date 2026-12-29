@@ -136,12 +136,12 @@
       b.id = "roomChess";
       b.className = "room-chess";
       b.setAttribute("aria-label", "Play chess");
-      b.innerHTML = '<span class="room-chess-board" aria-hidden="true"></span>';
+      b.innerHTML = '';
       b.addEventListener("click", function () { window.EV_CHESS.openFrom({ from: "room" }); });
       stage.appendChild(b);
     }
     var strip = document.getElementById("roomDeviceStrip");
-    var zoomed = strip && !strip.hidden && strip.contains(document.getElementById("roomRadio"));
+    var zoomed = false; // chessboard always stays in its room spot
     if (zoomed) {
       if (b.parentNode !== strip) strip.appendChild(b);
       b.classList.add("in-strip");
@@ -149,6 +149,7 @@
       if (b.parentNode !== stage) stage.appendChild(b);
       b.classList.remove("in-strip");
     }
+    if (window.EV_PLACE_REAL) window.EV_PLACE_REAL();
   }
   setInterval(placeBoard, 700);
   window.addEventListener("resize", placeBoard);

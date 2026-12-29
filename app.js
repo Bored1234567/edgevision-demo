@@ -1375,6 +1375,7 @@
     if (typeof restoreRoomDevices === "function") restoreRoomDevices();
     if (typeof placeRoomConsole === "function") placeRoomConsole();
     if (typeof layoutRadio === "function") layoutRadio();
+    if (typeof placeRealObjects === "function") placeRealObjects();
   }
 
   // ---------- channel changes ----------
@@ -2738,12 +2739,14 @@
   }
   function dockZoomedDevices() {
     var strip = $("roomDeviceStrip"), radio = $("roomRadio"), con = $("roomConsole");
+    return false; // objects always stay inside the room, even when zoomed
     if (!strip || !radio || !lastView || lastView.z <= 1.01) return false;
     if (document.body.classList.contains("streamer")) return false;
 
     strip.hidden = false;
     [radio, con].forEach(function (el) {
       if (!el) return;
+      if (el.parentNode === strip) return;
       var marker = document.createComment("room device");
       el.parentNode.replaceChild(marker, el);
       deviceMarkers[el.id] = marker;
@@ -2787,6 +2790,7 @@
     radio.removeAttribute("data-tv-hidden");
     if (dockZoomedDevices()) return;
     if (document.body.classList.contains("room-console-on")) return;
+    if (radio.classList.contains("real-placed")) return;
     var st = stage.getBoundingClientRect();
     var rr = radio.getBoundingClientRect(), tv = sb.getBoundingClientRect();
     var screen = { x: tv.left - st.left - 3, y: tv.top - st.top - 3, w: tv.width + 6, h: tv.height + 6 };
@@ -2911,6 +2915,22 @@ $("btnGames").addEventListener("click", function () {
     if (panel) panel.hidden = true;
     loadRoomConsole(true);
   });
+  function addRadioToThings() {
+    var things = $("thingsList");
+    if (!things || $("thingsRadio")) return;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.id = "thingsRadio";
+    b.textContent = "Radio";
+    b.addEventListener("click", function () {
+      $("thingsPanel").hidden = true;
+      var panel = $("radioPanel");
+      if (panel) { panel.hidden = false; renderRadioPanel(); radioStyle(); }
+    });
+    things.appendChild(b);
+  }
+  setInterval(addRadioToThings, 900);
+
   function addConsoleToThings() {
     var things = $("thingsList");
     if (!things || $("thingsConsole")) return;
@@ -2925,6 +2945,7 @@ $("btnGames").addEventListener("click", function () {
 
   // ---------- boot ----------
   loadState().then(function () {
+    state.zoomOut = true; // phones and iPads open on the whole-room view; "Zoom to the TV" is optional
     bind();
     bindRadio();
     bindRoomObjects();
@@ -3045,4 +3066,77 @@ $("btnGames").addEventListener("click", function () {
       }
     } catch (e) {}
   });
+
+  // ---------- realistic room objects (chessboard, game system, radio) ----------
+  function realEraKey(e) { return e === "2070s" ? "70f" : (e || "90s"); }
+  function realObjSrc(kind, era) { return "assets/objects/" + kind + "-" + realEraKey(era) + ".webp"; }
+  function setRealImg(btn, kind, era) {
+    if (!btn) return;
+    var src = realObjSrc(kind, era);
+    var img = btn.querySelector("img.real-obj-img");
+    if (!img) {
+      img = document.createElement("img");
+      img.className = "real-obj-img";
+      img.alt = "";
+      img.draggable = false;
+      img.setAttribute("aria-hidden", "true");
+      img.addEventListener("load", function () { placeRealObjects(); });
+      btn.appendChild(img);
+    }
+    if (img.getAttribute("src") !== src) img.setAttribute("src", src);
+    btn.classList.add("real-obj");
+  }
+  function placeRealOne(btn, spot, lv) {
+    if (!btn) return;
+    var strip = $("roomDeviceStrip");
+    var inStrip = strip && btn.parentNode === strip;
+    if (inStrip) {
+      if (btn.classList.contains("real-placed")) {
+        btn.classList.remove("real-placed");
+        ["left","top","right","bottom","width","height"].forEach(function (p) { btn.style.removeProperty(p); });
+        if (typeof layoutRadio === "function") setTimeout(layoutRadio, 0);
+      }
+      return;
+    }
+    if (!spot) {
+      if (btn.classList.contains("real-placed")) {
+        btn.classList.remove("real-placed");
+        ["left","top","right","bottom","width","height"].forEach(function (p) { btn.style.removeProperty(p); });
+      }
+      return;
+    }
+    var stage = $("stage");
+    var sw = stage.clientWidth, sh = stage.clientHeight;
+    var z = lv.z || 1, tx = lv.tx || 0, ty = lv.ty || 0;
+    var kx = sw / lv.imgW * z, ky = sh / lv.imgH * z;
+    var w = spot[2] * kx;
+    btn.style.left = (spot[0] * kx + tx - w / 2) + "px";
+    btn.style.width = w + "px";
+    var im = btn.querySelector("img.real-obj-img");
+    var ratio = (im && im.naturalWidth) ? im.naturalHeight / im.naturalWidth : 0.6;
+    btn.style.height = (w * ratio) + "px";
+    btn.style.right = "auto";
+    btn.style.bottom = "auto";
+    btn.classList.add("real-placed");
+    btn.style.visibility = "";
+    btn.removeAttribute("data-tv-hidden");
+    var h = btn.offsetHeight || w * 0.6;
+    btn.style.top = (spot[1] * ky + ty - h) + "px";
+  }
+  function placeRealObjects() {
+    var stage = $("stage");
+    if (!stage || !state) return;
+    var rr = roomById(state.room);
+    var era = radioEraSafe();
+    var radio = $("roomRadio"), con = $("roomConsole"), chess = $("roomChess");
+    setRealImg(radio, "radio", era);
+    setRealImg(con, "console", era);
+    setRealImg(chess, "chess", era);
+    var spots = (!rr || rr.custom) ? null : ((window.EDGEVISION_OBJECT_SPOTS || {})[rr.id] || null);
+    var lv = lastView;
+    placeRealOne(chess, spots && spots.chess, lv);
+    placeRealOne(con, spots && spots.console, lv);
+    placeRealOne(radio, spots && spots.radio, lv);
+  }
+  window.EV_PLACE_REAL = placeRealObjects;
 })();
