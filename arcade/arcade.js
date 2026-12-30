@@ -1210,6 +1210,8 @@
 
   function fitCanvasDisplay() {
     var canvas = document.getElementById("arcGameCanvas");
+    // The arcade script can preload before its interface is built.
+    if (!canvas || !canvas.parentElement) return;
     var wrap = canvas.parentElement;
     var cw = Math.max(1, wrap.clientWidth), ch = Math.max(1, wrap.clientHeight);
     var dpr = Math.min(2, window.devicePixelRatio || 1);
