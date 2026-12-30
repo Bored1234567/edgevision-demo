@@ -43,8 +43,8 @@
 
   var FLOORS = {
     "80s": { id: "80s", label: "1980s Neon", bg: "assets/arcade-1980s.webp", accent: "#ff3fa4", accent2: "#2be8ff", games: ["star-viper", "meteor-drift", "neon-chomp", "brick-breaker", "coil-courier", "ribbit-run", "echo-orbs", "cactus-standoff", "claw-machine", "skee-ball", "basketball"] },
-    "90s": { id: "90s", label: "1990s Mall", bg: "assets/arcade-1990s.webp", accent: "#ff9f1a", accent2: "#38f2b0", games: ["turbo-brawl", "highway-rush", "pixel-hopper", "block-drop", "orbit-pop", "critter-bonk", "sky-stack", "crate-crew", "claw-machine", "skee-ball", "basketball"] },
-    "00s": { id: "00s", label: "2000s Cyber", bg: "assets/arcade-2000s.webp", accent: "#2be8ff", accent2: "#ff7f32", games: ["beat-pulse", "hyper-kart", "laser-range", "air-hockey", "comet-slicer", "moon-dock", "putt-pocket", "skyline-dash", "lantern-survivors", "ricochet-lab", "groove-circuit", "claw-machine", "skee-ball", "basketball"] },
+    "90s": { id: "90s", label: "1990s Mall", bg: "assets/arcade-1990s.webp", accent: "#ff9f1a", accent2: "#38f2b0", games: ["turbo-brawl", "highway-rush", "pixel-hopper", "block-drop", "orbit-pop", "critter-bonk", "sky-stack", "crate-crew", "bramblewood-run", "lanternwatch", "twin-sparks", "claw-machine", "skee-ball", "basketball"] },
+    "00s": { id: "00s", label: "2000s Cyber", bg: "assets/arcade-2000s.webp", accent: "#2be8ff", accent2: "#ff7f32", games: ["beat-pulse", "hyper-kart", "laser-range", "air-hockey", "comet-slicer", "moon-dock", "putt-pocket", "skyline-dash", "lantern-survivors", "ricochet-lab", "groove-circuit", "emberdeep-delve", "neon-drift-circuit", "starlit-deck", "claw-machine", "skee-ball", "basketball"] },
     "owner": { id: "owner", label: "My Arcade", bg: "assets/arcade-1990s.webp", accent: "#ffb547", accent2: "#2be8ff", games: [] }
   };
 
@@ -365,6 +365,7 @@
           '<button type="button" class="arc-pill" id="arcPlayBack">← Floor</button>' +
           '<span class="arc-play-title" id="arcPlayTitle">Game</span>' +
           '<button type="button" class="arc-pill" id="arcPlayReset" aria-label="Reset game">&#8635; Reset</button><button type="button" class="arc-pill" id="arcPlayFull">⛶ Full</button>' +
+          '<button type="button" class="arc-pill" id="arcPlayPause" aria-label="Pause game">&#10074;&#10074; Pause</button>' +
           '<button type="button" class="arc-pill" id="arcPlaySfx">🔇 SFX</button>' +
           '<div class="arc-play-stats"><span id="arcPlayScore">Score: 0</span><span id="arcPlayExtra"></span></div>' +
         '</div>' +
@@ -422,6 +423,7 @@
       var pv = document.getElementById("arcPlayView");
       pv.classList.toggle("is-fullscreen");
     });
+    document.getElementById("arcPlayPause").addEventListener("click", function () { setPaused(!gamePaused); });
     document.getElementById("arcPlaySfx").addEventListener("click", function () {
       SFX.setEnabled(!SFX.isEnabled());
       updateSfxButton();
@@ -735,6 +737,25 @@
   var activeGameDef = null;
   var activeRunOpts = null;
   var gameRaf = null;
+  var gamePaused = false;
+  function setPaused(on) {
+    gamePaused = !!on;
+    var b = document.getElementById("arcPlayPause");
+    if (b) { b.innerHTML = gamePaused ? "&#9654; Resume" : "&#10074;&#10074; Pause"; b.setAttribute("aria-label", gamePaused ? "Resume game" : "Pause game"); }
+    if (gamePaused) resetInput();
+    if (activeGame && activeGame.onPause) { try { activeGame.onPause(gamePaused); } catch (e) {} }
+  }
+  function drawPauseBadge() {
+    if (!gameBuf) return;
+    var c = gameBuf.getContext("2d");
+    var w = gameBuf.width, h = gameBuf.height;
+    c.save(); c.setTransform(1, 0, 0, 1, 0, 0);
+    c.fillStyle = "rgba(5,3,12,0.62)"; c.fillRect(0, 0, w, h);
+    c.fillStyle = "#fff"; c.textAlign = "center"; c.textBaseline = "middle";
+    c.font = "bold 30px monospace"; c.fillText("PAUSED", w / 2, h / 2 - 10);
+    c.font = "bold 13px monospace"; c.fillStyle = "#ffcf56"; c.fillText("Press P or tap Resume", w / 2, h / 2 + 20);
+    c.restore();
+  }
   var inp = {
     left: false, right: false, up: false, down: false, a: false, b: false,
     p2Left: false, p2Right: false, p2Up: false, p2Down: false, p2A: false, p2B: false,
@@ -778,7 +799,13 @@
     "moon-dock": { a: "THRUST" },
     "cactus-standoff": { a: "SHOOT" },
     "skyline-dash": { a: "JUMP", b: "SLIDE" },
-    "ricochet-lab": { a: "LAUNCH" }
+    "ricochet-lab": { a: "LAUNCH" },
+    "bramblewood-run": { a: "JUMP", b: "GLIDE" },
+    "emberdeep-delve": { a: "SWORD", b: "DASH" },
+    "lanternwatch": { a: "BUILD", b: "WAVE" },
+    "neon-drift-circuit": { a: "GAS", b: "NITRO" },
+    "starlit-deck": { a: "PLAY", b: "POTION" },
+    "block-drop": { a: "CYCLE" }
   };
   function actionLabel(def, which) {
     var m = ACTION_LABELS[def.id] || {};
@@ -1170,6 +1197,7 @@
 
   function startGameRun(twoP) {
     if (gameRaf) cancelAnimationFrame(gameRaf);
+    setPaused(false);
     resetInput();
     activeRunOpts.twoPlayer = !!twoP;
     if (twoP) unlockBadge("two-player");
@@ -1190,6 +1218,7 @@
         showCabinetOverlay("over", finalScore, msg);
       }
     });
+    if (/[?&]evtest=1/.test(location.search)) window.__EV_ACTIVE_GAME = activeGame;
     if (activeGame.setPortrait) {
       var initWrap = document.getElementById("arcGameCanvas").parentElement;
       activeGame.setPortrait(initWrap.clientHeight > initWrap.clientWidth * 1.05);
@@ -1217,10 +1246,11 @@
     function loop() {
       if (!activeGame) return;
       syncOrientation();
-      activeGame.update(inp);
+      if (!gamePaused) activeGame.update(inp);
       if (!activeGame) return;
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       activeGame.draw(ctx);
+      if (gamePaused) drawPauseBadge();
       presentGame(canvas);
       gameRaf = requestAnimationFrame(loop);
     }
@@ -1324,7 +1354,7 @@
   window.addEventListener("orientationchange", function () { setTimeout(fitCanvasDisplay, 150); });
 
   function forwardPointer(canvas, e, type) {
-    if (!activeGame || !activeGame.onPointer) return;
+    if (!activeGame || !activeGame.onPointer || gamePaused) return;
     var r = canvas.getBoundingClientRect();
     var px = (e.clientX - r.left) * (canvas.width / Math.max(1, r.width));
     var py = (e.clientY - r.top) * (canvas.height / Math.max(1, r.height));
@@ -1338,6 +1368,7 @@
     if (gameRaf) { cancelAnimationFrame(gameRaf); gameRaf = null; }
     if (readyRaf) { cancelAnimationFrame(readyRaf); readyRaf = null; }
     activeGame = null;
+    setPaused(false);
     resetInput();
     var pv = document.getElementById("arcPlayView");
     if (pv) { pv.hidden = true; pv.classList.remove("is-fullscreen"); }
@@ -1354,6 +1385,11 @@
     }
     if (!activeGame) return;
     var k = e.key.toLowerCase();
+    if (k === "p") {
+      if (isDown && !e.repeat && document.getElementById("arcScreenOverlay").hidden) setPaused(!gamePaused);
+      return;
+    }
+    if (gamePaused) return;
     var twoP = activeRunOpts && activeRunOpts.twoPlayer;
     if (twoP) {
       if (k === "a") inp.left = isDown;
