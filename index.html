@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex">
 <title>EdgeVision · Retro TV Beta</title>
 <meta name="description" content="EdgeVision: an original retro TV beta with rooms from the 1960s to the 2070s and an arcade.">
-<link rel="stylesheet" href="styles.css?v=50">
+<link rel="stylesheet" href="styles.css?v=51">
 <meta name="theme-color" content="#0d0a12">
-<link rel="manifest" href="manifest.webmanifest?v=50">
+<link rel="manifest" href="manifest.webmanifest?v=51">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -77,8 +77,8 @@
     var v = document.getElementById("archivePlayer");
     v.muted = true;
     v.preload = "auto";
-    v.src = new URL("intro.mp4?v=50", location.href).href;
-    v.poster = new URL("poster.jpg?v=50", location.href).href;
+    v.src = new URL("intro.mp4?v=51", location.href).href;
+    v.poster = new URL("poster.jpg?v=51", location.href).href;
   } catch (e) {}
 })();
 </script>
@@ -478,8 +478,8 @@
   </div>
 </div>
 
-<script src="channels.js?v=50"></script>
-<script src="ads.js?v=50"></script>
+<script src="channels.js?v=51"></script>
+<script src="ads.js?v=51"></script>
 <script>
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
     var swHadController = !!navigator.serviceWorker.controller;
@@ -498,8 +498,8 @@
     window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(function () {}); });
   }
 </script>
-<script src="analytics.js?v=50"></script>
-<script src="app.js?v=50"></script>
+<script src="analytics.js?v=51"></script>
+<script src="app.js?v=51"></script>
       <div id="radioPanel" class="radio-panel" hidden>
         <div class="radio-panel-head"><b id="radioEra">Radio</b><button id="radioClose" type="button" aria-label="Close radio">&times;</button></div>
         <p id="radioNow" class="radio-now">Off</p>
@@ -515,11 +515,13 @@
     <div class="radio-panel-head"><b>Things in this room</b><button id="thingsClose" type="button" aria-label="Close things">&times;</button></div>
     <div id="thingsList" class="things-list"></div>
   </div>
-<link rel="stylesheet" href="arcade/chess-host.css?v=50">
-<script src="arcade/chess-host.js?v=50" defer></script>
-<link rel="stylesheet" href="arcade/card-games.css?v=50">
-<script src="arcade/card-engine.js?v=50" defer></script>
-<script src="arcade/card-games.js?v=50" defer></script>
+<link rel="stylesheet" href="arcade/chess-host.css?v=51">
+<script src="arcade/chess-host.js?v=51" defer></script>
+<link rel="stylesheet" href="arcade/card-games.css?v=51">
+<script src="arcade/card-engine.js?v=51" defer></script>
+<script src="arcade/card-games.js?v=51" defer></script>
+<link rel="stylesheet" href="arcade/external-host.css?v=51">
+<script src="arcade/external-host.js?v=51" defer></script>
 
 <!-- Kids Mode Parent PIN -->
 <div class="sheet" id="kidsPinSheet" hidden role="dialog" aria-modal="true" aria-labelledby="kidsPinTitle">
@@ -620,11 +622,11 @@
   </div>
 </div>
 
-<link rel="stylesheet" href="tips.css?v=50">
-<script src="tips-core.js?v=50" defer></script>
-<script src="features.js?v=50" defer></script>
-<script src="tips-ui.js?v=50" defer></script>
-<script src="fullscreen-remote.js?v=50" defer></script>
-<script src="crypto-ticker.js?v=50" defer></script>
+<link rel="stylesheet" href="tips.css?v=51">
+<script src="tips-core.js?v=51" defer></script>
+<script src="features.js?v=51" defer></script>
+<script src="tips-ui.js?v=51" defer></script>
+<script src="fullscreen-remote.js?v=51" defer></script>
+<script src="crypto-ticker.js?v=51" defer></script>
 </body>
 </html>

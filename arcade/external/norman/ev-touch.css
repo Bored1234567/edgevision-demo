@@ -1,0 +1,13 @@
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+body { display: flex !important; flex-direction: column; align-items: center; justify-content: center; }
+#evPad {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+  padding: 8px; background: #100e18; z-index: 4;
+}
+#evPad button {
+  min-height: 48px; min-width: 72px; padding: 0 10px;
+  border: 0; border-radius: 10px; background: #e8e0ff; color: #181622;
+  font: 700 14px system-ui, sans-serif; touch-action: none;
+}
+#evExit { background: #3a3350 !important; color: #fff !important; }

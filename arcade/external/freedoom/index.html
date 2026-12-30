@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Freedoom</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #050505; color: #eee; font-family: system-ui, sans-serif; overflow: hidden; }
+  #stage { position: absolute; inset: 0; display: flex; flex-direction: column; }
+  #view { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; min-height: 0; background: #000; }
+  canvas { width: min(100%, calc((100vh - 168px) * 4 / 3)); height: auto; max-height: 100%; image-rendering: pixelated; background: #000; touch-action: none; }
+  #boot[hidden] { display: none !important; }
+  #boot { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: #090909; z-index: 3; }
+  #boot h1 { margin: 0; letter-spacing: 0.12em; font-size: 42px; }
+  #boot p { margin: 0; max-width: 34em; text-align: center; padding: 0 16px; color: #ccc; }
+  #startBtn, #evExit, #pad button { font: 700 15px system-ui, sans-serif; border: 0; border-radius: 8px; }
+  #startBtn { padding: 12px 22px; background: #c45c26; color: white; }
+  #startBtn:disabled { opacity: 0.6; }
+  #evExit { position: absolute; top: 8px; right: 8px; z-index: 8; padding: 8px 12px; background: #222; color: #fff; }
+  #pad { display: none; grid-template-columns: repeat(6, 1fr); gap: 6px; padding: 8px; background: #111; }
+  #pad.on { display: grid; }
+  #pad button { min-height: 48px; background: #2a2a2a; color: #fff; touch-action: none; }
+  #pad button.held { background: #555; }
+  #links { font-size: 12px; }
+  #links a { color: #f0c090; }
+  @media (pointer: fine) and (min-width: 900px) {
+    #pad.on { display: none; }
+    canvas { width: min(100%, calc(100vh * 4 / 3)); }
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="view"><canvas id="canvas" tabindex="-1"></canvas></div>
+  <div id="pad" aria-label="Touch controls">
+    <button type="button" data-key="ArrowLeft">Turn L</button>
+    <button type="button" data-key="ArrowUp">Forward</button>
+    <button type="button" data-key="ArrowDown">Back</button>
+    <button type="button" data-key="ArrowRight">Turn R</button>
+    <button type="button" data-key=",">Strafe L</button>
+    <button type="button" data-key=".">Strafe R</button>
+    <button type="button" data-key="Control">Fire</button>
+    <button type="button" data-key=" ">Use</button>
+    <button type="button" data-key="Shift">Run</button>
+    <button type="button" data-key="Escape">Menu</button>
+    <button type="button" data-key="Enter">Enter</button>
+    <button type="button" data-key="ArrowUp" data-menu="1">Up</button>
+  </div>
+</div>
+<button type="button" id="evExit">Exit to arcade</button>
+<div id="boot">
+  <h1>FREEDOOM</h1>
+  <p>Free levels and art from the Freedoom project, running on the open-source Doom engine. Keyboard: arrows move and turn, Ctrl fires, Space uses, comma and period strafe.</p>
+  <button type="button" id="startBtn" disabled>Loading…</button>
+  <p id="links"><a href="COPYING">Engine license</a> · <a href="FREEDOOM-COPYING.txt">Freedoom license</a> · <a href="FREEDOOM-CREDITS.txt">Freedoom credits</a> · <a href="SOURCE.txt">Source</a></p>
+</div>
+<script>
+(function () {
+  var canvas = document.getElementById("canvas");
+  // Keep the cursor free so Exit to arcade stays clickable. Arrow keys still turn.
+  canvas.requestPointerLock = function () {};
+  if (canvas.webkitRequestPointerLock) canvas.webkitRequestPointerLock = function () {};
+
+  var boot = document.getElementById("boot");
+  var startBtn = document.getElementById("startBtn");
+  var pad = document.getElementById("pad");
+  var started = false;
+  var SAVE_KEY = "edgevision-freedoom-saves-v1";
+  var lastSaved = "";
+
+  var keyInfo = {
+    ArrowUp: { key: "ArrowUp", code: "ArrowUp", keyCode: 38 },
+    ArrowDown: { key: "ArrowDown", code: "ArrowDown", keyCode: 40 },
+    ArrowLeft: { key: "ArrowLeft", code: "ArrowLeft", keyCode: 37 },
+    ArrowRight: { key: "ArrowRight", code: "ArrowRight", keyCode: 39 },
+    Control: { key: "Control", code: "ControlLeft", keyCode: 17 },
+    " ": { key: " ", code: "Space", keyCode: 32 },
+    Shift: { key: "Shift", code: "ShiftLeft", keyCode: 16 },
+    Escape: { key: "Escape", code: "Escape", keyCode: 27 },
+    Enter: { key: "Enter", code: "Enter", keyCode: 13 },
+    ",": { key: ",", code: "Comma", keyCode: 188 },
+    ".": { key: ".", code: "Period", keyCode: 190 }
+  };
+
+  function sendKey(type, name) {
+    var info = keyInfo[name];
+    if (!info) return;
+    var ev = new KeyboardEvent(type, { key: info.key, code: info.code, bubbles: true, cancelable: true });
+    Object.defineProperty(ev, "keyCode", { get: function () { return info.keyCode; } });
+    Object.defineProperty(ev, "which", { get: function () { return info.keyCode; } });
+    document.dispatchEvent(ev);
+  }
+
+  Array.prototype.forEach.call(pad.querySelectorAll("button"), function (btn) {
+    var name = btn.getAttribute("data-key");
+    var down = function (e) { e.preventDefault(); sendKey("keydown", name); btn.classList.add("held"); };
+    var up = function (e) { e.preventDefault(); sendKey("keyup", name); btn.classList.remove("held"); };
+    btn.addEventListener("pointerdown", down);
+    btn.addEventListener("pointerup", up);
+    btn.addEventListener("pointercancel", up);
+    btn.addEventListener("pointerleave", up);
+  });
+
+  function exitGame() {
+    persistSaves();
+    if (document.pointerLockElement) document.exitPointerLock();
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ source: "ev-external", type: "back" }, location.origin);
+    }
+  }
+  document.getElementById("evExit").addEventListener("click", exitGame);
+
+  function restoreSaves() {
+    try {
+      var data = JSON.parse(localStorage.getItem(SAVE_KEY) || "{}");
+      Object.keys(data).forEach(function (name) {
+        if (!/^doomsav[0-9]+\.dsg$/.test(name)) return;
+        var bin = atob(data[name]);
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        window.Module.FS.writeFile("/savefiles/" + name, bytes);
+      });
+      lastSaved = JSON.stringify(data);
+    } catch (e) {}
+  }
+  function persistSaves() {
+    if (!started || !window.Module || !window.Module.FS) return;
+    try {
+      var fs = window.Module.FS;
+      var data = {};
+      fs.readdir("/savefiles").forEach(function (name) {
+        if (!/^doomsav[0-9]+\.dsg$/.test(name)) return;
+        var bytes = fs.readFile("/savefiles/" + name);
+        var bin = "";
+        for (var i = 0; i < bytes.length; i += 8192) {
+          bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+        }
+        data[name] = btoa(bin);
+      });
+      var encoded = JSON.stringify(data);
+      if (encoded !== lastSaved) {
+        localStorage.setItem(SAVE_KEY, encoded);
+        lastSaved = encoded;
+      }
+    } catch (e) {}
+  }
+  setInterval(persistSaves, 1000);
+  window.addEventListener("pagehide", persistSaves);
+
+  window.Module = {
+    canvas: canvas,
+    noInitialRun: true,
+    noExitRuntime: true,
+    preRun: function () {
+      try { window.Module.FS.mkdir("/savefiles"); } catch (e) {}
+      ["freedoom1.wad", "default.cfg"].forEach(function (f) {
+        window.Module.FS.createPreloadedFile("", f, f, true, true);
+      });
+    },
+    onRuntimeInitialized: function () {
+      restoreSaves();
+      startBtn.disabled = false;
+      startBtn.textContent = "Start Freedoom";
+    }
+  };
+
+  startBtn.addEventListener("click", function () {
+    if (started) return;
+    started = true;
+    startBtn.disabled = true;
+    canvas.focus();
+    try {
+      callMain(["-iwad", "freedoom1.wad", "-window", "-nogui", "-nomusic", "-config", "default.cfg", "-savedir", "/savefiles"]);
+      boot.hidden = true;
+      pad.classList.add("on");
+    } catch (e) {
+      started = false;
+      startBtn.disabled = false;
+      startBtn.textContent = "Retry";
+    }
+  });
+
+  var coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+  if (coarse) {
+    canvas.addEventListener("click", function (e) {
+      if (document.pointerLockElement) document.exitPointerLock();
+    });
+  }
+
+  var script = document.createElement("script");
+  script.src = "websockets-doom.js";
+  document.body.appendChild(script);
+})();
+</script>
+<script>
+document.title = "Freedoom";
+new MutationObserver(function () { if (document.title !== "Freedoom") document.title = "Freedoom"; }).observe(document.querySelector("title"), { childList: true, characterData: true, subtree: true });
+</script>
+</body>
+</html>

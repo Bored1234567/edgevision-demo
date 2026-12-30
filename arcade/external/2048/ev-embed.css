@@ -1,0 +1,13 @@
+html, body { height: 100%; margin: 0; }
+body { font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif; }
+.ev-exit {
+  display: block;
+  margin: 12px auto 20px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 6px;
+  background: #8f7a66;
+  color: #f9f6f2;
+  font: 700 16px system-ui, sans-serif;
+}
+.game-credit { text-align: center; color: #776e65; }

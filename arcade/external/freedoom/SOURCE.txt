@@ -1,0 +1,9 @@
+Freedoom engine source (Chocolate Doom compiled to WebAssembly), GPL-2.0:
+https://github.com/Saketh-Chandra/doom-wasm-pwa/tree/a77edfd8bbc7e66b119a49c954f69a8b24e59206
+
+The engine files websockets-doom.js and websockets-doom.wasm are unmodified.
+The page index.html and default.cfg in this folder are EdgeVision's own wrapper and key settings.
+Modified default.cfg: fire is Ctrl, use is Space, strafe is comma and period.
+
+Freedoom game data 0.13.0, BSD 3-clause:
+https://freedoom.github.io/

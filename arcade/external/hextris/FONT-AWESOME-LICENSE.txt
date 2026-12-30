@@ -1,0 +1,4 @@
+Font Awesome 4.1.0 is bundled for the in-game play icon.
+License stated in style/fa/css/font-awesome.min.css:
+Font: SIL OFL 1.1, CSS: MIT License.
+http://fontawesome.io/license

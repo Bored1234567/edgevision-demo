@@ -1,6 +1,6 @@
 {
   "license": "MIT",
-  "note": "All 16 EdgeVision Arcade games, sound synthesis, and UI are original works created for EdgeVision and released under the MIT License. No commercial ROMs or trademarked characters, art, or music are used.",
+  "note": "Most EdgeVision Arcade games, sound synthesis, and UI are original works created for EdgeVision and released under the MIT License. The ready-made games listed below are included under their own licenses, with license and credit files shipped beside each game. No commercial ROMs or trademarked characters are used.",
   "games": [
     {
       "id": "star-viper",
@@ -129,6 +129,85 @@
       "genre": "Neon Pinball (Prize Shop Unlock)",
       "source": "Original (EdgeVision)",
       "license": "MIT"
+    },
+    {
+      "id": "freedoom",
+      "title": "Freedoom",
+      "floor": "90s",
+      "genre": "First-person shooter",
+      "source": "Freedoom project game data; Chocolate Doom engine via doom-wasm",
+      "license": "Engine GPL-2.0; game data BSD-3-Clause",
+      "licenseFiles": [
+        "arcade/external/freedoom/COPYING",
+        "arcade/external/freedoom/FREEDOOM-COPYING.txt",
+        "arcade/external/freedoom/FREEDOOM-CREDITS.txt"
+      ],
+      "sourceUrl": "https://github.com/Saketh-Chandra/doom-wasm-pwa/tree/a77edfd8bbc7e66b119a49c954f69a8b24e59206",
+      "kidsMode": "Hidden unless EV_FREEDOOM_IN_KIDS_MODE is true",
+      "tickets": false
+    },
+    {
+      "id": "2048",
+      "title": "2048",
+      "floor": "00s",
+      "genre": "Sliding tile puzzle",
+      "source": "Gabriele Cirulli, https://github.com/gabrielecirulli/2048",
+      "license": "MIT",
+      "licenseFiles": [
+        "arcade/external/2048/LICENSE.txt"
+      ],
+      "tickets": false
+    },
+    {
+      "id": "onoff",
+      "title": "ONOFF",
+      "floor": "00s",
+      "genre": "Platformer",
+      "source": "Daniel Marino and Brad Dunbar, https://github.com/starzonmyarmz/js13k-2018",
+      "license": "MIT",
+      "licenseFiles": [
+        "arcade/external/onoff/LICENSE"
+      ],
+      "tickets": false
+    },
+    {
+      "id": "radius-raid",
+      "title": "Radius Raid",
+      "floor": "80s",
+      "genre": "Space shooter",
+      "source": "Jack Rugile, https://github.com/jackrugile/radius-raid-js13k",
+      "license": "MIT",
+      "licenseFiles": [
+        "arcade/external/radius-raid/LICENSE.md"
+      ],
+      "tickets": false
+    },
+    {
+      "id": "hextris",
+      "title": "Hextris",
+      "floor": "00s",
+      "genre": "Hex puzzle",
+      "source": "Logan Engstrom, Garrett Finucane, Noah Moroze and Michael Yang, https://github.com/Hextris/hextris",
+      "license": "GPL-3.0-or-later; Font Awesome font SIL OFL 1.1 and CSS MIT",
+      "licenseFiles": [
+        "arcade/external/hextris/LICENSE.md",
+        "arcade/external/hextris/FONT-AWESOME-LICENSE.txt"
+      ],
+      "sourceUrl": "https://github.com/Hextris/hextris",
+      "modified": "Ads, analytics, external requests, share links and bundled display fonts removed; system fonts used.",
+      "tickets": false
+    },
+    {
+      "id": "norman",
+      "title": "Norman the Necromancer",
+      "floor": "90s",
+      "genre": "Action",
+      "source": "Dan Prince, https://github.com/danprince/norman-the-necromancer",
+      "license": "Unlicense",
+      "licenseFiles": [
+        "arcade/external/norman/LICENSE.md"
+      ],
+      "tickets": false
     }
   ],
   "audio": "Decade jukebox reuses EdgeVision's existing live radio streams (80s, 90s, 00s). Arcade ambience and game sound effects are procedurally synthesized via Web Audio API.",

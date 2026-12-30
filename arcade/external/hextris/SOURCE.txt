@@ -1,0 +1,8 @@
+Hextris source: https://github.com/Hextris/hextris
+License: GNU GPL version 3 or later. See LICENSE.md.
+
+This copy is modified for EdgeVision:
+- Removed advertising, analytics, Google Fonts, share buttons and store links.
+- Removed the external score request and the external a.js loader.
+- Replaced bundled display fonts with system fonts.
+The modified files are the ones served from arcade/external/hextris/.

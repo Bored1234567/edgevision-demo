@@ -1,7 +1,7 @@
 /* EdgeVision service worker: enables "Add to Home screen" / install on Android.
    Network first, falling back to the last cached copy of the app shell when offline.
    YouTube requests are never intercepted. */
-var CACHE = "edgevision-shell-v50";
+var CACHE = "edgevision-shell-v51";
 var SHELL = ["./analytics.js", "./privacy.html", "./", "./index.html", "./styles.css", "./app.js", "./features.js", "./fullscreen-remote.js", "./crypto-ticker.js", "./tips-core.js", "./tips-ui.js", "./tips.css", "./chess/vendor/peerjs.min.js", "./chess/vendor/qrcode.min.js", "./assets/decor/lava-lamp.webp", "./assets/decor/plant.webp", "./assets/decor/trophy.webp", "./assets/decor/vinyl-crate.webp", "./assets/decor/plasma-ball.webp", "./assets/decor/flip-clock.webp", "./channels.js", "./ads.js", "./ads/ads.json", "./manifest.webmanifest",
   "./assets/room-video-store.webp", "./assets/room-basement.webp",
   "./assets/room-1980s-living.webp", "./assets/room-2010s-living.webp",
@@ -43,6 +43,8 @@ self.addEventListener("fetch", function (e) {
   }
   var path = url.pathname;
   // Video files and range requests go straight to the network; caching partial (206) responses breaks playback and seeking.
+  // Ready-made games, including Freedoom's large data, load only when opened and are not stored by the service worker.
+  if (path.indexOf("/arcade/external/") >= 0) return;
   if (/\.mp4$/i.test(path) || e.request.headers.has("range")) return;
   var revalidate = e.request.mode === "navigate" || path.endsWith("/") || /\.(html|js|css|json|webmanifest)$/i.test(path) ||
     (e.request.headers.get("accept") || "").indexOf("text/html") >= 0;
