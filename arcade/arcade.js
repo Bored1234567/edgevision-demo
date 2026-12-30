@@ -659,6 +659,7 @@
 
     renderDecorations();
     if (jukeboxPlaying) startJukebox(0);
+    if (window.EV_READYMADE && window.EV_READYMADE.floorRendered) window.EV_READYMADE.floorRendered();
     row.scrollLeft = 0;
     updateSwipeHint();
     if (!row.dataset.swipeWired) {

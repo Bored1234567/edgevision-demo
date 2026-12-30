@@ -1,4 +1,4 @@
-/* EdgeVision ready-made games host (v51).
+/* EdgeVision ready-made games host (v52).
    Lazy iframe cabinets, following arcade/chess-host.js.
    These games are not in the arcade registry, so they stay out of tickets,
    the daily challenge and tournaments. */
@@ -19,7 +19,7 @@
     { id: "hextris", title: "Hextris", floor: "00s", category: "puzzles", src: "arcade/external/hextris/index.html", color: "#e74c3c", marquee: "linear-gradient(135deg,#ffb0a8,#8e241c)" }
   ];
 
-  var overlay = null, frame = null, returnTo = null, openId = null;
+  var overlay = null, frame = null, returnTo = null, returnFloor = null, openId = null;
 
   function kidsOn() {
     return document.body.classList.contains("kids-mode");
@@ -41,17 +41,52 @@
   function cabinetHtml(g) {
     return '<div class="cab-top" aria-hidden="true"></div>' +
       '<div class="cab-marquee"><span class="cab-marquee-art">' + g.title + '</span></div>' +
-      '<div class="cab-bezel"><div class="cab-screen"><span class="cab-ext-art" aria-hidden="true">' + g.title + '</span><span class="cab-screen-glass" aria-hidden="true"></span></div></div>' +
+      '<div class="cab-bezel"><div class="cab-screen"><span class="cab-ext-art" aria-hidden="true">' + g.title + '</span>' + (g.id === "freedoom" ? '<span class="cab-new-tag">NEW</span>' : '') + '<span class="cab-screen-glass" aria-hidden="true"></span></div></div>' +
       '<div class="cab-deck" aria-hidden="true"><span class="cab-stick"><i></i></span><span class="cab-btns"><span></span><span></span><span></span></span></div>' +
       '<div class="cab-coin-door" aria-hidden="true"><span class="cab-slot"></span><span class="cab-slot"></span></div>' +
       '<div class="cab-kick" aria-hidden="true"></div>' +
       '<div class="cab-side cab-side-l" aria-hidden="true"></div><div class="cab-side cab-side-r" aria-hidden="true"></div>';
   }
 
+  function arrangeCabinets(row, floor) {
+    if (floor !== "80s" && floor !== "90s" && floor !== "00s") return false;
+    var changed = false;
+    var children = Array.prototype.slice.call(row.children);
+    var others = children.filter(function (el) { return !el.hasAttribute("data-external"); });
+    var mine = [];
+    GAMES.forEach(function (g) {
+      var el = row.querySelector(':scope > [data-external="' + g.id + '"]');
+      if (el && g.floor === floor) mine.push(el);
+    });
+    var wanted;
+    if (floor === "80s") {
+      // One stays first on the 80s floor; Radius Raid follows it.
+      var lead = others.findIndex ? others.findIndex(function (el) { return el.getAttribute("data-game") === "one-cards"; }) : -1;
+      if (lead > 0) others.unshift(others.splice(lead, 1)[0]);
+      wanted = others.slice(0, 1).concat(mine, others.slice(1));
+    } else {
+      wanted = mine.concat(others);
+    }
+    wanted.forEach(function (el, i) {
+      var at = row.children[i] || null;
+      if (at !== el) { row.insertBefore(el, at); changed = true; }
+    });
+    return changed;
+  }
+
+  var userScrolled = false;
+  function markUserScroll(e) {
+    if (e.target && e.target.closest && e.target.closest("#arcCabinetRow, #arcSwipeHint")) userScrolled = true;
+  }
+  document.addEventListener("touchstart", markUserScroll, { passive: true, capture: true });
+  document.addEventListener("pointerdown", markUserScroll, { passive: true, capture: true });
+  document.addEventListener("wheel", markUserScroll, { passive: true, capture: true });
+
   function syncCabinets() {
     var row = document.getElementById("arcCabinetRow");
     if (!row) return;
     var floor = currentFloor();
+    var added = false;
     GAMES.forEach(function (g) {
       var existing = row.querySelector('[data-external="' + g.id + '"]');
       var show = allowed(g) && (floor === g.floor || floor === "owner");
@@ -62,45 +97,82 @@
       btn.className = "arc-cabinet";
       btn.setAttribute("data-game", g.id);
       btn.setAttribute("data-external", g.id);
-      btn.setAttribute("aria-label", "Play " + g.title);
+      btn.setAttribute("aria-label", "Play " + g.title + (g.id === "freedoom" ? " (new)" : ""));
       btn.style.setProperty("--cab-color", g.color);
       btn.style.setProperty("--cab-glow", g.color + "55");
       btn.style.setProperty("--cab-marquee", g.marquee);
       btn.innerHTML = cabinetHtml(g);
       btn.addEventListener("click", function () { openGame(g.id, { from: "arcade" }); });
       row.appendChild(btn);
+      added = true;
     });
+    var moved = arrangeCabinets(row, floor);
+    // Inserting cabinets before existing ones can shift a snapped mobile row.
+    if ((added || moved) && !userScrolled && floor !== "owner") row.scrollLeft = 0;
+  }
+
+  function matchesQuery(g, q) {
+    if (!q) return true;
+    var aliases = g.id === "freedoom" ? " doom free doom fps shooter first-person shooter" : "";
+    var decade = g.floor === "00s" ? " 2000s" : " 19" + g.floor.replace("s", "") + "s";
+    var text = (g.title + " " + g.id + " " + g.category + " " + g.floor + decade + aliases).toLowerCase();
+    if (text.indexOf(q) >= 0) return true;
+    return g.id === "freedoom" && q.replace(/[^a-z0-9]/g, "") === "freedoom";
   }
 
   function syncFinder() {
-    var grids = document.querySelectorAll(".arc-grid");
-    if (!grids.length) return;
-    var grid = grids[grids.length - 1];
-    var modal = grid.closest(".arc-modal, .arc-modal-body, [role=dialog]") || grid.parentNode;
-    var search = modal && modal.querySelector ? modal.querySelector("input[type=search], input") : null;
-    var q = search ? search.value.trim().toLowerCase() : "";
-    var floorBtn = modal && modal.querySelector ? modal.querySelector(".arc-filter-row .arc-pill.active, [data-filter-floor].active") : null;
+    var search = document.querySelector('#arcadeRoot input[placeholder^="Search games"]');
+    if (!search) return;
+    var body = search.parentNode;
+    var grid = body.querySelector(":scope > .arc-grid");
+    if (!grid) return;
+    var q = search.value.trim().toLowerCase();
+    var filters = body.querySelectorAll(":scope > .arc-filter-row");
+    var floorValues = { "All Floors": "all", "1980s": "80s", "1990s": "90s", "2000s": "00s", "Prize Machines": "prize" };
+    var catValues = { "All Genres": "all", "Action": "action", "Racing": "racing", "Puzzles": "puzzles", "Sports": "sports", "Two-Player": "2p" };
+    var ff = filters[0] && filters[0].querySelector(".arc-pill.active");
+    var cf = filters[1] && filters[1].querySelector(".arc-pill.active");
+    var floorFilter = ff ? (floorValues[ff.textContent.trim()] || "all") : "all";
+    var catFilter = cf ? (catValues[cf.textContent.trim()] || "all") : "all";
+
     GAMES.forEach(function (g) {
       var card = grid.querySelector('[data-external-card="' + g.id + '"]');
-      var text = (g.title + " " + g.category + " " + g.floor).toLowerCase();
-      var show = allowed(g) && (!q || text.indexOf(q) >= 0);
+      var show = allowed(g) && matchesQuery(g, q) &&
+        (floorFilter === "all" || floorFilter === g.floor) &&
+        (catFilter === "all" || catFilter === g.category);
       if (!show) { if (card) card.remove(); return; }
       if (card) return;
       card = document.createElement("div");
       card.className = "arc-card";
       card.setAttribute("data-external-card", g.id);
-      card.innerHTML = "<h3>" + g.title + "</h3><p>" + g.floor.toUpperCase() + " · " + g.category + "</p>";
+      card.innerHTML = "<h3>" + g.title + (g.id === "freedoom" ? ' <span class="arc-finder-new">NEW</span>' : "") + "</h3><p>" + g.floor.toUpperCase() + " · " + g.category + "</p>";
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "arc-pill active";
       btn.textContent = "Walk Up & Play";
       btn.addEventListener("click", function () {
-        var closer = document.querySelector(".arc-modal-close, .arc-close");
+        var closer = document.getElementById("arcModalClose");
         if (closer) closer.click();
         openGame(g.id, { from: "arcade" });
       });
       card.appendChild(btn);
       grid.appendChild(card);
+    });
+
+    // Put the new games at the top of the finder so they are easy to discover.
+    var firstOther = grid.querySelector(':scope > :not([data-external-card])');
+    GAMES.forEach(function (g, i) {
+      var card = grid.querySelector(':scope > [data-external-card="' + g.id + '"]');
+      if (!card) return;
+      // Find the next external card that should follow this one.
+      var before = firstOther;
+      for (var j = i + 1; j < GAMES.length; j++) {
+        var next = grid.querySelector(':scope > [data-external-card="' + GAMES[j].id + '"]');
+        if (next) { before = next; break; }
+      }
+      if (card.nextElementSibling !== before && !(before === null && card === grid.lastElementChild)) {
+        grid.insertBefore(card, before);
+      }
     });
   }
 
@@ -127,7 +199,7 @@
     document.body.classList.remove("ev-external-open");
     openId = null;
     if (returnTo === "arcade" && window.EV_ARCADE && window.EV_ARCADE.open) {
-      try { window.EV_ARCADE.open({}); } catch (e) {}
+      try { window.EV_ARCADE.open(returnFloor ? { floor: returnFloor } : {}); } catch (e) {}
     }
     returnTo = null;
   }
@@ -137,6 +209,7 @@
     if (!allowed(g)) return;
     opts = opts || {};
     returnTo = opts.from || "arcade";
+    returnFloor = returnTo === "arcade" ? (currentFloor() || g.floor) : null;
     openId = id;
     if (!overlay) {
       overlay = document.createElement("div");
@@ -152,7 +225,7 @@
     frame.id = "evExternalFrame";
     frame.title = g.title;
     frame.setAttribute("allow", "autoplay; fullscreen");
-    frame.src = g.src + "?v=51";
+    frame.src = g.src + "?v=52";
     frame.style.cssText = "border:0;width:100%;height:100%;display:block;background:#07040d;";
     overlay.appendChild(frame);
     document.body.classList.add("ev-external-open");
@@ -177,13 +250,40 @@
   }
   setInterval(tick, 400);
 
+  // Reapply immediately after any floor render, finder change or Kids Mode change.
+  var syncQueued = false;
+  function queueSync() {
+    if (syncQueued) return;
+    syncQueued = true;
+    Promise.resolve().then(function () { syncQueued = false; tick(); });
+  }
+  function watch() {
+    if (!document.body) return;
+    new MutationObserver(function (records) {
+      for (var i = 0; i < records.length; i++) {
+        var r = records[i];
+        var t = r.target.nodeType === 1 ? r.target : r.target.parentElement;
+        if (!t) continue;
+        if (t === document.body || t.closest("#arcadeRoot")) { queueSync(); return; }
+        for (var j = 0; j < r.addedNodes.length; j++) {
+          var n = r.addedNodes[j];
+          if (n.nodeType === 1 && (n.id === "arcadeRoot" || (n.querySelector && n.querySelector("#arcadeRoot")))) { queueSync(); return; }
+        }
+      }
+    }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+    document.body.addEventListener("input", queueSync);
+    queueSync();
+  }
+  if (document.body) watch();
+  else document.addEventListener("DOMContentLoaded", watch);
+
   function ensureArcade(cb) {
     if (window.EV_ARCADE) { cb(); return; }
     var chain = Promise.resolve();
     ["arcade/arcade-art.js", "arcade/arcade-games.js", "arcade/arcade-more-games.js", "arcade/games-pack2.js", "arcade/games-plus.js", "arcade/games-plus-up.js", "arcade/games-plus-flag.js", "arcade/games-plus-flag2.js", "arcade/arcade.js"].forEach(function (src) {
       chain = chain.then(function () {
         return (function (src) {
-          var ex = document.querySelector('script[src="' + src + '?v=51"]');
+          var ex = document.querySelector('script[src="' + src + '?v=52"]');
           if (ex) {
             if (ex.dataset.evLoaded === "1") return Promise.resolve();
             return new Promise(function (resolve, reject) {
@@ -193,7 +293,7 @@
           }
           return new Promise(function (resolve, reject) {
             var sc = document.createElement("script");
-            sc.src = src + "?v=51";
+            sc.src = src + "?v=52";
             sc.onload = function () { sc.dataset.evLoaded = "1"; resolve(); };
             sc.onerror = reject;
             document.body.appendChild(sc);
@@ -224,6 +324,10 @@
     open: openGame,
     close: closeGame,
     games: GAMES,
+    floorRendered: function () {
+      userScrolled = false;
+      tick();
+    },
     flags: { freedoomInKidsMode: function () { return EV_FREEDOOM_IN_KIDS_MODE; } }
   };
   openDirect();

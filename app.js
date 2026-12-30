@@ -520,8 +520,8 @@
     try { if (player && playerReady) player.stopVideo(); } catch (e) {}
     var url = archiveUrl(it);
     // Same files with a version suffix so returning visitors don't reuse a cached older intro.
-    if (it && it.src === "intro.mp4") url = fileSrcUrl("intro.mp4?v=51");
-    if (it && it.src === "intro.mp4") v.setAttribute("poster", fileSrcUrl("poster.jpg?v=51")); else v.removeAttribute("poster");
+    if (it && it.src === "intro.mp4") url = fileSrcUrl("intro.mp4?v=52");
+    if (it && it.src === "intro.mp4") v.setAttribute("poster", fileSrcUrl("poster.jpg?v=52")); else v.removeAttribute("poster");
     if (v.getAttribute("src") !== url) v.src = url;
     var start = Math.max(0, offset || 0);
     if (it && it.src === "intro.mp4" && !movieMode) {
@@ -767,7 +767,7 @@
     if (movieCatalogState === "loading") return;
     movieCatalogState = "loading";
     var sc = document.createElement("script");
-    sc.src = "movies-catalog.js?v=51";
+    sc.src = "movies-catalog.js?v=52";
     sc.async = true;
     sc.onload = function () {
       applyMovieCatalog();
@@ -3565,14 +3565,14 @@
       var lk = document.createElement("link");
       lk.id = "evArcadeCss";
       lk.rel = "stylesheet";
-      lk.href = "arcade/arcade.css?v=51";
+      lk.href = "arcade/arcade.css?v=52";
       document.head.appendChild(lk);
     }
     var chain = Promise.resolve();
     ["arcade/arcade-art.js", "arcade/arcade-games.js", "arcade/arcade-more-games.js", "arcade/games-pack2.js", "arcade/games-plus.js", "arcade/games-plus-up.js", "arcade/games-plus-flag.js", "arcade/games-plus-flag2.js", "arcade/one-game.js", "arcade/arcade.js", "arcade/room-console.js"].forEach(function (src) {
       chain = chain.then(function () {
         return (function (src) {
-          var ex = document.querySelector('script[src="' + src + '?v=51"]');
+          var ex = document.querySelector('script[src="' + src + '?v=52"]');
           if (ex) {
             if (ex.dataset.evLoaded === "1") return Promise.resolve();
             return new Promise(function (resolve, reject) {
@@ -3582,7 +3582,7 @@
           }
           return new Promise(function (resolve, reject) {
             var sc = document.createElement("script");
-            sc.src = src + "?v=51";
+            sc.src = src + "?v=52";
             sc.onload = function () { sc.dataset.evLoaded = "1"; resolve(); };
             sc.onerror = reject;
             document.body.appendChild(sc);
@@ -3872,7 +3872,7 @@ $("btnGames").addEventListener("click", function () {
     function loadScript(src) {
       return new Promise(function (resolve, reject) {
         var s = document.createElement("script");
-        s.src = src + "?v=51";
+        s.src = src + "?v=52";
         s.onload = resolve;
         s.onerror = reject;
         document.body.appendChild(s);
@@ -3885,11 +3885,11 @@ $("btnGames").addEventListener("click", function () {
           var lk = document.createElement("link");
           lk.id = "evArcadeCss";
           lk.rel = "stylesheet";
-          lk.href = "arcade/arcade.css?v=51";
+          lk.href = "arcade/arcade.css?v=52";
           document.head.appendChild(lk);
         }
         var loadOnce = function (src) {
-          var ex = document.querySelector('script[src="' + src + '?v=51"]');
+          var ex = document.querySelector('script[src="' + src + '?v=52"]');
           if (ex) {
             if (ex.dataset.evLoaded === "1") return Promise.resolve();
             return new Promise(function (resolve, reject) {
@@ -3899,7 +3899,7 @@ $("btnGames").addEventListener("click", function () {
           }
           return new Promise(function (resolve, reject) {
             var sc = document.createElement("script");
-            sc.src = src + "?v=51";
+            sc.src = src + "?v=52";
             sc.onload = function () { sc.dataset.evLoaded = "1"; resolve(); };
             sc.onerror = reject;
             document.body.appendChild(sc);
@@ -3991,7 +3991,7 @@ $("btnGames").addEventListener("click", function () {
   function setRealImg(btn, kind, era, roomId) {
     if (!btn) return;
     var blended = !!(roomId && (window.EDGEVISION_OBJECT_SPOTS || {})[roomId] && window.EDGEVISION_OBJECT_SPOTS[roomId][kind]);
-    var src = blended ? "assets/objects/rooms/" + roomId + "-" + kind + ".webp?v=51" : realObjSrc(kind, era);
+    var src = blended ? "assets/objects/rooms/" + roomId + "-" + kind + ".webp?v=52" : realObjSrc(kind, era);
     if (blended) btn.setAttribute("data-blended", "1"); else btn.removeAttribute("data-blended");
     var img = btn.querySelector("img.real-obj-img");
     if (!img) {
