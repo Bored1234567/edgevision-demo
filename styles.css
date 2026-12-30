@@ -1263,3 +1263,135 @@ body.mini-pip #screenBox {
 /* v36: Rooms picker groups */
 .rooms-group-head { grid-column: 1 / -1; margin: 10px 0 2px; font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #ffb547; }
 .rooms-group-head:first-child { margin-top: 0; }
+
+/* v39: fullscreen reveal layer, fading room Controls panel, compact fullscreen remote */
+#fullscreenWake.fullscreen-wake-full { z-index: 78; }
+#fullscreenWake.fullscreen-wake-full > div { display: none; }
+#fullscreenWake.fullscreen-wake-full > .fullscreen-wake-cover {
+  display: block; position: absolute; inset: 0; pointer-events: auto; touch-action: manipulation;
+  cursor: default;
+}
+.fullscreen-wake-handle {
+  display: none; position: absolute; left: calc(6px + env(safe-area-inset-left, 0px)); top: 50%;
+  transform: translateY(-50%); pointer-events: none; writing-mode: vertical-rl;
+  padding: 12px 4px; border-radius: 999px;
+  background: rgba(12,10,14,.42); border: 1px solid rgba(255,226,168,.28);
+  color: rgba(255,236,200,.72); font: 700 11px/1.2 system-ui, sans-serif; letter-spacing: .08em;
+  text-transform: uppercase; opacity: .8; white-space: nowrap;
+}
+#fullscreenWake.fullscreen-wake-full .fullscreen-wake-handle { display: block; }
+
+body.fullscreen-ui.room-fullscreen #roomControls { transition: opacity .3s ease; }
+body.fullscreen-ui.room-fullscreen.fullscreen-idle #roomControls { opacity: 0; pointer-events: none; }
+body.fullscreen-ui.room-fullscreen.fullscreen-idle #roomControls * { pointer-events: none; }
+
+#fsRemote { display: none; }
+body.fullscreen-ui #fsRemote {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+  position: fixed; left: calc(12px + env(safe-area-inset-left, 0px));
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  z-index: 79; transition: opacity .3s ease;
+  font-family: inherit;
+}
+body.fullscreen-ui.room-fullscreen #fsRemote { left: auto; right: calc(12px + env(safe-area-inset-right, 0px)); align-items: flex-end; }
+body.fullscreen-ui #fsRemote.is-idle { opacity: 0; pointer-events: none; }
+body.fullscreen-ui #fsRemote.is-idle * { pointer-events: none; }
+#fsRemote .fsr-toggle {
+  min-height: 44px; padding: 8px 16px; border-radius: 999px;
+  background: linear-gradient(160deg, #2a2a30, #141417); border: 1px solid #ffb547; color: #ffe2a8;
+  font-weight: 800; font-size: 14px; letter-spacing: .06em; box-shadow: 0 4px 0 #0b0b0d, 0 8px 20px rgba(0,0,0,.5);
+  touch-action: manipulation;
+}
+#fsRemote .fsr-toggle[aria-expanded="true"] { background: #ffb547; color: #1a1006; }
+#fsRemote .fsr-panel {
+  width: 236px; max-width: calc(100vw - 24px); max-height: calc(100dvh - 90px); overflow: auto;
+  background: linear-gradient(160deg, #2a2a30, #17171b 60%, #101013);
+  border: 1px solid #3a3a42; border-radius: 22px; padding: 10px 12px 12px;
+  box-shadow: 0 14px 30px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.08);
+  color: #eee; display: flex; flex-direction: column; gap: 8px;
+}
+#fsRemote .fsr-panel[hidden], #fsRemote .fsr-guide[hidden] { display: none !important; }
+#fsRemote .fsr-brand { text-align: center; font-size: 10px; letter-spacing: .3em; color: #8d8d98; }
+#fsRemote .fsr-display {
+  background: #0c140c; border: 1px solid #2d4a2d; border-radius: 10px; padding: 6px 10px;
+  color: #9dff9d; font-family: ui-monospace, Menlo, Consolas, monospace; text-shadow: 0 0 6px rgba(120,255,120,.45);
+}
+#fsRemote .fsr-ch { font-weight: 800; font-size: 16px; }
+#fsRemote .fsr-name { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .9; }
+#fsRemote .fsr-entry { font-size: 12px; min-height: 15px; color: #ffd48a; text-shadow: none; }
+#fsRemote .fsr-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+#fsRemote .fsr-btn {
+  min-height: 44px; min-width: 44px; border-radius: 12px; padding: 4px 6px;
+  background: linear-gradient(#3b3b44, #26262c); color: #eee; border: 1px solid #4a4a54;
+  font-weight: 800; font-size: 14px; box-shadow: 0 3px 0 #0b0b0d; touch-action: manipulation;
+}
+#fsRemote .fsr-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #0b0b0d; }
+#fsRemote .fsr-btn.ch { color: #9ff7ee; font-size: 18px; }
+#fsRemote .fsr-btn.on { border-color: #ffb547; color: #ffd48a; }
+#fsRemote .fsr-btn.exit { color: #ffb3b3; }
+#fsRemote .fsr-keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+#fsRemote .fsr-guide { display: flex; flex-direction: column; gap: 6px; }
+#fsRemote .fsr-guide input {
+  min-height: 40px; border-radius: 10px; border: 1px solid #4a4a54; background: #101013; color: #eee; padding: 6px 10px; font-size: 14px;
+}
+#fsRemote .fsr-list { display: flex; flex-direction: column; gap: 4px; max-height: 34dvh; overflow: auto; }
+#fsRemote .fsr-item {
+  display: flex; gap: 8px; align-items: center; text-align: left; min-height: 40px; padding: 6px 9px;
+  border-radius: 10px; background: #1d1d22; border: 1px solid #3a3a42; color: #eee; font-size: 13px;
+}
+#fsRemote .fsr-item b { color: #ffd48a; min-width: 40px; }
+#fsRemote .fsr-item.on { border-color: #ffb547; background: #2c2416; }
+#fsRemote .fsr-kids { font-size: 11px; color: #9ff7ee; text-align: center; }
+@media (max-height: 480px) {
+  #fsRemote .fsr-panel { width: min(440px, calc(100vw - 24px)); }
+  #fsRemote .fsr-keys { grid-template-columns: repeat(6, 1fr); }
+  #fsRemote .fsr-list { max-height: 26dvh; }
+}
+@media (pointer: coarse) {
+  #fsRemote .fsr-btn { min-height: 46px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.fullscreen-ui #fsRemote, body.fullscreen-ui.room-fullscreen #roomControls { transition: none; }
+}
+
+/* Narrow phones: lift the remote above the centered playback bar so they never overlap. */
+@media (max-width: 600px) {
+  body.fullscreen-ui #fsRemote { bottom: calc(58px + env(safe-area-inset-bottom, 0px)); }
+  body.fullscreen-ui #fsRemote .fsr-panel { max-height: calc(100dvh - 130px); }
+}
+
+/* Short landscape phones: lay the remote out in two columns so every button fits without scrolling. */
+@media (max-height: 480px) and (orientation: landscape) {
+  body.fullscreen-ui #fsRemote .fsr-panel {
+    width: min(470px, calc(100vw - 24px));
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; padding: 8px 10px;
+    max-height: calc(100dvh - 76px);
+  }
+  #fsRemote .fsr-brand { display: none; }
+  #fsRemote .fsr-display { grid-column: 1; }
+  #fsRemote .fsr-kids { grid-column: 1; }
+  #fsRemote .fsr-chrow { grid-column: 1; }
+  #fsRemote .fsr-keys { grid-column: 2; grid-row: 1 / span 3; align-content: start; }
+  #fsRemote .fsr-volrow { grid-column: 1; }
+  #fsRemote .fsr-actrow { grid-column: 1; }
+  #fsRemote .fsr-guide { grid-column: 1 / -1; }
+  #fsRemote .fsr-btn { min-height: 42px; white-space: nowrap; padding: 4px 3px; font-size: 13px; }
+  #fsRemote .fsr-btn.ch { font-size: 15px; }
+}
+
+/* v43: fade the idle hint away completely, and mirror supporter remote skins. */
+.fullscreen-wake-handle { transition: opacity .6s ease; }
+#fullscreenWake.fullscreen-wake-full .fullscreen-wake-handle { opacity: .8; }
+#fullscreenWake.fullscreen-wake-full.fullscreen-hint-hidden .fullscreen-wake-handle { opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s linear .6s; }
+body.fullscreen-ui #fsRemote.sup-remote-brass .fsr-panel { background: linear-gradient(160deg, #6b4e1e, #3a2a10 60%, #221807); border-color: #c9a24d; }
+body.fullscreen-ui #fsRemote.sup-remote-brass .fsr-brand { color: #f3d58a; }
+body.fullscreen-ui #fsRemote.sup-remote-brass .fsr-toggle[aria-expanded="false"] { border-color: #c9a24d; }
+body.fullscreen-ui #fsRemote.sup-remote-emerald .fsr-panel { background: linear-gradient(160deg, #14402f, #0b261c 60%, #06160f); border-color: #3fae7c; }
+body.fullscreen-ui #fsRemote.sup-remote-emerald .fsr-brand { color: #9be7c4; }
+body.fullscreen-ui #fsRemote.sup-remote-emerald .fsr-toggle[aria-expanded="false"] { border-color: #3fae7c; }
+body.fullscreen-ui #fsRemote.sup-remote-neon .fsr-panel { background: linear-gradient(160deg, #2a0a3a, #160522 60%, #0b0212); border-color: #ff3fd0; box-shadow: 0 0 18px rgba(255,63,208,.45), 0 14px 30px rgba(0,0,0,.5); }
+body.fullscreen-ui #fsRemote.sup-remote-neon .fsr-brand { color: #5ff4ff; text-shadow: 0 0 6px #5ff4ff; }
+body.fullscreen-ui #fsRemote.sup-remote-neon .fsr-toggle[aria-expanded="false"] { border-color: #ff3fd0; }
+@media (prefers-reduced-motion: reduce) {
+  .fullscreen-wake-handle, #fullscreenWake.fullscreen-wake-full.fullscreen-hint-hidden .fullscreen-wake-handle { transition: none; }
+}

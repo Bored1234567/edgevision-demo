@@ -357,7 +357,7 @@
     "#phoneRemoteOverlay", "#decorSheet", "#streamerSheet", "#settingsSheet",
     "#roomsSheet", "#guideSheet", "#favSheet", "#incomingSheet", "#evChessOverlay",
     // Supporter tip panel: QR code, wallet link and restore signature field.
-    "#supportSheet", "#supQr", "#supOpen", "#supRestoreSig", ".room-card", "#guideSearch", "#nowCh", "#nowCall", "#nowName", "#nowTitle", "#toast", "input", "textarea"
+    "#supportSheet", "#supQr", "#supOpen", "#supRestoreSig", "#fsRemote", ".room-card", "#guideSearch", "#nowCh", "#nowCall", "#nowName", "#nowTitle", "#toast", "input", "textarea"
   ];
   var maskObserver = null;
   function maskPrivateContent() {

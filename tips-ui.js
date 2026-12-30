@@ -227,7 +227,7 @@
     if (typeof qrcode === "function") return Promise.resolve();
     if (!qrLibPromise) qrLibPromise = new Promise(function (resolve) {
       var s = document.createElement("script");
-      s.src = "chess/vendor/qrcode.min.js?v=42";
+      s.src = "chess/vendor/qrcode.min.js?v=43";
       s.onload = resolve; s.onerror = resolve;
       document.head.appendChild(s);
     });
@@ -467,7 +467,7 @@
   function loadFallbackVerifier() {
     if (!fallbackPromise) fallbackPromise = new Promise(function (resolve, reject) {
       var s = document.createElement("script");
-      s.src = "tips-vendor/tips-nacl.min.js?v=42";
+      s.src = "tips-vendor/tips-nacl.min.js?v=43";
       s.onload = function () { if (window.EVTipsNacl) resolve(window.EVTipsNacl); else { fallbackPromise = null; reject(new Error("fallback")); } };
       s.onerror = function () { fallbackPromise = null; s.remove(); reject(new Error("fallback")); };
       document.head.appendChild(s);

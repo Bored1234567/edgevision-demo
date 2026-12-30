@@ -1295,9 +1295,14 @@
     try { return a.matches(":focus-visible"); } catch (e) { return true; }
   }
   function fsKeepVisible(el) {
-    if (el.id === "roomControlsToggle" && document.body.classList.contains("room-controls-open")) return true;
+    // Fullscreen controls always fade when idle, even if the room Controls panel is open
+    // or the mouse rests on a button. Only keyboard focus keeps a control visible.
     if (fsKeyboardFocus(el)) return true;
-    return fsPointer === "mouse" && el.matches(":hover");
+    if (el.id === "roomControlsToggle") {
+      var rc = $("roomControls");
+      if (rc && fsKeyboardFocus(rc)) return true;
+    }
+    return false;
   }
   function fsUpdateWakeZones() {
     var idle = false;
@@ -1344,9 +1349,14 @@
         var el = $(id);
         if (el) el.classList.toggle("is-idle", !fsKeepVisible(el));
       });
+      // Keys pressed while focus sits inside the YouTube frame never reach this page,
+      // so hand focus back when the controls go idle and a key press can wake them.
+      var ae = document.activeElement;
+      if (ae && ae.tagName === "IFRAME" && ae.blur) { try { ae.blur(); } catch (e) {} }
       fsUpdateWakeZones();
-    }, 2500);
+    }, ($("fsrPanel") && !$("fsrPanel").hidden) ? 6000 : 2500);
   }
+  document.addEventListener("ev-fullscreen-remote-open", function () { if (fsMode) wakeRoomExit(); });
   function syncFullscreenAutoHide() {
     var room = isRoomFull();
     var tv = !room && isTvFull();
@@ -3323,16 +3333,16 @@
       var lk = document.createElement("link");
       lk.id = "evArcadeCss";
       lk.rel = "stylesheet";
-      lk.href = "arcade/arcade.css?v=42";
+      lk.href = "arcade/arcade.css?v=43";
       document.head.appendChild(lk);
     }
     var chain = Promise.resolve();
     ["arcade/arcade-art.js", "arcade/arcade-games.js", "arcade/arcade-more-games.js", "arcade/arcade.js", "arcade/room-console.js"].forEach(function (src) {
       chain = chain.then(function () {
         return new Promise(function (resolve, reject) {
-          if (document.querySelector('script[src="' + src + '?v=42"]')) return resolve();
+          if (document.querySelector('script[src="' + src + '?v=43"]')) return resolve();
           var sc = document.createElement("script");
-          sc.src = src + "?v=42"; sc.onload = resolve; sc.onerror = reject;
+          sc.src = src + "?v=43"; sc.onload = resolve; sc.onerror = reject;
           document.body.appendChild(sc);
         });
       });
@@ -3546,7 +3556,7 @@ $("btnGames").addEventListener("click", function () {
     function loadScript(src) {
       return new Promise(function (resolve, reject) {
         var s = document.createElement("script");
-        s.src = src + "?v=42";
+        s.src = src + "?v=43";
         s.onload = resolve;
         s.onerror = reject;
         document.body.appendChild(s);
@@ -3559,11 +3569,11 @@ $("btnGames").addEventListener("click", function () {
           var lk = document.createElement("link");
           lk.id = "evArcadeCss";
           lk.rel = "stylesheet";
-          lk.href = "arcade/arcade.css?v=42";
+          lk.href = "arcade/arcade.css?v=43";
           document.head.appendChild(lk);
         }
         var loadOnce = function (src) {
-          if (document.querySelector('script[src="' + src + '?v=42"]')) return Promise.resolve();
+          if (document.querySelector('script[src="' + src + '?v=43"]')) return Promise.resolve();
           return loadScript(src);
         };
         arcadeLoading = loadOnce("arcade/arcade-art.js")
@@ -3632,7 +3642,7 @@ $("btnGames").addEventListener("click", function () {
   function setRealImg(btn, kind, era, roomId) {
     if (!btn) return;
     var blended = !!(roomId && (window.EDGEVISION_OBJECT_SPOTS || {})[roomId] && window.EDGEVISION_OBJECT_SPOTS[roomId][kind]);
-    var src = blended ? "assets/objects/rooms/" + roomId + "-" + kind + ".webp?v=42" : realObjSrc(kind, era);
+    var src = blended ? "assets/objects/rooms/" + roomId + "-" + kind + ".webp?v=43" : realObjSrc(kind, era);
     if (blended) btn.setAttribute("data-blended", "1"); else btn.removeAttribute("data-blended");
     var img = btn.querySelector("img.real-obj-img");
     if (!img) {

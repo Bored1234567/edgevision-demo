@@ -304,7 +304,7 @@
       var card = document.createElement("div");
       card.className = "decor-card" + (isActive ? " on" : "") + (supLocked ? " sup-locked" : "");
       card.innerHTML =
-        '<img src="' + item.img + '?v=42" alt="' + item.name + '" loading="lazy">' +
+        '<img src="' + item.img + '?v=43" alt="' + item.name + '" loading="lazy">' +
         '<div class="decor-name">' + item.name + '</div>' +
         '<button type="button" class="btn' + (isActive ? " primary" : "") + '" data-decor="' + item.id + '">' +
         (item.supporter ? (supLocked ? "Supporter reward · $" + (item.tier === 2 ? 10 : item.tier === 3 ? 20 : 50) + " tier" : (isActive ? "In room (Remove)" : "Place in room")) : (isOwned ? (isActive ? "In room (Remove)" : "Place in room") : ("Buy · " + item.price + " tickets"))) +
@@ -380,7 +380,7 @@
       var byPx = (slot[1] / 720) * sh * z + ty;
       var img = document.createElement("img");
       img.className = "room-decor-item";
-      img.src = item.img + "?v=42";
+      img.src = item.img + "?v=43";
       img.alt = "";
       img.draggable = false;
       img.style.width = wPx + "px";
@@ -413,7 +413,7 @@
     if (check()) return Promise.resolve();
     return new Promise(function (resolve, reject) {
       var s = document.createElement("script");
-      s.src = src + "?v=42";
+      s.src = src + "?v=43";
       s.onload = resolve;
       s.onerror = reject;
       document.head.appendChild(s);
