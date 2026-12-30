@@ -4,7 +4,7 @@
 
   var CONFIG = {
     gaMeasurementId: "G-SC3LGRNL8D",       // GA4 measurement ID, for example "G-XXXXXXXXXX"
-    clarityProjectId: "",      // Microsoft Clarity project ID
+    clarityProjectId: "100x3gi3kjk",      // Microsoft Clarity project ID
     allowedHosts: ["edge5.io", "www.edge5.io"],
     localDebugParam: "ev_analytics_debug", // Localhost only: ?ev_analytics_debug=1
     countryEndpoint: "",       // Optional same-origin endpoint returning {"country":"US"}
