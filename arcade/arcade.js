@@ -42,9 +42,9 @@
   ];
 
   var FLOORS = {
-    "80s": { id: "80s", label: "1980s Neon", bg: "assets/arcade-1980s.webp", accent: "#ff3fa4", accent2: "#2be8ff", games: ["star-viper", "meteor-drift", "neon-chomp", "brick-breaker", "claw-machine", "skee-ball", "basketball"] },
-    "90s": { id: "90s", label: "1990s Mall", bg: "assets/arcade-1990s.webp", accent: "#ff9f1a", accent2: "#38f2b0", games: ["turbo-brawl", "highway-rush", "pixel-hopper", "block-drop", "claw-machine", "skee-ball", "basketball"] },
-    "00s": { id: "00s", label: "2000s Cyber", bg: "assets/arcade-2000s.webp", accent: "#2be8ff", accent2: "#ff7f32", games: ["beat-pulse", "hyper-kart", "laser-range", "air-hockey", "claw-machine", "skee-ball", "basketball"] },
+    "80s": { id: "80s", label: "1980s Neon", bg: "assets/arcade-1980s.webp", accent: "#ff3fa4", accent2: "#2be8ff", games: ["star-viper", "meteor-drift", "neon-chomp", "brick-breaker", "coil-courier", "ribbit-run", "echo-orbs", "cactus-standoff", "claw-machine", "skee-ball", "basketball"] },
+    "90s": { id: "90s", label: "1990s Mall", bg: "assets/arcade-1990s.webp", accent: "#ff9f1a", accent2: "#38f2b0", games: ["turbo-brawl", "highway-rush", "pixel-hopper", "block-drop", "orbit-pop", "critter-bonk", "sky-stack", "crate-crew", "claw-machine", "skee-ball", "basketball"] },
+    "00s": { id: "00s", label: "2000s Cyber", bg: "assets/arcade-2000s.webp", accent: "#2be8ff", accent2: "#ff7f32", games: ["beat-pulse", "hyper-kart", "laser-range", "air-hockey", "comet-slicer", "moon-dock", "putt-pocket", "skyline-dash", "lantern-survivors", "ricochet-lab", "groove-circuit", "claw-machine", "skee-ball", "basketball"] },
     "owner": { id: "owner", label: "My Arcade", bg: "assets/arcade-1990s.webp", accent: "#ffb547", accent2: "#2be8ff", games: [] }
   };
 
@@ -768,7 +768,17 @@
     "claw-machine": { a: "DROP" },
     "skee-ball": { a: "HOLD & ROLL" },
     "basketball": { a: "SHOOT" },
-    "pinball-flux": { a: "LEFT FLIP", b: "RIGHT FLIP" }
+    "pinball-flux": { a: "LEFT FLIP", b: "RIGHT FLIP" },
+    "critter-bonk": { a: "BONK" },
+    "orbit-pop": { a: "SHOOT" },
+    "sky-stack": { a: "DROP" },
+    "crate-crew": { a: "RESTART", b: "UNDO" },
+    "putt-pocket": { a: "PUTT" },
+    "comet-slicer": { a: "SLICE" },
+    "moon-dock": { a: "THRUST" },
+    "cactus-standoff": { a: "SHOOT" },
+    "skyline-dash": { a: "JUMP", b: "SLIDE" },
+    "ricochet-lab": { a: "LAUNCH" }
   };
   function actionLabel(def, which) {
     var m = ACTION_LABELS[def.id] || {};
@@ -797,7 +807,22 @@
     "claw-machine": "◀ ▶ move the claw · DROP to grab",
     "skee-ball": "◀ ▶ aim · hold SHOOT, then let go to roll",
     "basketball": "◀ ▶ aim · SHOOT, or tap the screen",
-    "pinball-flux": "LEFT FLIP and RIGHT FLIP work the flippers"
+    "pinball-flux": "LEFT FLIP and RIGHT FLIP work the flippers",
+    "coil-courier": "D-pad or swipe to steer · eat parcels, avoid walls and your tail",
+    "ribbit-run": "D-pad or swipe to hop · cross the road and ride the lily pads home",
+    "echo-orbs": "Watch the orbs flash, then repeat with the D-pad or by tapping the orbs",
+    "cactus-standoff": "▲ ▼ move · SHOOT fires · move while firing to angle bank shots · first to 7",
+    "orbit-pop": "◀ ▶ aim · SHOOT, or tap where you want to shoot · match 3 or more",
+    "critter-bonk": "Tap critters to bonk them, or move the hammer with the D-pad and press BONK",
+    "sky-stack": "DROP or tap to stack · land blocks dead-center for PERFECT bonuses",
+    "crate-crew": "D-pad or swipe to move · push every crate onto a dock · UNDO, or RESTART the room",
+    "putt-pocket": "◀ ▶ aim · hold PUTT to charge, release to putt · or drag back and let go",
+    "comet-slicer": "Swipe across comets, or move the blade with the D-pad while holding SLICE · avoid mines",
+    "moon-dock": "◀ ▶ rotate · ▲ or THRUST to climb · land softly on a lit pad",
+    "skyline-dash": "JUMP, and press again in the air for a double jump · SLIDE under obstacles · or swipe",
+    "lantern-survivors": "D-pad or drag to move · your lantern attacks on its own · tap upgrade cards",
+    "ricochet-lab": "Drag back from the launcher and release, or aim with the D-pad and press LAUNCH",
+    "groove-circuit": "Tap the four pads when notes reach the line · keep the groove meter up"
   };
   function touchHintFor(def, twoPlayer) {
     if (twoPlayer) return "Each player uses the buttons on their own side";
