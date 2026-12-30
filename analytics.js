@@ -588,7 +588,7 @@
     } catch (e) {}
   }
 
-  function requestUrl(input) {
+  function requestUrlString(input) {
     try {
       if (!input) return "";
       if (typeof input === "string") return input;
@@ -597,13 +597,13 @@
     } catch (e) { return ""; }
   }
   function analyticsRequest(input) {
-    try { return /(^|\/\/|\.)(google-analytics\.com|analytics\.google\.com|googletagmanager\.com|clarity\.ms)\//i.test(requestUrl(input)); }
+    try { return /(^|\/\/|\.)(google-analytics\.com|analytics\.google\.com|googletagmanager\.com|clarity\.ms)\//i.test(requestUrlString(input)); }
     catch (e) { return false; }
   }
   // Drop any analytics request whose URL or body carries a wallet address, signature or payment link.
   function sensitivePayload(input, body) {
     try {
-      if (sensitiveValue(requestUrl(input))) return true;
+      if (sensitiveValue(requestUrlString(input))) return true;
       if (typeof body === "string") return sensitiveValue(body);
       if (body && typeof URLSearchParams !== "undefined" && body instanceof URLSearchParams) return sensitiveValue(body.toString());
       if (body && typeof Blob !== "undefined" && body instanceof Blob && typeof body.text === "function") {
