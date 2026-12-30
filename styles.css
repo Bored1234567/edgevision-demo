@@ -1395,3 +1395,36 @@ body.fullscreen-ui #fsRemote.sup-remote-neon .fsr-toggle[aria-expanded="false"] 
 @media (prefers-reduced-motion: reduce) {
   .fullscreen-wake-handle, #fullscreenWake.fullscreen-wake-full.fullscreen-hint-hidden .fullscreen-wake-handle { transition: none; }
 }
+
+/* v44: opening intro controls */
+.intro-controls {
+  position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%);
+  z-index: 8; display: flex; align-items: center; justify-content: center;
+  gap: 8px; width: max-content; max-width: calc(100% - 16px);
+  pointer-events: none; transition: opacity .3s ease;
+}
+.intro-controls button {
+  pointer-events: auto; border-radius: 999px; font: inherit; font-weight: 800;
+  white-space: nowrap; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.4);
+  touch-action: manipulation;
+}
+.intro-controls .intro-sound {
+  min-height: 42px; padding: 8px 18px; border: 1px solid #ffe2a8;
+  background: #ffb547; color: #211400; font-size: 15px;
+}
+.intro-controls .intro-skip {
+  min-height: 34px; padding: 5px 12px; border: 1px solid rgba(255,255,255,.4);
+  background: rgba(12,10,16,.82); color: #fff; font-size: 13px;
+}
+.intro-controls button:focus-visible { outline: 3px solid #5ff4ff; outline-offset: 2px; }
+body.fullscreen-ui .intro-controls {
+  position: fixed; left: 50%; top: calc(12px + env(safe-area-inset-top, 0px));
+  bottom: auto; transform: translateX(-50%); z-index: 77;
+}
+body.fullscreen-ui.fullscreen-idle .intro-controls { opacity: 0; }
+body.fullscreen-ui.fullscreen-idle .intro-controls button { pointer-events: none; }
+@media (max-width: 600px) {
+  .intro-controls { bottom: 8px; gap: 6px; }
+  .intro-controls .intro-sound { min-height: 38px; padding: 6px 12px; font-size: 13px; }
+  .intro-controls .intro-skip { min-height: 34px; padding: 5px 10px; font-size: 12px; }
+}
