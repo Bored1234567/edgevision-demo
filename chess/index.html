@@ -4227,6 +4227,16 @@ function executeMoveUci(uci, fromRemote = false) {
   const v14Mover = chess.turn();
   const rec = chess.move(uci);
   if (!rec) return false;
+  if (chess.history().length === 1) {
+    try {
+      var analyticsParent = window.parent !== window ? window.parent.EV_ANALYTICS : null;
+      if (analyticsParent) {
+        analyticsParent.track("chess_start", {
+          chess_mode: ["computer", "pass", "link", "puzzle"].includes(state.mode) ? state.mode : "other"
+        });
+      }
+    } catch (e) {}
+  }
   state.selectedSq = null;
   state.legalTargets = [];
   state.hintSquares = [];

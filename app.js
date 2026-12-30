@@ -20,6 +20,15 @@
   var sessionChannels = []; // shared "just watch" channels, kept in memory for this visit only
 
   var $ = function (id) { return document.getElementById(id); };
+  function evTrack(name, params) {
+    try {
+      if (window.EV_ANALYTICS) return window.EV_ANALYTICS.track(name, params);
+    } catch (e) {}
+    return false;
+  }
+  function evSync() {
+    try { if (window.EV_ANALYTICS) window.EV_ANALYTICS.sync(); } catch (e) {}
+  }
   var state = null;
   var saveState = { db: null, dbOk: false, lsOk: false, blocked: false, timer: null, lastSaved: null };
 
@@ -410,6 +419,7 @@
 
 
   var dmState = { paused: false, time: 0, duration: 0 };
+  var dmAnalyticsPlaying = false;
   function dmEl() { return $("dmPlayer"); }
   function dmShowing() {
     var f = dmEl();
@@ -447,6 +457,10 @@
     if (data.event === "durationchange" && data.duration != null) dmState.duration = Number(data.duration) || dmState.duration;
     if (data.event === "pause") dmState.paused = true;
     if (data.event === "play" || data.event === "playing") dmState.paused = false;
+    if (dmEl() && e.source === dmEl().contentWindow) {
+      if (data.event === "play" || data.event === "playing") { dmAnalyticsPlaying = true; evSync(); }
+      if (data.event === "pause" || data.event === "ended" || data.event === "waiting") { dmAnalyticsPlaying = false; evSync(); }
+    }
   });
 
   var dmHeldSrc = "";
@@ -457,6 +471,7 @@
     try { if (player && playerReady) player.stopVideo(); } catch (e) {}
     showDm(true);
     dmState = { paused: false, time: offset || 0, duration: it.dur || 0 };
+    dmAnalyticsPlaying = false;
     var start = Math.max(0, Math.floor(offset || 0));
     var dmSrc = "https://geo.dailymotion.com/player/x2dszu5.html?video=" + encodeURIComponent(it.dm) + "&autoplay=true&mute=true&startTime=" + start;
     if (radioOn) {
@@ -618,6 +633,7 @@
     if (resume === "restart") clearMovieProgress(movie.id);
     else if (resume) startAt = savedMovieTime(movie.id);
     movieMode = { movie: movie, startedAt: Date.now(), resumeTarget: startAt };
+    evSync();
     state.power = true;
     document.body.classList.remove("powered-off");
     tuned = true;
@@ -643,11 +659,16 @@
     setNowStatus((movie.ia || isFileSrc(movie)) ? ((movie.by || "Open video") + fromText) : ("Movie" + fromText));
     movieButton();
     renderNow();
+    if (window.EV_ANALYTICS) {
+      var analyticsMovie = window.EV_ANALYTICS.movieParams(movie, startAt > 0);
+      if (analyticsMovie) evTrack("movie_play", analyticsMovie);
+    }
   }
   var pendingMovie = null;
   function backToLive() {
     saveMovieProgress();
     movieMode = null;
+    evSync();
     showArchive(false);
     tune(state.channel, { auto: true, leaveMovie: true });
     movieButton();
@@ -690,6 +711,7 @@
     if (!opts.keepMovie) movieMode = null;
     var ch = findChannel(chId) || allChannels()[0];
     state.channel = ch.id;
+    evSync();
     if (!state.power) { current.chId = ch.id; renderNow(); return; }
     if (!tuned && !opts.auto) { renderNow(); return; }
     if (!playerReady) {
@@ -718,6 +740,7 @@
   }
 
   function onPlayerState(e) {
+    setTimeout(evSync, 0);
     var S = YT.PlayerState;
     if (e.data === S.PLAYING) {
       errorSkips = 0;
@@ -875,6 +898,7 @@
       } catch (e) {}
     }
     syncTransport();
+    evSync();
     setNowStatus(playbackPaused() ? "Paused" : "");
   }
   function seekBy(delta) {
@@ -925,6 +949,8 @@
     if (movieMode || manualHold) return;
     var ch = findChannel(current.chId);
     if (!ch || !state.power) return;
+    // The intro always plays from its own start, so it has no schedule position to drift back to.
+    if (ch.id === "intro") return;
     var items0 = playItems(ch);
     var curIt = items0[current.index];
     if (curIt && curIt.live) return;
@@ -994,6 +1020,7 @@
       renderDecades();
       return;
     }
+    var previousAnalyticsDecade = state.decade;
     if (state.decade !== d.id) rememberDecade();
     state.decade = d.id;
     var mem = state.decadeMemory[d.id] || {};
@@ -1006,6 +1033,9 @@
     if (state.channel !== chId) changeChannel(chId, { auto: true });
     else { renderNow(); renderDecades(); }
     save();
+    if (previousAnalyticsDecade !== state.decade) {
+      evTrack("decade_select", { decade: state.decade });
+    }
   }
 
 
@@ -1097,6 +1127,7 @@
     });
   }
   function setRoom(id) {
+    var previousAnalyticsRoom = state.room;
     var r = roomById(id);
     state.room = r.id;
     if (r.decade && state.decade !== r.decade) state.decade = r.decade;
@@ -1117,6 +1148,9 @@
       consoleEraWanted = radioEraSafe();
     }
     save();
+    if (previousAnalyticsRoom !== state.room && window.EV_ANALYTICS) {
+      evTrack("room_select", window.EV_ANALYTICS.roomParams(r, state.decade));
+    }
   }
 
   function escapeHtml(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -1127,6 +1161,7 @@
   }
 
   function renderNow() {
+    evSync();
     if (movieMode && movieMode.movie) {
       var mv = movieMode.movie;
       $("nowCh").textContent = "MOVIE";
@@ -1518,6 +1553,23 @@
   }
 
 
+  function evFullscreen() {
+    if (!window.EV_ANALYTICS) return;
+    var mode = isRoomFull() ? "room" : isTvFull() ? "tv" : fullscreenElement() ? "other" : "";
+    try { window.EV_ANALYTICS.fullscreen(mode); } catch (e) {}
+  }
+  var originalSyncRoomFull = syncRoomFullButtons;
+  syncRoomFullButtons = function () {
+    var result = originalSyncRoomFull.apply(this, arguments);
+    evFullscreen();
+    return result;
+  };
+  var originalSyncFull = syncFullButtons;
+  syncFullButtons = function () {
+    var result = originalSyncFull.apply(this, arguments);
+    evFullscreen();
+    return result;
+  };
   function applyQuad(el, r, boxW, boxH, pxPerImg) {
     if (!r.quad || isTvFull()) {
       el.style.transform = "";
@@ -1672,6 +1724,7 @@
     }
     errorSkips = 0;
     state.channel = ch.id;
+    evSync();
     if (!Array.isArray(state.recent)) state.recent = [];
     state.recent = [ch.id].concat(state.recent.filter(function (x) { return x !== ch.id; })).slice(0, 10);
     if (!tuned) { tuned = true; } // picking a channel counts as turning on
@@ -1729,6 +1782,10 @@
     id = id || state.channel;
     var i = state.favorites.indexOf(id);
     if (i >= 0) state.favorites.splice(i, 1); else state.favorites.push(id);
+    if (window.EV_ANALYTICS) {
+      var favParams = window.EV_ANALYTICS.channelParams(findChannel(id));
+      if (favParams) evTrack(i >= 0 ? "favorite_remove" : "favorite_add", favParams);
+    }
     save();
     renderNow();
     if (!$("guideSheet").hidden) renderGuide();
@@ -1747,6 +1804,7 @@
     layout();
     renderNow();
     save();
+    evSync();
   }
 
   // number entry
@@ -2043,7 +2101,7 @@
     confirmAsk("Delete channel “" + (ch ? ch.name : "") + "”?", function () {
       state.custom = state.custom.filter(function (c) { return c.id !== id; });
       state.favorites = state.favorites.filter(function (f) { return f !== id; });
-      if (state.channel === id) { state.channel = BUILTIN[0].id; tune(state.channel, { auto: true }); }
+      if (state.channel === id) { state.channel = BUILTIN[0].id; evSync(); tune(state.channel, { auto: true }); }
       saveNow();
       renderMine(); renderNow();
     });
@@ -2301,6 +2359,7 @@
       } else if (typeof st.ch === "string" && findChannel(st.ch)) {
         state.channel = st.ch;
       }
+      evSync();
       return true;
     } catch (e) { return false; }
   }
@@ -2367,6 +2426,7 @@
         if (!o || o.format !== "edgevision-backup" || !o.state) throw new Error("bad");
         var keepPower = state.power;
         state = sanitize(o.state);
+        evSync();
         state.power = keepPower;
         setRoom(state.room);
         tuned = true;
@@ -2547,6 +2607,7 @@
       confirmAsk("Reset EdgeVision? This removes your custom channels and favorites on this device.", function () {
         var fresh = defaults();
         state = fresh;
+        evSync();
         try { localStorage.removeItem(LS_KEY); } catch (e) {}
         dbPut(LS_KEY, Object.assign(snapshot(), { savedAt: Date.now() }));
         state.decade = "90s";
@@ -2706,6 +2767,7 @@
   }
   function startRadio() {
     radioOn = true;
+    evSync();
     radioDecade = radioEra();
     muteTvForRadio();
     playRadioTrack();
@@ -2713,6 +2775,7 @@
   }
   function stopRadio(keepTvMuted) {
     radioOn = false;
+    evSync();
     var audio = $("radioAudio");
     if (audio) { try { audio.pause(); } catch (e) {} }
     if (!keepTvMuted) applySound();
@@ -3232,16 +3295,16 @@
       var lk = document.createElement("link");
       lk.id = "evArcadeCss";
       lk.rel = "stylesheet";
-      lk.href = "arcade/arcade.css?v=37";
+      lk.href = "arcade/arcade.css?v=38";
       document.head.appendChild(lk);
     }
     var chain = Promise.resolve();
     ["arcade/arcade-art.js", "arcade/arcade-games.js", "arcade/arcade-more-games.js", "arcade/arcade.js", "arcade/room-console.js"].forEach(function (src) {
       chain = chain.then(function () {
         return new Promise(function (resolve, reject) {
-          if (document.querySelector('script[src="' + src + '?v=37"]')) return resolve();
+          if (document.querySelector('script[src="' + src + '?v=38"]')) return resolve();
           var sc = document.createElement("script");
-          sc.src = src + "?v=37"; sc.onload = resolve; sc.onerror = reject;
+          sc.src = src + "?v=38"; sc.onload = resolve; sc.onerror = reject;
           document.body.appendChild(sc);
         });
       });
@@ -3421,6 +3484,7 @@ $("btnGames").addEventListener("click", function () {
       onStateChange: function (fn) { if (typeof fn === "function") evListeners.push(fn); },
       setKidsMode: function (on, pin) {
         state.kidsMode = !!on;
+        evSync();
         if (typeof pin === "string" && pin) state.kidsPin = pin;
         document.body.classList.toggle("kids-mode", state.kidsMode);
         var cur = findChannel(state.channel);
@@ -3452,7 +3516,7 @@ $("btnGames").addEventListener("click", function () {
     function loadScript(src) {
       return new Promise(function (resolve, reject) {
         var s = document.createElement("script");
-        s.src = src + "?v=37";
+        s.src = src + "?v=38";
         s.onload = resolve;
         s.onerror = reject;
         document.body.appendChild(s);
@@ -3465,11 +3529,11 @@ $("btnGames").addEventListener("click", function () {
           var lk = document.createElement("link");
           lk.id = "evArcadeCss";
           lk.rel = "stylesheet";
-          lk.href = "arcade/arcade.css?v=37";
+          lk.href = "arcade/arcade.css?v=38";
           document.head.appendChild(lk);
         }
         var loadOnce = function (src) {
-          if (document.querySelector('script[src="' + src + '?v=37"]')) return Promise.resolve();
+          if (document.querySelector('script[src="' + src + '?v=38"]')) return Promise.resolve();
           return loadScript(src);
         };
         arcadeLoading = loadOnce("arcade/arcade-art.js")
@@ -3496,6 +3560,40 @@ $("btnGames").addEventListener("click", function () {
         });
       }
     } catch (e) {}
+    if (window.EV_ANALYTICS) {
+      window.EV_ANALYTICS.init(function () {
+        if (!state) return null;
+        var ch = findChannel(state.channel);
+        var playing = false;
+        try {
+          if (state.power && tuned && !radioOn && !userPaused &&
+              !(typeof arcadeHold !== "undefined" && arcadeHold) &&
+              !(window.EV_ROOM_CONSOLE && window.EV_ROOM_CONSOLE.isOn()) &&
+              !document.body.classList.contains("ev-chess-open")) {
+            if (dmShowing()) {
+              playing = !!(dmEl().getAttribute("src") && dmAnalyticsPlaying);
+            } else if (archiveShowing()) {
+              // Internet Archive videos and the same-site MP4 intro (channel 1) both use this <video> element.
+              var av = archiveEl();
+              playing = !!(av && !av.paused && !av.ended && av.readyState >= 2);
+            } else if (liveEl() && !liveEl().hidden && liveEl().getAttribute("src")) {
+              playing = !manualHold;
+            } else if (player && playerReady && player.getPlayerState &&
+                       (movieMode || current.chId === state.channel)) {
+              playing = player.getPlayerState() === 1;
+            }
+          }
+        } catch (e) { playing = false; }
+        return {
+          kidsMode: !!state.kidsMode,
+          channel: ch,
+          movie: movieMode && movieMode.movie ? movieMode.movie : null,
+          playing: playing,
+          remote: /[#&]remote=/.test(location.hash || "") ||
+                  document.body.classList.contains("phone-remote-mode")
+        };
+      });
+    }
   });
 
   // ---------- realistic room objects (chessboard, game system, radio) ----------
@@ -3504,7 +3602,7 @@ $("btnGames").addEventListener("click", function () {
   function setRealImg(btn, kind, era, roomId) {
     if (!btn) return;
     var blended = !!(roomId && (window.EDGEVISION_OBJECT_SPOTS || {})[roomId] && window.EDGEVISION_OBJECT_SPOTS[roomId][kind]);
-    var src = blended ? "assets/objects/rooms/" + roomId + "-" + kind + ".webp?v=37" : realObjSrc(kind, era);
+    var src = blended ? "assets/objects/rooms/" + roomId + "-" + kind + ".webp?v=38" : realObjSrc(kind, era);
     if (blended) btn.setAttribute("data-blended", "1"); else btn.removeAttribute("data-blended");
     var img = btn.querySelector("img.real-obj-img");
     if (!img) {

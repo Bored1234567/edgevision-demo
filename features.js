@@ -149,6 +149,7 @@
       restoreFromDocPip();
     }
     if (miniPipOn) {
+      try { window.EV_ANALYTICS && window.EV_ANALYTICS.track("picture_in_picture", { action: "exit", display_mode: "mini" }); } catch (e) {}
       miniPipOn = false;
       document.body.classList.remove("mini-pip");
       if (miniBar) miniBar.hidden = true;
@@ -158,6 +159,7 @@
   }
 
   function restoreFromDocPip() {
+    var wasDocPip = !!pipWin;
     var box = $("screenBox"), stage = $("stage");
     if (box && stage && box.parentNode !== stage) {
       var shelf = $("shelfLayer");
@@ -169,6 +171,7 @@
     document.body.classList.remove("doc-pip");
     window.EV.layout();
     updatePipButtons();
+    if (wasDocPip) { try { window.EV_ANALYTICS && window.EV_ANALYTICS.track("picture_in_picture", { action: "exit", display_mode: "document" }); } catch (e) {} }
   }
 
   function openPip() {
@@ -191,6 +194,7 @@
         w.document.body.appendChild(box);
         document.body.classList.add("doc-pip");
         updatePipButtons();
+        try { window.EV_ANALYTICS && window.EV_ANALYTICS.track("picture_in_picture", { action: "enter", display_mode: "document" }); } catch (e) {}
         w.addEventListener("pagehide", restoreFromDocPip);
       }).catch(function () {
         enterMiniPip();
@@ -205,6 +209,7 @@
     document.body.classList.add("mini-pip");
     ensureMiniBar().hidden = false;
     updatePipButtons();
+    try { window.EV_ANALYTICS && window.EV_ANALYTICS.track("picture_in_picture", { action: "enter", display_mode: "mini" }); } catch (e) {}
   }
 
   // ---------- 3. Room Decorations with Tickets ----------
@@ -277,7 +282,7 @@
       var card = document.createElement("div");
       card.className = "decor-card" + (isActive ? " on" : "");
       card.innerHTML =
-        '<img src="' + item.img + '?v=37" alt="' + item.name + '" loading="lazy">' +
+        '<img src="' + item.img + '?v=38" alt="' + item.name + '" loading="lazy">' +
         '<div class="decor-name">' + item.name + '</div>' +
         '<button type="button" class="btn' + (isActive ? " primary" : "") + '" data-decor="' + item.id + '">' +
         (isOwned ? (isActive ? "In room (Remove)" : "Place in room") : ("Buy · " + item.price + " tickets")) +
@@ -303,6 +308,7 @@
       writeArcadeData(arc);
       if (active.indexOf(id) < 0) active.push(id);
       window.EV.setRoomDecor(active);
+      try { window.EV_ANALYTICS && window.EV_ANALYTICS.track("decoration_purchase", { item_id: item.id, item_source: "room", ticket_cost: item.price }); } catch (e) {}
       window.EV.toast("Bought " + item.name + " and placed it in your room!");
     } else {
       var idx = active.indexOf(id);
@@ -341,7 +347,7 @@
       var byPx = (slot[1] / 720) * sh * z + ty;
       var img = document.createElement("img");
       img.className = "room-decor-item";
-      img.src = item.img + "?v=37";
+      img.src = item.img + "?v=38";
       img.alt = "";
       img.draggable = false;
       img.style.width = wPx + "px";
@@ -374,7 +380,7 @@
     if (check()) return Promise.resolve();
     return new Promise(function (resolve, reject) {
       var s = document.createElement("script");
-      s.src = src + "?v=37";
+      s.src = src + "?v=38";
       s.onload = resolve;
       s.onerror = reject;
       document.head.appendChild(s);
@@ -485,7 +491,10 @@
     updateWatchUi();
     return loadPeerJs().then(function () {
       watchPeer = new window.Peer(code, PEER_OPTS);
-      watchPeer.on("open", function () { updateWatchUi(); });
+      watchPeer.on("open", function () {
+        updateWatchUi();
+        try { window.EV_ANALYTICS && window.EV_ANALYTICS.track("watch_together", { action: "host_start" }); } catch (e) {}
+      });
       watchPeer.on("connection", function (conn) {
         watchConns.push(conn);
         conn.on("open", function () {
@@ -518,6 +527,7 @@
         watchGuestConn = conn;
         conn.on("open", function () {
           updateWatchUi();
+          try { window.EV_ANALYTICS && window.EV_ANALYTICS.track("watch_together", { action: "join" }); } catch (e) {}
           try { conn.send({ type: "reqSync" }); } catch (e) {}
           window.EV.toast("Joined Watch Together!");
         });
@@ -622,6 +632,7 @@
         remConn = conn;
         conn.on("open", function () {
           if (stEl) stEl.textContent = "Phone remote connected!";
+          try { window.EV_ANALYTICS && window.EV_ANALYTICS.track("phone_remote_pair", { action: "connected" }); } catch (e) {}
           window.EV.toast("Phone remote connected!");
           sendTvStatus();
         });

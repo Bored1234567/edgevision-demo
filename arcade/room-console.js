@@ -326,6 +326,7 @@
       raf = requestAnimationFrame(loop);
     }
     raf = requestAnimationFrame(loop);
+    try { if (window.EV_ANALYTICS) window.EV_ANALYTICS.gameStart("console", def.id, twoP); } catch (e) {}
   }
 
   function endRun(finalScore, msg) {
@@ -333,6 +334,7 @@
     phase = "over";
     var st = A.shared();
     var score = Math.max(0, Math.floor(finalScore || 0));
+    try { if (window.EV_ANALYTICS) window.EV_ANALYTICS.gameEnd("console", "completed", score); } catch (e) {}
     var tickets = Math.max(5, Math.round(score * (def.ticketRate || 0.06)));
     st.tickets += tickets;
     st.lifetimeTickets += tickets;
@@ -353,6 +355,7 @@
   }
 
   function stopGame() {
+    try { if (window.EV_ANALYTICS) window.EV_ANALYTICS.gameEnd("console", "closed"); } catch (e) {}
     if (raf) { cancelAnimationFrame(raf); raf = null; }
     game = null;
     resetInput();

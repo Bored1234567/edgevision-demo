@@ -1160,6 +1160,7 @@
       },
       onGameOver: function (finalScore, msg) {
         if (gameRaf) { cancelAnimationFrame(gameRaf); gameRaf = null; }
+        try { if (window.EV_ANALYTICS) window.EV_ANALYTICS.gameEnd("arcade", "completed", Number(finalScore) || 0); } catch (e) {}
         showCabinetOverlay("over", finalScore, msg);
       }
     });
@@ -1198,6 +1199,7 @@
       gameRaf = requestAnimationFrame(loop);
     }
     gameRaf = requestAnimationFrame(loop);
+    try { if (window.EV_ANALYTICS) window.EV_ANALYTICS.gameStart("arcade", activeGameDef.id, !!twoP); } catch (e) {}
   }
 
   // ---------- Canvas presentation: fill the play area, extend the backdrop into spare space ----------
@@ -1304,6 +1306,7 @@
   }
 
   function closeCabinet() {
+    try { if (window.EV_ANALYTICS) window.EV_ANALYTICS.gameEnd("arcade", "closed"); } catch (e) {}
     if (gameRaf) { cancelAnimationFrame(gameRaf); gameRaf = null; }
     if (readyRaf) { cancelAnimationFrame(readyRaf); readyRaf = null; }
     activeGame = null;
@@ -1498,6 +1501,7 @@
             else state.activeDecor.push(d.id);
           } else if (state.tickets >= d.price) {
             state.tickets -= d.price; state.unlockedDecor.push(d.id); state.activeDecor.push(d.id); unlockBadge("prize-buyer"); SFX.win();
+              try { if (window.EV_ANALYTICS) window.EV_ANALYTICS.track("decoration_purchase", { item_id: d.id, item_source: "arcade", ticket_cost: d.price }); } catch (e) {}
           } else { showToast("Need " + (d.price - state.tickets) + " more tickets!"); return; }
           saveArcadeState(); refreshHud(); renderDecorations(); openPrizeShop();
         });

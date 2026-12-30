@@ -1,8 +1,8 @@
 /* EdgeVision service worker: enables "Add to Home screen" / install on Android.
    Network first, falling back to the last cached copy of the app shell when offline.
    YouTube requests are never intercepted. */
-var CACHE = "edgevision-shell-v37";
-var SHELL = ["./", "./index.html", "./styles.css", "./app.js", "./features.js", "./chess/vendor/peerjs.min.js", "./chess/vendor/qrcode.min.js", "./assets/decor/lava-lamp.webp", "./assets/decor/plant.webp", "./assets/decor/trophy.webp", "./assets/decor/vinyl-crate.webp", "./assets/decor/plasma-ball.webp", "./assets/decor/flip-clock.webp", "./channels.js", "./ads.js", "./ads/ads.json", "./manifest.webmanifest",
+var CACHE = "edgevision-shell-v38";
+var SHELL = ["./analytics.js", "./privacy.html", "./", "./index.html", "./styles.css", "./app.js", "./features.js", "./chess/vendor/peerjs.min.js", "./chess/vendor/qrcode.min.js", "./assets/decor/lava-lamp.webp", "./assets/decor/plant.webp", "./assets/decor/trophy.webp", "./assets/decor/vinyl-crate.webp", "./assets/decor/plasma-ball.webp", "./assets/decor/flip-clock.webp", "./channels.js", "./ads.js", "./ads/ads.json", "./manifest.webmanifest",
   "./assets/room-video-store.webp", "./assets/room-basement.webp",
   "./assets/room-1980s-living.webp", "./assets/room-2010s-living.webp",
   "./assets/room-1960s-mid-century-console.webp", "./assets/room-1970s-wood-paneled-shag.webp",
@@ -27,6 +27,20 @@ self.addEventListener("activate", function (e) {
 self.addEventListener("fetch", function (e) {
   var url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== self.location.origin) return;
+
+  // Analytics requests must always go directly to the network.
+  var analyticsHost = /(^|\.)(googletagmanager\.com|google-analytics\.com|analytics\.google\.com|clarity\.ms|doubleclick\.net)$/i;
+  if (analyticsHost.test(url.hostname)) return;
+  // Exclude an optional same-origin country lookup from offline caches.
+  if (url.pathname === "/geo") return;
+  // Never serve the main app as the privacy policy when offline.
+  if (e.request.mode === "navigate" && url.pathname.endsWith("/privacy.html")) {
+    e.respondWith(fetch(e.request, { cache: "no-cache", credentials: "same-origin" })
+      .catch(function () {
+        return caches.match("./privacy.html").then(function (hit) { return hit || Response.error(); });
+      }));
+    return;
+  }
   var path = url.pathname;
   // Video files and range requests go straight to the network; caching partial (206) responses breaks playback and seeking.
   if (/\.mp4$/i.test(path) || e.request.headers.has("range")) return;
