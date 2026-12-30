@@ -642,6 +642,7 @@
     if (!box) return;
     var map = readMovieProgress();
     var rows = MOVIES.map(function (m) {
+      if (state && state.kidsMode && !m.kids) return null;
       var t = savedMovieTime(m.id);
       return t ? { m: m, t: t, at: (map[m.id] && map[m.id].at) || 0 } : null;
     }).filter(Boolean).sort(function (a, b) { return b.at - a.at; });
@@ -718,28 +719,181 @@
     movieButton();
     renderNow();
   }
+  var movieSort = "title";
+  var movieShown = 0;
+  var MOVIE_PAGE = 48;
+  var movieFiltered = [];
+  var movieCatalogState = "idle";
+  var movieCatalogWait = [];
+  var movieObserver = null;
+  var movieById = null;
+
+  function indexMovies() {
+    movieById = {};
+    MOVIES.forEach(function (m) { if (m && m.id) movieById[m.id] = m; });
+  }
+  function findMovie(id) {
+    if (!movieById) indexMovies();
+    return movieById[id] || null;
+  }
+  function applyMovieCatalog() {
+    var extra = window.EDGEVISION_MOVIE_CATALOG;
+    if (!Array.isArray(extra) || !extra.length) return;
+    var seen = {};
+    var merged = [];
+    MOVIES.forEach(function (m) {
+      if (!m || !m.id || seen[m.id]) return;
+      seen[m.id] = true;
+      merged.push(m);
+    });
+    extra.forEach(function (m) {
+      if (!m || !m.id || seen[m.id]) return;
+      seen[m.id] = true;
+      merged.push(m);
+    });
+    MOVIES = merged;
+    indexMovies();
+    movieCatalogState = "ready";
+  }
+  function ensureMovieCatalog(cb) {
+    if (movieCatalogState === "ready" || window.EDGEVISION_MOVIE_CATALOG) {
+      if (movieCatalogState !== "ready") applyMovieCatalog();
+      if (cb) cb();
+      return;
+    }
+    if (cb) movieCatalogWait.push(cb);
+    if (movieCatalogState === "loading") return;
+    movieCatalogState = "loading";
+    var sc = document.createElement("script");
+    sc.src = "movies-catalog.js?v=46";
+    sc.async = true;
+    sc.onload = function () {
+      applyMovieCatalog();
+      var wait = movieCatalogWait; movieCatalogWait = [];
+      wait.forEach(function (fn) { try { fn(); } catch (e) {} });
+    };
+    sc.onerror = function () {
+      movieCatalogState = "error";
+      var wait = movieCatalogWait; movieCatalogWait = [];
+      wait.forEach(function (fn) { try { fn(); } catch (e) {} });
+    };
+    document.head.appendChild(sc);
+  }
+  function movieYear(m) {
+    if (m && m.year) return Number(m.year) || 0;
+    var t = (m && m.title) || "";
+    var hit = t.match(/\((18|19|20)\d\d\)/);
+    return hit ? Number(hit[0].slice(1, 5)) : 0;
+  }
+  function movieKidSafe(m) {
+    return !!(m && m.kids);
+  }
+  function syncMovieGenres() {
+    var box = $("movieGenres");
+    if (!box) return;
+    var kids = !!(state && state.kidsMode);
+    var present = {};
+    MOVIES.forEach(function (m) {
+      if (kids && !movieKidSafe(m)) return;
+      if (m.genre) present[m.genre] = true;
+    });
+    var order = ["Family", "Holiday", "Comedy", "Adventure", "Animation", "Classic", "Drama", "Romance", "Western", "Action", "Sci-Fi", "Thriller", "Horror", "Documentary", "Kids"];
+    var labels = { Classic: "Classic archive", Kids: "Kids picks" };
+    var html = '<button class="guide-cat' + (movieGenre === "all" ? " on" : "") + '" type="button" data-genre="all">All</button>';
+    html += '<button class="guide-cat' + (movieGenre === "kids" ? " on" : "") + '" type="button" data-genre="kids">Kids</button>';
+    order.forEach(function (g) {
+      if (!present[g]) return;
+      if (kids && (g === "Horror" || g === "Thriller")) return;
+      html += '<button class="guide-cat' + (movieGenre === g ? " on" : "") + '" type="button" data-genre="' + g + '">' + (labels[g] || g) + "</button>";
+    });
+    box.innerHTML = html;
+    if (kids && (movieGenre === "Horror" || movieGenre === "Thriller")) movieGenre = "all";
+  }
+  function movieCard(m) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "movie-card";
+    b.dataset.movie = m.id;
+    var img = m.yt ? "https://i.ytimg.com/vi/" + m.yt + "/hqdefault.jpg" : (m.thumb || (m.ia ? "https://archive.org/services/img/" + encodeURIComponent(m.ia) : ""));
+    var mins = m.dur ? Math.round(m.dur / 60) + " min" : "";
+    b.innerHTML = '<img alt="" loading="lazy" decoding="async" src="' + img + '">' +
+      '<span class="movie-meta"><b>' + escapeHtml(m.title || "Movie") + '</b><small>' + escapeHtml((m.by || "") + (mins ? " · " + mins : "") + " · " + (m.genre || "")) + (m.adFree ? " · no ads" : "") + "</small></span>";
+    return b;
+  }
+  function appendMoviePage() {
+    var list = $("movieList");
+    if (!list) return;
+    var more = $("movieMore");
+    if (more) more.remove();
+    var end = Math.min(movieFiltered.length, movieShown + MOVIE_PAGE);
+    var frag = document.createDocumentFragment();
+    for (var i = movieShown; i < end; i++) frag.appendChild(movieCard(movieFiltered[i]));
+    movieShown = end;
+    list.appendChild(frag);
+    if (movieShown < movieFiltered.length) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "movieMore";
+      btn.className = "movie-more";
+      btn.textContent = "Show more movies";
+      list.appendChild(btn);
+      if (movieObserver) movieObserver.observe(btn);
+    }
+    var count = $("movieCount");
+    if (count) {
+      var total = movieFiltered.length;
+      count.textContent = total ? ("Showing " + movieShown + " of " + total + (total === 1 ? " movie" : " movies")) : "";
+    }
+  }
+  function buildMovieFilter() {
+    var q = ($("movieSearch") && $("movieSearch").value || "").trim().toLowerCase();
+    var kids = !!(state && state.kidsMode);
+    var out = [];
+    MOVIES.forEach(function (m) {
+      if (kids && !movieKidSafe(m)) return;
+      if (movieGenre === "kids" && !movieKidSafe(m)) return;
+      if (movieGenre !== "all" && movieGenre !== "kids" && m.genre !== movieGenre) return;
+      if (q) {
+        var hay = ((m.title || "") + " " + (m.by || "") + " " + (m.genre || "") + " " + (m.year || "")).toLowerCase();
+        if (hay.indexOf(q) < 0) return;
+      }
+      out.push(m);
+    });
+    var sort = movieSort || "title";
+    out.sort(function (a, b) {
+      if (sort === "year-desc" || sort === "year-asc") {
+        var ya = movieYear(a), yb = movieYear(b);
+        if (!ya && yb) return 1;
+        if (ya && !yb) return -1;
+        if (ya !== yb) return sort === "year-desc" ? yb - ya : ya - yb;
+      } else if (sort === "long" || sort === "short") {
+        var da = Number(a.dur) || 0, db = Number(b.dur) || 0;
+        if (da !== db) return sort === "long" ? db - da : da - db;
+      }
+      return String(a.title || "").localeCompare(String(b.title || ""), undefined, { sensitivity: "base" });
+    });
+    return out;
+  }
   function renderMovies() {
     var list = $("movieList");
     if (!list) return;
-    var q = ($("movieSearch") && $("movieSearch").value || "").trim().toLowerCase();
+    if (movieCatalogState !== "ready") {
+      if (movieCatalogState !== "error") {
+        list.innerHTML = '<p class="hint">Loading movies…</p>';
+        ensureMovieCatalog(function () { renderMovies(); renderContinueWatching(); });
+        return;
+      }
+    }
+    syncMovieGenres();
+    movieFiltered = buildMovieFilter();
+    movieShown = 0;
     list.innerHTML = "";
-    MOVIES.forEach(function (m) {
-      if (state && state.kidsMode && !m.kids) return;
-      if (movieGenre === "kids" && !m.kids) return;
-      if (movieGenre !== "all" && movieGenre !== "kids" && m.genre !== movieGenre) return;
-      var hay = ((m.title || "") + " " + (m.by || "") + " " + (m.genre || "")).toLowerCase();
-      if (q && hay.indexOf(q) < 0) return;
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "movie-card";
-      b.dataset.movie = m.id;
-      var img = m.yt ? "https://i.ytimg.com/vi/" + m.yt + "/hqdefault.jpg" : (m.thumb || (m.ia ? "https://archive.org/services/img/" + encodeURIComponent(m.ia) : ""));
-      var mins = m.dur ? Math.round(m.dur / 60) + " min" : "";
-      b.innerHTML = '<img alt="" src="' + img + '">' +
-        '<span class="movie-meta"><b>' + escapeHtml(m.title || "Movie") + '</b><small>' + escapeHtml((m.by || "") + (mins ? " · " + mins : "") + " · " + (m.genre || "")) + (m.adFree ? " · no ads" : "") + '</small></span>';
-      list.appendChild(b);
-    });
-    if (!list.children.length) list.innerHTML = '<p class="hint">No movies match.</p>';
+    if (!movieFiltered.length) {
+      list.innerHTML = '<p class="hint">No movies match.</p>';
+      if ($("movieCount")) $("movieCount").textContent = "";
+      return;
+    }
+    appendMoviePage();
   }
   function openMovies() {
     renderMovies();
@@ -2594,6 +2748,18 @@
     if ($("btnMoviesStage")) $("btnMoviesStage").addEventListener("click", openMovies);
     if ($("shelfLayer")) $("shelfLayer").addEventListener("click", openMovies);
     if ($("movieSearch")) $("movieSearch").addEventListener("input", renderMovies);
+    if ($("movieSort")) $("movieSort").addEventListener("change", function () { movieSort = $("movieSort").value || "title"; renderMovies(); });
+    if ($("movieList")) {
+      $("movieList").addEventListener("click", function (e) {
+        var more = e.target.closest ? e.target.closest("#movieMore") : null;
+        if (more) { appendMoviePage(); }
+      });
+      if (window.IntersectionObserver) {
+        movieObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) { if (en.isIntersecting) appendMoviePage(); });
+        }, { root: $("movieSheet") ? $("movieSheet").querySelector(".sheet-card") : null, rootMargin: "240px" });
+      }
+    }
     if ($("movieGenres")) $("movieGenres").addEventListener("click", function (e) {
       var b = e.target.closest ? e.target.closest("[data-genre]") : null;
       if (!b) return;
@@ -2604,8 +2770,9 @@
     if ($("movieList")) $("movieList").addEventListener("click", function (e) {
       var b = e.target.closest ? e.target.closest("[data-movie]") : null;
       if (!b) return;
-      var m = MOVIES.filter(function (x) { return x.id === b.dataset.movie; })[0];
+      var m = findMovie(b.dataset.movie);
       if (!m) return;
+      if (state.kidsMode && !movieKidSafe(m)) return;
       closeSheet("movieSheet");
       playMovie(m, savedMovieTime(m.id) ? true : false);
     });
@@ -2614,8 +2781,9 @@
       var restartBtn = e.target.closest ? e.target.closest("[data-restart-movie]") : null;
       var id = resumeBtn ? resumeBtn.dataset.resumeMovie : (restartBtn ? restartBtn.dataset.restartMovie : "");
       if (!id) return;
-      var m = MOVIES.filter(function (x) { return x.id === id; })[0];
+      var m = findMovie(id);
       if (!m) return;
+      if (state.kidsMode && !movieKidSafe(m)) return;
       closeSheet("movieSheet");
       playMovie(m, restartBtn ? "restart" : true);
     });
@@ -3395,16 +3563,16 @@
       var lk = document.createElement("link");
       lk.id = "evArcadeCss";
       lk.rel = "stylesheet";
-      lk.href = "arcade/arcade.css?v=45";
+      lk.href = "arcade/arcade.css?v=46";
       document.head.appendChild(lk);
     }
     var chain = Promise.resolve();
     ["arcade/arcade-art.js", "arcade/arcade-games.js", "arcade/arcade-more-games.js", "arcade/arcade.js", "arcade/room-console.js"].forEach(function (src) {
       chain = chain.then(function () {
         return new Promise(function (resolve, reject) {
-          if (document.querySelector('script[src="' + src + '?v=45"]')) return resolve();
+          if (document.querySelector('script[src="' + src + '?v=46"]')) return resolve();
           var sc = document.createElement("script");
-          sc.src = src + "?v=45"; sc.onload = resolve; sc.onerror = reject;
+          sc.src = src + "?v=46"; sc.onload = resolve; sc.onerror = reject;
           document.body.appendChild(sc);
         });
       });
@@ -3691,7 +3859,7 @@ $("btnGames").addEventListener("click", function () {
     function loadScript(src) {
       return new Promise(function (resolve, reject) {
         var s = document.createElement("script");
-        s.src = src + "?v=45";
+        s.src = src + "?v=46";
         s.onload = resolve;
         s.onerror = reject;
         document.body.appendChild(s);
@@ -3704,11 +3872,11 @@ $("btnGames").addEventListener("click", function () {
           var lk = document.createElement("link");
           lk.id = "evArcadeCss";
           lk.rel = "stylesheet";
-          lk.href = "arcade/arcade.css?v=45";
+          lk.href = "arcade/arcade.css?v=46";
           document.head.appendChild(lk);
         }
         var loadOnce = function (src) {
-          if (document.querySelector('script[src="' + src + '?v=45"]')) return Promise.resolve();
+          if (document.querySelector('script[src="' + src + '?v=46"]')) return Promise.resolve();
           return loadScript(src);
         };
         arcadeLoading = loadOnce("arcade/arcade-art.js")
@@ -3790,7 +3958,7 @@ $("btnGames").addEventListener("click", function () {
   function setRealImg(btn, kind, era, roomId) {
     if (!btn) return;
     var blended = !!(roomId && (window.EDGEVISION_OBJECT_SPOTS || {})[roomId] && window.EDGEVISION_OBJECT_SPOTS[roomId][kind]);
-    var src = blended ? "assets/objects/rooms/" + roomId + "-" + kind + ".webp?v=45" : realObjSrc(kind, era);
+    var src = blended ? "assets/objects/rooms/" + roomId + "-" + kind + ".webp?v=46" : realObjSrc(kind, era);
     if (blended) btn.setAttribute("data-blended", "1"); else btn.removeAttribute("data-blended");
     var img = btn.querySelector("img.real-obj-img");
     if (!img) {

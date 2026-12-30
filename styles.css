@@ -1428,3 +1428,10 @@ body.fullscreen-ui.fullscreen-idle .intro-controls button { pointer-events: none
   .intro-controls .intro-sound { min-height: 38px; padding: 6px 12px; font-size: 13px; }
   .intro-controls .intro-skip { min-height: 34px; padding: 5px 10px; font-size: 12px; }
 }
+
+/* v46: movie catalog controls */
+.movie-sort-label { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+.movie-sort-label select { background: #0f0b15; color: inherit; border: 1px solid var(--line); border-radius: 9px; padding: 7px 9px; font: inherit; }
+.movie-count { margin: 8px 0 0; }
+.movie-more { grid-column: 1 / -1; justify-self: center; margin: 6px 0 10px; border-radius: 999px; border: 1px solid #ffb547; background: rgba(20,12,8,.86); color: #ffe2a8; font-weight: 800; padding: 8px 16px; min-height: 40px; }
+.movie-card img { background: #120c18; }
