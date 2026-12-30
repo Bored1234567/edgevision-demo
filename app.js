@@ -60,6 +60,10 @@
       }) };
     }) : [];
     s.durs = (s.durs && typeof s.durs === "object") ? s.durs : {};
+    // Drop durations that earlier versions saved for live streams.
+    BUILTIN.forEach(function (bc) {
+      (bc.items || []).forEach(function (bi) { if (bi.live && bi.yt && Object.prototype.hasOwnProperty.call(s.durs, bi.yt)) delete s.durs[bi.yt]; });
+    });
     s.playlists = (s.playlists && typeof s.playlists === "object") ? s.playlists : {};
     s.streamer = Object.assign(defaults().streamer, s.streamer || {});
     if (!ROOMS.some(function (r) { return r.id === s.room; })) s.room = "store";
@@ -285,8 +289,8 @@
   }
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function itemDur(it) {
-    if (it.list) return 0;
-    return it.dur || state.durs[it.yt] || 0;
+    if (it.list || it.live) return 0; // Live streams have no fixed duration; ignore any duration saved earlier.
+    return it.dur || (it.yt && state.durs[it.yt]) || 0;
   }
 
   // Items as they play. A YouTube playlist entry is expanded into its videos once the
@@ -525,7 +529,8 @@
     if (typeof showDm === "function") showDm(false);
     if (!player || !playerReady) return;
     if (it.list) player.loadPlaylist({ list: it.list, listType: "playlist", index: 0 });
-    else player.loadVideoById({ videoId: it.yt, startSeconds: it.live ? 0 : Math.max(0, (offset || 0) - 0.5) });
+    else if (it.live) player.loadVideoById({ videoId: it.yt });
+    else player.loadVideoById({ videoId: it.yt, startSeconds: Math.max(0, (offset || 0) - 0.5) });
     applySound();
   }
   function movieButton() {
@@ -790,25 +795,38 @@
       if (nit.dm) playDm(nit, 0);
       else if (nit.ia || isFileSrc(nit)) playArchive(nit, 0);
       else if (nit.list) player.loadPlaylist({ list: nit.list, listType: "playlist" });
+      else if (nit.live) player.loadVideoById({ videoId: nit.yt });
       else player.loadVideoById({ videoId: nit.yt, startSeconds: 0 });
     } catch (x) {}
   }
 
+  // Each video may trigger at most one rescheduling reload per channel, so repeated PLAYING events can't loop.
+  var learnedDurationRetunes = {};
   function learnDuration() {
     var ch = findChannel(current.chId);
-    if (!ch || !player) return;
+    if (!ch || !player || movieMode) return;
     var items = playItems(ch);
     var it = items[current.index];
-    if (!it || it.list || it.dur) return;
+    if (!it || it.list || it.live || it.dur || it.dm || it.ia || isFileSrc(it) || !it.yt) return;
+    if (state.durs[it.yt] > 0) return; // Already learned; keep playing.
     var d = 0;
-    try { d = player.getDuration(); } catch (e) {}
-    if (d && d > 0) {
-      state.durs[it.yt] = Math.round(d);
+    try {
+      var vd = player.getVideoData && player.getVideoData();
+      if (vd && vd.video_id && vd.video_id !== it.yt) return; // Stale data from the previous video.
+      if (vd && vd.isLive) return;
+      d = player.getDuration();
+    } catch (e) {}
+    d = Math.round(Number(d) || 0);
+    if (isFinite(d) && d > 0) {
+      state.durs[it.yt] = d;
       var c = state.custom.filter(function (x) { return x.id === ch.id; })[0];
-      if (c) c.items.forEach(function (ci) { if (ci.yt === it.yt && !ci.dur) ci.dur = Math.round(d); });
-      if (it.fromList && state.playlists[it.fromList]) state.playlists[it.fromList].forEach(function (v) { if (v.yt === it.yt) v.dur = Math.round(d); });
+      if (c) c.items.forEach(function (ci) { if (ci.yt === it.yt && !ci.dur) ci.dur = d; });
+      if (it.fromList && state.playlists[it.fromList]) state.playlists[it.fromList].forEach(function (v) { if (v.yt === it.yt) v.dur = d; });
       save();
-      // Now that timing is known, join the live schedule point.
+      // Now that timing is known, join the live schedule point, but only once.
+      var key = ch.id + "|" + it.yt;
+      if (learnedDurationRetunes[key]) return;
+      learnedDurationRetunes[key] = true;
       var pos = scheduleAt(ch, Date.now());
       if (pos && !pos.unknown && !manualHold) tune(ch.id, { auto: true });
     }
@@ -3305,16 +3323,16 @@
       var lk = document.createElement("link");
       lk.id = "evArcadeCss";
       lk.rel = "stylesheet";
-      lk.href = "arcade/arcade.css?v=41";
+      lk.href = "arcade/arcade.css?v=42";
       document.head.appendChild(lk);
     }
     var chain = Promise.resolve();
     ["arcade/arcade-art.js", "arcade/arcade-games.js", "arcade/arcade-more-games.js", "arcade/arcade.js", "arcade/room-console.js"].forEach(function (src) {
       chain = chain.then(function () {
         return new Promise(function (resolve, reject) {
-          if (document.querySelector('script[src="' + src + '?v=41"]')) return resolve();
+          if (document.querySelector('script[src="' + src + '?v=42"]')) return resolve();
           var sc = document.createElement("script");
-          sc.src = src + "?v=41"; sc.onload = resolve; sc.onerror = reject;
+          sc.src = src + "?v=42"; sc.onload = resolve; sc.onerror = reject;
           document.body.appendChild(sc);
         });
       });
@@ -3528,7 +3546,7 @@ $("btnGames").addEventListener("click", function () {
     function loadScript(src) {
       return new Promise(function (resolve, reject) {
         var s = document.createElement("script");
-        s.src = src + "?v=41";
+        s.src = src + "?v=42";
         s.onload = resolve;
         s.onerror = reject;
         document.body.appendChild(s);
@@ -3541,11 +3559,11 @@ $("btnGames").addEventListener("click", function () {
           var lk = document.createElement("link");
           lk.id = "evArcadeCss";
           lk.rel = "stylesheet";
-          lk.href = "arcade/arcade.css?v=41";
+          lk.href = "arcade/arcade.css?v=42";
           document.head.appendChild(lk);
         }
         var loadOnce = function (src) {
-          if (document.querySelector('script[src="' + src + '?v=41"]')) return Promise.resolve();
+          if (document.querySelector('script[src="' + src + '?v=42"]')) return Promise.resolve();
           return loadScript(src);
         };
         arcadeLoading = loadOnce("arcade/arcade-art.js")
@@ -3614,7 +3632,7 @@ $("btnGames").addEventListener("click", function () {
   function setRealImg(btn, kind, era, roomId) {
     if (!btn) return;
     var blended = !!(roomId && (window.EDGEVISION_OBJECT_SPOTS || {})[roomId] && window.EDGEVISION_OBJECT_SPOTS[roomId][kind]);
-    var src = blended ? "assets/objects/rooms/" + roomId + "-" + kind + ".webp?v=41" : realObjSrc(kind, era);
+    var src = blended ? "assets/objects/rooms/" + roomId + "-" + kind + ".webp?v=42" : realObjSrc(kind, era);
     if (blended) btn.setAttribute("data-blended", "1"); else btn.removeAttribute("data-blended");
     var img = btn.querySelector("img.real-obj-img");
     if (!img) {

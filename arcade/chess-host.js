@@ -79,7 +79,7 @@
     frame.id = "evChessFrame";
     frame.title = "Chess";
     frame.allow = "clipboard-write";
-    frame.src = "chess/index.html?v=41&" + q + (opts.hash || "");
+    frame.src = "chess/index.html?v=42&" + q + (opts.hash || "");
     frame.style.cssText = "border:0;width:100%;height:100%;display:block;background:#07040d;";
     overlay.appendChild(frame);
     document.body.classList.add("ev-chess-open");
@@ -109,9 +109,9 @@
     ["arcade/arcade-art.js", "arcade/arcade-games.js", "arcade/arcade-more-games.js", "arcade/arcade.js"].forEach(function (src) {
       chain = chain.then(function () {
         return new Promise(function (resolve, reject) {
-          if (document.querySelector('script[src="' + src + '?v=41"]')) return resolve();
+          if (document.querySelector('script[src="' + src + '?v=42"]')) return resolve();
           var sc = document.createElement("script");
-          sc.src = src + "?v=41"; sc.onload = resolve; sc.onerror = reject;
+          sc.src = src + "?v=42"; sc.onload = resolve; sc.onerror = reject;
           document.body.appendChild(sc);
         });
       });

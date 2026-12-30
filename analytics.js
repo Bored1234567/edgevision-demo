@@ -439,8 +439,10 @@
       page_title: "EdgeVision"
     });
     gtag("js", new Date());
+    // The Google tag sends one initial page_view itself when configured.
+    // Use that one and don't also send a manual page_view to GA4.
     gtag("config", GA, {
-      send_page_view: false,
+      send_page_view: true,
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
       ads_data_redaction: true,
@@ -715,7 +717,9 @@
 
   function emit(name, clean) {
     var sent = false;
-    if (GA && gaLoaded && !window["ga-disable-" + GA]) {
+    if (name === "page_view" && GA && gaLoaded && !window["ga-disable-" + GA]) {
+      sent = true; // GA4's initial page_view comes from gtag("config", ...).
+    } else if (GA && gaLoaded && !window["ga-disable-" + GA]) {
       var p = scrubParams(Object.assign({}, clean, {
         send_to: GA,
         page_location: cleanPage(),

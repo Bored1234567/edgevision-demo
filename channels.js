@@ -4462,7 +4462,7 @@ window.EDGEVISION_CHANNELS = [
     "cat": "live",
     "items": [
       {
-        "yt": "wJz2hdgnIlA",
+        "yt": "ajgavq0b8sE",
         "dur": 0,
         "title": "LIVE: Dateline 24/7",
         "by": "Dateline NBC",
