@@ -10,7 +10,7 @@ window.EDGEVISION_CHANNELS = [
     "name": "EdgeVision",
     "desc": "A one-minute tour of the rooms, the arcade, the channels and the movies.",
     "kids": true,
-    "items": [{ "src": "intro.mp4", "dur": 64, "title": "Welcome to EdgeVision", "by": "EdgeVision", "adFree": true }],
+    "items": [{ "src": "intro.mp4", "dur": 59, "title": "Welcome to EdgeVision", "by": "EdgeVision", "adFree": true }],
     "thumb": "poster.jpg"
   },
   {
