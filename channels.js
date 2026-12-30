@@ -3,6 +3,17 @@
 // channel, and the watch page reported playabilityStatus OK and playableInEmbed true.
 window.EDGEVISION_CHANNELS = [
   {
+    "id": "intro",
+    "num": 1,
+    "type": "intro",
+    "call": "EDGE",
+    "name": "EdgeVision",
+    "desc": "A one-minute tour of the rooms, the arcade, the channels and the movies.",
+    "kids": true,
+    "items": [{ "src": "intro.mp4", "dur": 64, "title": "Welcome to EdgeVision", "by": "EdgeVision", "adFree": true }],
+    "thumb": "poster.jpg"
+  },
+  {
     "id": "b02",
     "num": 100,
     "type": "kids",

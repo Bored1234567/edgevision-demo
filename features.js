@@ -277,7 +277,7 @@
       var card = document.createElement("div");
       card.className = "decor-card" + (isActive ? " on" : "");
       card.innerHTML =
-        '<img src="' + item.img + '?v=36" alt="' + item.name + '" loading="lazy">' +
+        '<img src="' + item.img + '?v=37" alt="' + item.name + '" loading="lazy">' +
         '<div class="decor-name">' + item.name + '</div>' +
         '<button type="button" class="btn' + (isActive ? " primary" : "") + '" data-decor="' + item.id + '">' +
         (isOwned ? (isActive ? "In room (Remove)" : "Place in room") : ("Buy · " + item.price + " tickets")) +
@@ -341,7 +341,7 @@
       var byPx = (slot[1] / 720) * sh * z + ty;
       var img = document.createElement("img");
       img.className = "room-decor-item";
-      img.src = item.img + "?v=36";
+      img.src = item.img + "?v=37";
       img.alt = "";
       img.draggable = false;
       img.style.width = wPx + "px";
@@ -374,7 +374,7 @@
     if (check()) return Promise.resolve();
     return new Promise(function (resolve, reject) {
       var s = document.createElement("script");
-      s.src = src + "?v=36";
+      s.src = src + "?v=37";
       s.onload = resolve;
       s.onerror = reject;
       document.head.appendChild(s);

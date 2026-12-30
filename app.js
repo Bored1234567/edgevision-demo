@@ -156,6 +156,7 @@
     clearTimeout(saveState.timer);
     saveState.timer = setTimeout(saveNow, 150);
   }
+  var hadSavedState = false;
   function loadState() {
     return openDb().then(function (db) {
       saveState.db = db;
@@ -163,8 +164,10 @@
     }).then(function (fromDb) {
       var fromLs = lsGet(LS_KEY);
       var pick = null;
+      hadSavedState = false;
       if (fromDb && fromLs) pick = (fromDb.savedAt || 0) >= (fromLs.savedAt || 0) ? fromDb : fromLs;
       else pick = fromDb || fromLs || null;
+      hadSavedState = !!pick;
       return dbGet(CUSTOM_ROOM_KEY).then(function (savedRooms) {
         applyCustomRooms(savedRooms);
         state = sanitize(pick);
@@ -327,6 +330,7 @@
     var durs = items.map(itemDur);
     if (durs.some(function (d) { return !d; })) return { index: 0, offset: 0, unknown: true, dur: 0 };
     var total = durs.reduce(function (a, b) { return a + b; }, 0);
+    if (ch && ch.id === "intro") return { index: 0, offset: 0, dur: durs[0], unknown: false, total: total };
     var sec = ((t - EPOCH) / 1000) % total;
     if (sec < 0) sec += total;
     for (var i = 0; i < items.length; i++) {
@@ -357,7 +361,12 @@
     document.head.appendChild(s);
   }
 
-  function isFileSrc(it) { return !!(it && typeof it.src === "string" && /^https?:\/\//.test(it.src)); }
+  // Hosted video files: absolute http(s) URLs, or same-site paths like "intro.mp4" resolved against the current page at runtime.
+  function isFileSrc(it) { return !!(it && typeof it.src === "string" && (/^https?:\/\//.test(it.src) || (/^[\w./-]+\.(mp4|webm)$/i.test(it.src) && it.src.indexOf("..") < 0 && it.src.charAt(0) !== "/"))); }
+  function fileSrcUrl(src) {
+    if (/^https?:\/\//.test(src)) return src;
+    try { return new URL(src, location.href).href; } catch (e) { return src; }
+  }
   function itemKey(it) { return isFileSrc(it) ? "src:" + it.src : (it.dm ? "dm:" + it.dm : (it.ia ? "ia:" + it.ia : (it.list ? "list:" + it.list : "v:" + it.yt))); }
 
   function ensurePlayer(cb) {
@@ -469,7 +478,7 @@
     if (!on && v) { try { v.pause(); } catch (e) {} }
   }
   function archiveUrl(it) {
-    if (isFileSrc(it)) return it.src;
+    if (isFileSrc(it)) return fileSrcUrl(it.src);
     return "https://archive.org/download/" + encodeURIComponent(it.ia) + "/" + encodeURIComponent(it.file);
   }
   function applyArchiveSound() {
@@ -484,6 +493,7 @@
     showArchive(true);
     try { if (player && playerReady) player.stopVideo(); } catch (e) {}
     var url = archiveUrl(it);
+    if (it && it.src === "intro.mp4") v.setAttribute("poster", fileSrcUrl("poster.jpg")); else v.removeAttribute("poster");
     if (v.getAttribute("src") !== url) v.src = url;
     var start = Math.max(0, offset || 0);
     var go = function () {
@@ -1653,6 +1663,13 @@
     if (!ch || !allowedByKids(ch)) return;
     // A channel from another decade plays right here; the room stays as it is.
     if (state.channel !== ch.id) { state.lastChannel = state.channel; }
+    if (ch.id === "intro") {
+      introManual = !(opts && opts.introAuto);
+      introReturnTo = introManual && state.lastChannel && state.lastChannel !== "intro" ? state.lastChannel : null;
+      markIntroSeen();
+    } else if (!(opts && opts.fromIntro)) {
+      introManual = false;
+    }
     errorSkips = 0;
     state.channel = ch.id;
     if (!Array.isArray(state.recent)) state.recent = [];
@@ -1663,8 +1680,8 @@
     renderNow();
     emitEvState("channel");
   }
-  var TYPE_ORDER = ["kids", "creators", "comedy", "shows", "truecrime", "movies", "horror", "scifi", "docs", "nature", "news", "local", "sports", "music", "sleep", "cams", "games", "crypto", "more"];
-  var TYPE_LABELS = { kids: "Kids & Cartoons", creators: "YouTube Creators", comedy: "Comedy", shows: "Shows", truecrime: "True Crime", movies: "Movies", horror: "Horror", scifi: "Sci-Fi & Paranormal", docs: "Documentary & Science", nature: "Nature", news: "News & Weather", local: "Local News", sports: "Sports", music: "Music", sleep: "Sleep", cams: "Live Cams", games: "Games", crypto: "Crypto", more: "More", mine: "My Channels" };
+  var TYPE_ORDER = ["intro", "kids", "creators", "comedy", "shows", "truecrime", "movies", "horror", "scifi", "docs", "nature", "news", "local", "sports", "music", "sleep", "cams", "games", "crypto", "more"];
+  var TYPE_LABELS = { intro: "EdgeVision", kids: "Kids & Cartoons", creators: "YouTube Creators", comedy: "Comedy", shows: "Shows", truecrime: "True Crime", movies: "Movies", horror: "Horror", scifi: "Sci-Fi & Paranormal", docs: "Documentary & Science", nature: "Nature", news: "News & Weather", local: "Local News", sports: "Sports", music: "Music", sleep: "Sleep", cams: "Live Cams", games: "Games", crypto: "Crypto", more: "More", mine: "My Channels" };
   function channelType(ch) {
     if (!ch || ch.custom) return "mine";
     return ch.type || "more";
@@ -2369,7 +2386,8 @@
       state.muted = true; // start muted so autoplay is allowed; Sound button unmutes
       $("tuneOverlay").hidden = true;
       tune(state.channel, { auto: true });
-      toast("TV on. Tap SOUND on the remote to hear it.");
+      if (state.channel === "intro") { markIntroSeen(); toast("TV on. Tap SOUND on the remote to hear the tour."); }
+      else toast("TV on. Tap SOUND on the remote to hear it.");
     });
     $("rbPower").addEventListener("click", function () { setPower(!state.power); });
     $("rbChUp").addEventListener("click", function () { step(1); });
@@ -2450,6 +2468,7 @@
       archiveEl().addEventListener("ended", function () {
         if (movieMode) { if (movieMode.movie) clearMovieProgress(movieMode.movie.id); setNowStatus("Movie finished. Back to live TV when you are ready."); return; }
         var ch = findChannel(current.chId);
+        if (ch && ch.id === "intro") { finishIntro(); return; }
         if (ch) tune(ch.id, { auto: true });
       });
       archiveEl().addEventListener("error", function () {
@@ -2482,7 +2501,11 @@
       if (e.key === "Escape" && fakeFull) exitTvFull();
       if (e.key === "Escape" && fakeRoomFull) exitRoomFull();
     });
-    $("guideSearch").addEventListener("input", renderGuide);
+    $("guideSearch").addEventListener("input", function () {
+      // A search looks across every decade and category, so a leftover filter can't hide matches.
+      if ($("guideSearch").value.trim()) { guideDecade = "all"; guideCat = "all"; }
+      renderGuide();
+    });
     $("guideFavOnly").addEventListener("change", renderGuide);
 
     document.addEventListener("click", function (e) {
@@ -3209,16 +3232,16 @@
       var lk = document.createElement("link");
       lk.id = "evArcadeCss";
       lk.rel = "stylesheet";
-      lk.href = "arcade/arcade.css?v=36";
+      lk.href = "arcade/arcade.css?v=37";
       document.head.appendChild(lk);
     }
     var chain = Promise.resolve();
     ["arcade/arcade-art.js", "arcade/arcade-games.js", "arcade/arcade-more-games.js", "arcade/arcade.js", "arcade/room-console.js"].forEach(function (src) {
       chain = chain.then(function () {
         return new Promise(function (resolve, reject) {
-          if (document.querySelector('script[src="' + src + '?v=36"]')) return resolve();
+          if (document.querySelector('script[src="' + src + '?v=37"]')) return resolve();
           var sc = document.createElement("script");
-          sc.src = src + "?v=36"; sc.onload = resolve; sc.onerror = reject;
+          sc.src = src + "?v=37"; sc.onload = resolve; sc.onerror = reject;
           document.body.appendChild(sc);
         });
       });
@@ -3258,9 +3281,48 @@ $("btnGames").addEventListener("click", function () {
   }
 
 
+
+  // ---------- intro channel (channel 1) ----------
+  var introManual = false;
+  var introReturnTo = null;
+  function markIntroSeen() {
+    try { localStorage.setItem("edgevision.introSeen", "1"); } catch (e) {}
+  }
+  function introWasSeen() {
+    try { return localStorage.getItem("edgevision.introSeen") === "1"; } catch (e) { return false; }
+  }
+  function introFollowOn() {
+    // Lively general-audience channel after the tour; in Kids Mode use one Kids Mode allows.
+    var picks = state.kidsMode ? ["w38", "b15", "b14"] : ["t03", "b10", "b09"];
+    for (var i = 0; i < picks.length; i++) {
+      var c = findChannel(picks[i]);
+      if (c && allowedByKids(c)) return c.id;
+    }
+    var any = allChannels().filter(function (c) { return c.id !== "intro" && allowedByKids(c) && c.type !== "kids"; })[0];
+    return any ? any.id : allChannels()[0].id;
+  }
+  function finishIntro() {
+    markIntroSeen();
+    var back = introManual && introReturnTo && findChannel(introReturnTo) && allowedByKids(findChannel(introReturnTo)) ? introReturnTo : null;
+    introManual = false;
+    introReturnTo = null;
+    changeChannel(back || introFollowOn(), { auto: true, fromIntro: true });
+  }
+  function maybeStartIntro() {
+    if (!findChannel("intro")) return;
+    var h = location.hash || "";
+    // Shared links that name a channel or room, Watch Together and Phone Remote links keep their own target.
+    if (/[#&](ev|watch|remote|streamer|ch|room)=/.test(h)) return;
+    if (hadSavedState || introWasSeen()) return;
+    state.channel = "intro";
+    introManual = false;
+    introReturnTo = null;
+  }
+
   // ---------- boot ----------
   loadState().then(function () {
     state.zoomOut = true; // phones and iPads open on the whole-room view; "Zoom to the TV" is optional
+    maybeStartIntro();
     bind();
     bindRadio();
     bindRoomObjects();
@@ -3390,7 +3452,7 @@ $("btnGames").addEventListener("click", function () {
     function loadScript(src) {
       return new Promise(function (resolve, reject) {
         var s = document.createElement("script");
-        s.src = src + "?v=36";
+        s.src = src + "?v=37";
         s.onload = resolve;
         s.onerror = reject;
         document.body.appendChild(s);
@@ -3403,11 +3465,11 @@ $("btnGames").addEventListener("click", function () {
           var lk = document.createElement("link");
           lk.id = "evArcadeCss";
           lk.rel = "stylesheet";
-          lk.href = "arcade/arcade.css?v=36";
+          lk.href = "arcade/arcade.css?v=37";
           document.head.appendChild(lk);
         }
         var loadOnce = function (src) {
-          if (document.querySelector('script[src="' + src + '?v=36"]')) return Promise.resolve();
+          if (document.querySelector('script[src="' + src + '?v=37"]')) return Promise.resolve();
           return loadScript(src);
         };
         arcadeLoading = loadOnce("arcade/arcade-art.js")
@@ -3442,7 +3504,7 @@ $("btnGames").addEventListener("click", function () {
   function setRealImg(btn, kind, era, roomId) {
     if (!btn) return;
     var blended = !!(roomId && (window.EDGEVISION_OBJECT_SPOTS || {})[roomId] && window.EDGEVISION_OBJECT_SPOTS[roomId][kind]);
-    var src = blended ? "assets/objects/rooms/" + roomId + "-" + kind + ".webp?v=36" : realObjSrc(kind, era);
+    var src = blended ? "assets/objects/rooms/" + roomId + "-" + kind + ".webp?v=37" : realObjSrc(kind, era);
     if (blended) btn.setAttribute("data-blended", "1"); else btn.removeAttribute("data-blended");
     var img = btn.querySelector("img.real-obj-img");
     if (!img) {
