@@ -222,6 +222,10 @@
     { id: "flip-clock", name: "Retro Flip Clock", price: 30, img: "assets/decor/flip-clock.webp", slot: 5 }
   ];
 
+  if (window.EVTipsCore) window.EVTipsCore.DECOR.forEach(function (d) {
+    DECOR_CATALOG.push({ id: d.id, name: d.name, price: 0, img: d.img, slot: d.slot, supporter: true, tier: d.tier });
+  });
+
   // Clean non-overlapping room spots [centerX, baseY, width] in 1280x720 room coordinates
   // Placed along lower-left/lower-right furniture edges and corners away from TV, chess, console, radio
   var DECOR_SLOTS = [
@@ -230,7 +234,15 @@
     [225, 665, 64],   // 2: Arcade Trophy (left-mid)
     [1045, 675, 98],  // 3: Vinyl Crate (right-floor)
     [325, 675, 64],   // 4: Plasma Globe (left-center low)
-    [940, 670, 74]    // 5: Retro Flip Clock (right-center low)
+    [940, 670, 74],   // 5: Retro Flip Clock (right-center low)
+    [62, 600, 52],    // 6: Gold Star Trophy
+    [1218, 600, 50],  // 7: White Orchid
+    [62, 440, 46],    // 8: Crystal Table Lamp
+    [1218, 440, 34],  // 9: Velvet Rope Stanchion
+    [160, 560, 58],   // 10: Brass Gramophone
+    [1120, 560, 44],  // 11: Marble Chess Knight
+    [270, 470, 60],   // 12: Neon Heart
+    [1010, 470, 80]   // 13: Crystal Decanter Set
   ];
 
   function readArcadeData() {
@@ -267,25 +279,35 @@
     return d.unlockedRoomDecor;
   }
 
+  function addSupporterDecor() {
+    if (!window.EVTipsCore || DECOR_CATALOG.some(function (x) { return x.supporter; })) return;
+    window.EVTipsCore.DECOR.forEach(function (d) {
+      DECOR_CATALOG.push({ id: d.id, name: d.name, price: 0, img: d.img, slot: d.slot, supporter: true, tier: d.tier });
+    });
+  }
+
   function renderDecorShop() {
     var grid = $("decorGrid");
     var bal = $("decorTickets");
     if (!grid) return;
+    addSupporterDecor();
     var arc = readArcadeData();
     var owned = Array.isArray(arc.unlockedRoomDecor) ? arc.unlockedRoomDecor : [];
     var active = (window.EV.state().roomDecor || []);
     if (bal) bal.textContent = String(arc.tickets || 0);
     grid.innerHTML = "";
     DECOR_CATALOG.forEach(function (item) {
-      var isOwned = owned.indexOf(item.id) >= 0;
+      var supLocked = item.supporter && !(window.EV_TIPS && window.EV_TIPS.decorUnlocked(item.id));
+      if (item.supporter && window.EV_TIPS && window.EV_TIPS.kidsOn()) return;
+      var isOwned = item.supporter ? !supLocked : owned.indexOf(item.id) >= 0;
       var isActive = active.indexOf(item.id) >= 0;
       var card = document.createElement("div");
-      card.className = "decor-card" + (isActive ? " on" : "");
+      card.className = "decor-card" + (isActive ? " on" : "") + (supLocked ? " sup-locked" : "");
       card.innerHTML =
-        '<img src="' + item.img + '?v=38" alt="' + item.name + '" loading="lazy">' +
+        '<img src="' + item.img + '?v=39" alt="' + item.name + '" loading="lazy">' +
         '<div class="decor-name">' + item.name + '</div>' +
         '<button type="button" class="btn' + (isActive ? " primary" : "") + '" data-decor="' + item.id + '">' +
-        (isOwned ? (isActive ? "In room (Remove)" : "Place in room") : ("Buy · " + item.price + " tickets")) +
+        (item.supporter ? (supLocked ? "Supporter reward · $" + (item.tier === 2 ? 10 : item.tier === 3 ? 20 : 50) + " tier" : (isActive ? "In room (Remove)" : "Place in room")) : (isOwned ? (isActive ? "In room (Remove)" : "Place in room") : ("Buy · " + item.price + " tickets"))) +
         '</button>';
       grid.appendChild(card);
     });
@@ -294,6 +316,16 @@
   function handleDecorClick(id) {
     var item = DECOR_CATALOG.filter(function (x) { return x.id === id; })[0];
     if (!item) return;
+    if (item.supporter) {
+      if (!(window.EV_TIPS && window.EV_TIPS.decorUnlocked(id))) { window.EV.toast("This decoration is a fixed supporter reward."); return; }
+      var act = (window.EV.state().roomDecor || []).slice();
+      var ai = act.indexOf(id);
+      if (ai >= 0) act.splice(ai, 1); else act.push(id);
+      window.EV.setRoomDecor(act);
+      renderDecorShop();
+      layoutRoomDecor(window.EV.lastView());
+      return;
+    }
     var arc = readArcadeData();
     if (!Array.isArray(arc.unlockedRoomDecor)) arc.unlockedRoomDecor = [];
     var owned = arc.unlockedRoomDecor.indexOf(id) >= 0;
@@ -341,13 +373,14 @@
     active.forEach(function (id) {
       var item = DECOR_CATALOG.filter(function (x) { return x.id === id; })[0];
       if (!item) return;
+      if (item.supporter && !(window.EV_TIPS && window.EV_TIPS.decorUnlocked(id))) return;
       var slot = DECOR_SLOTS[item.slot % DECOR_SLOTS.length];
       var wPx = (slot[2] / 1280) * sw * z;
       var cxPx = (slot[0] / 1280) * sw * z + tx;
       var byPx = (slot[1] / 720) * sh * z + ty;
       var img = document.createElement("img");
       img.className = "room-decor-item";
-      img.src = item.img + "?v=38";
+      img.src = item.img + "?v=39";
       img.alt = "";
       img.draggable = false;
       img.style.width = wPx + "px";
@@ -380,7 +413,7 @@
     if (check()) return Promise.resolve();
     return new Promise(function (resolve, reject) {
       var s = document.createElement("script");
-      s.src = src + "?v=38";
+      s.src = src + "?v=39";
       s.onload = resolve;
       s.onerror = reject;
       document.head.appendChild(s);

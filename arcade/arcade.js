@@ -439,7 +439,8 @@
     var sc = document.getElementById("arcStreakCount");
     if (tc) tc.textContent = String(state.tickets);
     if (sc) sc.textContent = String(state.streak);
-    var col = CAB_COLORS.find(function (c) { return c.id === state.activeColor; }) || CAB_COLORS[0];
+    var supCols = (window.EV_TIPS && window.EV_TIPS.cabinetSkins) ? window.EV_TIPS.cabinetSkins() : [];
+    var col = CAB_COLORS.concat(supCols).find(function (c) { return c.id === state.activeColor; }) || CAB_COLORS[0];
     if (root) {
       root.style.setProperty("--arc-cab", col.cab);
       root.style.setProperty("--arc-cab-trim", col.trim);
@@ -1469,8 +1470,9 @@
     openModal("🎟️ Prize Shop (" + state.tickets + " Tickets)", function (body) {
       var h1 = document.createElement("h3"); h1.textContent = "Cabinet Colors"; body.appendChild(h1);
       var g1 = document.createElement("div"); g1.className = "arc-grid";
-      CAB_COLORS.forEach(function (c) {
-        var owned = state.unlockedColors.indexOf(c.id) >= 0;
+      var supSkins = (window.EV_TIPS && window.EV_TIPS.cabinetSkins) ? window.EV_TIPS.cabinetSkins() : [];
+      CAB_COLORS.concat(supSkins.map(function (s) { return { id: s.id, name: s.name + " (Supporter)", price: 0, cab: s.cab, trim: s.trim, supporter: true }; })).forEach(function (c) {
+        var owned = c.supporter || state.unlockedColors.indexOf(c.id) >= 0;
         var active = state.activeColor === c.id;
         var card = document.createElement("div"); card.className = "arc-card";
         card.innerHTML = '<h3 style="color:' + c.trim + '">' + c.name + '</h3><p>' + (owned ? (active ? "Equipped" : "Owned") : c.price + " 🎟️") + '</p>';

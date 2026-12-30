@@ -15579,7 +15579,67 @@ window.EDGEVISION_ROOMS = [
     "radius": 0.008,
     "themed": true,
     "tuneChannel": "e40"
-  }
+  },
+{
+  "id": "supporter-lounge",
+  "name": "Supporter Lounge",
+  "img": "assets/room-supporter-lounge.webp",
+  "paid": false,
+  "decade": "20s",
+  "objectEra": "20s",
+  "category": "supporters",
+  "imgW": 1280,
+  "imgH": 720,
+  "supportersOnly": true,
+  "alt": "A stylish supporter lounge with emerald velvet walls, brass sconces, a walnut console and a flat-screen television",
+  "screen": {
+    "x": 398,
+    "y": 86,
+    "w": 486,
+    "h": 274
+  },
+  "radius": 0.008
+},
+{
+  "id": "rooftop-penthouse",
+  "name": "Rooftop Penthouse",
+  "img": "assets/room-rooftop-penthouse.webp",
+  "paid": false,
+  "decade": "20s",
+  "objectEra": "20s",
+  "category": "supporters",
+  "imgW": 1280,
+  "imgH": 720,
+  "supportersOnly": true,
+  "alt": "A luxury rooftop penthouse living room at dusk with city skyline windows, stone tables and a wall-mounted flat-screen television",
+  "screen": {
+    "x": 464,
+    "y": 188,
+    "w": 352,
+    "h": 205
+  },
+  "radius": 0.008
+},
+{
+  "id": "vip-arcade-lounge",
+  "name": "Neon VIP Arcade Lounge",
+  "img": "assets/room-vip-arcade-lounge.webp",
+  "paid": false,
+  "decade": "20s",
+  "objectEra": "2070s",
+  "category": "supporters",
+  "imgW": 1280,
+  "imgH": 720,
+  "supportersOnly": true,
+  "alt": "A neon VIP arcade lounge with magenta and cyan neon lighting, arcade cabinets and a large flat-screen television",
+  "screen": {
+    "x": 436,
+    "y": 140,
+    "w": 424,
+    "h": 235
+  },
+  "radius": 0.008
+}
 ];
 
 window.EDGEVISION_DECADES = [
@@ -16079,4 +16139,4 @@ window.EDGEVISION_MOVIES = [
   }
 ];
 
-window.EDGEVISION_OBJECT_SPOTS = {"store":{"chess":[375,555,152],"console":[940,550.5,133],"radio":[273,551,90]},"basement":{"chess":[515,410.5,147],"console":[610,671.5,163],"radio":[1092,163,88]},"living80s":{"chess":[526,418,143],"console":[722,494,112],"radio":[1080,419,93]},"living10s":{"chess":[443,414,112],"console":[866,411,98],"radio":[620,514.5,117]},"living60s":{"chess":[445,610,204],"console":[600,595.5,117],"radio":[1063,358,102]},"living70a":{"chess":[410,578.5,177],"console":[592,524.5,109],"radio":[625,336,100]},"living70b":{"chess":[285,627,152],"console":[487,558.5,109],"radio":[485,367,98]},"living80pink":{"chess":[535,627,204],"console":[692,459,104],"radio":[190,433,90]},"living90a":{"chess":[435,669,204],"console":[680,482,84],"radio":[365,430,86]},"living90b":{"chess":[610,622,204],"console":[628,501,90],"radio":[1068,491,100]},"living00s":{"chess":[550,594,204],"console":[475,415,102],"radio":[1090,504,120]},"living10flat":{"chess":[492,537.5,147],"console":[620,415,102],"radio":[1053,433,86]},"living20s":{"chess":[520,568,152],"console":[915,423,94],"radio":[610,388,58]},"living50s":{"chess":[565,597,152],"console":[675,592,112],"radio":[270,503,90]},"living70f":{"chess":[675,629.5,193],"console":[545,603,80],"radio":[285,497,92]},"oval-office":{"chess":[252,538.5,157],"console":[475,543,92],"radio":[796,542,58]},"detective-office":{"chess":[445,670.5,227],"console":[695,649.5,151],"radio":[445,455.5,95]},"area51-hangar":{"chess":[285,515.5,207],"console":[475,491,132],"radio":[1165,486.5,101]},"haunted-house":{"chess":[742,635,216],"console":[560,616.5,129],"radio":[918,607,104]},"reptile-room":{"chess":[578,611,202],"console":[955,357,104],"radio":[618,354,58]},"sports-bar":{"chess":[425,600,210],"console":[785,589,146],"radio":[535,452.5,101]},"movie-theater":{"chess":[640,680.5,199],"console":[430,668.5,129],"radio":[850,662,62]},"cozy-cabin":{"chess":[402,660.5,213],"console":[795,644.5,143],"radio":[518,421.5,95]},"treehouse":{"chess":[725,671,204],"console":[882,655.5,123],"radio":[1108,441.5,95]},"space-station":{"chess":[640,643.5,207],"console":[450,500,126],"radio":[830,496,98]},"concert-backstage":{"chess":[648,610,210],"console":[835,614,140],"radio":[740,432.5,101]},"safari-lodge":{"chess":[500,619,202],"console":[780,609,132],"radio":[555,418.5,95]},"nft-2020s":{"chess":[640,537,176],"console":[455,527.5,109],"radio":[858,524,60]},"living-1950s":{"chess":[445,597,204],"console":[695,617,148],"radio":[282,355,106]},"cyberpunk":{"chess":[585,651,202],"console":[790,640.5,129],"radio":[748,474,78]}};
+window.EDGEVISION_OBJECT_SPOTS = {"store":{"chess":[375,555,152],"console":[940,550.5,133],"radio":[273,551,90]},"basement":{"chess":[515,410.5,147],"console":[610,671.5,163],"radio":[1092,163,88]},"living80s":{"chess":[526,418,143],"console":[722,494,112],"radio":[1080,419,93]},"living10s":{"chess":[443,414,112],"console":[866,411,98],"radio":[620,514.5,117]},"living60s":{"chess":[445,610,204],"console":[600,595.5,117],"radio":[1063,358,102]},"living70a":{"chess":[410,578.5,177],"console":[592,524.5,109],"radio":[625,336,100]},"living70b":{"chess":[285,627,152],"console":[487,558.5,109],"radio":[485,367,98]},"living80pink":{"chess":[535,627,204],"console":[692,459,104],"radio":[190,433,90]},"living90a":{"chess":[435,669,204],"console":[680,482,84],"radio":[365,430,86]},"living90b":{"chess":[610,622,204],"console":[628,501,90],"radio":[1068,491,100]},"living00s":{"chess":[550,594,204],"console":[475,415,102],"radio":[1090,504,120]},"living10flat":{"chess":[492,537.5,147],"console":[620,415,102],"radio":[1053,433,86]},"living20s":{"chess":[520,568,152],"console":[915,423,94],"radio":[610,388,58]},"living50s":{"chess":[565,597,152],"console":[675,592,112],"radio":[270,503,90]},"living70f":{"chess":[675,629.5,193],"console":[545,603,80],"radio":[285,497,92]},"oval-office":{"chess":[252,538.5,157],"console":[475,543,92],"radio":[796,542,58]},"detective-office":{"chess":[445,670.5,227],"console":[695,649.5,151],"radio":[445,455.5,95]},"area51-hangar":{"chess":[285,515.5,207],"console":[475,491,132],"radio":[1165,486.5,101]},"haunted-house":{"chess":[742,635,216],"console":[560,616.5,129],"radio":[918,607,104]},"reptile-room":{"chess":[578,611,202],"console":[955,357,104],"radio":[618,354,58]},"sports-bar":{"chess":[425,600,210],"console":[785,589,146],"radio":[535,452.5,101]},"movie-theater":{"chess":[640,680.5,199],"console":[430,668.5,129],"radio":[850,662,62]},"cozy-cabin":{"chess":[402,660.5,213],"console":[795,644.5,143],"radio":[518,421.5,95]},"treehouse":{"chess":[725,671,204],"console":[882,655.5,123],"radio":[1108,441.5,95]},"space-station":{"chess":[640,643.5,207],"console":[450,500,126],"radio":[830,496,98]},"concert-backstage":{"chess":[648,610,210],"console":[835,614,140],"radio":[740,432.5,101]},"safari-lodge":{"chess":[500,619,202],"console":[780,609,132],"radio":[555,418.5,95]},"nft-2020s":{"chess":[640,537,176],"console":[455,527.5,109],"radio":[858,524,60]},"living-1950s":{"chess":[445,597,204],"console":[695,617,148],"radio":[282,355,106]},"cyberpunk":{"chess":[585,651,202],"console":[790,640.5,129],"radio":[748,474,78]},"supporter-lounge":{"chess":[515,610.0,203.0],"console":[675,600.5,157.0],"radio":[819,590.5,101.0]},"rooftop-penthouse":{"chess":[535,591.0,217.0],"console":[752,581.5,165.0],"radio":[1015,552.0,74.0]},"vip-arcade-lounge":{"chess":[645,584.0,224.0],"console":[350,554.5,101.0],"radio":[948,558.5,129.0]}};

@@ -1,0 +1,64 @@
+/* EdgeVision supporter tip jar styles */
+.sup-card { max-width: 860px; }
+.sup-grid { display: grid; grid-template-columns: minmax(240px, 320px) 1fr; gap: 18px; }
+@media (max-width: 720px) { .sup-grid { grid-template-columns: 1fr; } }
+.sup-left { text-align: center; }
+.sup-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; margin-bottom: 10px; }
+.sup-seg button { background: transparent; border: 0; color: inherit; padding: 6px 18px; cursor: pointer; font-weight: 700; }
+.sup-seg button[aria-pressed="true"] { background: linear-gradient(135deg, #ff3fa4, #b330c9); color: #fff; }
+.sup-tiers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+.sup-tier-btn { display: flex; flex-direction: column; align-items: center; gap: 2px; background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; color: inherit; padding: 6px 4px; cursor: pointer; }
+.sup-tier-btn b { font-size: 16px; }
+.sup-tier-btn small { font-size: 10px; opacity: .8; }
+.sup-tier-btn[aria-pressed="true"] { border-color: #ff3fa4; box-shadow: 0 0 0 2px rgba(255,63,164,.35) inset; }
+.sup-qr { width: 210px; height: 210px; margin: 0 auto 6px; background: #fff; border-radius: 12px; padding: 6px; display: flex; align-items: center; justify-content: center; color: #333; }
+.sup-qr svg { width: 100%; height: 100%; }
+.sup-small { font-size: 12px; opacity: .78; line-height: 1.45; }
+.sup-actions { margin-bottom: 6px; }
+.sup-restore-wallets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.sup-restore-wallets p { flex-basis: 100%; margin: 0; }
+#supRestoreGo[hidden] { display: none; }
+.sup-note { font-size: 13px; min-height: 18px; color: #ffd36a; }
+.sup-actions { justify-content: center; }
+.sup-status { margin: 4px 0 12px; padding: 8px 12px; border-radius: 10px; background: rgba(255,207,86,.12); border: 1px solid rgba(255,207,86,.4); }
+.sup-badge { color: #ffcf56; font-size: 18px; }
+.sup-right h3 { margin: 0 0 8px; font-size: 16px; }
+.sup-tier { border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; margin-bottom: 8px; }
+.sup-tier.got { border-color: rgba(255,207,86,.6); }
+.sup-tier-head { display: flex; justify-content: space-between; align-items: center; }
+.sup-got { font-size: 11px; color: #1c1102; background: #ffcf56; border-radius: 999px; padding: 1px 8px; font-weight: 700; }
+.sup-incl { font-size: 11px; opacity: .7; }
+.sup-tier ul { margin: 4px 0 0 18px; padding: 0; font-size: 13px; line-height: 1.45; }
+.sup-check { display: flex; gap: 8px; align-items: center; margin: 12px 0; }
+.sup-skins { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.sup-restore { margin-top: 10px; }
+.sup-restore summary { cursor: pointer; font-weight: 700; }
+.sup-restore-row { display: flex; gap: 6px; margin-top: 6px; }
+.sup-restore-row input { flex: 1; min-width: 0; background: var(--panel2); color: inherit; border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; }
+.sup-settings-btn { border-color: rgba(255,207,86,.55); }
+
+/* Kids Mode: the tip jar is completely hidden and inactive */
+body.kids-mode #btnSupport, body.kids-mode #supportSheet, body.kids-mode .sup-arcade-title { display: none !important; }
+
+/* Supporter badge on the channel display */
+body.sup-badge-on #nowName::after { content: " ★"; color: #ffcf56; }
+
+/* Remote skins */
+#remote.sup-remote-brass, #phoneRemoteOverlay.sup-remote-brass .phone-remote-card { background: linear-gradient(160deg, #6b4e1e, #3a2a10 60%, #221807); border-color: #c9a24d; }
+#remote.sup-remote-brass .remote-brand { color: #f3d58a; }
+#remote.sup-remote-emerald, #phoneRemoteOverlay.sup-remote-emerald .phone-remote-card { background: linear-gradient(160deg, #14402f, #0b261c 60%, #06160f); border-color: #3fae7c; }
+#remote.sup-remote-emerald .remote-brand { color: #9be7c4; }
+#remote.sup-remote-neon, #phoneRemoteOverlay.sup-remote-neon .phone-remote-card { background: linear-gradient(160deg, #2a0a3a, #160522 60%, #0b0212); border-color: #ff3fd0; box-shadow: 0 0 18px rgba(255,63,208,.45), 0 14px 30px rgba(0,0,0,.5); }
+#remote.sup-remote-neon .remote-brand { color: #5ff4ff; text-shadow: 0 0 6px #5ff4ff; }
+#phoneRemoteOverlay.sup-remote-brass .phone-remote-card, #phoneRemoteOverlay.sup-remote-emerald .phone-remote-card, #phoneRemoteOverlay.sup-remote-neon .phone-remote-card { border: 1px solid; border-radius: 18px; padding: 12px; }
+
+/* Arcade supporter nameplate color and profile title */
+.arc-nameplate.sup-nameplate-rose { background: linear-gradient(90deg, #8c4a52, #f7c6c7, #b76e79); color: #2a0d12; }
+.sup-arcade-title { font-size: 12px; font-weight: 800; color: #ffcf56; letter-spacing: .06em; margin-top: 2px; }
+
+/* Supporter decorations locked state */
+.decor-card.sup-locked { opacity: .85; }
+.decor-card .sup-lock-tag { font-size: 11px; color: #ffcf56; }
+
+.sup-actions a#supOpen { color: #fff; text-decoration: none; font-weight: 700; }
+.sup-restore-wallets a { color: inherit; text-decoration: none; }

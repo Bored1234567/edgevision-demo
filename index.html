@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex">
 <title>EdgeVision · Retro TV Beta</title>
 <meta name="description" content="EdgeVision: an original retro TV beta with rooms from the 1960s to the 2070s and an arcade.">
-<link rel="stylesheet" href="styles.css?v=38">
+<link rel="stylesheet" href="styles.css?v=39">
 <meta name="theme-color" content="#0d0a12">
-<link rel="manifest" href="manifest.webmanifest?v=38">
+<link rel="manifest" href="manifest.webmanifest?v=39">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -19,7 +19,7 @@
 <body class="room-store">
 <div id="demoBar" class="demo-bar">
   <span class="demo-pill">BETA PREVIEW</span>
-  <span class="demo-text">Every room and Streamer Mode are free.</span>
+  <span class="demo-text">Every channel and movie is free. Streamer Mode is free too.</span>
   <span id="saveStatus" class="save-status" role="status" aria-live="polite"></span>
 </div>
 <div id="storageWarn" class="storage-warn" hidden>This view can't save your changes on this device. Open EdgeVision in Chrome or Safari directly, or use Backup in Settings.</div>
@@ -305,7 +305,7 @@
     <div class="form-actions">
       <button class="btn danger" type="button" id="btnReset">Reset EdgeVision</button>
     </div>
-    <p class="hint">Rooms: every room is free, including the <b>90s Basement</b> and the extra living rooms. <b>Streamer Mode</b> is free too. Tap <b>Rooms</b> to see every room.</p>
+    <p class="hint">Rooms: the standard rooms are free, including the <b>90s Basement</b> and the extra living rooms. A few extra rooms are optional supporter rewards. <b>Streamer Mode</b> is free too. Tap <b>Rooms</b> to see every room.</p>
     <p class="share-note" id="settingsNote" aria-live="polite"></p>
   </div>
 </div>
@@ -314,7 +314,7 @@
 <div class="sheet" id="roomsSheet" hidden role="dialog" aria-modal="true" aria-labelledby="roomsTitle">
   <div class="sheet-card wide">
     <div class="sheet-head"><h2 id="roomsTitle">Rooms</h2><button class="x" type="button" data-close="roomsSheet" aria-label="Close">&times;</button></div>
-    <p class="hint">Tap a room to go there. Every room is free.</p>
+    <p class="hint">Tap a room to go there. Every channel and movie is free.</p>
     <div class="upload-room-bar">
       <button id="btnUploadRoom" class="btn" type="button">Upload your living room</button>
       <input id="uploadRoomFile" type="file" accept="image/*" hidden>
@@ -446,8 +446,8 @@
   </div>
 </div>
 
-<script src="channels.js?v=38"></script>
-<script src="ads.js?v=38"></script>
+<script src="channels.js?v=39"></script>
+<script src="ads.js?v=39"></script>
 <script>
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
     var swHadController = !!navigator.serviceWorker.controller;
@@ -466,8 +466,8 @@
     window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(function () {}); });
   }
 </script>
-<script src="analytics.js?v=38"></script>
-<script src="app.js?v=38"></script>
+<script src="analytics.js?v=39"></script>
+<script src="app.js?v=39"></script>
       <div id="radioPanel" class="radio-panel" hidden>
         <div class="radio-panel-head"><b id="radioEra">Radio</b><button id="radioClose" type="button" aria-label="Close radio">&times;</button></div>
         <p id="radioNow" class="radio-now">Off</p>
@@ -483,8 +483,8 @@
     <div class="radio-panel-head"><b>Things in this room</b><button id="thingsClose" type="button" aria-label="Close things">&times;</button></div>
     <div id="thingsList" class="things-list"></div>
   </div>
-<link rel="stylesheet" href="arcade/chess-host.css?v=38">
-<script src="arcade/chess-host.js?v=38" defer></script>
+<link rel="stylesheet" href="arcade/chess-host.css?v=39">
+<script src="arcade/chess-host.js?v=39" defer></script>
 
 <!-- Kids Mode Parent PIN -->
 <div class="sheet" id="kidsPinSheet" hidden role="dialog" aria-modal="true" aria-labelledby="kidsPinTitle">
@@ -585,6 +585,9 @@
   </div>
 </div>
 
-<script src="features.js?v=38" defer></script>
+<link rel="stylesheet" href="tips.css?v=39">
+<script src="tips-core.js?v=39" defer></script>
+<script src="features.js?v=39" defer></script>
+<script src="tips-ui.js?v=39" defer></script>
 </body>
 </html>

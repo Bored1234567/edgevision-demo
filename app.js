@@ -1075,7 +1075,12 @@
           b.appendChild(del);
         }
     }
-    var themed = ROOMS.filter(function (r) { return r.themed && !r.custom; });
+    var supRooms = ROOMS.filter(function (r) { return r.supportersOnly && !supporterRoomLocked(r); });
+    if (supRooms.length) {
+      galleryHead("Supporters");
+      supRooms.forEach(function (r) { galleryCard(r, "Supporter reward"); });
+    }
+    var themed = ROOMS.filter(function (r) { return r.themed && !r.custom && !r.supportersOnly; });
     if (themed.length) {
       galleryHead("Themed rooms");
       themed.forEach(function (r) {
@@ -1084,7 +1089,7 @@
       });
     }
     DECADES.forEach(function (d) {
-      var list = ROOMS.filter(function (r) { return (r.decade || "90s") === d.id && !r.themed; });
+      var list = ROOMS.filter(function (r) { return (r.decade || "90s") === d.id && !r.themed && !r.supportersOnly; });
       if (!list.length) return;
       galleryHead(d.label + " rooms");
       list.forEach(function (r) { galleryCard(r, d.label); });
@@ -1097,6 +1102,7 @@
   }
   function chooseRoomFromGallery(id) {
     var r = roomById(id);
+    if (supporterRoomLocked(r)) return;
     var dec = r.decade || "90s";
     closeSheet("roomsSheet");
     var changed = state.room !== r.id;
@@ -1116,7 +1122,7 @@
   function renderRooms() {
     var wrap = $("roomSwitch");
     wrap.innerHTML = "";
-    ROOMS.filter(function (r) { return (r.decade || "90s") === state.decade; }).forEach(function (r) {
+    ROOMS.filter(function (r) { return (r.decade || "90s") === state.decade && !supporterRoomLocked(r); }).forEach(function (r) {
       var b = document.createElement("button");
       b.type = "button";
       b.dataset.room = r.id;
@@ -1126,9 +1132,13 @@
       wrap.appendChild(b);
     });
   }
+  function supporterRoomLocked(r) {
+    return !!(r && r.supportersOnly && !(window.EV_TIPS && window.EV_TIPS.roomAllowed(r.id)));
+  }
   function setRoom(id) {
     var previousAnalyticsRoom = state.room;
     var r = roomById(id);
+    if (supporterRoomLocked(r)) r = roomById("store");
     state.room = r.id;
     if (r.decade && state.decade !== r.decade) state.decade = r.decade;
     Array.prototype.slice.call(document.body.classList).forEach(function (c) { if (c.indexOf("room-") === 0) document.body.classList.remove(c); });
@@ -3295,16 +3305,16 @@
       var lk = document.createElement("link");
       lk.id = "evArcadeCss";
       lk.rel = "stylesheet";
-      lk.href = "arcade/arcade.css?v=38";
+      lk.href = "arcade/arcade.css?v=39";
       document.head.appendChild(lk);
     }
     var chain = Promise.resolve();
     ["arcade/arcade-art.js", "arcade/arcade-games.js", "arcade/arcade-more-games.js", "arcade/arcade.js", "arcade/room-console.js"].forEach(function (src) {
       chain = chain.then(function () {
         return new Promise(function (resolve, reject) {
-          if (document.querySelector('script[src="' + src + '?v=38"]')) return resolve();
+          if (document.querySelector('script[src="' + src + '?v=39"]')) return resolve();
           var sc = document.createElement("script");
-          sc.src = src + "?v=38"; sc.onload = resolve; sc.onerror = reject;
+          sc.src = src + "?v=39"; sc.onload = resolve; sc.onerror = reject;
           document.body.appendChild(sc);
         });
       });
@@ -3478,6 +3488,7 @@ $("btnGames").addEventListener("click", function () {
       toast: toast,
       closeSheet: closeSheet,
       roomById: roomById,
+      setRoom: function (id) { setRoom(id); },
       lastView: function () { return lastView; },
       isPaused: playbackPaused,
       baseUrl: baseUrl,
@@ -3487,6 +3498,7 @@ $("btnGames").addEventListener("click", function () {
         evSync();
         if (typeof pin === "string" && pin) state.kidsPin = pin;
         document.body.classList.toggle("kids-mode", state.kidsMode);
+        if (supporterRoomLocked(roomById(state.room))) setRoom("store");
         var cur = findChannel(state.channel);
         if (state.kidsMode && (!cur || !isKidSafeChannel(cur))) {
           var safe = guideChannels()[0];
@@ -3516,7 +3528,7 @@ $("btnGames").addEventListener("click", function () {
     function loadScript(src) {
       return new Promise(function (resolve, reject) {
         var s = document.createElement("script");
-        s.src = src + "?v=38";
+        s.src = src + "?v=39";
         s.onload = resolve;
         s.onerror = reject;
         document.body.appendChild(s);
@@ -3529,11 +3541,11 @@ $("btnGames").addEventListener("click", function () {
           var lk = document.createElement("link");
           lk.id = "evArcadeCss";
           lk.rel = "stylesheet";
-          lk.href = "arcade/arcade.css?v=38";
+          lk.href = "arcade/arcade.css?v=39";
           document.head.appendChild(lk);
         }
         var loadOnce = function (src) {
-          if (document.querySelector('script[src="' + src + '?v=38"]')) return Promise.resolve();
+          if (document.querySelector('script[src="' + src + '?v=39"]')) return Promise.resolve();
           return loadScript(src);
         };
         arcadeLoading = loadOnce("arcade/arcade-art.js")
@@ -3602,7 +3614,7 @@ $("btnGames").addEventListener("click", function () {
   function setRealImg(btn, kind, era, roomId) {
     if (!btn) return;
     var blended = !!(roomId && (window.EDGEVISION_OBJECT_SPOTS || {})[roomId] && window.EDGEVISION_OBJECT_SPOTS[roomId][kind]);
-    var src = blended ? "assets/objects/rooms/" + roomId + "-" + kind + ".webp?v=38" : realObjSrc(kind, era);
+    var src = blended ? "assets/objects/rooms/" + roomId + "-" + kind + ".webp?v=39" : realObjSrc(kind, era);
     if (blended) btn.setAttribute("data-blended", "1"); else btn.removeAttribute("data-blended");
     var img = btn.querySelector("img.real-obj-img");
     if (!img) {

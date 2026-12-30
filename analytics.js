@@ -283,6 +283,22 @@
     return { movie_id: String(m.id || ""), movie_title: String(m.title || ""), movie_genre: String(m.genre || ""), resumed: !!resumed };
   }
 
+  // Solana addresses and signatures are long base58 strings; payment links use the solana: scheme.
+  var BASE58_RUN = /[1-9A-HJ-NP-Za-km-z]{32,}/;
+  var PAY_SCHEME = /(?:^|[^a-z])(solana|phantom|solflare|wc):/i;
+  function sensitiveValue(v) {
+    if (typeof v !== "string") return false;
+    var s = normalized(v);
+    try { s = decodeURIComponent(s); } catch (e) {}
+    return BASE58_RUN.test(s) || PAY_SCHEME.test(s) || /solana%3a/i.test(String(v));
+  }
+  function scrubParams(obj) {
+    if (!obj || typeof obj !== "object") return obj;
+    Object.keys(obj).forEach(function (k) {
+      if (sensitiveValue(k) || sensitiveValue(obj[k])) delete obj[k];
+    });
+    return obj;
+  }
   function cleanPage() {
     return location.origin + location.pathname;
   }
@@ -339,7 +355,9 @@
   var MASK_SELECTORS = [
     "#kidsPinSheet", "#mineSheet", "#shareSheet", "#watchSheet", "#remoteSheet",
     "#phoneRemoteOverlay", "#decorSheet", "#streamerSheet", "#settingsSheet",
-    "#roomsSheet", "#guideSheet", "#favSheet", "#incomingSheet", "#evChessOverlay", ".room-card", "#guideSearch", "#nowCh", "#nowCall", "#nowName", "#nowTitle", "#toast", "input", "textarea"
+    "#roomsSheet", "#guideSheet", "#favSheet", "#incomingSheet", "#evChessOverlay",
+    // Supporter tip panel: QR code, wallet link and restore signature field.
+    "#supportSheet", "#supQr", "#supOpen", "#supRestoreSig", ".room-card", "#guideSearch", "#nowCh", "#nowCall", "#nowName", "#nowTitle", "#toast", "input", "textarea"
   ];
   var maskObserver = null;
   function maskPrivateContent() {
@@ -532,6 +550,7 @@
         var beacon = navigator.sendBeacon;
         navigator.sendBeacon = function (url, data) {
           if (blockedRequest(url)) return false;
+          if (analyticsRequest(url) && sensitivePayload(url, data)) return true;
           return beacon.apply(this, arguments);
         };
       }
@@ -539,8 +558,9 @@
     try {
       if (window.fetch) {
         var originalFetch = window.fetch;
-        window.fetch = function (input) {
+        window.fetch = function (input, init) {
           if (blockedRequest(input)) return Promise.resolve(new Response(null, { status: 204 }));
+          if (analyticsRequest(input) && sensitivePayload(input, init && init.body)) return Promise.resolve(new Response(null, { status: 204 }));
           return originalFetch.apply(this, arguments);
         };
       }
@@ -555,6 +575,9 @@
           return open.apply(this, arguments);
         };
         xhr.send = function () {
+          if (urls.has(this) && analyticsRequest(urls.get(this)) && sensitivePayload(urls.get(this), arguments[0])) {
+            return;
+          }
           if (urls.has(this) && blockedRequest(urls.get(this))) {
             try { this.abort(); } catch (e) {}
             return;
@@ -564,6 +587,59 @@
       }
     } catch (e) {}
   }
+
+  function requestUrl(input) {
+    try {
+      if (!input) return "";
+      if (typeof input === "string") return input;
+      if (typeof URL !== "undefined" && input instanceof URL) return input.href;
+      return String(input.url || input);
+    } catch (e) { return ""; }
+  }
+  function analyticsRequest(input) {
+    try { return /(^|\/\/|\.)(google-analytics\.com|analytics\.google\.com|googletagmanager\.com|clarity\.ms)\//i.test(requestUrl(input)); }
+    catch (e) { return false; }
+  }
+  // Drop any analytics request whose URL or body carries a wallet address, signature or payment link.
+  function sensitivePayload(input, body) {
+    try {
+      if (sensitiveValue(requestUrl(input))) return true;
+      if (typeof body === "string") return sensitiveValue(body);
+      if (body && typeof URLSearchParams !== "undefined" && body instanceof URLSearchParams) return sensitiveValue(body.toString());
+      if (body && typeof Blob !== "undefined" && body instanceof Blob && typeof body.text === "function") {
+        // Blob bodies are checked asynchronously elsewhere; GA sends strings.
+        return false;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  // Keep the Solana Pay wallet link's href out of automatic link-click tracking.
+  // The href is removed before the click is dispatched and restored right after, then the wallet is opened.
+  function guardWalletLink(e) {
+    try {
+      var t = e.target;
+      var a = t && t.closest ? t.closest("#supOpen") : null;
+      if (!a) return;
+      if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return;
+      var href = a.getAttribute("href");
+      if ((!href || href === "#") && a.__evPayHref) href = a.__evPayHref;
+      if (!href || href === "#") return;
+      a.__evPayHref = href;
+      a.removeAttribute("href");
+      var navigate = (e.type === "click" || e.type === "keydown") && href.indexOf("solana:") === 0;
+      if (navigate) e.preventDefault();
+      clearTimeout(a.__evPayTimer);
+      a.__evPayTimer = setTimeout(function () {
+        if (!a.getAttribute("href")) a.setAttribute("href", href);
+        a.__evPayHref = null;
+        if (navigate) window.location.href = href;
+      }, 0);
+    } catch (err) {}
+  }
+  ["pointerdown", "mousedown", "touchstart", "click", "auxclick", "keydown", "contextmenu"].forEach(function (type) {
+    window.addEventListener(type, guardWalletLink, true);
+  });
 
   function sanitizeEvent(name, params) {
     if (!Object.prototype.hasOwnProperty.call(EVENTS, name)) return null;
@@ -640,12 +716,12 @@
   function emit(name, clean) {
     var sent = false;
     if (GA && gaLoaded && !window["ga-disable-" + GA]) {
-      var p = Object.assign({}, clean, {
+      var p = scrubParams(Object.assign({}, clean, {
         send_to: GA,
         page_location: cleanPage(),
         page_referrer: cleanReferrer(),
         page_title: "EdgeVision"
-      });
+      }));
       try { gtag("event", name, p); sent = true; } catch (e) {}
     }
     if (CL && clActive) {
