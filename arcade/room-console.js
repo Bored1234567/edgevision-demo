@@ -291,6 +291,27 @@
   }
   function startRun(tp, keepSeed) {
     stopGame();
+    if (def.openCustom) {
+      phase = "ready";
+      showReady();
+      def.openCustom({
+        pass: !!tp,
+        award: function (score) {
+          var st = A.shared();
+          var tickets = Math.max(5, Math.round(score * (def.ticketRate || 0.06)));
+          st.tickets += tickets;
+          st.lifetimeTickets += tickets;
+          if (score > (st.highScores[def.id] || 0)) st.highScores[def.id] = score;
+          if (st.playedGames.indexOf(def.id) < 0) st.playedGames.push(def.id);
+          if (st.lifetimeTickets >= 200) A.unlock("tickets-200");
+          if (st.lifetimeTickets >= 1000) A.unlock("tickets-1000");
+          if (tp) A.unlock("two-player");
+          A.saveShared();
+          return tickets;
+        }
+      });
+      return;
+    }
     twoP = !!tp;
     resetInput();
     phase = "play";

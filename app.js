@@ -520,8 +520,8 @@
     try { if (player && playerReady) player.stopVideo(); } catch (e) {}
     var url = archiveUrl(it);
     // Same files with a version suffix so returning visitors don't reuse a cached older intro.
-    if (it && it.src === "intro.mp4") url = fileSrcUrl("intro.mp4?v=49");
-    if (it && it.src === "intro.mp4") v.setAttribute("poster", fileSrcUrl("poster.jpg?v=49")); else v.removeAttribute("poster");
+    if (it && it.src === "intro.mp4") url = fileSrcUrl("intro.mp4?v=50");
+    if (it && it.src === "intro.mp4") v.setAttribute("poster", fileSrcUrl("poster.jpg?v=50")); else v.removeAttribute("poster");
     if (v.getAttribute("src") !== url) v.src = url;
     var start = Math.max(0, offset || 0);
     if (it && it.src === "intro.mp4" && !movieMode) {
@@ -767,7 +767,7 @@
     if (movieCatalogState === "loading") return;
     movieCatalogState = "loading";
     var sc = document.createElement("script");
-    sc.src = "movies-catalog.js?v=49";
+    sc.src = "movies-catalog.js?v=50";
     sc.async = true;
     sc.onload = function () {
       applyMovieCatalog();
@@ -3565,18 +3565,29 @@
       var lk = document.createElement("link");
       lk.id = "evArcadeCss";
       lk.rel = "stylesheet";
-      lk.href = "arcade/arcade.css?v=49";
+      lk.href = "arcade/arcade.css?v=50";
       document.head.appendChild(lk);
     }
     var chain = Promise.resolve();
-    ["arcade/arcade-art.js", "arcade/arcade-games.js", "arcade/arcade-more-games.js", "arcade/games-pack2.js", "arcade/games-plus.js", "arcade/games-plus-up.js", "arcade/games-plus-flag.js", "arcade/games-plus-flag2.js", "arcade/arcade.js", "arcade/room-console.js"].forEach(function (src) {
+    ["arcade/arcade-art.js", "arcade/arcade-games.js", "arcade/arcade-more-games.js", "arcade/games-pack2.js", "arcade/games-plus.js", "arcade/games-plus-up.js", "arcade/games-plus-flag.js", "arcade/games-plus-flag2.js", "arcade/one-game.js", "arcade/arcade.js", "arcade/room-console.js"].forEach(function (src) {
       chain = chain.then(function () {
-        return new Promise(function (resolve, reject) {
-          if (document.querySelector('script[src="' + src + '?v=49"]')) return resolve();
-          var sc = document.createElement("script");
-          sc.src = src + "?v=49"; sc.onload = resolve; sc.onerror = reject;
-          document.body.appendChild(sc);
-        });
+        return (function (src) {
+          var ex = document.querySelector('script[src="' + src + '?v=50"]');
+          if (ex) {
+            if (ex.dataset.evLoaded === "1") return Promise.resolve();
+            return new Promise(function (resolve, reject) {
+              ex.addEventListener("load", function () { resolve(); });
+              ex.addEventListener("error", reject);
+            });
+          }
+          return new Promise(function (resolve, reject) {
+            var sc = document.createElement("script");
+            sc.src = src + "?v=50";
+            sc.onload = function () { sc.dataset.evLoaded = "1"; resolve(); };
+            sc.onerror = reject;
+            document.body.appendChild(sc);
+          });
+        })(src);
       });
     });
     consoleLoading = chain.catch(function () { consoleLoading = null; });
@@ -3653,10 +3664,10 @@ $("btnGames").addEventListener("click", function () {
   function introTargetedLink() {
     var h = location.hash || "";
     // Shared links, Watch Together and Phone Remote links keep their own target.
-    if (/[#&](ev|watch|remote|streamer|st|ch|channel|room|arcade|bms|chess)=/.test(h)) return true;
+    if (/[#&](ev|watch|remote|streamer|st|ch|channel|room|arcade|one|cards|bms|chess)=/.test(h)) return true;
     try {
       var q = new URLSearchParams(location.search);
-      return ["arcade", "bms", "tourney", "own", "chess", "room", "ev", "watch", "remote", "streamer", "ch", "channel"].some(function (k) { return !!q.get(k); });
+      return ["arcade", "one", "cards", "bms", "tourney", "own", "chess", "room", "ev", "watch", "remote", "streamer", "ch", "channel"].some(function (k) { return !!q.get(k); });
     } catch (e) { return false; }
   }
   function maybeStartIntro() {
@@ -3861,7 +3872,7 @@ $("btnGames").addEventListener("click", function () {
     function loadScript(src) {
       return new Promise(function (resolve, reject) {
         var s = document.createElement("script");
-        s.src = src + "?v=49";
+        s.src = src + "?v=50";
         s.onload = resolve;
         s.onerror = reject;
         document.body.appendChild(s);
@@ -3874,12 +3885,25 @@ $("btnGames").addEventListener("click", function () {
           var lk = document.createElement("link");
           lk.id = "evArcadeCss";
           lk.rel = "stylesheet";
-          lk.href = "arcade/arcade.css?v=49";
+          lk.href = "arcade/arcade.css?v=50";
           document.head.appendChild(lk);
         }
         var loadOnce = function (src) {
-          if (document.querySelector('script[src="' + src + '?v=49"]')) return Promise.resolve();
-          return loadScript(src);
+          var ex = document.querySelector('script[src="' + src + '?v=50"]');
+          if (ex) {
+            if (ex.dataset.evLoaded === "1") return Promise.resolve();
+            return new Promise(function (resolve, reject) {
+              ex.addEventListener("load", function () { resolve(); });
+              ex.addEventListener("error", reject);
+            });
+          }
+          return new Promise(function (resolve, reject) {
+            var sc = document.createElement("script");
+            sc.src = src + "?v=50";
+            sc.onload = function () { sc.dataset.evLoaded = "1"; resolve(); };
+            sc.onerror = reject;
+            document.body.appendChild(sc);
+          });
         };
         arcadeLoading = loadOnce("arcade/arcade-art.js")
           .then(function () { return loadOnce("arcade/arcade-games.js"); })
@@ -3889,6 +3913,7 @@ $("btnGames").addEventListener("click", function () {
           .then(function () { return loadOnce("arcade/games-plus-up.js"); })
           .then(function () { return loadOnce("arcade/games-plus-flag.js"); })
           .then(function () { return loadOnce("arcade/games-plus-flag2.js"); })
+          .then(function () { return loadOnce("arcade/one-game.js"); })
           .then(function () { return loadOnce("arcade/arcade.js"); });
       }
       return arcadeLoading.then(function () {
@@ -3902,7 +3927,8 @@ $("btnGames").addEventListener("click", function () {
     bindIntroControls();
     try {
       var qs = new URLSearchParams(location.search);
-      if (qs.get("arcade")) {
+      var oneLink = !!qs.get("one") || qs.get("game") === "one-cards" || /[#&]one=/.test(location.hash || "");
+      if (qs.get("arcade") || oneLink) {
         loadAndOpenArcade({
           floor: qs.get("floor") || "",
           bms: qs.get("bms") || "",
@@ -3965,7 +3991,7 @@ $("btnGames").addEventListener("click", function () {
   function setRealImg(btn, kind, era, roomId) {
     if (!btn) return;
     var blended = !!(roomId && (window.EDGEVISION_OBJECT_SPOTS || {})[roomId] && window.EDGEVISION_OBJECT_SPOTS[roomId][kind]);
-    var src = blended ? "assets/objects/rooms/" + roomId + "-" + kind + ".webp?v=49" : realObjSrc(kind, era);
+    var src = blended ? "assets/objects/rooms/" + roomId + "-" + kind + ".webp?v=50" : realObjSrc(kind, era);
     if (blended) btn.setAttribute("data-blended", "1"); else btn.removeAttribute("data-blended");
     var img = btn.querySelector("img.real-obj-img");
     if (!img) {
