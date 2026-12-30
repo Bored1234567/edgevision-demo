@@ -1,4 +1,4 @@
-/* EdgeVision ready-made games host (v52).
+/* EdgeVision ready-made games host (v53).
    Lazy iframe cabinets, following arcade/chess-host.js.
    These games are not in the arcade registry, so they stay out of tickets,
    the daily challenge and tournaments. */
@@ -6,9 +6,10 @@
   "use strict";
   if (window.EV_READYMADE) return;
 
-  /* Kids Mode switch for Freedoom. false hides Freedoom everywhere in Kids Mode,
-     including direct links. Set to true only if the owner wants Freedoom in Kids Mode. */
-  var EV_FREEDOOM_IN_KIDS_MODE = false;
+  /* Kids Mode switch for Freedoom. true allows Freedoom everywhere in Kids Mode,
+     including cabinets, the finder, the room console and direct links.
+     Set to false to hide Freedoom everywhere in Kids Mode. */
+  var EV_FREEDOOM_IN_KIDS_MODE = true;
 
   var GAMES = [
     { id: "freedoom", title: "Freedoom", floor: "90s", category: "action", kidsBlocked: true, src: "arcade/external/freedoom/index.html", color: "#8a3b2a", marquee: "linear-gradient(135deg,#e0a070,#6a2818)" },
@@ -38,10 +39,14 @@
     return active ? active.getAttribute("data-floor") : "";
   }
 
+  function displayName(g) {
+    return g.id === "freedoom" ? "Freedoom (Doom-style)" : g.title;
+  }
+
   function cabinetHtml(g) {
     return '<div class="cab-top" aria-hidden="true"></div>' +
-      '<div class="cab-marquee"><span class="cab-marquee-art">' + g.title + '</span></div>' +
-      '<div class="cab-bezel"><div class="cab-screen"><span class="cab-ext-art" aria-hidden="true">' + g.title + '</span>' + (g.id === "freedoom" ? '<span class="cab-new-tag">NEW</span>' : '') + '<span class="cab-screen-glass" aria-hidden="true"></span></div></div>' +
+      '<div class="cab-marquee"><span class="cab-marquee-art">' + (g.id === "freedoom" ? 'Freedoom<br>(Doom-style)' : g.title) + '</span></div>' +
+      '<div class="cab-bezel"><div class="cab-screen cab-ext-screen"><img class="cab-ext-backdrop" src="arcade/cabinet-art/' + g.id + '.webp?v=53" alt="" aria-hidden="true" draggable="false"><img class="cab-ext-art cab-ext-shot" src="arcade/cabinet-art/' + g.id + '.webp?v=53" alt="" aria-hidden="true" decoding="async" draggable="false">' + (g.id === "freedoom" ? '<span class="cab-new-tag">NEW</span>' : '') + '<span class="cab-screen-glass" aria-hidden="true"></span></div></div>' +
       '<div class="cab-deck" aria-hidden="true"><span class="cab-stick"><i></i></span><span class="cab-btns"><span></span><span></span><span></span></span></div>' +
       '<div class="cab-coin-door" aria-hidden="true"><span class="cab-slot"></span><span class="cab-slot"></span></div>' +
       '<div class="cab-kick" aria-hidden="true"></div>' +
@@ -49,24 +54,31 @@
   }
 
   function arrangeCabinets(row, floor) {
-    if (floor !== "80s" && floor !== "90s" && floor !== "00s") return false;
+    if (floor !== "80s" && floor !== "90s" && floor !== "00s" && floor !== "owner") return false;
     var changed = false;
     var children = Array.prototype.slice.call(row.children);
+    var fd = row.querySelector(':scope > [data-external="freedoom"]');
     var others = children.filter(function (el) { return !el.hasAttribute("data-external"); });
     var mine = [];
     GAMES.forEach(function (g) {
+      if (g.id === "freedoom") return;
       var el = row.querySelector(':scope > [data-external="' + g.id + '"]');
       if (el && g.floor === floor) mine.push(el);
     });
     var wanted;
-    if (floor === "80s") {
-      // One stays first on the 80s floor; Radius Raid follows it.
+    if (floor === "owner") {
+      // Keep the saved custom layout intact; show Freedoom as a featured guest.
+      wanted = children.filter(function (el) { return el !== fd; });
+    } else if (floor === "80s") {
+      // One remains the first regular game on the 80s floor; Radius Raid follows it.
       var lead = others.findIndex ? others.findIndex(function (el) { return el.getAttribute("data-game") === "one-cards"; }) : -1;
       if (lead > 0) others.unshift(others.splice(lead, 1)[0]);
       wanted = others.slice(0, 1).concat(mine, others.slice(1));
     } else {
       wanted = mine.concat(others);
     }
+    // Featured on every floor, whichever room the visitor opens the arcade from.
+    if (fd) wanted.unshift(fd);
     wanted.forEach(function (el, i) {
       var at = row.children[i] || null;
       if (at !== el) { row.insertBefore(el, at); changed = true; }
@@ -89,7 +101,7 @@
     var added = false;
     GAMES.forEach(function (g) {
       var existing = row.querySelector('[data-external="' + g.id + '"]');
-      var show = allowed(g) && (floor === g.floor || floor === "owner");
+      var show = allowed(g) && !!floor && (floor === g.floor || floor === "owner" || g.id === "freedoom");
       if (!show) { if (existing) existing.remove(); return; }
       if (existing) return;
       var btn = document.createElement("button");
@@ -97,7 +109,7 @@
       btn.className = "arc-cabinet";
       btn.setAttribute("data-game", g.id);
       btn.setAttribute("data-external", g.id);
-      btn.setAttribute("aria-label", "Play " + g.title + (g.id === "freedoom" ? " (new)" : ""));
+      btn.setAttribute("aria-label", "Play " + displayName(g) + (g.id === "freedoom" ? " (new)" : ""));
       btn.style.setProperty("--cab-color", g.color);
       btn.style.setProperty("--cab-glow", g.color + "55");
       btn.style.setProperty("--cab-marquee", g.marquee);
@@ -108,7 +120,7 @@
     });
     var moved = arrangeCabinets(row, floor);
     // Inserting cabinets before existing ones can shift a snapped mobile row.
-    if ((added || moved) && !userScrolled && floor !== "owner") row.scrollLeft = 0;
+    if ((added || moved) && !userScrolled) row.scrollLeft = 0;
   }
 
   function matchesQuery(g, q) {
@@ -138,14 +150,14 @@
     GAMES.forEach(function (g) {
       var card = grid.querySelector('[data-external-card="' + g.id + '"]');
       var show = allowed(g) && matchesQuery(g, q) &&
-        (floorFilter === "all" || floorFilter === g.floor) &&
+        (floorFilter === "all" || floorFilter === g.floor || (g.id === "freedoom" && (floorFilter === "80s" || floorFilter === "00s"))) &&
         (catFilter === "all" || catFilter === g.category);
       if (!show) { if (card) card.remove(); return; }
       if (card) return;
       card = document.createElement("div");
       card.className = "arc-card";
       card.setAttribute("data-external-card", g.id);
-      card.innerHTML = "<h3>" + g.title + (g.id === "freedoom" ? ' <span class="arc-finder-new">NEW</span>' : "") + "</h3><p>" + g.floor.toUpperCase() + " · " + g.category + "</p>";
+      card.innerHTML = "<h3>" + displayName(g) + (g.id === "freedoom" ? ' <span class="arc-finder-new">NEW</span>' : "") + "</h3><p>" + g.floor.toUpperCase() + " · " + g.category + "</p>";
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "arc-pill active";
@@ -187,10 +199,16 @@
       b.type = "button";
       b.className = "rc-pick-game";
       b.setAttribute("data-external-room", g.id);
-      b.innerHTML = '<span class="rc-pick-ico" aria-hidden="true">&#127918;</span><span class="rc-pick-name">' + g.title + "</span>";
+      b.innerHTML = (g.id === "freedoom"
+          ? '<img class="rc-ext-shot" src="arcade/cabinet-art/freedoom.webp?v=53" alt="" aria-hidden="true" draggable="false">'
+          : '<span class="rc-pick-ico" aria-hidden="true">&#127918;</span>') +
+          '<span class="rc-pick-name">' + displayName(g) + "</span>" +
+          (g.id === "freedoom" ? "<small>NEW</small>" : "");
       b.addEventListener("click", function () { openGame(g.id, { from: "room" }); });
       grid.appendChild(b);
     });
+    var featured = grid.querySelector('[data-external-room="freedoom"]');
+    if (featured && grid.firstElementChild !== featured) grid.insertBefore(featured, grid.firstElementChild);
   }
 
   function closeGame() {
@@ -225,7 +243,7 @@
     frame.id = "evExternalFrame";
     frame.title = g.title;
     frame.setAttribute("allow", "autoplay; fullscreen");
-    frame.src = g.src + "?v=52";
+    frame.src = g.src + "?v=53";
     frame.style.cssText = "border:0;width:100%;height:100%;display:block;background:#07040d;";
     overlay.appendChild(frame);
     document.body.classList.add("ev-external-open");
@@ -264,10 +282,10 @@
         var r = records[i];
         var t = r.target.nodeType === 1 ? r.target : r.target.parentElement;
         if (!t) continue;
-        if (t === document.body || t.closest("#arcadeRoot")) { queueSync(); return; }
+        if (t === document.body || t.closest("#arcadeRoot, #rcLayer")) { queueSync(); return; }
         for (var j = 0; j < r.addedNodes.length; j++) {
           var n = r.addedNodes[j];
-          if (n.nodeType === 1 && (n.id === "arcadeRoot" || (n.querySelector && n.querySelector("#arcadeRoot")))) { queueSync(); return; }
+          if (n.nodeType === 1 && (n.id === "arcadeRoot" || n.id === "rcLayer" || (n.querySelector && n.querySelector("#arcadeRoot, #rcLayer")))) { queueSync(); return; }
         }
       }
     }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
@@ -283,7 +301,7 @@
     ["arcade/arcade-art.js", "arcade/arcade-games.js", "arcade/arcade-more-games.js", "arcade/games-pack2.js", "arcade/games-plus.js", "arcade/games-plus-up.js", "arcade/games-plus-flag.js", "arcade/games-plus-flag2.js", "arcade/arcade.js"].forEach(function (src) {
       chain = chain.then(function () {
         return (function (src) {
-          var ex = document.querySelector('script[src="' + src + '?v=52"]');
+          var ex = document.querySelector('script[src="' + src + '?v=53"]');
           if (ex) {
             if (ex.dataset.evLoaded === "1") return Promise.resolve();
             return new Promise(function (resolve, reject) {
@@ -293,7 +311,7 @@
           }
           return new Promise(function (resolve, reject) {
             var sc = document.createElement("script");
-            sc.src = src + "?v=52";
+            sc.src = src + "?v=53";
             sc.onload = function () { sc.dataset.evLoaded = "1"; resolve(); };
             sc.onerror = reject;
             document.body.appendChild(sc);
@@ -320,9 +338,25 @@
     else start();
   }
 
+  function wireMore() {
+    var b = document.getElementById("btnFreedoomMore");
+    if (!b) return;
+    b.addEventListener("click", function () {
+      try { if (window.EV && window.EV.closeSheet) window.EV.closeSheet("moreSheet"); } catch (e) {}
+      var sheet = document.getElementById("moreSheet");
+      if (sheet) sheet.hidden = true;
+      ensureArcade(function () {
+        if (window.EV_ARCADE && window.EV_ARCADE.open) window.EV_ARCADE.open({ floor: "90s" });
+        openGame("freedoom", { from: "arcade" });
+      });
+    });
+  }
+  wireMore();
+
   window.EV_READYMADE = {
     open: openGame,
     close: closeGame,
+    sync: function () { tick(); },
     games: GAMES,
     floorRendered: function () {
       userScrolled = false;

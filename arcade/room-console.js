@@ -224,6 +224,7 @@
     });
     $("rcTitle").textContent = con().name;
     $("rcScore").textContent = "";
+    if (window.EV_READYMADE && window.EV_READYMADE.sync) window.EV_READYMADE.sync();
   }
 
   function openPicker() {

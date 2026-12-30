@@ -18,11 +18,7 @@
   pad.querySelector("[data-k=up]").addEventListener("pointerdown", function (e) { e.preventDefault(); send("up"); });
   pad.querySelector("[data-k=down]").addEventListener("pointerdown", function (e) { e.preventDefault(); send("down"); });
   pad.querySelector("[data-k=choose]").addEventListener("pointerdown", function (e) { e.preventDefault(); send("enter"); });
-  document.getElementById("evExit").addEventListener("click", function () {
-    if (window.parent && window.parent !== window) {
-      window.parent.postMessage({ source: "ev-external", type: "back" }, location.origin);
-    }
-  });
+  // Exit is handled by the inline handler in index.html, which works before this script loads.
   function fit() {
     var canvas = document.getElementById("c");
     if (!canvas) return;

@@ -7,7 +7,7 @@
   <button type="button" data-k="up">Shop up</button>
   <button type="button" data-k="down">Shop down</button>
   <button type="button" data-k="choose">Choose</button>
-  <button type="button" id="evExit">Exit</button>
+  <button type="button" id="evExit" onclick="if(window.parent&amp;&amp;window.parent!==window){window.parent.postMessage({source:'ev-external',type:'back'},location.origin);}">Exit</button>
 </div>
 <link rel="stylesheet" href="ev-touch.css">
 <script src="ev-touch.js"></script>

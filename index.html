@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex">
 <title>EdgeVision · Retro TV Beta</title>
 <meta name="description" content="EdgeVision: an original retro TV beta with rooms from the 1960s to the 2070s and an arcade.">
-<link rel="stylesheet" href="styles.css?v=52">
+<link rel="stylesheet" href="styles.css?v=53">
 <meta name="theme-color" content="#0d0a12">
-<link rel="manifest" href="manifest.webmanifest?v=52">
+<link rel="manifest" href="manifest.webmanifest?v=53">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -77,8 +77,8 @@
     var v = document.getElementById("archivePlayer");
     v.muted = true;
     v.preload = "auto";
-    v.src = new URL("intro.mp4?v=52", location.href).href;
-    v.poster = new URL("poster.jpg?v=52", location.href).href;
+    v.src = new URL("intro.mp4?v=53", location.href).href;
+    v.poster = new URL("poster.jpg?v=53", location.href).href;
   } catch (e) {}
 })();
 </script>
@@ -373,6 +373,7 @@
   <div class="sheet-card">
     <div class="sheet-head"><h2>EdgeVision</h2><button class="x" type="button" data-close="moreSheet" aria-label="Close">&times;</button></div>
     <div class="more-list">
+      <button class="btn" type="button" id="btnFreedoomMore">Play Freedoom (Doom-style)</button>
       <button class="btn" type="button" id="btnRoomsMore">Rooms</button>
       <button class="btn" type="button" id="btnMoviesMore" hidden>Movies</button>
       <button class="btn" type="button" data-more="guideSheet">Channel Guide</button>
@@ -478,28 +479,137 @@
   </div>
 </div>
 
-<script src="channels.js?v=52"></script>
-<script src="ads.js?v=52"></script>
+<script src="channels.js?v=53"></script>
+<script src="ads.js?v=53"></script>
 <script>
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
-    var swHadController = !!navigator.serviceWorker.controller;
-    var swReloading = false;
-    navigator.serviceWorker.addEventListener("controllerchange", function () {
-      if (!swHadController) { swHadController = true; return; } // first install: nothing stale to replace
-      if (swReloading) return;
-      swReloading = true;
-      try {
-        var last = Number(sessionStorage.getItem("edgevision.swReload") || 0);
-        if (Date.now() - last < 15000) return; // guard against reload loops
-        sessionStorage.setItem("edgevision.swReload", String(Date.now()));
-      } catch (e) {}
-      location.reload();
-    });
-    window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(function () {}); });
+    (function () {
+      var CURRENT = "edgevision-shell-v53";
+      var swHadController = !!navigator.serviceWorker.controller;
+      var pending = false, reloading = false, checking = false, lastCheck = 0;
+      var registration = null;
+
+      function shown(id) {
+        var e = document.getElementById(id);
+        if (!e || e.hidden) return false;
+        var cs = getComputedStyle(e);
+        return cs.display !== "none" && cs.visibility !== "hidden" && e.getClientRects().length > 0;
+      }
+      function busy() {
+        try {
+          if (shown("arcPlayView") || shown("evExternalOverlay") || shown("evChessOverlay") ||
+              shown("evCardsOverlay") || shown("evOneGame")) return true;
+          if (window.EV_ROOM_CONSOLE && window.EV_ROOM_CONSOLE.isOn()) {
+            if (!shown("rcOverlay") || !document.querySelector("#rcOverlay .rc-pick")) return true;
+          }
+          var active = document.activeElement;
+          if (active && (active.tagName === "TEXTAREA" || active.isContentEditable ||
+              (active.tagName === "INPUT" && active.value))) return true;
+          if (shown("arcadeRoot")) return false; // TV is held while browsing the arcade.
+          var media = document.querySelectorAll("video, audio");
+          for (var i = 0; i < media.length; i++) {
+            if (!media[i].paused && !media[i].ended) return true;
+          }
+          var ev = window.EV;
+          if (ev && ev.tuned && ev.tuned()) {
+            var saved = {};
+            try { saved = JSON.parse(localStorage.getItem("edgevision.v1") || "{}"); } catch (e) {}
+            if (saved.power !== false && !(ev.isPaused && ev.isPaused())) return true;
+          }
+          return false;
+        } catch (e) { return true; }
+      }
+      function removeNotices() {
+        Array.prototype.forEach.call(document.querySelectorAll(".ev-update-note"), function (e) { e.remove(); });
+      }
+      function reloadNow(manual) {
+        if (reloading) return;
+        if (!manual) {
+          try {
+            var last = Number(sessionStorage.getItem("edgevision.swReload") || 0);
+            if (Date.now() - last < 15000) { showNotice(); return; }
+            sessionStorage.setItem("edgevision.swReload", String(Date.now()));
+          } catch (e) {}
+        }
+        reloading = true;
+        try { if (window.EV && window.EV.saveNow) window.EV.saveNow(); } catch (e) {}
+        try { if (window.EV_ARCADE && window.EV_ARCADE.saveShared) window.EV_ARCADE.saveShared(); } catch (e) {}
+        location.reload();
+      }
+      function notice(parent, key, first) {
+        if (!parent || document.getElementById(key)) return;
+        var b = document.createElement("button");
+        b.type = "button"; b.id = key; b.className = "ev-update-note";
+        b.textContent = "Update available — refresh";
+        b.addEventListener("click", function () { reloadNow(true); });
+        if (first) parent.insertBefore(b, parent.firstChild);
+        else parent.appendChild(b);
+      }
+      function showNotice() {
+        // In-flow controls only; no floating labels over room objects.
+        var arc = document.getElementById("arcadeRoot");
+        if (arc) notice(arc.querySelector(".arc-hud-tools"), "evUpdateArcade", false);
+        notice(document.querySelector("#moreSheet .more-list"), "evUpdateMore", true);
+        var rooms = document.getElementById("btnRooms");
+        if (rooms && rooms.parentNode) {
+          var host = rooms.parentNode;
+          if (!document.getElementById("evUpdateRoom")) notice(host, "evUpdateRoom", false);
+        }
+      }
+      function applyPending() {
+        if (!pending || reloading || document.visibilityState === "hidden") return;
+        if (busy()) { showNotice(); return; }
+        reloadNow(false);
+      }
+      function check(force) {
+        if (checking || reloading || navigator.onLine === false) return;
+        var now = Date.now();
+        if (!force && now - lastCheck < 2000) return;
+        lastCheck = now; checking = true;
+        if (registration) { try { registration.update().catch(function () {}); } catch (e) {} }
+        fetch("sw.js", { cache: "no-store", credentials: "same-origin" }).then(function (res) {
+          if (!res.ok) throw new Error("update check failed");
+          return res.text();
+        }).then(function (text) {
+          var m = text.match(/var\s+CACHE\s*=\s*["'](edgevision-shell-v\d+)["']/);
+          if (m && m[1] !== CURRENT) {
+            var latest = Number(m[1].replace(/\D/g, ""));
+            var mine = Number(CURRENT.replace(/\D/g, ""));
+            if (latest > mine) { pending = true; applyPending(); }
+          } else if (m && m[1] === CURRENT) {
+            pending = false; removeNotices();
+          }
+        }).catch(function () {}).then(function () { checking = false; });
+      }
+      navigator.serviceWorker.addEventListener("controllerchange", function () {
+        if (!swHadController) { swHadController = true; return; } // first install: nothing stale to replace
+        check(true);
+      });
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(function (r) {
+          registration = r;
+        }).catch(function () {});
+        check(true);
+      });
+      function returned() {
+        if (document.visibilityState === "hidden") return;
+        check(false);
+        applyPending();
+      }
+      document.addEventListener("visibilitychange", returned);
+      window.addEventListener("pageshow", returned);
+      window.addEventListener("focus", returned);
+      window.addEventListener("online", function () { check(true); });
+      setInterval(function () {
+        if (document.visibilityState === "hidden") return;
+        if (pending) applyPending();
+        if (Date.now() - lastCheck > 5 * 60 * 1000) check(true);
+      }, 1500);
+    })();
   }
 </script>
-<script src="analytics.js?v=52"></script>
-<script src="app.js?v=52"></script>
+<script src="analytics.js?v=53"></script>
+<script src="app.js?v=53"></script>
       <div id="radioPanel" class="radio-panel" hidden>
         <div class="radio-panel-head"><b id="radioEra">Radio</b><button id="radioClose" type="button" aria-label="Close radio">&times;</button></div>
         <p id="radioNow" class="radio-now">Off</p>
@@ -515,13 +625,13 @@
     <div class="radio-panel-head"><b>Things in this room</b><button id="thingsClose" type="button" aria-label="Close things">&times;</button></div>
     <div id="thingsList" class="things-list"></div>
   </div>
-<link rel="stylesheet" href="arcade/chess-host.css?v=52">
-<script src="arcade/chess-host.js?v=52" defer></script>
-<link rel="stylesheet" href="arcade/card-games.css?v=52">
-<script src="arcade/card-engine.js?v=52" defer></script>
-<script src="arcade/card-games.js?v=52" defer></script>
-<link rel="stylesheet" href="arcade/external-host.css?v=52">
-<script src="arcade/external-host.js?v=52" defer></script>
+<link rel="stylesheet" href="arcade/chess-host.css?v=53">
+<script src="arcade/chess-host.js?v=53" defer></script>
+<link rel="stylesheet" href="arcade/card-games.css?v=53">
+<script src="arcade/card-engine.js?v=53" defer></script>
+<script src="arcade/card-games.js?v=53" defer></script>
+<link rel="stylesheet" href="arcade/external-host.css?v=53">
+<script src="arcade/external-host.js?v=53" defer></script>
 
 <!-- Kids Mode Parent PIN -->
 <div class="sheet" id="kidsPinSheet" hidden role="dialog" aria-modal="true" aria-labelledby="kidsPinTitle">
@@ -622,11 +732,11 @@
   </div>
 </div>
 
-<link rel="stylesheet" href="tips.css?v=52">
-<script src="tips-core.js?v=52" defer></script>
-<script src="features.js?v=52" defer></script>
-<script src="tips-ui.js?v=52" defer></script>
-<script src="fullscreen-remote.js?v=52" defer></script>
-<script src="crypto-ticker.js?v=52" defer></script>
+<link rel="stylesheet" href="tips.css?v=53">
+<script src="tips-core.js?v=53" defer></script>
+<script src="features.js?v=53" defer></script>
+<script src="tips-ui.js?v=53" defer></script>
+<script src="fullscreen-remote.js?v=53" defer></script>
+<script src="crypto-ticker.js?v=53" defer></script>
 </body>
 </html>

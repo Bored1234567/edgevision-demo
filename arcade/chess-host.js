@@ -79,7 +79,7 @@
     frame.id = "evChessFrame";
     frame.title = "Chess";
     frame.allow = "clipboard-write";
-    frame.src = "chess/index.html?v=52&" + q + (opts.hash || "");
+    frame.src = "chess/index.html?v=53&" + q + (opts.hash || "");
     frame.style.cssText = "border:0;width:100%;height:100%;display:block;background:#07040d;";
     overlay.appendChild(frame);
     document.body.classList.add("ev-chess-open");
@@ -109,7 +109,7 @@
     ["arcade/arcade-art.js", "arcade/arcade-games.js", "arcade/arcade-more-games.js", "arcade/games-pack2.js", "arcade/games-plus.js", "arcade/games-plus-up.js", "arcade/games-plus-flag.js", "arcade/games-plus-flag2.js", "arcade/one-game.js", "arcade/arcade.js"].forEach(function (src) {
       chain = chain.then(function () {
         return (function (src) {
-          var ex = document.querySelector('script[src="' + src + '?v=52"]');
+          var ex = document.querySelector('script[src="' + src + '?v=53"]');
           if (ex) {
             if (ex.dataset.evLoaded === "1") return Promise.resolve();
             return new Promise(function (resolve, reject) {
@@ -119,7 +119,7 @@
           }
           return new Promise(function (resolve, reject) {
             var sc = document.createElement("script");
-            sc.src = src + "?v=52";
+            sc.src = src + "?v=53";
             sc.onload = function () { sc.dataset.evLoaded = "1"; resolve(); };
             sc.onerror = reject;
             document.body.appendChild(sc);
