@@ -40,10 +40,10 @@
     decor: function () { return C.DECOR; },
     decorUnlocked: function (id) {
       var d = C.DECOR.filter(function (x) { return x.id === id; })[0];
-      return !!d && !kidsOn() && rec.level >= d.tier;
+      return !!d && !kidsOn() && (rec.level >= d.tier || !!(window.EV_SHOP && window.EV_SHOP.hasDecor(id)));
     },
-    cabinetSkins: function () { return kidsOn() ? [] : C.unlocked(C.CABINET_SKINS, rec.level); },
-    nameplateClass: function () { return (!kidsOn() && rec.level >= 3) ? "sup-nameplate-rose" : ""; },
+    cabinetSkins: function () { if (kidsOn()) return []; var base = C.unlocked(C.CABINET_SKINS, rec.level); var extra = (window.EV_SHOP && window.EV_SHOP.cabinetSkins) ? window.EV_SHOP.cabinetSkins() : []; return base.concat(extra); },
+    nameplateClass: function () { if (kidsOn()) return ""; var sp = window.EV_SHOP && window.EV_SHOP.activeNameplate ? window.EV_SHOP.activeNameplate() : ""; if (sp) return sp; return rec.level >= 3 ? "sup-nameplate-rose" : ""; },
     profileTitle: function () { return (!kidsOn() && rec.level >= 4) ? "EdgeVision Supporter" : ""; },
     badge: function () { return !kidsOn() && rec.level >= 1; },
     record: function () { return JSON.parse(JSON.stringify(rec)); },

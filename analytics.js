@@ -51,7 +51,10 @@
     phone_remote_pair: ["action"],
     picture_in_picture: ["action", "display_mode"],
     decoration_purchase: ["item_id", "item_source", "ticket_cost"],
-    fullscreen_change: ["action", "display_mode"]
+    fullscreen_change: ["action", "display_mode"],
+    shop_view: ["source"],
+    shop_purchase: ["item_id", "currency", "usd"],
+    share_click: ["share_type", "channel_id"]
   };
 
   var host = location.hostname.toLowerCase();

@@ -10,7 +10,15 @@ window.EDGEVISION_CHANNELS = [
     "name": "EdgeVision",
     "desc": "A one-minute tour of the rooms, the arcade, the channels and the movies.",
     "kids": true,
-    "items": [{ "src": "intro.mp4", "dur": 59, "title": "Welcome to EdgeVision", "by": "EdgeVision", "adFree": true }],
+    "items": [
+      {
+        "src": "intro.mp4",
+        "dur": 59,
+        "title": "Welcome to EdgeVision",
+        "by": "EdgeVision",
+        "adFree": true
+      }
+    ],
     "thumb": "poster.jpg"
   },
   {
@@ -4462,7 +4470,7 @@ window.EDGEVISION_CHANNELS = [
     "cat": "live",
     "items": [
       {
-        "yt": "ajgavq0b8sE",
+        "yt": "tJzw5XGgOrg",
         "dur": 0,
         "title": "LIVE: Dateline 24/7",
         "by": "Dateline NBC",
@@ -8840,12 +8848,6 @@ window.EDGEVISION_CHANNELS = [
         "by": "DW Documentary"
       },
       {
-        "yt": "Vy1i8-kOCPg",
-        "dur": 3162,
-        "title": "From overwhelm to hope - Families struggling for support with disabilities | DW Documentary",
-        "by": "DW Documentary"
-      },
-      {
         "yt": "yqkHcexusDI",
         "dur": 1761,
         "title": "Living with dwarfism and fighting prejudice | DW Documentary",
@@ -8961,12 +8963,6 @@ window.EDGEVISION_CHANNELS = [
         "yt": "csVJOYVW2VY",
         "dur": 1702,
         "title": "Powerful voices - How singing together makes us happy | DW Documentary",
-        "by": "DW Documentary"
-      },
-      {
-        "yt": "6EJfgkVcYCU",
-        "dur": 3121,
-        "title": "The unicorn - In pursuit of magic | DW Documentary",
         "by": "DW Documentary"
       },
       {
@@ -9200,12 +9196,6 @@ window.EDGEVISION_CHANNELS = [
         "dur": 3007,
         "title": "Spice Islands: Deadly Waters | Free Documentary Nature",
         "by": "Free Documentary Nature"
-      },
-      {
-        "yt": "co0jhFssox8",
-        "dur": 2552,
-        "title": "Jellyfish - The ocean's new rulers? | DW Documentary",
-        "by": "DW Documentary"
       }
     ],
     "decades": [
@@ -10820,12 +10810,6 @@ window.EDGEVISION_CHANNELS = [
         "by": "WCVB Channel 5 Boston"
       },
       {
-        "yt": "rL3dVreDVZU",
-        "dur": 1442,
-        "title": "December 29th, 2026 WCVB EyeOpener",
-        "by": "WCVB Channel 5 Boston"
-      },
-      {
         "yt": "dBoNs2Q0vzI",
         "dur": 1217,
         "title": "December 28th, 2026 WCVB EyeOpener",
@@ -10887,11 +10871,11 @@ window.EDGEVISION_CHANNELS = [
     "call": "CLT",
     "name": "WCNC Charlotte",
     "desc": "WCNC Charlotte: local news and weather for Charlotte, with today's live news stream and recent recorded reports if the live stream is unavailable.",
-    "cat": "live",
+    "cat": "news",
     "items": [
       {
         "yt": "GkmuCZ0wB6o",
-        "dur": 0,
+        "dur": 1800,
         "title": "The Feed: Tuesday, Dec. 29, 2026",
         "by": "WCNC",
         "live": true

@@ -1,0 +1,105 @@
+#shopSheet{z-index:9500}
+/* EdgeVision Cosmetics Shop */
+.btn-shop{background:linear-gradient(135deg,#2a1b3d,#1e3044);border-color:#53d6ff;color:#e7f9ff;font-weight:700}
+.btn-shop:hover{border-color:#ffd66b;color:#fff4d1}
+.shop-card{max-width:780px}
+.shop-terms{margin:0 0 12px;padding:9px 12px;border-radius:10px;background:rgba(255,214,107,.09);border:1px solid rgba(255,214,107,.28);color:#f3e5c6;font-size:13px;line-height:1.45}
+.shop-filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.shop-filters .btn{padding:6px 11px;min-height:34px;font-size:13px}
+.shop-filters .btn.on{border-color:#53d6ff;background:#163144;color:#e6fbff}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px;margin-bottom:14px}
+.shop-item{display:flex;flex-direction:column;gap:8px;padding:11px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12)}
+.shop-item.owned{border-color:rgba(92,230,160,.55);background:rgba(50,140,95,.1)}
+.shop-item-head{display:flex;align-items:center;gap:10px}
+.shop-thumb{width:46px;height:46px;border-radius:10px;flex:0 0 46px;display:flex;align-items:center;justify-content:center;background:#120d1d;border:1px solid rgba(255,255,255,.16);overflow:hidden}
+.shop-thumb img{width:100%;height:100%;object-fit:contain;padding:3px}
+.shop-cat{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#9cc7de}
+.shop-name{font-size:15px;font-weight:700;color:#fff6e5;line-height:1.2}
+.shop-price{font-size:13px;font-weight:700;color:#ffd66b;margin-top:2px}
+.shop-desc{font-size:12.5px;color:#cbbcd8;line-height:1.38;flex:1 1 auto}
+.shop-actions{display:flex;gap:6px;flex-wrap:wrap}
+.shop-actions .btn{flex:1 1 auto;min-height:36px;padding:6px 10px;font-size:13px}
+.shop-pay{margin:10px 0 14px;padding:12px;border-radius:12px;background:rgba(16,24,42,.72);border:1px solid rgba(83,214,255,.35)}
+.shop-pay-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.shop-pay-head h3{margin:0;font-size:16px;color:#fff4d8}
+.shop-cur-row{display:flex;gap:6px}
+.shop-cur-row .btn.on{border-color:#ffd66b;background:#3a2b10;color:#fff2cc}
+.shop-pay-body{display:grid;grid-template-columns:188px 1fr;gap:12px;align-items:start}
+@media (max-width:600px){.shop-pay-body{grid-template-columns:1fr}}
+.shop-qr{width:184px;height:184px;background:#fff;border-radius:10px;padding:8px;display:flex;align-items:center;justify-content:center;margin:0 auto}
+.shop-qr canvas,.shop-qr svg,.shop-qr img{width:100%;height:100%}
+.shop-pay-info p{margin:0 0 8px;font-size:13.5px;color:#e4daf0}
+.shop-pay-btns{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.shop-status{font-size:13px;color:#9de8ff;min-height:18px}
+.shop-restore{border-top:1px solid rgba(255,255,255,.12);padding-top:10px;margin-top:6px}
+.shop-restore summary{cursor:pointer;font-weight:700;color:#e9def7;font-size:14px}
+.shop-restore-body{margin-top:8px;display:flex;flex-direction:column;gap:8px}
+.shop-restore-body input{width:100%;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:#120d1c;color:#fff;font-size:13px}
+.shop-gate{padding:12px;border-radius:10px;background:rgba(255,190,90,.08);border:1px solid rgba(255,190,90,.3);margin-bottom:12px}
+.shop-gate p{margin:0 0 10px;font-size:13.5px;color:#f4e6cb}
+
+/* Shop Remote Skin: Synthwave Chrome */
+#remote.shop-remote-synthwave,#phoneRemoteOverlay.shop-remote-synthwave,#fsRemote.shop-remote-synthwave{
+  background:linear-gradient(165deg,#25103d 0%,#141c3c 55%,#1b0c2e 100%) !important;
+  border-color:#ff4fd8 !important;
+  box-shadow:0 0 18px rgba(255,79,216,.38),inset 0 0 0 1px rgba(37,230,255,.45) !important;
+}
+#remote.shop-remote-synthwave button,#phoneRemoteOverlay.shop-remote-synthwave button,#fsRemote.shop-remote-synthwave button{
+  border-color:rgba(37,230,255,.55) !important;
+}
+
+/* Shop Arcade Nameplate: Holo Prism */
+#arcNameplate.shop-nameplate-holo{
+  background:linear-gradient(90deg,#ff6ad5,#ffd66b,#5bf7ff,#b388ff) !important;
+  -webkit-background-clip:text !important;
+  background-clip:text !important;
+  color:transparent !important;
+  text-shadow:0 0 14px rgba(155,220,255,.45) !important;
+}
+
+/* Shop Card Lounge Theme: Midnight Velvet Felt & Gold Backs */
+body.shop-lounge-midnight #evCardsOverlay,
+body.shop-lounge-midnight #evTablesOverlay{
+  background:radial-gradient(ellipse at 50% 20%,#1b2d6b 0%,#0d1536 48%,#060916 100%) !important;
+}
+body.shop-lounge-midnight .cl-felt,
+body.shop-lounge-midnight .ct-felt{
+  background:radial-gradient(ellipse at 50% 45%,#1d3b78 0%,#10234d 65%,#0a1530 100%) !important;
+  border-color:#e6c05e !important;
+  box-shadow:inset 0 0 40px rgba(0,0,0,.55),0 0 22px rgba(230,192,94,.22) !important;
+}
+body.shop-lounge-midnight .cl-card.back,
+body.shop-lounge-midnight .ct-card.back{
+  background:repeating-linear-gradient(45deg,#132354,#132354 6px,#1f3678 6px,#1f3678 12px) !important;
+  border-color:#ffd770 !important;
+}
+
+/* Shop Card Lounge Theme: Ruby Casino Felt & Crimson Backs */
+body.shop-lounge-ruby #evCardsOverlay,
+body.shop-lounge-ruby #evTablesOverlay{
+  background:radial-gradient(ellipse at 50% 20%,#5c1328 0%,#2b0913 48%,#110408 100%) !important;
+}
+body.shop-lounge-ruby .cl-felt,
+body.shop-lounge-ruby .ct-felt{
+  background:radial-gradient(ellipse at 50% 45%,#781832 0%,#4b0d1f 65%,#2b0711 100%) !important;
+  border-color:#ff9bb0 !important;
+  box-shadow:inset 0 0 40px rgba(0,0,0,.55),0 0 22px rgba(255,120,150,.25) !important;
+}
+body.shop-lounge-ruby .cl-card.back,
+body.shop-lounge-ruby .ct-card.back{
+  background:repeating-linear-gradient(45deg,#5e0b20,#5e0b20 6px,#871533 6px,#871533 12px) !important;
+  border-color:#ffadc0 !important;
+}
+
+/* Shop Starfall Slots Theme: Cosmic Gold */
+body.shop-slots-cosmic-gold #evSlotsOverlay{
+  background:radial-gradient(ellipse at 50% 15%,#3d2f0c 0%,#1f1707 45%,#090704 100%) !important;
+}
+body.shop-slots-cosmic-gold #evSlotsOverlay .sl-cab{
+  border-color:#ffd55a !important;
+  box-shadow:0 0 28px rgba(255,213,90,.28),inset 0 0 0 1px rgba(61,242,169,.35) !important;
+}
+body.shop-slots-cosmic-gold #evSlotsOverlay .sl-payline{
+  border-color:#3df2a9 !important;
+  box-shadow:0 0 12px rgba(61,242,169,.65) !important;
+}

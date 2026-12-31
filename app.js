@@ -4067,3 +4067,64 @@ $("btnGames").addEventListener("click", function () {
   }
   window.EV_PLACE_REAL = placeRealObjects;
 })();
+
+
+/* v56: dynamic deep-link titles & share_click analytics */
+(function () {
+  var BASE_TITLE = "EdgeVision — Free Retro TV, 8,500+ Movies & Retro Arcade";
+  var CARD_TITLES = {
+    poker: "Starlight Hold'em · EdgeVision Card Lounge",
+    blackjack: "Moonlit Blackjack · EdgeVision Card Lounge",
+    baccarat: "Velvet Baccarat · EdgeVision Card Lounge",
+    roulette: "Ivory Roulette · EdgeVision Card Lounge",
+    slots: "Starfall Slots · EdgeVision Card Lounge",
+    lounge: "Card Lounge · EdgeVision"
+  };
+  var PLAY_TITLES = {
+    freedoom: "Freedoom · EdgeVision Arcade",
+    "2048": "2048 · EdgeVision Arcade",
+    hextris: "Hextris · EdgeVision Arcade",
+    clumsy: "Clumsy Bird · EdgeVision Arcade",
+    pacman: "Pac-Man · EdgeVision Arcade",
+    tetris: "Tetris · EdgeVision Arcade",
+    snake: "Snake · EdgeVision Arcade"
+  };
+  function setMetaTitle(t) {
+    if (!t) return;
+    document.title = t;
+    var og = document.querySelector('meta[property="og:title"]');
+    if (og) og.setAttribute("content", t);
+    var tw = document.querySelector('meta[name="twitter:title"]');
+    if (tw) tw.setAttribute("content", t);
+  }
+  function updateTitleFromLocation() {
+    try {
+      var sp = new URLSearchParams(location.search);
+      var c = (sp.get("cards") || "").toLowerCase();
+      if (c) { setMetaTitle(CARD_TITLES[c] || "Card Lounge · EdgeVision"); return; }
+      var pl = (sp.get("play") || "").toLowerCase();
+      if (pl) { setMetaTitle(PLAY_TITLES[pl] || (pl.charAt(0).toUpperCase() + pl.slice(1) + " · EdgeVision Arcade")); return; }
+      if (sp.get("arcade") === "1") { setMetaTitle("Retro Arcade · EdgeVision"); return; }
+      var st = window.EV && window.EV.state ? window.EV.state() : null;
+      if (st && st.channel && window.EDGEVISION_CHANNELS) {
+        var ch = window.EDGEVISION_CHANNELS.filter(function (x) { return x.id === st.channel; })[0];
+        if (ch) { setMetaTitle("CH " + String(ch.num).padStart(2, "0") + " · " + ch.name + " · EdgeVision"); return; }
+      }
+      setMetaTitle(BASE_TITLE);
+    } catch (e) {}
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target && e.target.closest ? e.target.closest("#btnShare, #copyShareCh, #copyShareAll, [data-share]") : null;
+    if (!t || !window.EV_ANALYTICS || !window.EV_ANALYTICS.track) return;
+    var st = window.EV && window.EV.state ? window.EV.state() : null;
+    var shareType = t.id === "copyShareCh" ? "channel_copy" : t.id === "copyShareAll" ? "all_copy" : t.id === "btnShare" ? "sheet_open" : "channel_row";
+    var chId = (t.getAttribute("data-share") || (st && st.channel) || "");
+    window.EV_ANALYTICS.track("share_click", { share_type: shareType, channel_id: chId });
+  }, true);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", updateTitleFromLocation);
+  else updateTitleFromLocation();
+  setTimeout(function () {
+    updateTitleFromLocation();
+    if (window.EV && window.EV.onStateChange) window.EV.onStateChange(updateTitleFromLocation);
+  }, 500);
+})();

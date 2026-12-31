@@ -1435,3 +1435,25 @@ body.fullscreen-ui.fullscreen-idle .intro-controls button { pointer-events: none
 .movie-count { margin: 8px 0 0; }
 .movie-more { grid-column: 1 / -1; justify-self: center; margin: 6px 0 10px; border-radius: 999px; border: 1px solid #ffb547; background: rgba(20,12,8,.86); color: #ffe2a8; font-weight: 800; padding: 8px 16px; min-height: 40px; }
 .movie-card img { background: #120c18; }
+
+
+/* v56: Prevent topbar horizontal overflow on landscape phones & keep fallback room fullscreen remote strictly on-screen */
+.topbar { max-width: 100%; overflow-x: clip; }
+.top-actions { max-width: 100%; min-width: 0; }
+.picker-block { max-width: 100%; min-width: 0; }
+.decade-switch, .room-switch { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.decade-switch::-webkit-scrollbar, .room-switch::-webkit-scrollbar { display: none; }
+html:has(body.room-fullscreen) { overflow: hidden !important; width: 100% !important; max-width: 100vw !important; height: 100% !important; }
+body.room-fullscreen { overflow: hidden !important; width: 100% !important; max-width: 100vw !important; height: 100% !important; }
+body.room-fullscreen .topbar,
+body.room-fullscreen .demo-bar,
+body.room-fullscreen #demoBar,
+body.room-fullscreen .remote-dock,
+body.room-fullscreen .footer { display: none !important; }
+body.room-fullscreen #stageWrap { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; overflow: hidden; }
+body.room-fullscreen #fsRemote {
+  right: max(10px, env(safe-area-inset-right)) !important;
+  bottom: max(10px, env(safe-area-inset-bottom)) !important;
+  max-width: calc(100vw - 20px) !important;
+  max-height: calc(100dvh - 20px) !important;
+}

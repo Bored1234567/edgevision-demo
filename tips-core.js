@@ -453,6 +453,7 @@
     tierByUsd: tierByUsd, tierByLevel: tierByLevel, tierForPaidUsd: tierForPaidUsd, solAmountFor: solAmountFor,
     buildPayUrl: buildPayUrl, verifyTransaction: verifyTransaction, received: received, accountKeys: accountKeys,
     rpc: rpc, getTransaction: getTransaction, findByReference: findByReference,
+    readMemos: readMemos, tipSenders: tipSenders, verifyEd25519: verifyEd25519, bytesOf: bytesOf, sameBytes: sameBytes, walletAddress: walletAddress,
     tipSenders: tipSenders, prepareRestore: prepareRestore, verifyRestoreSignature: verifyRestoreSignature, applyRestoredTip: applyRestoredTip, walletAddress: walletAddress, bytesOf: bytesOf,
     emptyRecord: emptyRecord, sanitizeRecord: sanitizeRecord, applyTip: applyTip, ticketsForLevel: ticketsForLevel, unlocked: unlocked
   };
