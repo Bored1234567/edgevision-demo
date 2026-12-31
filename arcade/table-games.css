@@ -1,0 +1,207 @@
+/* EdgeVision Card Lounge tables: Velvet Baccarat and Ivory Roulette. Reuses the lounge classes from card-games.css. */
+#evTablesOverlay{position:fixed;inset:0;z-index:12510;color:#f6efe2;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  background:radial-gradient(ellipse at 50% 20%,#3a1d2e 0%,#1a0d18 45%,#0b070c 100%);display:flex;flex-direction:column;overflow:hidden;
+  -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#evTablesOverlay[hidden]{display:none}
+#evTablesOverlay *{box-sizing:border-box}
+#evTablesOverlay button{font:inherit;color:inherit;cursor:pointer}
+#evTablesOverlay button:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
+#evTablesOverlay button:disabled{cursor:default}
+.tb-wrap{flex:1;display:flex;flex-direction:column;min-height:0}
+.tb-hint{font-size:12px;color:#c9b28a;align-self:center}
+.tb-chip.sel{box-shadow:0 0 0 3px #ffd86b,0 3px 0 rgba(0,0,0,.4);transform:translateY(-3px)}
+.tb-stack{width:30px;height:30px}
+.tb-stack b{width:24px;height:24px;left:3px;border-width:2px}
+.tb-stack-amt{position:absolute;left:50%;bottom:-1px;transform:translate(-50%,100%);font-size:11px;font-weight:900;color:#fff6df;text-shadow:0 1px 2px #000;white-space:nowrap}
+
+/* lobby additions */
+.cl-games.tb-four{grid-template-columns:repeat(2,minmax(0,340px))}
+.tb-mini-total{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:2px solid #ffd86b;color:#ffd86b;font-weight:900;font-size:20px;margin-left:6px}
+.tb-mini-wheel{width:70px;height:70px;border-radius:50%;border:5px solid #6b3f1d;display:flex;align-items:center;justify-content:center;
+  background:repeating-conic-gradient(#b8202e 0 20deg,#15151a 20deg 40deg);box-shadow:0 0 0 2px #d9b36a,inset 0 0 0 14px rgba(0,0,0,.0)}
+.tb-mini-wheel span{width:34px;height:34px;border-radius:50%;background:#1f8a4c;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;border:2px solid #d9b36a}
+
+/* cabinets */
+.cab-cards-art.tb-baccarat-art{background:radial-gradient(ellipse at 50% 60%,#8a6420,#3a2808 70%)}
+.cab-cards-art.tb-roulette-art{background:radial-gradient(ellipse at 50% 60%,#8a2418,#2e0c08 70%)}
+.tb-wheel-art{display:block;width:52px;height:52px;border-radius:50%;border:3px solid #e8c77a;background:repeating-conic-gradient(#d8283a 0 24deg,#111 24deg 48deg);position:relative;box-shadow:0 2px 6px #000}
+.tb-wheel-art::after{content:"";position:absolute;inset:32%;border-radius:50%;background:#1f8a4c;border:2px solid #e8c77a}
+.tb-new-tag{position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:9px;font-weight:900;background:#ffd86b;color:#2a1706;border-radius:4px;padding:0 3px;letter-spacing:.05em}
+.cab-marquee{position:relative}
+.tb-finder-new{font-size:10px;background:#ffd86b;color:#2a1706;border-radius:4px;padding:1px 4px;vertical-align:middle}
+
+/* ---------- Baccarat ---------- */
+.bc-felt{flex:1;min-height:0;margin:6px 10px;border-radius:22px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:8px;
+  background:radial-gradient(ellipse at 50% 30%,#1f6a4a 0%,#134a34 55%,#0a2e20 100%);border:8px solid #5a3418;box-shadow:0 0 0 3px #b8863b,inset 0 0 60px rgba(0,0,0,.45);overflow:auto}
+.bc-head{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;color:rgba(255,240,200,.65);font-size:clamp(10px,1.5vw,14px);letter-spacing:.12em;font-weight:700;padding:0 6px}
+.bc-hands{display:flex;align-items:center;justify-content:center;gap:18px;width:100%}
+.bc-hand{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 10px;border-radius:14px;border:2px solid transparent;min-width:120px}
+.bc-hand.winner{border-color:#ffd86b;background:rgba(255,216,107,.08)}
+.bc-hand-label{font-size:13px;font-weight:800;color:#ffe9b8;background:rgba(0,0,0,.35);border-radius:999px;padding:2px 12px;letter-spacing:.1em}
+.bc-hand-label b{color:#fff;font-size:16px;margin-left:4px}
+.bc-hand.player .bc-hand-label{color:#9fd0ff}
+.bc-hand.banker .bc-hand-label{color:#ffb0a8}
+.bc-cards{display:flex;--cw:64px;min-height:calc(var(--cw) * 1.42);align-items:center}
+.bc-cards .pc+.pc{margin-left:calc(var(--cw) * -.35)}
+.bc-cards .pc:nth-child(3){margin-left:calc(var(--cw) * .18)}
+.bc-vs{font-weight:900;color:rgba(255,240,200,.5);letter-spacing:.1em}
+.bc-msg{font-size:16px;font-weight:800;color:#fff6df;text-align:center;min-height:22px;text-shadow:0 1px 3px #000}
+.bc-notes{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:12.5px;color:#e8f6dc;text-align:center;min-height:16px}
+.bc-spots{display:grid;grid-template-columns:0.9fr 1.2fr 0.9fr 1.2fr 0.9fr;gap:6px;width:100%;max-width:760px}
+.bc-spot{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;min-height:92px;border-radius:14px;border:2px dashed rgba(255,235,190,.5);
+  background:rgba(0,0,0,.16);padding:6px 2px 18px}
+.bc-spot.player,.bc-spot.playerPair{border-color:rgba(140,190,255,.6)}
+.bc-spot.banker,.bc-spot.bankerPair{border-color:rgba(255,140,130,.6)}
+.bc-spot.tie{border-color:rgba(140,230,160,.6)}
+.bc-spot-name{font-weight:900;font-size:14px;letter-spacing:.04em}
+.bc-spot.player .bc-spot-name,.bc-spot.playerPair .bc-spot-name{color:#9fd0ff}
+.bc-spot.banker .bc-spot-name,.bc-spot.bankerPair .bc-spot-name{color:#ffb0a8}
+.bc-spot.tie .bc-spot-name{color:#a6f0b8}
+.bc-spot-pay{font-size:11px;color:#f1e2c0}
+.bc-spot-chips{position:relative;display:flex;align-items:center;justify-content:center;min-height:32px;margin-top:2px}
+.bc-spot-res{position:absolute;bottom:2px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:900;background:#120a10;border-radius:999px;padding:1px 6px;border:1px solid #b8863b}
+.bc-spot.win{background:rgba(255,216,107,.18);border-style:solid;border-color:#ffd86b}
+.bc-spot.win .bc-spot-res{color:#9dffb8}
+.bc-spot.lose{opacity:.75}
+.bc-spot.lose .bc-spot-res{color:#ff9c9c}
+.bc-spot.push .bc-spot-res{color:#ffe08a}
+.bc-history{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:center;width:100%;max-width:760px;min-height:28px;padding:4px;border-radius:10px;background:rgba(0,0,0,.25)}
+.bc-history.big{max-width:none}
+.bc-hist-empty{font-size:12px;color:#cfe3d4}
+.bc-bead{position:relative;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#fff;border:1px solid rgba(255,255,255,.5)}
+.bc-bead.player{background:#2b5fb8}
+.bc-bead.banker{background:#b8202e}
+.bc-bead.tie{background:#1f8a4c}
+.bc-bead i{position:absolute;width:7px;height:7px;border-radius:50%;border:1px solid #fff}
+.bc-bead i.pp{left:-2px;top:-2px;background:#6fb4ff}
+.bc-bead i.bp{right:-2px;bottom:-2px;background:#ff7a70}
+
+/* ---------- Roulette ---------- */
+.rl-wrap{gap:4px}
+.rl-stage{flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:4px 10px;justify-content:center}
+.rl-wheelbox{position:relative;width:170px;height:170px;flex:0 0 auto;display:flex;align-items:center;justify-content:center}
+.rl-win{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;color:#fff;border:3px solid #ffe08a;box-shadow:0 0 18px rgba(255,224,138,.8);pointer-events:none}
+.rl-win.red,.rl-num.red{background:#b8202e}
+.rl-win.black,.rl-num.black{background:#15151a}
+.rl-win.green,.rl-num.green{background:#1f8a4c}
+.rl-side{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1 1 auto;max-width:520px}
+.rl-kind{display:flex;gap:6px}
+.rl-kind .cl-btn{min-height:34px;padding:4px 10px;font-size:13px}
+.rl-kind .cl-btn.on{border-color:#ffd86b;background:#4a3320;color:#ffe6a8}
+.rl-msg{font-size:15px;font-weight:800;color:#fff6df;min-height:20px}
+.rl-recent{display:flex;flex-wrap:wrap;gap:4px;align-items:center;min-height:26px}
+.rl-recent-empty{font-size:12px;color:#c9b28a}
+.rl-num{min-width:26px;height:26px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#fff;border:1px solid rgba(255,255,255,.35)}
+.rl-num.latest{box-shadow:0 0 0 2px #ffe08a}
+.rl-boardwrap{flex:1 1 auto;min-height:0;overflow:auto;padding:2px 6px 4px;display:flex;justify-content:center;align-items:flex-start}
+.rl-board{width:100%;display:flex;justify-content:center;align-items:flex-start}
+.rl-grid{position:relative;display:grid;gap:3px;width:100%;background:#0f4a2e;border:4px solid #5a3418;border-radius:12px;padding:4px;box-shadow:0 0 0 2px #b8863b}
+.rl-grid.v{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:40px repeat(12,minmax(34px,1fr)) 36px repeat(2,38px);max-width:460px;align-self:stretch}
+.rl-grid.h{grid-template-columns:minmax(56px,.8fr) repeat(12,minmax(0,1fr)) minmax(50px,.7fr);grid-template-rows:repeat(3,minmax(64px,1fr)) 54px 54px;max-width:1100px;align-self:center;flex:1 1 auto}
+.rl-grid.h .rl-cell{font-size:20px}
+.rl-board:has(.rl-grid.h){align-self:stretch;align-items:center}
+.rl-zero{display:flex;gap:3px}
+.rl-grid.v .rl-zero.two{flex-direction:row}
+.rl-grid.h .rl-zero{flex-direction:column}
+.rl-grid.h .rl-zero.two{flex-direction:column-reverse}
+.rl-zero .rl-cell{flex:1}
+.rl-cell{border:1px solid rgba(255,240,200,.45);border-radius:6px;font-weight:900;font-size:17px;color:#fff;display:flex;align-items:center;justify-content:center;padding:0;min-width:0;position:relative;touch-action:manipulation}
+.rl-cell.n.red{background:linear-gradient(#c62836,#9c1a28)}
+.rl-cell.n.black{background:linear-gradient(#26262d,#101014)}
+.rl-cell.n.green{background:linear-gradient(#27a05c,#16703e)}
+.rl-cell.n.hit{box-shadow:0 0 0 3px #ffe08a,0 0 16px #ffe08a;z-index:2}
+.rl-cell.col,.rl-cell.dozen{background:#14613f;font-size:14px;color:#ffe9b8}
+.rl-cell.dozen{writing-mode:vertical-rl;transform:rotate(180deg)}
+.rl-grid.h .rl-cell.dozen{writing-mode:horizontal-tb;transform:none}
+.rl-cell.outside{background:#14613f;font-size:15px}
+.rl-cell.outside.red{color:#ff6b6b}
+.rl-cell.outside.black{color:#e8e8ee;text-shadow:0 0 2px #000}
+.rl-chips-layer{position:absolute;inset:0;pointer-events:none;z-index:3}
+.rl-marker{position:absolute;transform:translate(-50%,-50%);min-width:26px;height:26px;border-radius:50%;border:2px dashed rgba(255,255,255,.9);color:#fff;font-size:10px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 4px rgba(0,0,0,.6);padding:0 2px}
+.rl-marker.won{box-shadow:0 0 0 3px #ffe08a,0 0 12px #ffe08a}
+.rl-marker.lost{opacity:.45}
+.rl-actions{display:flex;gap:6px;justify-content:center;align-items:stretch}
+.rl-actions .cl-btn{flex:1 1 0;min-height:46px;padding:6px 4px}
+.rl-actions .rl-spin{flex:1.6 1 0;min-height:46px;font-size:17px}
+.rl-chips .bj-chipbtn{width:46px;height:46px}
+
+@media (min-width:700px) and (min-height:600px){
+  .bc-cards{--cw:84px}
+  .rl-wheelbox{width:210px;height:210px}
+}
+/* Desktop / landscape: wheel beside the board */
+@media (min-width:700px) and (orientation:landscape), (min-width:1000px){
+  .rl-wrap{display:grid;grid-template-columns:minmax(230px,300px) 1fr;grid-template-rows:1fr}
+  .rl-stage{flex-direction:column;justify-content:center}
+  .rl-side{align-items:center;text-align:center}
+  .rl-recent{justify-content:center}
+  .rl-wheelbox{width:240px;height:240px}
+}
+@media (max-width:520px){
+  .bc-felt{margin:4px 6px;padding:6px 4px;border-width:6px;gap:4px}
+  .bc-cards{--cw:50px}
+  .bc-hands{gap:6px}
+  .bc-hand{min-width:0;padding:4px}
+  .bc-spots{gap:4px}
+  .bc-spot{min-height:76px}
+  .bc-spot-name{font-size:12px}
+  .bc-msg{font-size:14px}
+  .rl-stage{gap:8px;padding:2px 6px}
+  .rl-wheelbox{width:128px;height:128px}
+  .rl-msg{font-size:13px}
+  .rl-win{min-width:36px;height:36px;font-size:18px}
+  .tb-hint{display:none}
+  .rl-chips .bj-chipbtn{width:44px;height:44px}
+}
+@media (max-height:500px) and (orientation:landscape){
+  .rl-wheelbox{width:150px;height:150px}
+  .bc-cards{--cw:48px}
+}
+#evTablesOverlay.cl-reduced .pc.deal{animation:none}
+/* Phone portrait: fit the whole roulette board, outside bets included, without scrolling */
+@media (max-width:520px) and (min-height:600px){
+  .rl-stage{padding:2px 6px}
+  .rl-wheelbox{width:104px;height:104px}
+  .rl-boardwrap{padding:2px 6px}
+  .rl-grid.v{gap:2px;grid-template-rows:34px repeat(12,minmax(32px,1fr)) 32px repeat(2,34px)}
+  .rl-controls{padding-top:4px;gap:4px}
+  .rl-controls .bj-bet-row{gap:6px}
+  .rl-chips .bj-chipbtn{width:40px;height:40px}
+  .rl-actions .cl-btn,.rl-actions .rl-spin{min-height:42px}
+  .rl-controls .cl-toolbar .cl-btn{min-height:30px;padding:3px 10px}
+}
+
+.cab-screen .tb-new-tag{position:absolute;right:4px;top:4px;transform:none;z-index:3;font-size:10px;padding:1px 4px;border-radius:4px}
+.bc-spot.win .tb-stack-amt,.bc-spot.lose .tb-stack-amt,.bc-spot.push .tb-stack-amt{display:none}
+
+@media (max-width:520px){
+  #evCardsOverlay .cl-lobby .cl-games.tb-four{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  #evCardsOverlay .cl-lobby .tb-four .cl-gamecard{padding:10px}
+  #evCardsOverlay .cl-lobby .tb-four .cl-gamecard h3{font-size:17px}
+  #evCardsOverlay .cl-lobby .tb-four .cl-gamecard p{font-size:12px}
+  #evCardsOverlay .cl-lobby .tb-four .cl-mini-cards{--cw:34px;height:56px}
+  #evCardsOverlay .cl-lobby .tb-four .tb-mini-wheel{width:52px;height:52px}
+  #evCardsOverlay .cl-lobby .tb-four .cl-primary{font-size:14px;padding:8px 10px}
+}
+/* v54: bigger wheel on phones while it spins. The board is not needed during a spin, so the wheel grows over it;
+   Skip spin and How to Play stay visible in the controls. */
+@media (max-width:699px) and (orientation:portrait){
+  .rl-wrap.rl-spinning .rl-stage{position:absolute;left:0;right:0;top:0;bottom:0;z-index:6;flex-direction:column;justify-content:center;
+    background:radial-gradient(ellipse at 50% 40%,rgba(58,29,46,.97),rgba(11,7,12,.98));gap:10px}
+  .rl-wrap.rl-spinning .rl-wheelbox{width:min(86vw,360px);height:min(86vw,360px)}
+  .rl-wrap.rl-spinning .rl-side{flex:0 0 auto;align-items:center;text-align:center;width:100%}
+  .rl-wrap.rl-spinning .rl-kind{display:none}
+  .rl-wrap.rl-spinning .rl-recent{justify-content:center}
+  .rl-wrap.rl-spinning .rl-msg{font-size:17px}
+  .rl-wrap{position:relative}
+}
+/* v54: full names on the cabinet marquees, two lines like Freedoom */
+#arcadeRoot .tb-tablecab .cab-marquee-art{font-size:10px;letter-spacing:.02em;line-height:1.05;text-align:center}
+/* Keep tablet poker side seats inside the screen. */
+@media (min-width:700px) and (max-width:999px){
+  #evCardsOverlay .pk-seat{width:120px}
+}
+/* Leave room for the roulette wheel's top pointer on desktop and landscape screens. */
+@media (min-width:700px) and (orientation:landscape), (min-width:1000px){
+  .rl-stage{padding-top:12px}
+}
