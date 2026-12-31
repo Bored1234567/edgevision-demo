@@ -46,7 +46,7 @@
   function cabinetHtml(g) {
     return '<div class="cab-top" aria-hidden="true"></div>' +
       '<div class="cab-marquee"><span class="cab-marquee-art">' + (g.id === "freedoom" ? 'Freedoom<br>(Doom-style)' : g.title) + '</span></div>' +
-      '<div class="cab-bezel"><div class="cab-screen cab-ext-screen"><img class="cab-ext-backdrop" src="arcade/cabinet-art/' + g.id + '.webp?v=54" alt="" aria-hidden="true" draggable="false"><img class="cab-ext-art cab-ext-shot" src="arcade/cabinet-art/' + g.id + '.webp?v=54" alt="" aria-hidden="true" decoding="async" draggable="false">' + (g.id === "freedoom" ? '<span class="cab-new-tag">NEW</span>' : '') + '<span class="cab-screen-glass" aria-hidden="true"></span></div></div>' +
+      '<div class="cab-bezel"><div class="cab-screen cab-ext-screen"><img class="cab-ext-backdrop" src="arcade/cabinet-art/' + g.id + '.webp?v=55" alt="" aria-hidden="true" draggable="false"><img class="cab-ext-art cab-ext-shot" src="arcade/cabinet-art/' + g.id + '.webp?v=55" alt="" aria-hidden="true" decoding="async" draggable="false">' + (g.id === "freedoom" ? '<span class="cab-new-tag">NEW</span>' : '') + '<span class="cab-screen-glass" aria-hidden="true"></span></div></div>' +
       '<div class="cab-deck" aria-hidden="true"><span class="cab-stick"><i></i></span><span class="cab-btns"><span></span><span></span><span></span></span></div>' +
       '<div class="cab-coin-door" aria-hidden="true"><span class="cab-slot"></span><span class="cab-slot"></span></div>' +
       '<div class="cab-kick" aria-hidden="true"></div>' +
@@ -56,7 +56,7 @@
 
   // v54: the four Card Lounge tables (poker, blackjack, baccarat, roulette) sit together
   // right after the featured Freedoom cabinet on every floor.
-  var LOUNGE_ORDER = ["cards-poker", "cards-blackjack", "cards-baccarat", "cards-roulette"];
+  var LOUNGE_ORDER = ["cards-poker", "cards-blackjack", "cards-baccarat", "cards-roulette", "cards-slots"];
   function isLoungeCab(el) {
     var g = el.getAttribute && el.getAttribute("data-game");
     return !!g && LOUNGE_ORDER.indexOf(g) >= 0;
@@ -197,6 +197,8 @@
     var out = [];
     ["poker", "blackjack"].forEach(function (k) { var c = grid.querySelector(':scope > .cl-findercard[data-kind="' + k + '"]'); if (c) out.push(c); });
     ["baccarat", "roulette"].forEach(function (k) { var c = grid.querySelector(':scope > .tb-findercard[data-kind="' + k + '"]'); if (c) out.push(c); });
+    var slots = grid.querySelector(':scope > .ss-findercard[data-kind="slots"]');
+    if (slots) out.push(slots);
     return out;
   }
 
@@ -233,7 +235,7 @@
       b.className = "rc-pick-game";
       b.setAttribute("data-external-room", g.id);
       b.innerHTML = (g.id === "freedoom"
-          ? '<img class="rc-ext-shot" src="arcade/cabinet-art/freedoom.webp?v=54" alt="" aria-hidden="true" draggable="false">'
+          ? '<img class="rc-ext-shot" src="arcade/cabinet-art/freedoom.webp?v=55" alt="" aria-hidden="true" draggable="false">'
           : '<span class="rc-pick-ico" aria-hidden="true">&#127918;</span>') +
           '<span class="rc-pick-name">' + displayName(g) + "</span>" +
           (g.id === "freedoom" ? "<small>NEW</small>" : "");
@@ -249,7 +251,8 @@
     { kind: "poker", name: "Starlight Hold'em (Poker)", ico: "&#9824;" },
     { kind: "blackjack", name: "Moonlit Blackjack", ico: "&#9829;" },
     { kind: "baccarat", name: "Velvet Baccarat", ico: "&#9830;" },
-    { kind: "roulette", name: "Ivory Roulette", ico: "&#127905;" }
+    { kind: "roulette", name: "Ivory Roulette", ico: "&#127905;" },
+    { kind: "slots", name: "Starfall Slots", ico: "7&#65039;&#8419;" }
   ];
   function syncRoomLounge(grid) {
     ROOM_LOUNGE.forEach(function (g) {
@@ -261,6 +264,7 @@
       b.innerHTML = '<span class="rc-pick-ico" aria-hidden="true">' + g.ico + '</span><span class="rc-pick-name">' + g.name + "</span>";
       b.addEventListener("click", function () {
         if (g.kind === "poker" || g.kind === "blackjack") { if (window.EV_CARDS) window.EV_CARDS.open(g.kind); }
+        else if (g.kind === "slots") { if (window.EV_SLOTS) window.EV_SLOTS.open(); }
         else if (window.EV_TABLES) window.EV_TABLES.open(g.kind);
       });
       grid.appendChild(b);
@@ -311,7 +315,7 @@
     frame.id = "evExternalFrame";
     frame.title = g.title;
     frame.setAttribute("allow", "autoplay; fullscreen");
-    frame.src = g.src + "?v=54";
+    frame.src = g.src + "?v=55";
     frame.style.cssText = "border:0;width:100%;height:100%;display:block;background:#07040d;";
     overlay.appendChild(frame);
     var exitBtn = document.createElement("button");
@@ -413,7 +417,7 @@
     ["arcade/arcade-art.js", "arcade/arcade-games.js", "arcade/arcade-more-games.js", "arcade/games-pack2.js", "arcade/games-plus.js", "arcade/games-plus-up.js", "arcade/games-plus-flag.js", "arcade/games-plus-flag2.js", "arcade/arcade.js"].forEach(function (src) {
       chain = chain.then(function () {
         return (function (src) {
-          var ex = document.querySelector('script[src="' + src + '?v=54"]');
+          var ex = document.querySelector('script[src="' + src + '?v=55"]');
           if (ex) {
             if (ex.dataset.evLoaded === "1") return Promise.resolve();
             return new Promise(function (resolve, reject) {
@@ -423,7 +427,7 @@
           }
           return new Promise(function (resolve, reject) {
             var sc = document.createElement("script");
-            sc.src = src + "?v=54";
+            sc.src = src + "?v=55";
             sc.onload = function () { sc.dataset.evLoaded = "1"; resolve(); };
             sc.onerror = reject;
             document.body.appendChild(sc);
