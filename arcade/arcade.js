@@ -44,7 +44,7 @@
   var FLOORS = {
     "80s": { id: "80s", label: "1980s Neon", bg: "assets/arcade-1980s.webp", accent: "#ff3fa4", accent2: "#2be8ff", games: ["one-cards", "pinball", "star-viper", "meteor-drift", "neon-chomp", "brick-breaker", "coil-courier", "ribbit-run", "echo-orbs", "cactus-standoff", "claw-machine", "skee-ball", "basketball"] },
     "90s": { id: "90s", label: "1990s Mall", bg: "assets/arcade-1990s.webp", accent: "#ff9f1a", accent2: "#38f2b0", games: ["pinball", "turbo-brawl", "highway-rush", "pixel-hopper", "block-drop", "orbit-pop", "critter-bonk", "sky-stack", "crate-crew", "bramblewood-run", "lanternwatch", "twin-sparks", "claw-machine", "skee-ball", "basketball"] },
-    "00s": { id: "00s", label: "2000s Cyber", bg: "assets/arcade-2000s.webp", accent: "#2be8ff", accent2: "#ff7f32", games: ["beat-pulse", "hyper-kart", "laser-range", "air-hockey", "comet-slicer", "moon-dock", "putt-pocket", "skyline-dash", "lantern-survivors", "ricochet-lab", "groove-circuit", "emberdeep-delve", "neon-drift-circuit", "starlit-deck", "claw-machine", "skee-ball", "basketball"] },
+    "00s": { id: "00s", label: "2000s Cyber", bg: "assets/arcade-2000s.webp", accent: "#2be8ff", accent2: "#ff7f32", games: ["signal-breach", "beat-pulse", "hyper-kart", "laser-range", "air-hockey", "comet-slicer", "moon-dock", "putt-pocket", "skyline-dash", "lantern-survivors", "ricochet-lab", "groove-circuit", "emberdeep-delve", "neon-drift-circuit", "starlit-deck", "claw-machine", "skee-ball", "basketball"] },
     "owner": { id: "owner", label: "My Arcade", bg: "assets/arcade-1990s.webp", accent: "#ffb547", accent2: "#2be8ff", games: [] }
   };
 
@@ -1884,6 +1884,7 @@
   function closeArcade() {
     if (window.EV_ONE) window.EV_ONE.close();
     if (window.EV_PINBALL) window.EV_PINBALL.close();
+    if (window.EV_SHOOTER) window.EV_SHOOTER.close();
     closeCabinet();
     closeModal();
     stopJukebox();

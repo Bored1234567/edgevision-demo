@@ -225,6 +225,18 @@
           "licenseFile": "arcade/pinball/vendor/LICENSE-RAPIER.txt"
         }
       ]
+    },
+    {
+      "id": "signal-breach",
+      "title": "Signal Breach",
+      "author": "EdgeVision (original 3D tactical FPS)",
+      "libraries": [
+        {
+          "name": "Three.js",
+          "license": "MIT",
+          "licenseFile": "arcade/pinball/vendor/LICENSE-THREE.txt"
+        }
+      ]
     }
   ],
   "audio": "Decade jukebox reuses EdgeVision's existing live radio streams (80s, 90s, 00s). Arcade ambience and game sound effects are procedurally synthesized via Web Audio API.",

@@ -3569,7 +3569,7 @@
       document.head.appendChild(lk);
     }
     var chain = Promise.resolve();
-    ["arcade/arcade-art.js", "arcade/arcade-games.js", "arcade/arcade-more-games.js", "arcade/games-pack2.js", "arcade/games-plus.js", "arcade/games-plus-up.js", "arcade/games-plus-flag.js", "arcade/games-plus-flag2.js", "arcade/one-game.js", "arcade/pinball-host.js", "arcade/arcade.js", "arcade/room-console.js"].forEach(function (src) {
+    ["arcade/arcade-art.js", "arcade/arcade-games.js", "arcade/arcade-more-games.js", "arcade/games-pack2.js", "arcade/games-plus.js", "arcade/games-plus-up.js", "arcade/games-plus-flag.js", "arcade/games-plus-flag2.js", "arcade/one-game.js", "arcade/pinball-host.js", "arcade/shooter-host.js", "arcade/arcade.js", "arcade/room-console.js"].forEach(function (src) {
       chain = chain.then(function () {
         return (function (src) {
           var ex = document.querySelector('script[src="' + src + '?v=55"]');
@@ -3915,6 +3915,7 @@ $("btnGames").addEventListener("click", function () {
           .then(function () { return loadOnce("arcade/games-plus-flag2.js"); })
           .then(function () { return loadOnce("arcade/one-game.js"); })
           .then(function () { return loadOnce("arcade/pinball-host.js"); })
+          .then(function () { return loadOnce("arcade/shooter-host.js"); })
           .then(function () { return loadOnce("arcade/arcade.js"); });
       }
       return arcadeLoading.then(function () {
@@ -4084,6 +4085,7 @@ $("btnGames").addEventListener("click", function () {
   var PLAY_TITLES = {
     freedoom: "Freedoom · EdgeVision Arcade",
     pinball: "Channel 99 Pinball · EdgeVision Arcade",
+    "signal-breach": "Signal Breach · EdgeVision Arcade",
     "2048": "2048 · EdgeVision Arcade",
     hextris: "Hextris · EdgeVision Arcade",
     clumsy: "Clumsy Bird · EdgeVision Arcade",

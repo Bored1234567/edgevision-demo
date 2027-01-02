@@ -1,0 +1,431 @@
+/* Signal Breach — EdgeVision 3D Tactical FPS */
+#evShooterOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 12650;
+  background: #060911;
+  color: #eef5ff;
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+#evShooterOverlay[hidden] { display: none !important; }
+#evShooterOverlay * { box-sizing: border-box; }
+
+.sb-canvas-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sb-canvas-wrap canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Low-HP red pulse vignette & damage direction arc */
+.sb-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(255,30,60,0) 48%, rgba(220,20,50,0.65) 100%);
+  opacity: 0;
+  transition: opacity .15s ease;
+  z-index: 4;
+}
+.sb-dmg-arc {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 190px;
+  height: 190px;
+  margin-left: -95px;
+  margin-top: -95px;
+  border-radius: 50%;
+  border: 6px solid transparent;
+  border-top-color: #ff3b5c;
+  filter: drop-shadow(0 0 10px rgba(255, 59, 92, .9));
+  pointer-events: none;
+  opacity: 0;
+  z-index: 6;
+}
+
+/* Top HUD bar: Minimap left, Compass + Wave/Score center, Buttons right */
+.sb-hud-top {
+  position: absolute;
+  top: max(8px, env(safe-area-inset-top));
+  left: max(10px, env(safe-area-inset-left));
+  right: max(10px, env(safe-area-inset-right));
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 22;
+}
+.sb-minimap-box {
+  width: 112px;
+  height: 112px;
+  border-radius: 12px;
+  background: rgba(8, 14, 26, .78);
+  border: 2px solid rgba(43, 232, 255, .5);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, .55);
+  overflow: hidden;
+  flex: 0 0 auto;
+}
+.sb-minimap-box canvas { display: block; width: 100%; height: 100%; }
+
+.sb-center-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+.sb-compass {
+  background: rgba(8, 14, 26, .76);
+  border: 1px solid rgba(43, 232, 255, .38);
+  border-radius: 999px;
+  padding: 3px 16px;
+  font-family: "Courier New", monospace;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: .16em;
+  color: #8ceeff;
+  min-width: 150px;
+  text-align: center;
+}
+.sb-stats-row {
+  display: flex;
+  gap: 8px;
+  font-family: "Courier New", monospace;
+}
+.sb-pill {
+  background: rgba(8, 14, 26, .78);
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 8px;
+  padding: 3px 9px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #ffe37a;
+  white-space: nowrap;
+}
+.sb-pill span { color: #9ab3d4; font-weight: 600; margin-right: 4px; }
+
+.sb-top-btns {
+  display: flex;
+  gap: 6px;
+  pointer-events: auto;
+}
+.sb-btn {
+  border: 1px solid rgba(255, 255, 255, .25);
+  background: rgba(14, 22, 38, .86);
+  color: #f0f6ff;
+  border-radius: 9px;
+  padding: 6px 11px;
+  min-height: 36px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.sb-btn:hover { border-color: #2be8ff; }
+.sb-btn.primary {
+  background: linear-gradient(135deg, #2be8ff, #38f2b0);
+  border-color: #aef9ff;
+  color: #061420;
+}
+.sb-btn.exit { border-color: #ff5c7c; color: #ffd4de; }
+
+/* Dynamic Crosshair + Hitmarker */
+.sb-crosshair {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 7;
+}
+.sb-ch-bar {
+  position: absolute;
+  background: rgba(235, 252, 255, .92);
+  box-shadow: 0 0 4px rgba(0, 0, 0, .85);
+}
+.sb-ch-t { width: 2px; height: 10px; left: -1px; bottom: 8px; }
+.sb-ch-b { width: 2px; height: 10px; left: -1px; top: 8px; }
+.sb-ch-l { height: 2px; width: 10px; top: -1px; right: 8px; }
+.sb-ch-r { height: 2px; width: 10px; top: -1px; left: 8px; }
+.sb-ch-dot {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  left: -2px;
+  top: -2px;
+  border-radius: 50%;
+  background: #2be8ff;
+  box-shadow: 0 0 6px #2be8ff;
+}
+.sb-hitmarker {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  margin-top: -12px;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 7;
+}
+.sb-hitmarker::before, .sb-hitmarker::after {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 0;
+  width: 2px;
+  height: 24px;
+  background: #ffffff;
+  box-shadow: 0 0 6px rgba(0,0,0,.9);
+}
+.sb-hitmarker::before { transform: rotate(45deg); }
+.sb-hitmarker::after { transform: rotate(-45deg); }
+.sb-hitmarker.crit::before, .sb-hitmarker.crit::after { background: #ff4757; box-shadow: 0 0 8px #ff4757; }
+
+/* Callout banner */
+.sb-callout {
+  position: absolute;
+  left: 50%;
+  top: 22%;
+  transform: translateX(-50%) scale(.94);
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(8, 15, 28, .86);
+  border: 2px solid #2be8ff;
+  color: #fff6cc;
+  font-weight: 900;
+  font-size: 16px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .16s ease, transform .16s ease;
+  z-index: 8;
+  white-space: nowrap;
+}
+.sb-callout.show { opacity: 1; transform: translateX(-50%) scale(1); }
+
+/* Bottom HUD: Health left, Weapon & Ammo right */
+.sb-hud-bot {
+  position: absolute;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  left: max(14px, env(safe-area-inset-left));
+  right: max(14px, env(safe-area-inset-right));
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 8;
+}
+.sb-hp-box {
+  background: rgba(8, 14, 26, .78);
+  border: 1px solid rgba(43, 232, 255, .35);
+  border-radius: 10px;
+  padding: 7px 12px;
+  min-width: 175px;
+}
+.sb-hp-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  color: #9ed4f5;
+  margin-bottom: 4px;
+}
+.sb-hp-bar {
+  height: 9px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, .14);
+  overflow: hidden;
+}
+.sb-hp-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #38f2b0, #2be8ff);
+  transition: width .12s ease;
+}
+.sb-hp-fill.low { background: linear-gradient(90deg, #ff3b5c, #ff8f3f); }
+
+.sb-wpn-box {
+  background: rgba(8, 14, 26, .8);
+  border: 1px solid rgba(255, 207, 86, .42);
+  border-radius: 10px;
+  padding: 7px 14px;
+  text-align: right;
+  font-family: "Courier New", monospace;
+}
+.sb-wpn-name {
+  font-size: 12px;
+  font-weight: 900;
+  color: #2be8ff;
+  letter-spacing: .06em;
+}
+.sb-ammo-big {
+  font-size: 24px;
+  font-weight: 900;
+  color: #ffe37a;
+  line-height: 1.1;
+}
+.sb-ammo-big small { font-size: 13px; color: #9db4d2; }
+.sb-util-row {
+  font-size: 11px;
+  color: #b7cae4;
+  margin-top: 2px;
+}
+
+/* Touch Controls Layer (visible on touch devices) */
+.sb-touch-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9;
+}
+.sb-touch-layer[hidden] { display: none !important; }
+.sb-joy-base {
+  position: absolute;
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  border: 2px solid rgba(43, 232, 255, .5);
+  background: rgba(8, 16, 32, .38);
+  left: 34px;
+  bottom: 62px;
+  pointer-events: none;
+}
+.sb-joy-knob {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  left: 32px;
+  top: 32px;
+  background: radial-gradient(circle at 35% 35%, #7ef5ff, #1ca6c9);
+  box-shadow: 0 0 14px rgba(43, 232, 255, .55);
+}
+.sb-tbtn {
+  position: absolute;
+  pointer-events: auto;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, .36);
+  background: rgba(12, 20, 36, .74);
+  color: #f3f8ff;
+  font-weight: 900;
+  font-size: 11px;
+  letter-spacing: .04em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+}
+.sb-tbtn.active { border-color: #2be8ff; background: rgba(43, 232, 255, .35); }
+.sb-tbtn-fire { right: 14px; bottom: 96px; width: 64px; height: 64px; background: rgba(255,59,92,.32); border-color: rgba(255,107,138,.85); font-size: 13px; }
+.sb-tbtn-ads { right: 86px; bottom: 112px; width: 46px; height: 46px; border-color: rgba(43,232,255,.78); }
+.sb-tbtn-jump { right: 140px; bottom: 96px; width: 42px; height: 42px; }
+.sb-tbtn-crouch { right: 190px; bottom: 96px; width: 42px; height: 42px; }
+.sb-tbtn-reload { right: 140px; bottom: 148px; width: 42px; height: 42px; border-color: rgba(255,207,86,.72); }
+.sb-tbtn-swap { right: 14px; bottom: 170px; width: 42px; height: 42px; }
+.sb-tbtn-emp { right: 66px; bottom: 170px; width: 42px; height: 42px; border-color: rgba(56,242,176,.75); }
+.sb-tbtn-melee { right: 190px; bottom: 148px; width: 42px; height: 42px; }
+
+/* Portrait Rotate Prompt (touch devices in portrait) */
+.sb-rotate-prompt {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 9, 18, .95);
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  gap: 12px;
+}
+.sb-rotate-prompt[hidden] { display: none !important; }
+.sb-rotate-icon { font-size: 48px; }
+.sb-rotate-prompt h2 { margin: 0; color: #2be8ff; font-size: 22px; }
+.sb-rotate-prompt p { margin: 0; color: #c8d8f0; max-width: 300px; font-size: 14px; line-height: 1.45; }
+
+/* Modals (Start / How to Play / Settings / Pause / Game Over / WebGL Fallback) */
+.sb-modal {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 9, 18, .82);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  z-index: 20;
+}
+.sb-modal[hidden] { display: none !important; }
+.sb-card {
+  width: 100%;
+  max-width: 500px;
+  max-height: calc(100% - 14px);
+  overflow: auto;
+  background: linear-gradient(180deg, #121c33, #0a1020);
+  border: 2px solid #2be8ff;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, .75);
+}
+.sb-card h2 { margin: 0 0 8px; font-size: 22px; color: #ffe37a; letter-spacing: .04em; }
+.sb-card p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.45; color: #d6e4f8; }
+.sb-card ul { margin: 0 0 12px; padding-left: 18px; font-size: 13px; line-height: 1.48; color: #c5d7f2; }
+.sb-settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, .05);
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+.sb-card-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.sb-card-actions .sb-btn { flex: 1 1 auto; min-height: 42px; font-size: 14px; }
+.sb-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin: 10px 0 12px;
+}
+.sb-stat-tile {
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(43, 232, 255, .25);
+  border-radius: 10px;
+  padding: 8px 10px;
+  text-align: center;
+}
+.sb-stat-tile small { display: block; font-size: 10px; color: #9ab3d4; text-transform: uppercase; letter-spacing: .06em; }
+.sb-stat-tile b { font-family: "Courier New", monospace; font-size: 20px; color: #2be8ff; }
+
+@media (max-height: 460px) {
+  .sb-minimap-box { width: 84px; height: 84px; }
+  .sb-hp-box { padding: 5px 9px; min-width: 136px; }
+  .sb-wpn-box { padding: 5px 10px; }
+  .sb-ammo-big { font-size: 19px; }
+  .sb-tbtn-fire { right: 14px; bottom: 96px; width: 64px; height: 64px; background: rgba(255,59,92,.32); border-color: rgba(255,107,138,.85); font-size: 13px; }
+  .sb-tbtn-ads { right: 86px; bottom: 112px; width: 46px; height: 46px; border-color: rgba(43,232,255,.78); }
+  .sb-tbtn-jump { right: 140px; bottom: 96px; width: 42px; height: 42px; }
+  .sb-tbtn-crouch { right: 190px; bottom: 96px; width: 42px; height: 42px; }
+  .sb-tbtn-reload { right: 140px; bottom: 148px; width: 42px; height: 42px; border-color: rgba(255,207,86,.72); }
+  .sb-tbtn-swap { right: 14px; bottom: 170px; width: 42px; height: 42px; }
+  .sb-tbtn-emp { right: 66px; bottom: 170px; width: 42px; height: 42px; border-color: rgba(56,242,176,.75); }
+  .sb-tbtn-melee { right: 190px; bottom: 148px; width: 42px; height: 42px; }
+}
