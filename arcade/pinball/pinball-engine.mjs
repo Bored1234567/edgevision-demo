@@ -349,6 +349,15 @@ export async function mountPinball(host) {
     return addWall(mx, mz, len * 0.5, thickness * 0.5, ang, height, mat, restitution, meta);
   }
 
+  // v59: static round post (cylinder collider) used to fillet wall ends and corners
+  function addPost(x, z, radius, height = 0.82, restitution = 0.38) {
+    const body = world.createRigidBody(RAPIER.RigidBodyDesc.fixed().setTranslation(x, height * 0.5, z));
+    world.createCollider(RAPIER.ColliderDesc.cylinder(height * 0.5, radius).setRestitution(restitution).setFriction(0.04), body);
+    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, height, 16), chromeMat);
+    mesh.position.set(x, height * 0.5, z);
+    scene.add(mesh);
+  }
+
   // Playfield floor & glass ceiling colliders
   const pfTex = createPlayfieldTexture();
   const pfMesh = new THREE.Mesh(
@@ -401,9 +410,10 @@ export async function mountPinball(host) {
   // Main side walls
   addWall(-5.05, 2.3, 0.15, 7.5, 0, 1.0, chromeMat, 0.45);
   addWall(5.65, 2.3, 0.15, 7.5, 0, 1.0, chromeMat, 0.45);
-  // Bottom apron walls (drain opening between x = -1.6 and x = +1.1)
-  addSegmentWall(-5.05, 9.6, -1.75, 9.6, 0.24, 0.9, wallMat, 0.3);
-  addSegmentWall(1.25, 9.6, 5.65, 9.6, 0.24, 0.9, wallMat, 0.3);
+  // Bottom apron walls (drain opening between x = -1.6 and x = +1.1).
+  // v59: angled down toward the drain so a ball can never rest on a flat bottom ledge.
+  addSegmentWall(-5.05, 8.95, -1.75, 9.62, 0.24, 0.9, wallMat, 0.3);
+  addSegmentWall(1.25, 9.62, 5.65, 8.95, 0.24, 0.9, wallMat, 0.3);
 
   // Smooth Top Arch (18 segments from x=-5.05,z=-4.8 around center (0.3,-4.8) radius 5.35 to x=5.65,z=-4.8)
   const archSegs = 18;
@@ -426,14 +436,28 @@ export async function mountPinball(host) {
   // Upper-Left Broadcast Orbit inner guide rail
   addSegmentWall(-3.45, -5.6, -3.55, -2.5, 0.14, 0.78, neonRailMat, 0.5);
 
+  // v59: fillers behind the standup targets so a ball can never wedge between a target and the wall
+  addWall(-4.8, 0.3, 0.13, 1.32, 0, 0.72, wallMat, 0.3);
+  addWall(4.2, 0.3, 0.13, 1.32, 0, 0.72, wallMat, 0.3);
+
   // Inlane Guides (funneling ball cleanly onto Left and Right Flippers!)
-  addSegmentWall(-4.95, 5.05, -2.18, 6.85, 0.16, 0.82, chromeMat, 0.38);
-  addSegmentWall(4.32, 5.05, 1.68, 6.85, 0.16, 0.82, chromeMat, 0.38);
+  // v59: inlane starts lowered 5.05 -> 5.45 so the outlane gap under the slingshot corner fits the ball (was a wedge)
+  addSegmentWall(-4.95, 5.45, -2.56, 6.85, 0.16, 0.82, chromeMat, 0.38);
+  // v59: rounded cap on the inlane end (a square box end was a tiny ledge the ball could rest on)
+  addPost(-2.56, 6.85, 0.08);
+  // v59: round cap on the top of the shooter-lane divider. A ball could balance on the
+  // square top corner of the divider at ~(4.54, -4.46).
+  addPost(4.42, -3.8, 0.13, 0.95);
+  addSegmentWall(4.32, 5.45, 2.06, 6.85, 0.16, 0.82, chromeMat, 0.38);
+  addPost(2.06, 6.85, 0.08);
+
 
   // ---------- 3 Top Rollover Lanes (C - H - 9) ----------
   const rolloverXs = [-1.5, 0.0, 1.5];
   [-2.25, -0.75, 0.75, 2.25].forEach(dx => {
     addWall(dx, -6.95, 0.09, 0.68, 0, 0.72, chromeMat, 0.5);
+    // v59: rounded top on each lane divider; a ball could balance on the flat top at z ~= -7.98
+    addPost(dx, -7.63, 0.09, 0.72);
   });
   const rollovers = rolloverXs.map((rx, idx) => {
     const ledMat = new THREE.MeshStandardMaterial({
@@ -546,7 +570,7 @@ export async function mountPinball(host) {
   // ---------- 2 Kinematic Flippers ----------
   function createFlipper(side) {
     const isL = side === "L";
-    const pivotX = isL ? -2.02 : 1.52;
+    const pivotX = isL ? -2.42 : 1.92;
     const pivotZ = 6.95;
     const len = 1.72;
     const restAngle = isL ? -0.46 : 0.46;   // angled down toward center drain
@@ -558,7 +582,8 @@ export async function mountPinball(host) {
     );
     // Capsule/box offset from pivot along +X (left) or -X (right)
     const col = world.createCollider(
-      RAPIER.ColliderDesc.cuboid(len * 0.5, 0.36, 0.17)
+      RAPIER.ColliderDesc.capsule(len * 0.5 - 0.17, 0.17)
+        .setRotation({ x: 0, y: 0, z: Math.SQRT1_2, w: Math.SQRT1_2 })
         .setTranslation(dir * (len * 0.5), 0, 0)
         .setRestitution(0.45)
         .setFriction(0.15)
@@ -630,8 +655,8 @@ export async function mountPinball(host) {
     );
     const col = world.createCollider(
       RAPIER.ColliderDesc.ball(BALL_R)
-        .setRestitution(0.42)
-        .setFriction(0.07)
+        .setRestitution(0.46)
+        .setFriction(0.04)
         .setDensity(3.2)
         .setActiveEvents(RAPIER.ActiveEvents.COLLISION_EVENTS),
       body
@@ -640,7 +665,7 @@ export async function mountPinball(host) {
     const mesh = new THREE.Mesh(ballGeo, ballMat);
     mesh.position.set(x, BALL_R + 0.02, z);
     scene.add(mesh);
-    const bObj = { body, col, mesh, inShooter, stuckTime: 0, leftShooter: !inShooter };
+    const bObj = { body, col, mesh, inShooter, stuckTime: 0, leftShooter: !inShooter, anchorX: x, anchorZ: z, stillTime: 0, kicks: 0, kickAge: 0, kickX: x, kickZ: z };
     colliderMeta.set(col.handle, { type: "ball", obj: bObj });
     balls.push(bObj);
     return bObj;
@@ -666,9 +691,11 @@ export async function mountPinball(host) {
   let plungerCharge = 0;
   let plungerCharging = false;
   let waitingForPlunge = true;
-  let nudgeCount = 0;
-  let nudgeDecay = 0;
+  let tiltDanger = 0;      // v59: decaying tilt danger meter (0..1)
   let tilted = false;
+  let tiltBallBonus = 0;   // points earned on the current ball (lost on TILT)
+  let rescueCount = 0;
+  let kickCount = 0;
   let shakeTime = 0;
   let paused = false;
   let gameOver = false;
@@ -708,6 +735,7 @@ export async function mountPinball(host) {
     if (tilted || gameOver) return;
     const gain = Math.round(pts * multiplier * (multiballActive ? 2 : 1));
     score += gain;
+    tiltBallBonus += gain;
     if (score > best) {
       best = host.saveBest(score);
     }
@@ -723,7 +751,8 @@ export async function mountPinball(host) {
 
   function readyShooterBall() {
     tilted = false;
-    nudgeCount = 0;
+    tiltDanger = 0;
+    tiltBallBonus = 0;
     plungerCharge = 0;
     plungerCharging = false;
     waitingForPlunge = true;
@@ -758,30 +787,67 @@ export async function mountPinball(host) {
     resetTargets();
   }
 
+  // v59: stronger directional nudge. Wakes sleeping bodies, lifts the ball up-table and
+  // pushes it sideways so a resting or wedged ball breaks free.
   function triggerNudge(dir = 0) {
     if (gameOver || paused || waitingForPlunge || tilted) return;
     audio.unlock();
-    nudgeCount++;
-    nudgeDecay = 4.5;
-    shakeTime = 0.18;
-    const ix = dir === 0 ? (Math.random() - 0.5) * 3.2 : dir * 3.5;
+    shakeTime = 0.22;
+    const d = dir < 0 ? -1 : (dir > 0 ? 1 : (Math.random() < 0.5 ? -1 : 1));
     balls.forEach(b => {
-      if (!b.inShooter) {
-        const v = b.body.linvel();
-        b.body.setLinvel({ x: v.x + ix, y: 0, z: v.z - 2.6 }, true);
-      }
+      if (b.inShooter) return;
+      try { b.body.wakeUp(); } catch (e) {}
+      const v = b.body.linvel();
+      const side = dir === 0 ? d * (3.2 + Math.random() * 1.6) : d * 6.2;
+      b.body.setLinvel({ x: v.x * 0.4 + side, y: 0, z: Math.min(v.z, 0) * 0.3 - 8.5 }, true);
+      b.stillTime = 0;
     });
-    if (nudgeCount >= 3) {
+    tiltDanger += 0.2;
+    if (tiltDanger >= 1.0) {
       tilted = true;
+      tiltDanger = 1.0;
       leftFlipper.pressed = false;
       rightFlipper.pressed = false;
+      // Tilt only costs this ball's bonus points; the ball drains normally.
+      const lost = Math.min(score, tiltBallBonus);
+      score -= lost;
+      tiltBallBonus = 0;
       audio.tilt();
-      showCallout("TILT! FLIPPERS LOCKED", true);
-    } else if (nudgeCount === 2) {
+      showCallout(lost > 0 ? "TILT! BALL BONUS LOST (-" + lost.toLocaleString() + ")" : "TILT! FLIPPERS OFF FOR THIS BALL", true);
+      updateHud();
+    } else if (tiltDanger >= 0.55) {
       audio.nudge();
-      showCallout("DANGER! EASY ON THE CABINET", true);
+      showCallout("DANGER! EASY ON THE NUDGE", true);
     } else {
       audio.nudge();
+      showCallout(dir < 0 ? "NUDGE LEFT" : (dir > 0 ? "NUDGE RIGHT" : "NUDGE!"));
+    }
+    updateDangerMeter();
+  }
+
+  function updateDangerMeter() {
+    const el = document.getElementById("pbDangerFill");
+    const box = document.getElementById("pbDanger");
+    if (el) el.style.width = Math.round(Math.min(1, tiltDanger) * 100) + "%";
+    if (box) {
+      box.classList.toggle("warn", tiltDanger >= 0.55 && !tilted);
+      box.classList.toggle("tilt", tilted);
+    }
+  }
+
+  // v59: automatic stuck-ball rescue
+  function rescueToShooter(b) {
+    rescueCount++;
+    removeBall(b);
+    if (balls.length === 0) {
+      multiballActive = false;
+      tilted = false;
+      tiltDanger = 0;
+      showCallout("SIGNAL RESTORED - BALL SAVED, LAUNCH AGAIN!");
+      audio.bonus();
+      readyShooterBall();
+    } else {
+      showCallout("SIGNAL RESTORED");
     }
   }
 
@@ -794,7 +860,7 @@ export async function mountPinball(host) {
     comboTimer = 0;
     multiballActive = false;
     tilted = false;
-    nudgeCount = 0;
+    tiltDanger = 0;
     gameOver = false;
     paused = false;
     resetRollovers();
@@ -834,7 +900,8 @@ export async function mountPinball(host) {
       '<p>Real 3D physics pinball tuned to EdgeVision&apos;s retro TV arcade.</p>' +
       '<ul>' +
         '<li><b>Touch (Phone &amp; iPad):</b> Tap &amp; hold the <b>left half</b> for Left Flipper, <b>right half</b> for Right Flipper. Pull down or hold the golden <b>LAUNCH</b> pad to fire the plunger.</li>' +
-        '<li><b>Keyboard:</b> <b>Left / Z / A</b> = Left Flipper, <b>Right / / / D</b> = Right Flipper, hold &amp; release <b>Space / Down</b> = Plunger, <b>W / Up</b> = Nudge (3 rapid nudges = TILT).</li>' +
+        '<li><b>Nudge:</b> Use the <b>◀ NUDGE ▶</b> buttons, <b>swipe up</b> or <b>swipe sideways</b> on the table, or tap with <b>two fingers</b>. Keyboard: <b>W / Up</b> = Nudge, <b>Q</b> / <b>E</b> = Nudge left / right. Watch the <b>DANGER</b> meter: several quick nudges in a row cause a TILT, which only costs that ball&apos;s bonus. Flippers always return on the next ball.</li>' +
+        '<li><b>Keyboard:</b> <b>Left / Z / A</b> = Left Flipper, <b>Right / / / D</b> = Right Flipper, hold &amp; release <b>Space / Down</b> = Plunger.</li>' +
         '<li><b>Scoring:</b> Light top <b>C-H-9</b> lanes for 2X–5X Multiplier. Hit all 4 <b>T-U-N-E</b> targets to unleash <b>Prime Time Multiball!</b> Shoot the left <b>Orbit</b> for combo points.</li>' +
       '</ul>' +
       '<div class="pb-card-actions">' +
@@ -902,7 +969,11 @@ export async function mountPinball(host) {
       e.preventDefault();
       if (waitingForPlunge) { audio.unlock(); plungerCharging = true; }
     } else if (k === "ArrowUp" || k === "w" || k === "W") {
-      e.preventDefault(); triggerNudge(0);
+      e.preventDefault(); if (!e.repeat) triggerNudge(0);
+    } else if (k === "q" || k === "Q" || k === ",") {
+      e.preventDefault(); if (!e.repeat) triggerNudge(-1);
+    } else if (k === "e" || k === "E" || k === ".") {
+      e.preventDefault(); if (!e.repeat) triggerNudge(1);
     }
   }
   function onKeyUp(e) {
@@ -918,6 +989,8 @@ export async function mountPinball(host) {
 
   // Multi-touch / Pointer flipper controls on canvas
   const activePointers = new Map(); // pointerId -> "L" | "R"
+  const pointerStart = new Map(); // pointerId -> { x, y, t, nudged }
+  let twoFingerTap = null;
   function syncPointerFlippers() {
     let l = false, r = false;
     activePointers.forEach(s => { if (s === "L") l = true; else if (s === "R") r = true; });
@@ -930,11 +1003,34 @@ export async function mountPinball(host) {
     const rect = renderer.domElement.getBoundingClientRect();
     const side = (e.clientX - rect.left) < rect.width * 0.5 ? "L" : "R";
     activePointers.set(e.pointerId, side);
+    pointerStart.set(e.pointerId, { x: e.clientX, y: e.clientY, t: performance.now(), nudged: false });
+    if (e.pointerType !== "mouse") {
+      if (activePointers.size === 2) twoFingerTap = { t: performance.now(), moved: false };
+      else if (activePointers.size > 2) twoFingerTap = null;
+    }
     syncPointerFlippers();
   }
+  function onCanvasPointerMove(e) {
+    const st = pointerStart.get(e.pointerId);
+    if (!st || st.nudged || paused || gameOver) return;
+    const dx = e.clientX - st.x, dy = e.clientY - st.y;
+    if (twoFingerTap && Math.hypot(dx, dy) > 14) twoFingerTap.moved = true;
+    if (performance.now() - st.t > 450) return;
+    if (dy < -42 && Math.abs(dx) < Math.abs(dy) * 0.9) {
+      st.nudged = true; triggerNudge(0);
+    } else if (Math.abs(dx) > 56 && Math.abs(dy) < Math.abs(dx) * 0.6 && activePointers.size === 1) {
+      st.nudged = true; triggerNudge(dx < 0 ? -1 : 1);
+    }
+  }
+  renderer.domElement.addEventListener("pointermove", onCanvasPointerMove);
   function onCanvasPointerUp(e) {
     if (activePointers.has(e.pointerId)) {
       activePointers.delete(e.pointerId);
+      pointerStart.delete(e.pointerId);
+      if (twoFingerTap && activePointers.size === 0) {
+        if (!twoFingerTap.moved && performance.now() - twoFingerTap.t < 320) triggerNudge(0);
+        twoFingerTap = null;
+      }
       syncPointerFlippers();
     }
   }
@@ -983,6 +1079,14 @@ export async function mountPinball(host) {
   };
   if (helpBtn) helpBtn.onclick = () => showHowToPlay(false);
   if (nudgeBtn) nudgeBtn.onclick = () => triggerNudge(0);
+  const bindNudge = (id, dir) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener("pointerdown", (e) => { e.preventDefault(); e.stopPropagation(); triggerNudge(dir); });
+  };
+  bindNudge("pbNudgeL", -1);
+  bindNudge("pbNudgeUp", 0);
+  bindNudge("pbNudgeR", 1);
 
   // ---------- Physics Step & Collision Handling ----------
   const FIXED_DT = 1 / 120;
@@ -1101,19 +1205,78 @@ export async function mountPinball(host) {
 
       // Track leaving shooter lane + soft one-way gate
       if (!b.leftShooter && p.x < 4.15) b.leftShooter = true;
-      if (b.leftShooter && p.x > 4.25 && p.z < -3.5 && v.x > 0) {
-        b.body.setLinvel({ x: -Math.abs(v.x) * 0.8 - 2, y: 0, z: v.z }, true);
+      // v59: only act on balls inside the shooter lane (x > 4.54). The old threshold (4.25)
+      // caught balls resting on the playfield side of the top-right deflector and kept
+      // shoving them back into it, trapping them at ~(4.25, -4.99).
+      // v59: the old soft gate reversed a returning ball's sideways speed at the top of the
+      // shooter lane, which parked it against the divider cap at ~(4.6, -4.3). A ball that
+      // comes back into the lane now simply rolls down it and is handed back to the plunger
+      // (see "shooter lane return" below), so nothing can rest up here.
+
+      // v59 anti-stuck: measure how long the ball stays within a small radius (catches
+      // jittering balls the old speed check missed). Outside shooter lane & flipper cradle:
+      // 2.5 s -> automatic kick up-table; still stuck ~1.3 s later -> return to plunger lane
+      // as a ball save ("SIGNAL RESTORED").
+      {
+        // Only a ball waiting on the plunger is exempt; a ball that rolled back into the
+        // shooter lane (or sits on the divider top) is still checked.
+        const inLane = b.inShooter || waitingForPlunge || (!b.leftShooter && p.x > 4.54);
+        const heldByFlipper = (leftFlipper.pressed || rightFlipper.pressed) && !tilted;
+        // Cradle = ball resting on a raised flipper, between the flipper bases. (The old
+        // check read b.x/b.z, which the ball object does not have, so it never matched.)
+        const inCradle = p.z > 6.0 && p.x > -1.75 && p.x < 1.25 && heldByFlipper;
+        // Behind a raised flipper base the ball can wedge at ~(1.98, 6.4) / ~(-2.48, 6.4);
+        // free it sooner than the general 2.5 s rescue.
+        const nearBase = p.z > 5.9 && p.z < 6.8 && ((p.x > 1.45 && p.x < 2.45) || (p.x < -1.95 && p.x > -2.95));
+        const kickAfter = nearBase ? 0.8 : 2.5;
+        const drift = Math.hypot(p.x - b.anchorX, p.z - b.anchorZ);
+        if (inLane || inCradle) {
+          b.stillTime = 0; b.kicks = 0; b.anchorX = p.x; b.anchorZ = p.z;
+        } else if (drift > 0.32) {
+          b.anchorX = p.x; b.anchorZ = p.z;
+          b.stillTime = 0;
+        } else {
+          b.stillTime += dt;
+        }
+        if (b.kicks > 0) b.kickAge += dt;
+        if (b.kicks === 0 && b.stillTime > kickAfter) {
+          kickCount++;
+          b.kicks = 1; b.kickAge = 0; b.stillTime = 0;
+          b.kickX = p.x; b.kickZ = p.z;
+          b.anchorX = p.x; b.anchorZ = p.z;
+          try { b.body.wakeUp(); } catch (e) {}
+          const towardCenter = p.x < -0.25 ? 1 : -1;
+          b.body.setLinvel({ x: towardCenter * 4.5, y: 0, z: -9.0 }, true);
+          shakeTime = 0.15;
+        } else if (b.kicks >= 1 && b.kickAge > 1.5) {
+          // Freed only if the ball actually travelled away from where it was kicked.
+          if (Math.hypot(p.x - b.kickX, p.z - b.kickZ) < 1.2) {
+            rescueToShooter(b);
+            continue;
+          }
+          b.kicks = 0;
+        }
       }
 
-      // Anti-stuck safeguard for active balls
-      if (!b.inShooter && spd < 0.28) {
-        b.stuckTime += dt;
-        if (b.stuckTime > 2.0) {
-          b.body.setLinvel({ x: (Math.random() - 0.5) * 4, y: 0, z: 3.5 }, true);
-          b.stuckTime = 0;
+      // v59 shooter lane return: a ball in play that rolled back down the shooter lane
+      // rests on the plunger. Hand it back to the player instead of leaving it there.
+      if (!waitingForPlunge && !b.inShooter && b.leftShooter && p.x > 4.56 && p.z > 7.6 && Math.hypot(v.x, v.z) < 1.2) {
+        b.laneReturnTime = (b.laneReturnTime || 0) + dt;
+        if (b.laneReturnTime > 0.35) {
+          b.laneReturnTime = 0;
+          if (balls.length === 1) {
+            removeBall(b);
+            multiballActive = false;
+            showCallout("BACK IN THE SHOOTER LANE - LAUNCH AGAIN!");
+            readyShooterBall();
+            continue;
+          } else {
+            // Multiball: send this ball back up the lane onto the playfield.
+            b.body.setLinvel({ x: 0, y: 0, z: -34 }, true);
+          }
         }
       } else {
-        b.stuckTime = 0;
+        b.laneReturnTime = 0;
       }
 
       // Drain check
@@ -1121,7 +1284,7 @@ export async function mountPinball(host) {
         removeBall(b);
         if (balls.length === 0) {
           multiballActive = false;
-          if (ballSaveTimer > 0 && !tilted) {
+          if (ballSaveTimer > 0) {
             showCallout("SIGNAL SAVED! FREE RELAUNCH");
             audio.bonus();
             readyShooterBall();
@@ -1166,9 +1329,9 @@ export async function mountPinball(host) {
         comboTimer -= frameDt;
         if (comboTimer <= 0) comboCount = 0;
       }
-      if (nudgeDecay > 0) {
-        nudgeDecay -= frameDt;
-        if (nudgeDecay <= 0) nudgeCount = 0;
+      if (tiltDanger > 0 && !tilted) {
+        tiltDanger = Math.max(0, tiltDanger - frameDt * 0.11);
+        updateDangerMeter();
       }
 
       accum += frameDt;
@@ -1263,6 +1426,26 @@ export async function mountPinball(host) {
       ballNum = MAX_BALLS;
       balls.forEach(b => b.body.setTranslation({ x: -0.25, y: BALL_R, z: 9.6 }, true));
     },
+    // Debug/soak-test hooks (used by automated QA only)
+    debugStep(seconds, onStep) {
+      const n = Math.round(seconds / FIXED_DT);
+      for (let i = 0; i < n; i++) {
+        if (onStep) onStep(i * FIXED_DT);
+        if (paused || gameOver) break;
+        stepPhysics(FIXED_DT);
+        if (ballSaveTimer > 0) ballSaveTimer = Math.max(0, ballSaveTimer - FIXED_DT);
+        if (tiltDanger > 0 && !tilted) tiltDanger = Math.max(0, tiltDanger - FIXED_DT * 0.11);
+      }
+    },
+    debugBalls() {
+      return balls.map(b => { const p = b.body.translation(); const v = b.body.linvel(); return { x: p.x, y: p.y, z: p.z, vx: v.x, vz: v.z, inShooter: b.inShooter, stuckTime: b.stuckTime }; });
+    },
+    debugPlaceBall(x, z, vx = 0, vz = 0) {
+      while (balls.length) removeBall(balls[0]);
+      waitingForPlunge = false;
+      return spawnBall(x, z, vx, vz, false) ? true : false;
+    },
+    debugSetBallSave(t) { ballSaveTimer = t; },
     getDebugState() {
       return {
         score,
@@ -1279,7 +1462,11 @@ export async function mountPinball(host) {
         paused,
         gameOver,
         multiball: multiballActive,
-        tilted
+        tilted,
+        tiltDanger: +tiltDanger.toFixed(3),
+        rescues: rescueCount,
+        kicks: kickCount,
+        ballBonus: tiltBallBonus
       };
     }
   };

@@ -19,7 +19,8 @@
       return {
         best: d && typeof d.best === "number" ? d.best : 0,
         sens: d && typeof d.sens === "number" ? d.sens : 1.0,
-        aimAssist: d && typeof d.aimAssist === "boolean" ? d.aimAssist : true
+        aimAssist: d && typeof d.aimAssist === "boolean" ? d.aimAssist : true,
+        difficulty: d && (d.difficulty === "easy" || d.difficulty === "normal" || d.difficulty === "hard") ? d.difficulty : null
       };
     } catch (e) { return { best: 0, sens: 1.0, aimAssist: true }; }
   }
@@ -34,7 +35,7 @@
     cssLoaded = true;
     var link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = "arcade/shooter/shooter.css?v=58";
+    link.href = "arcade/shooter/shooter.css?v=59";
     document.head.appendChild(link);
   }
 
@@ -154,7 +155,7 @@
   }
 
   function loadEngine() {
-    if (!enginePromise) enginePromise = import("./shooter/shooter-engine.mjs?v=58");
+    if (!enginePromise) enginePromise = import("./shooter/shooter-engine.mjs?v=59");
     return enginePromise;
   }
 

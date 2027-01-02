@@ -429,3 +429,14 @@
   .sb-tbtn-emp { right: 66px; bottom: 170px; width: 42px; height: 42px; border-color: rgba(56,242,176,.75); }
   .sb-tbtn-melee { right: 190px; bottom: 148px; width: 42px; height: 42px; }
 }
+
+/* v59 difficulty choice */
+.sb-diff-row { flex-wrap: wrap; }
+.sb-diff-opts { display: flex; gap: 8px; }
+.sb-diff-btn {
+  min-width: 84px; min-height: 40px; padding: 8px 14px;
+  border-radius: 10px; border: 1px solid rgba(43, 232, 255, .45);
+  background: rgba(255, 255, 255, .05); color: #d7ecff;
+  font: 700 14px "Courier New", monospace; letter-spacing: .04em; cursor: pointer;
+}
+.sb-diff-btn.active { background: #2be8ff; color: #04121f; border-color: #bff8ff; box-shadow: 0 0 14px rgba(43, 232, 255, .55); }

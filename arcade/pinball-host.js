@@ -27,7 +27,7 @@
     cssLoaded = true;
     var link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = "arcade/pinball/pinball.css?v=57";
+    link.href = "arcade/pinball/pinball.css?v=59";
     document.head.appendChild(link);
   }
 
@@ -55,7 +55,7 @@
           '<div class="pb-stat"><small>Mult</small><b id="pbMult">1X</b></div>' +
           '<div class="pb-stat pb-hide-sm"><small>Best</small><b id="pbBest">0</b></div>' +
         '</div>' +
-        '<button id="pbNudgeBtn" class="pb-btn pb-hide-sm" type="button" title="Nudge table (W / Up)">Nudge</button>' +
+        '<button id="pbNudgeBtn" class="pb-btn pb-nudge-top" type="button" title="Nudge table (W / Up)">Nudge</button>' +
         '<button id="pbSoundBtn" class="pb-btn" type="button" aria-label="Toggle sound">SFX</button>' +
         '<button id="pbHelpBtn" class="pb-btn" type="button">Help</button>' +
         '<button id="pbExitBtn" class="pb-btn exit" type="button">Exit</button>' +
@@ -67,6 +67,12 @@
           '<div class="pb-plunger-lbl">PULL<br>LAUNCH</div>' +
           '<div class="pb-plunger-track"><div id="pbPlungerFill" class="pb-plunger-fill"></div></div>' +
           '<div class="pb-plunger-lbl">HOLD</div>' +
+        '</div>' +
+        '<div id="pbDanger" class="pb-danger" aria-label="Tilt danger meter"><span>DANGER</span><div class="pb-danger-track"><div id="pbDangerFill" class="pb-danger-fill"></div></div></div>' +
+        '<div class="pb-nudge-pad" aria-label="Nudge controls">' +
+          '<button id="pbNudgeL" class="pb-nudge-b" type="button" aria-label="Nudge left">◀</button>' +
+          '<button id="pbNudgeUp" class="pb-nudge-b pb-nudge-up" type="button" aria-label="Nudge up">NUDGE</button>' +
+          '<button id="pbNudgeR" class="pb-nudge-b" type="button" aria-label="Nudge right">▶</button>' +
         '</div>' +
         '<div class="pb-touch-hints">' +
           '<span>Tap Left = L Flipper</span>' +
@@ -118,7 +124,7 @@
 
   function loadEngine() {
     if (!enginePromise) {
-      enginePromise = import("./pinball/pinball-engine.mjs?v=57");
+      enginePromise = import("./pinball/pinball-engine.mjs?v=59");
     }
     return enginePromise;
   }

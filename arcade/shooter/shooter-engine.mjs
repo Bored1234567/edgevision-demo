@@ -507,6 +507,28 @@ export async function mountShooter(host) {
     }
   }
 
+  // ---------- v59 difficulty ----------
+  // Easy is the default for first-time players and in Kids Mode. Each level ramps smoothly
+  // with wave number (t = 0 on wave 1, 1 from wave 8 on).
+  const DIFFS = {
+    easy:   { label: "Easy",   bots: n => 2 + n,            droneFrom: 4, drones: n => Math.min(3, n - 3), heavyFrom: 6, heavies: n => Math.min(2, Math.floor((n - 4) / 2)),
+              dmg: [0.40, 0.75], fire: [2.0, 1.35], aimErr: [1.9, 1.1], speed: [0.55, 0.85], telegraph: 0.9, regenDelay: 2.0, regenRate: 32, magMult: 1.6, breather: 5.0, assistAng: 0.30, assistPull: 7.5 },
+    normal: { label: "Normal", bots: n => 3 + Math.round(n * 1.5), droneFrom: 3, drones: n => Math.min(4, n - 2), heavyFrom: 4, heavies: n => Math.min(3, Math.floor((n - 2) / 2)),
+              dmg: [0.70, 1.0], fire: [1.45, 1.1], aimErr: [1.2, 0.7], speed: [0.8, 1.0], telegraph: 0.6, regenDelay: 3.0, regenRate: 24, magMult: 1.25, breather: 3.6, assistAng: 0.16, assistPull: 4.2 },
+    hard:   { label: "Hard",   bots: n => 3 + n * 2,          droneFrom: 1, drones: n => Math.min(5, Math.floor((n + 1) * 0.9)), heavyFrom: 2, heavies: n => Math.min(3, Math.floor(n / 2)),
+              dmg: [1.0, 1.2], fire: [1.0, 0.85], aimErr: [0.55, 0.4], speed: [1.0, 1.1], telegraph: 0.4, regenDelay: 4.0, regenRate: 18, magMult: 1.0, breather: 2.4, assistAng: 0.12, assistPull: 3.2 }
+  };
+  function kidsModeOn() { try { return document.body.classList.contains("kids-mode"); } catch (e) { return false; } }
+  function pickDifficulty(pf) {
+    // Saved choice wins; otherwise Easy, which is also the Kids Mode default.
+    return pf && DIFFS[pf.difficulty] ? pf.difficulty : "easy";
+  }
+  let difficulty = "easy";
+  function D() { return DIFFS[difficulty] || DIFFS.easy; }
+  function rampT(n) { return Math.max(0, Math.min(1, (n - 1) / 7)); }
+  function lerpRamp(pair, n) { const t = rampT(n); return pair[0] + (pair[1] - pair[0]) * t; }
+  function magSize(w) { return Math.round(w.mag * D().magMult); }
+
   // ---------- Rogue Broadcast Robots & Drones ----------
   const enemies = [];
   const enemyBolts = [];
@@ -575,8 +597,10 @@ export async function mountShooter(host) {
     const eObj = {
       kind, group, hitMeshes, armorMat,
       hp: maxHp, maxHp,
-      speed: isDrone ? 5.6 : (isHeavy ? 2.6 : 4.1),
-      fireCd: 1.0 + Math.random() * 1.4,
+      speed: (isDrone ? 5.6 : (isHeavy ? 2.6 : 4.1)) * lerpRamp(D().speed, wave),
+      eyeMat,
+      chargeTimer: 0,
+      fireCd: (1.0 + Math.random() * 1.4) * lerpRamp(D().fire, wave),
       strafeDir: Math.random() > 0.5 ? 1 : -1,
       strafeTimer: 1.5 + Math.random() * 2,
       stunTimer: 0,
@@ -720,16 +744,17 @@ export async function mountShooter(host) {
       elHpFill.classList.toggle("low", hpInt < 35);
     }
     if (elWpnName) elWpnName.textContent = reloadTimer > 0 ? (w.name + " · RELOADING…") : w.name;
-    if (elAmmo) elAmmo.innerHTML = mags[wpnIdx] + ' <small>/ ' + w.mag + '</small>';
+    if (elAmmo) elAmmo.innerHTML = mags[wpnIdx] + ' <small>/ ' + magSize(w) + '</small>';
     if (elUtil) elUtil.textContent = "EMP [G]: " + empCount + " · MELEE [V] · [1-3] SWAP";
   }
 
   function spawnWave(n) {
     wave = n;
     empCount = Math.min(3, empCount + 1);
-    const botCount = 3 + n * 2;
-    const droneCount = Math.min(5, Math.floor((n + 1) * 0.9));
-    const heavyCount = n >= 2 ? Math.min(3, Math.floor(n / 2)) : 0;
+    const dd = D();
+    const botCount = Math.max(1, dd.bots(n));
+    const droneCount = n >= dd.droneFrom ? Math.max(0, dd.drones(n)) : 0;
+    const heavyCount = n >= dd.heavyFrom ? Math.max(0, dd.heavies(n)) : 0;
 
     function pickSpawn() {
       for (let tries = 0; tries < 12; tries++) {
@@ -743,7 +768,7 @@ export async function mountShooter(host) {
     for (let i = 0; i < droneCount; i++) { const [x, z] = pickSpawn(); createEnemy("drone", x, z); }
     for (let i = 0; i < heavyCount; i++) { const [x, z] = pickSpawn(); createEnemy("heavy", x, z); }
     audio.wave();
-    showCallout("WAVE " + wave + " — ROGUE SIGNAL DETECTED!");
+    showCallout("WAVE " + wave + " — " + dd.label.toUpperCase() + " — ROGUE SIGNAL DETECTED!");
     updateHud();
   }
 
@@ -759,7 +784,7 @@ export async function mountShooter(host) {
 
   function triggerReload() {
     const w = WEAPONS[wpnIdx];
-    if (reloadTimer > 0 || mags[wpnIdx] >= w.mag || gameOver) return;
+    if (reloadTimer > 0 || mags[wpnIdx] >= magSize(w) || gameOver) return;
     reloadTimer = w.reloadSec;
     ads = false;
     audio.unlock();
@@ -809,7 +834,7 @@ export async function mountShooter(host) {
       else if (isCrit) showCallout("CRITICAL SHUTDOWN +" + pts);
       updateHud();
       if (enemies.length === 0) {
-        waveClearTimer = 2.4;
+        waveClearTimer = D().breather;
         score += wave * 250;
         showCallout("WAVE " + wave + " CLEARED! +" + (wave * 250));
       }
@@ -870,7 +895,7 @@ export async function mountShooter(host) {
   function damagePlayer(amount, fromPos) {
     if (gameOver) return;
     hp = Math.max(0, hp - amount);
-    regenDelay = 4.0;
+    regenDelay = D().regenDelay;
     streak = 0;
     shakeAmt = Math.max(shakeAmt, 0.14);
     audio.hurt();
@@ -925,6 +950,12 @@ export async function mountShooter(host) {
         '<li><b>Desktop:</b> <b>WASD</b> Move, <b>Mouse</b> Look (click arena for pointer lock), <b>Left Click</b> Fire, <b>Right Click</b> ADS Zoom, <b>R</b> Reload, <b>Space</b> Jump, <b>C</b> Crouch, <b>Shift</b> Sprint, <b>1–3 / Wheel</b> Swap, <b>G</b> EMP Grenade, <b>V</b> Melee, <b>Esc</b> Pause.</li>' +
         '<li><b>Phone &amp; iPad (Landscape):</b> Left virtual joystick (push to edge to sprint), right-side drag to aim, drag-aim while holding <b>FIRE</b>, plus <b>ADS / RLD / JMP / CRC / SWP / EMP / MEL</b>.</li>' +
       '</ul>' +
+      '<div class="sb-settings-row sb-diff-row">' +
+        '<label>Difficulty</label>' +
+        '<div class="sb-diff-opts" role="radiogroup" aria-label="Difficulty">' +
+          ["easy", "normal", "hard"].map(k => '<button type="button" class="sb-diff-btn' + (difficulty === k ? ' active' : '') + '" data-diff="' + k + '" role="radio" aria-checked="' + (difficulty === k) + '">' + DIFFS[k].label + '</button>').join("") +
+        '</div>' +
+      '</div>' +
       '<div class="sb-settings-row">' +
         '<label for="sbSensRange">Look Sensitivity (<b id="sbSensVal">' + prefs.sens.toFixed(1) + 'x</b>)</label>' +
         '<input id="sbSensRange" type="range" min="0.4" max="2.2" step="0.1" value="' + prefs.sens + '">' +
@@ -947,6 +978,18 @@ export async function mountShooter(host) {
       if (sv) sv.textContent = prefs.sens.toFixed(1) + "x";
     };
     if (ac) ac.onchange = () => { prefs = host.savePrefs({ aimAssist: !!ac.checked }); };
+    document.querySelectorAll(".sb-diff-btn").forEach(btn => {
+      btn.onclick = () => {
+        const k = btn.getAttribute("data-diff");
+        if (!DIFFS[k]) return;
+        prefs = host.savePrefs({ difficulty: k });
+        difficulty = k;
+        // Restart the match on the chosen difficulty so wave 1 uses it.
+        audio.unlock();
+        startNewGame();
+        showMenu(true);
+      };
+    });
     const st = document.getElementById("sbStartBtn");
     const rs = document.getElementById("sbRestartBtn");
     const ex = document.getElementById("sbMenuExit");
@@ -969,7 +1012,8 @@ export async function mountShooter(host) {
     yaw = 0; pitch = 0;
     hp = 100; regenDelay = 0;
     wpnIdx = 0;
-    WEAPONS.forEach((w, i) => { mags[i] = w.mag; wpnModels[i].group.visible = i === 0; });
+    difficulty = pickDifficulty(prefs);
+    WEAPONS.forEach((w, i) => { mags[i] = magSize(w); wpnModels[i].group.visible = i === 0; });
     reloadTimer = 0; fireCd = 0; empCount = 2;
     score = 0; kills = 0; streak = 0; bestStreak = 0; shotsFired = 0; shotsHit = 0;
     gameOver = false; paused = false; ads = false; crouching = false;
@@ -1223,20 +1267,7 @@ export async function mountShooter(host) {
   let lastTime = performance.now();
   let rafId = 0;
 
-  function animate(now) {
-    if (destroyed) return;
-    rafId = requestAnimationFrame(animate);
-    const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
-    lastTime = now;
-
-    fpsFrames++;
-    if (now - fpsClock >= 500) {
-      fps = Math.round((fpsFrames * 1000) / (now - fpsClock));
-      fpsFrames = 0; fpsClock = now;
-    }
-
-    const portraitBlocked = isTouchDevice && window.innerHeight > window.innerWidth;
-    if (!paused && !gameOver && !portraitBlocked) {
+  function updateSim(dt, now) {
       // 1. Player Movement
       let moveX = (keys["KeyD"] || keys["ArrowRight"] ? 1 : 0) - (keys["KeyA"] || keys["ArrowLeft"] ? 1 : 0) + joyX;
       let moveZ = (keys["KeyS"] || keys["ArrowDown"] ? 1 : 0) - (keys["KeyW"] || keys["ArrowUp"] ? 1 : 0) + joyY;
@@ -1262,7 +1293,7 @@ export async function mountShooter(host) {
 
       // Touch Aim Assist (gentle magnetic pull toward robot near center)
       if (isTouchDevice && prefs.aimAssist && enemies.length) {
-        let bestE = null, bestAng = 0.14;
+        let bestE = null, bestAng = D().assistAng;
         const camFwd = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion);
         for (const e of enemies) {
           const targetPt = e.group.position.clone().add(new THREE.Vector3(0, e.kind === "drone" ? 0 : 1.4, 0));
@@ -1277,7 +1308,7 @@ export async function mountShooter(host) {
           let diff = targetYaw - yaw;
           while (diff > Math.PI) diff -= Math.PI * 2;
           while (diff < -Math.PI) diff += Math.PI * 2;
-          yaw += diff * Math.min(1, dt * 3.8);
+          yaw += diff * Math.min(1, dt * D().assistPull);
         }
       }
 
@@ -1288,7 +1319,7 @@ export async function mountShooter(host) {
         reloadTimer -= dt;
         if (reloadTimer <= 0) {
           reloadTimer = 0;
-          mags[wpnIdx] = WEAPONS[wpnIdx].mag;
+          mags[wpnIdx] = magSize(WEAPONS[wpnIdx]);
           updateHud();
         }
       }
@@ -1338,7 +1369,7 @@ export async function mountShooter(host) {
 
       // Health regen
       if (regenDelay > 0) regenDelay -= dt;
-      else if (hp < 100) { hp = Math.min(100, hp + 18 * dt); updateHud(); }
+      else if (hp < 100) { hp = Math.min(100, hp + D().regenRate * dt); updateHud(); }
       if (elVig) elVig.style.opacity = hp < 45 ? String((45 - hp) / 55) : "0";
 
       // 3. Wave Timer & Enemy AI
@@ -1373,17 +1404,30 @@ export async function mountShooter(host) {
         if (e.kind === "drone") e.group.position.y = 2.65 + Math.sin(now * 0.004 + e.strafeTimer) * 0.35;
         resolveCollisions(e.group.position, e.radius);
 
-        // Shoot visible plasma bolts
-        e.fireCd -= dt;
-        if (e.fireCd <= 0 && dist < 34) {
-          e.fireCd = (e.kind === "heavy" ? 1.55 : e.kind === "drone" ? 1.35 : 1.7) + Math.random() * 0.6;
-          const origin = e.group.position.clone().add(new THREE.Vector3(0, e.kind === "drone" ? 0 : 1.45, 0));
-          const target = playerPos.clone().add(new THREE.Vector3((Math.random() - 0.5) * 1.1, eyeHeight - 0.25, (Math.random() - 0.5) * 1.1));
-          const bDir = target.sub(origin).normalize();
-          const bm = new THREE.Mesh(boltGeo, boltMat);
-          bm.position.copy(origin);
-          scene.add(bm);
-          enemyBolts.push({ mesh: bm, vel: bDir.multiplyScalar(e.kind === "heavy" ? 21 : 18), dmg: e.kind === "heavy" ? 16 : 11, life: 2.6, origin });
+        // Shoot visible plasma bolts. v59: the robot first charges up (its lights flare
+        // white-hot) so the shot is telegraphed before it fires.
+        if (e.chargeTimer > 0) {
+          e.chargeTimer -= dt;
+          const prog = 1 - Math.max(0, e.chargeTimer) / D().telegraph;
+          e.eyeMat.emissiveIntensity = 1.4 + prog * 5.0;
+          e.eyeMat.emissive.setHex(0xffffff);
+          if (e.chargeTimer <= 0) {
+            e.eyeMat.emissiveIntensity = 1.4;
+            e.eyeMat.emissive.setHex(e.kind === "heavy" ? 0xffcf56 : (e.kind === "drone" ? 0x2be8ff : 0xff3b5c));
+            e.fireCd = ((e.kind === "heavy" ? 1.55 : e.kind === "drone" ? 1.35 : 1.7) + Math.random() * 0.6) * lerpRamp(D().fire, wave);
+            const origin = e.group.position.clone().add(new THREE.Vector3(0, e.kind === "drone" ? 0 : 1.45, 0));
+            const err = lerpRamp(D().aimErr, wave);
+            const target = playerPos.clone().add(new THREE.Vector3((Math.random() - 0.5) * 2 * err, eyeHeight - 0.25, (Math.random() - 0.5) * 2 * err));
+            const bDir = target.sub(origin).normalize();
+            const bm = new THREE.Mesh(boltGeo, boltMat);
+            bm.position.copy(origin);
+            scene.add(bm);
+            const dmgMul = lerpRamp(D().dmg, wave);
+            enemyBolts.push({ mesh: bm, vel: bDir.multiplyScalar(e.kind === "heavy" ? 21 : 18), dmg: (e.kind === "heavy" ? 16 : 11) * dmgMul, life: 2.6, origin });
+          }
+        } else {
+          e.fireCd -= dt;
+          if (e.fireCd <= 0 && dist < 34) e.chargeTimer = D().telegraph;
         }
       }
 
@@ -1442,6 +1486,21 @@ export async function mountShooter(host) {
       if (dmgArcTimer > 0) { dmgArcTimer -= dt; if (dmgArcTimer <= 0 && elDmgArc) elDmgArc.style.opacity = "0"; }
     }
 
+  function animate(now) {
+    if (destroyed) return;
+    rafId = requestAnimationFrame(animate);
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+    lastTime = now;
+
+    fpsFrames++;
+    if (now - fpsClock >= 500) {
+      fps = Math.round((fpsFrames * 1000) / (now - fpsClock));
+      fpsFrames = 0; fpsClock = now;
+    }
+
+    const portraitBlocked = isTouchDevice && window.innerHeight > window.innerWidth;
+    if (!paused && !gameOver && !portraitBlocked) updateSim(dt, now);
+
     // Apply camera transform
     const shX = shakeAmt > 0 ? (Math.random() - 0.5) * shakeAmt : 0;
     const shY = shakeAmt > 0 ? (Math.random() - 0.5) * shakeAmt : 0;
@@ -1454,8 +1513,9 @@ export async function mountShooter(host) {
     renderer.render(scene, camera);
   }
 
-  spawnWave(1);
-  updateHud();
+  difficulty = pickDifficulty(prefs);
+  startNewGame();
+  paused = true;
   showMenu(true);
   lastTime = performance.now();
   rafId = requestAnimationFrame(animate);
@@ -1517,8 +1577,19 @@ export async function mountShooter(host) {
     throwEmp,
     doMelee,
     forcePlayerDamage(amt) { damagePlayer(amt, playerPos.clone().add(new THREE.Vector3(0, 0, -5))); },
+    setDifficulty(k) { if (DIFFS[k]) { prefs = host.savePrefs({ difficulty: k }); difficulty = k; startNewGame(); paused = false; } },
+    debugStep(seconds) {
+      const n = Math.round(seconds / (1 / 60));
+      for (let i = 0; i < n; i++) {
+        if (paused || gameOver) break;
+        updateSim(1 / 60);
+        scene.updateMatrixWorld(true);
+      }
+    },
+    debugEnemies() { return enemies.map(e => ({ kind: e.kind, x: +e.group.position.x.toFixed(1), z: +e.group.position.z.toFixed(1), hp: Math.round(e.hp), speed: +e.speed.toFixed(2), charging: e.chargeTimer > 0 })); },
     getDebugState() {
       return {
+        difficulty,
         hp: Math.round(hp),
         score,
         wave,

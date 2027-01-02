@@ -291,3 +291,70 @@
   .pb-stat b { font-size: 12px; }
   .pb-btn { padding: 4px 7px; font-size: 11px; min-height: 32px; }
 }
+
+/* v59: nudge pad (visible on every screen size, including phones) */
+.pb-nudge-pad {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: max(30px, calc(env(safe-area-inset-bottom) + 26px));
+  display: flex;
+  gap: 6px;
+  z-index: 6;
+  pointer-events: auto;
+}
+.pb-nudge-b {
+  min-width: 40px;
+  min-height: 38px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(43, 232, 255, .75);
+  background: rgba(10, 6, 24, .72);
+  color: #d9f8ff;
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: .04em;
+  touch-action: none;
+}
+.pb-nudge-up { border-color: rgba(255, 207, 86, .85); color: #ffe9a8; }
+.pb-nudge-b:active { background: rgba(43, 232, 255, .35); }
+
+/* v59: tilt danger meter */
+.pb-danger {
+  position: absolute;
+  left: 10px;
+  top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 5;
+  pointer-events: none;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .08em;
+  color: rgba(235, 224, 255, .7);
+}
+.pb-danger-track {
+  width: 64px;
+  height: 8px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, .12);
+  overflow: hidden;
+}
+.pb-danger-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #38f2b0, #ffcf56, #ff4757);
+  transition: width .12s linear;
+}
+.pb-danger.warn span { color: #ffcf56; }
+.pb-danger.tilt span { color: #ff4757; }
+.pb-danger.tilt span::after { content: " · TILT"; }
+
+@media (max-width: 480px) {
+  .pb-nudge-b { min-width: 36px; min-height: 34px; padding: 3px 8px; font-size: 12px; }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .pb-nudge-pad { bottom: 8px; }
+  .pb-nudge-b { min-height: 32px; }
+}
