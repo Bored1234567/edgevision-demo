@@ -1,0 +1,293 @@
+/* Channel 99 Pinball — EdgeVision 3D Physics Pinball */
+#evPinballOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 12600;
+  background: radial-gradient(ellipse at 50% 15%, #24103a 0%, #0d0718 55%, #05030a 100%);
+  color: #f7f0ff;
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+#evPinballOverlay[hidden] { display: none !important; }
+#evPinballOverlay * { box-sizing: border-box; }
+
+.pb-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  padding-top: max(6px, env(safe-area-inset-top));
+  background: linear-gradient(180deg, rgba(28, 13, 48, .96), rgba(14, 8, 26, .92));
+  border-bottom: 2px solid #ff3fa4;
+  flex: 0 0 auto;
+  z-index: 5;
+  flex-wrap: nowrap;
+}
+.pb-brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 900;
+  font-size: 15px;
+  letter-spacing: .06em;
+  color: #2be8ff;
+  text-shadow: 0 0 10px rgba(43, 232, 255, .45);
+  white-space: nowrap;
+}
+.pb-brand span { color: #ff5cb8; }
+.pb-hud {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  margin-right: 4px;
+  font-family: "Courier New", monospace;
+}
+.pb-stat {
+  background: rgba(8, 4, 18, .85);
+  border: 1px solid rgba(43, 232, 255, .35);
+  border-radius: 8px;
+  padding: 3px 8px;
+  text-align: right;
+  line-height: 1.1;
+}
+.pb-stat small {
+  display: block;
+  font-size: 9px;
+  letter-spacing: .08em;
+  color: #a995c9;
+  text-transform: uppercase;
+}
+.pb-stat b {
+  font-size: 15px;
+  color: #ffe37a;
+}
+.pb-btn {
+  border: 1px solid rgba(255, 255, 255, .22);
+  background: linear-gradient(180deg, #321a52, #1c0f30);
+  color: #fff4ff;
+  border-radius: 9px;
+  padding: 6px 10px;
+  min-height: 36px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.pb-btn:hover { border-color: #2be8ff; }
+.pb-btn.primary {
+  background: linear-gradient(135deg, #ff3fa4, #ff8f3f);
+  border-color: #ffd36b;
+  color: #16071d;
+}
+.pb-btn.exit {
+  border-color: #ff6b8b;
+  color: #ffd6df;
+}
+
+.pb-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+}
+.pb-canvas-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.pb-canvas-wrap canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* On-screen callout banner (Multiball, Signal Saved, Tilt, Multiplier) */
+.pb-callout {
+  position: absolute;
+  left: 50%;
+  top: 14%;
+  transform: translateX(-50%) scale(.92);
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(16, 6, 32, .88);
+  border: 2px solid #2be8ff;
+  color: #fff5cc;
+  font-weight: 900;
+  font-size: 18px;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  text-shadow: 0 0 12px rgba(43, 232, 255, .65);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .55);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .18s ease, transform .18s ease;
+  z-index: 6;
+  white-space: nowrap;
+}
+.pb-callout.show {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+.pb-callout.warn {
+  border-color: #ff4757;
+  color: #ffd1d6;
+  text-shadow: 0 0 12px rgba(255, 71, 87, .75);
+}
+
+/* Touch Plunger Pad (visible when ball is waiting in shooter lane) */
+.pb-plunger-pad {
+  position: absolute;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: 72px;
+  height: 138px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(25, 14, 44, .88), rgba(14, 7, 26, .94));
+  border: 2px solid #ffcf56;
+  box-shadow: 0 0 22px rgba(255, 207, 86, .35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 6px;
+  z-index: 7;
+  touch-action: none;
+  cursor: pointer;
+}
+.pb-plunger-pad[hidden] { display: none !important; }
+.pb-plunger-lbl {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .06em;
+  color: #ffe38a;
+  text-align: center;
+  line-height: 1.15;
+}
+.pb-plunger-track {
+  width: 14px;
+  flex: 1 1 auto;
+  margin: 6px 0;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, .14);
+  position: relative;
+  overflow: hidden;
+}
+.pb-plunger-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0%;
+  background: linear-gradient(0deg, #ff3fa4, #ffcf56, #2be8ff);
+  border-radius: 99px;
+}
+
+/* Subtle bottom touch hint bar */
+.pb-touch-hints {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: max(8px, env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 4;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  color: rgba(235, 224, 255, .52);
+  text-transform: uppercase;
+}
+.pb-touch-hints span {
+  background: rgba(10, 5, 22, .45);
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+/* Modal overlay (Loading, How to Play, Game Over, WebGL Fallback) */
+.pb-modal {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 3, 14, .82);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 10;
+}
+.pb-modal[hidden] { display: none !important; }
+.pb-card {
+  width: 100%;
+  max-width: 440px;
+  max-height: calc(100% - 16px);
+  overflow: auto;
+  background: linear-gradient(180deg, #211038, #120921);
+  border: 2px solid #2be8ff;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .7);
+}
+.pb-card h2 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  color: #ffe37a;
+  letter-spacing: .04em;
+}
+.pb-card p {
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #e4d7f7;
+}
+.pb-card ul {
+  margin: 0 0 14px;
+  padding-left: 18px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #d6c6ef;
+}
+.pb-card-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.pb-card-actions .pb-btn { flex: 1 1 auto; min-height: 42px; font-size: 14px; }
+
+.pb-score-big {
+  font-family: "Courier New", monospace;
+  font-size: 32px;
+  font-weight: 900;
+  color: #2be8ff;
+  text-shadow: 0 0 14px rgba(43, 232, 255, .45);
+  margin: 6px 0;
+}
+
+@media (max-width: 640px) {
+  .pb-top { gap: 5px; padding: 5px 7px; padding-top: max(5px, env(safe-area-inset-top)); }
+  .pb-brand { font-size: 13px; }
+  .pb-stat { padding: 2px 6px; }
+  .pb-stat b { font-size: 13px; }
+  .pb-btn { padding: 5px 8px; font-size: 12px; min-height: 34px; }
+  .pb-hide-sm { display: none !important; }
+}
+
+
+@media (max-width: 480px) {
+  .pb-top { gap: 4px; padding: 4px 6px; padding-top: max(4px, env(safe-area-inset-top)); }
+  .pb-brand { font-size: 12px; letter-spacing: .02em; }
+  .pb-hud { gap: 4px; margin-right: 2px; }
+  .pb-stat { padding: 2px 5px; }
+  .pb-stat small { font-size: 8px; }
+  .pb-stat b { font-size: 12px; }
+  .pb-btn { padding: 4px 7px; font-size: 11px; min-height: 32px; }
+}
